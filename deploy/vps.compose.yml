@@ -1,6 +1,7 @@
 # Production stack for the Hostinger VPS, deployed with Hostinger's Docker manager
 # (project "bali-day"). Images are built on the server straight from this public repo,
 # so no registry or SSH is needed. Variables come from the project's .env on the server.
+# To ship a new version, set GIT_REF to the commit SHA and redeploy (new tag = fresh build).
 #
 #   cms  -> 127.0.0.1:4401  (Caddy: cms.bali.day)
 #   web  -> 127.0.0.1:4400  (Caddy: bali.day, at launch)
@@ -12,7 +13,7 @@ services:
     build:
       context: https://github.com/consciousclarity/bali.day.git#${GIT_REF:-main}
       dockerfile: apps/cms/Dockerfile
-    image: bali-day-cms
+    image: bali-day-cms:${GIT_REF:-main}
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -37,7 +38,7 @@ services:
     build:
       context: https://github.com/consciousclarity/bali.day.git#${GIT_REF:-main}
       dockerfile: apps/web/Dockerfile
-    image: bali-day-web
+    image: bali-day-web:${GIT_REF:-main}
     restart: unless-stopped
     environment:
       CMS_URL: http://cms:3001

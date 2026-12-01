@@ -36,6 +36,26 @@ const firstParagraph = (html: string): string => {
   return text.length > 300 ? `${text.slice(0, 297).replace(/\s+\S*$/, '')}…` : text
 }
 
+/** Rich text made of plain paragraphs, used when HTML conversion produces invalid content. */
+const plainBody = (text: string) => ({
+  root: {
+    type: 'root', format: '', indent: 0, version: 1, direction: 'ltr',
+    children: text
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => ({
+        type: 'paragraph', format: '', indent: 0, version: 1, direction: 'ltr', textFormat: 0, textStyle: '',
+        children: [{ type: 'text', text: p, format: 0, style: '', mode: 'normal', detail: 0, version: 1 }],
+      })),
+  },
+})
+
+const htmlToText = (html: string): string => {
+  const doc = new JSDOM(`<!doctype html><body>${html}`).window.document
+  return [...doc.body.querySelectorAll('p,li,h1,h2,h3,h4,h5,h6')].map((el) => el.textContent?.trim() ?? '').filter(Boolean).join('\n\n')
+}
+
 /** Old URL path, e.g. https://wp.bali.day/en/tour/x/ -> /en/tour/x/ */
 const pathOf = (link: string): string => new URL(link).pathname.replace(/\/?$/, '/')
 
@@ -94,8 +114,20 @@ export async function importWordPress(payload: Payload, baseUrl: string): Promis
       await payload.update({ collection, id: existing.id, data: { legacy: data.legacy } as never })
       return existing.id
     }
-    const doc = await payload.create({ collection, data: { ...data, status: 'draft' } as never })
-    return doc.id as number
+    const { bodyText, ...fields } = data
+    try {
+      const doc = await payload.create({ collection, data: { ...fields, status: 'draft' } as never })
+      return doc.id as number
+    } catch (error) {
+      // Some WordPress HTML (Elementor, shortcodes) converts to rich text Payload rejects.
+      // Keep the item with its text as plain paragraphs and flag it for review.
+      payload.logger.warn(`[wp-import] ${collection} wp#${wpId}: ${(error as Error).message}; body imported as plain text`)
+      const doc = await payload.create({
+        collection,
+        data: { ...fields, body: plainBody(String(bodyText ?? '')), status: 'draft' } as never,
+      })
+      return doc.id as number
+    }
   }
 
   async function redirect(from: string, to: string) {
@@ -125,6 +157,7 @@ export async function importWordPress(payload: Payload, baseUrl: string): Promis
       parent: loc.parent ? wpToDestination.get(loc.parent) : undefined,
       excerpt: firstParagraph(html) || undefined,
       body: html ? toLexical(html) : undefined,
+      bodyText: htmlToText(html),
       heroImage: await importMedia(loc.featured_media),
       legacy: { wpId: loc.id, url: loc.link },
     })
@@ -135,7 +168,18 @@ export async function importWordPress(payload: Payload, baseUrl: string): Promis
   // --- Tours ---
   const tours = await fetchAll<WpItem>('tour')
   log(`${tours.length} tours`)
+  let failed = 0
   for (const tour of tours) {
+    try {
+      await importTour(tour)
+    } catch (error) {
+      failed++
+      payload.logger.error(`[wp-import] tour wp#${tour.id} (${tour.slug}) skipped: ${(error as Error).message}`)
+    }
+  }
+  if (failed) log(`${failed} tours skipped, see errors above`)
+
+  async function importTour(tour: WpItem) {
     const html = tour.content?.rendered ?? ''
     const slug = slugify(tour.slug)
     await upsert('tours', tour.id, {
@@ -143,6 +187,7 @@ export async function importWordPress(payload: Payload, baseUrl: string): Promis
       slug,
       excerpt: firstParagraph(html) || undefined,
       body: html ? toLexical(html) : undefined,
+      bodyText: htmlToText(html),
       heroImage: await importMedia(tour.featured_media),
       legacy: { wpId: tour.id, url: tour.link },
     })
