@@ -1,0 +1,8 @@
+# Temporary (302) while the new site is built: old WordPress URLs go to the same path on wp.bali.day.
+# Only the placeholder's own files are served here.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteCond %{REQUEST_URI} !^/(index\.html|robots\.txt)?$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://wp.bali.day/$1 [R=302,L]
