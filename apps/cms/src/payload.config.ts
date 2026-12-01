@@ -1,0 +1,64 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+
+import { Destinations } from './collections/Destinations'
+import { Events } from './collections/Events'
+import { Media } from './collections/Media'
+import { Categories, Faqs, Pages, Redirects } from './collections/Taxonomies'
+import { Tours } from './collections/Tours'
+import { Users } from './collections/Users'
+import { migrations } from './migrations'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+
+const required = (name: string): string => {
+  const value = process.env[name]
+  if (!value && process.env.NODE_ENV === 'production') {
+    throw new Error(`Missing environment variable ${name}`)
+  }
+  return value ?? ''
+}
+
+const corsOrigins = (process.env.CORS_ORIGINS ?? '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
+export default buildConfig({
+  serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL || undefined,
+  secret: required('PAYLOAD_SECRET') || 'dev-only-secret-change-me',
+  admin: {
+    user: Users.slug,
+    meta: { titleSuffix: ' · Bali Day CMS' },
+    importMap: { baseDir: path.resolve(dirname) },
+  },
+  collections: [Tours, Destinations, Events, Categories, Faqs, Pages, Media, Redirects, Users],
+  editor: lexicalEditor(),
+  localization: {
+    locales: [
+      { code: 'en', label: 'English' },
+      { code: 'id', label: 'Bahasa Indonesia' },
+      { code: 'de', label: 'Deutsch' },
+      { code: 'fr', label: 'Français' },
+    ],
+    defaultLocale: 'en',
+    fallback: true,
+  },
+  db: postgresAdapter({
+    pool: { connectionString: required('DATABASE_URI') },
+    // Schema changes go through committed migrations, never automatic pushes in production.
+    push: process.env.NODE_ENV !== 'production',
+    migrationDir: path.resolve(dirname, 'migrations'),
+    // Pending migrations run automatically when the production server starts.
+    prodMigrations: migrations,
+  }),
+  cors: corsOrigins,
+  csrf: corsOrigins,
+  sharp,
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  graphQL: { disable: true },
+})

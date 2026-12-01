@@ -1,0 +1,124 @@
+/**
+ * Thin client for the Payload REST API.
+ * Every request asks for published content only; drafts never reach the site.
+ */
+
+const CMS_URL = (import.meta.env.CMS_URL || process.env.CMS_URL || 'http://localhost:3001').replace(/\/$/, '')
+
+export type Media = {
+  id: number
+  alt?: string
+  url?: string
+  sizes?: Record<string, { url?: string; width?: number; height?: number }>
+}
+
+export type Destination = {
+  id: number
+  title: string
+  slug: string
+  regency?: string
+  parent?: Destination | number | null
+  excerpt?: string
+  body?: unknown
+  heroImage?: Media | null
+  geo?: { lat?: number; lng?: number }
+  seo?: { title?: string; description?: string; noindex?: boolean }
+}
+
+export type Tour = {
+  id: number
+  title: string
+  slug: string
+  featured?: boolean
+  excerpt?: string
+  body?: unknown
+  highlights?: { text: string }[]
+  heroImage?: Media | null
+  destination?: Destination | number | null
+  durationHours?: number
+  pickupTime?: string
+  price?: { from?: number; currency?: string }
+  booking?: { provider?: string; url?: string }
+  seo?: { title?: string; description?: string; noindex?: boolean }
+}
+
+export type CmsEvent = {
+  id: number
+  title: string
+  slug: string
+  type?: string
+  startDate: string
+  endDate?: string
+  allDay?: boolean
+  balinese?: { wuku?: string; sasih?: string }
+  venue?: string
+  excerpt?: string
+  body?: unknown
+  heroImage?: Media | null
+  destination?: Destination | number | null
+}
+
+export type Faq = { id: number; question: string; answer: unknown; topic?: string }
+export type Page = { id: number; title: string; slug: string; body?: unknown; seo?: Tour['seo'] }
+export type Redirect = { from: string; to: string; code: '301' | '302' | '410' }
+
+type List<T> = { docs: T[]; totalDocs: number; page: number; totalPages: number }
+
+type Query = Record<string, string | number | boolean | undefined>
+
+async function request<T>(path: string, query: Query = {}): Promise<T> {
+  const url = new URL(`${CMS_URL}/api/${path}`)
+  for (const [key, value] of Object.entries(query)) {
+    if (value !== undefined) url.searchParams.set(key, String(value))
+  }
+  const res = await fetch(url, { headers: { Accept: 'application/json' } })
+  if (!res.ok) throw new Error(`CMS ${res.status} for ${url.pathname}`)
+  return (await res.json()) as T
+}
+
+const published = { 'where[status][equals]': 'published' }
+
+export async function list<T>(collection: string, query: Query = {}): Promise<List<T>> {
+  return request<List<T>>(collection, { depth: 1, limit: 50, ...published, ...query })
+}
+
+export async function bySlug<T>(collection: string, slug: string, query: Query = {}): Promise<T | null> {
+  const result = await list<T>(collection, { 'where[slug][equals]': slug, limit: 1, depth: 2, ...query })
+  return result.docs[0] ?? null
+}
+
+/** Never let a CMS outage take the whole page down; render with what we have. */
+export async function safe<T>(promise: Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await promise
+  } catch (error) {
+    console.error(error)
+    return fallback
+  }
+}
+
+export const emptyList = <T>(): List<T> => ({ docs: [], totalDocs: 0, page: 1, totalPages: 0 })
+
+export function imageUrl(media: Media | null | undefined, size: 'thumb' | 'card' | 'hero' = 'card'): string | undefined {
+  if (!media) return undefined
+  const path = media.sizes?.[size]?.url || media.url
+  if (!path) return undefined
+  return path.startsWith('http') ? path : `${CMS_URL}${path}`
+}
+
+let redirectCache: { at: number; map: Map<string, Redirect> } | null = null
+
+/** Old WordPress URLs -> new URLs, refreshed every 5 minutes. */
+export async function redirects(): Promise<Map<string, Redirect>> {
+  if (redirectCache && Date.now() - redirectCache.at < 5 * 60 * 1000) return redirectCache.map
+  const map = new Map<string, Redirect>()
+  try {
+    const result = await request<List<Redirect>>('redirects', { limit: 5000, depth: 0 })
+    for (const r of result.docs) map.set(r.from.replace(/\/?$/, '/'), r)
+  } catch (error) {
+    console.error(error)
+    if (redirectCache) return redirectCache.map
+  }
+  redirectCache = { at: Date.now(), map }
+  return map
+}

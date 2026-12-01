@@ -1,0 +1,17 @@
+{
+  "name": "bali-day",
+  "private": true,
+  "description": "bali.day — map- and calendar-led Bali travel site. Astro frontend + Payload CMS.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:cms": "npm run dev -w apps/cms",
+    "build": "npm run build -w apps/cms && npm run build -w apps/web",
+    "typecheck": "npm run typecheck -w apps/cms && npm run typecheck -w apps/web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

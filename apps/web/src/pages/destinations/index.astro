@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro'
+import { emptyList, imageUrl, list, safe, type Destination } from '../../lib/cms'
+
+const all = await safe(list<Destination>('destinations', { limit: 200, sort: 'title', depth: 1 }), emptyList<Destination>())
+const regencies = all.docs.filter((d) => !d.parent)
+const childrenOf = (id: number) =>
+  all.docs.filter((d) => (typeof d.parent === 'object' ? d.parent?.id : d.parent) === id)
+---
+<Base title="Destinations" description="Bali by region: regencies, towns and the places worth the detour.">
+  <h1>Destinations</h1>
+  {regencies.length ? (
+    <ul class="grid">
+      {regencies.map((r) => {
+        const img = imageUrl(r.heroImage, 'card')
+        const towns = childrenOf(r.id)
+        return (
+          <li class="card">
+            {img && <img src={img} alt={r.heroImage?.alt ?? ''} loading="lazy" width="800" height="600" />}
+            <div class="body">
+              <h3><a href={`/destinations/${r.slug}/`}>{r.title}</a></h3>
+              {towns.length > 0 && <p class="meta">{towns.map((t, i) => <>{i > 0 && ' · '}<a href={`/destinations/${t.slug}/`}>{t.title}</a></>)}</p>}
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  ) : <p class="empty">Destinations are being added.</p>}
+</Base>

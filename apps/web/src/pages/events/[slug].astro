@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro'
+import { bySlug, imageUrl, safe, type CmsEvent } from '../../lib/cms'
+import { formatDate, formatTime } from '../../lib/format'
+import { richTextToHtml } from '../../lib/richtext'
+
+const event = await safe(bySlug<CmsEvent>('events', Astro.params.slug ?? ''), null)
+if (!event) return Astro.rewrite('/404/')
+
+const hero = imageUrl(event.heroImage, 'hero')
+const place = typeof event.destination === 'object' && event.destination ? event.destination : undefined
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: event.title,
+  startDate: event.startDate,
+  ...(event.endDate ? { endDate: event.endDate } : {}),
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: event.venue || place?.title || 'Bali', address: { '@type': 'PostalAddress', addressRegion: 'Bali', addressCountry: 'ID' } },
+  ...(hero ? { image: [hero] } : {}),
+  ...(event.excerpt ? { description: event.excerpt } : {}),
+}
+---
+<Base title={event.title} description={event.excerpt} image={hero} jsonLd={jsonLd}>
+  <p class="eyebrow"><a href="/events/">Calendar</a></p>
+  <h1>{event.title}</h1>
+  <p class="when">
+    <time datetime={event.startDate}>{formatDate(event.startDate)}{!event.allDay && `, ${formatTime(event.startDate)}`}</time>
+    {event.endDate && <> – <time datetime={event.endDate}>{formatDate(event.endDate)}</time></>}
+    {place && <> · <a href={`/destinations/${place.slug}/`}>{place.title}</a></>}
+  </p>
+  {hero && <img class="hero" src={hero} alt={event.heroImage?.alt ?? ''} width="1920" height="1080" />}
+  <div class="prose">
+    {event.excerpt && <p class="lead">{event.excerpt}</p>}
+    <Fragment set:html={richTextToHtml(event.body)} />
+  </div>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .4rem 0 .5rem; }
+  .when { color: var(--muted); margin-bottom: 1.5rem; }
+  .hero { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; margin-bottom: 1.5rem; }
+  .lead { font-size: 1.15rem; }
+</style>

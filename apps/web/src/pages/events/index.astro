@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro'
+import { emptyList, list, safe, type CmsEvent } from '../../lib/cms'
+import { formatDate } from '../../lib/format'
+
+// Month view: ?month=2026-12 (defaults to the current month in Bali time).
+const param = Astro.url.searchParams.get('month')
+const today = new Date(Date.now() + 8 * 3600 * 1000)
+const [year, month] = param && /^\d{4}-\d{2}$/.test(param)
+  ? param.split('-').map(Number)
+  : [today.getUTCFullYear(), today.getUTCMonth() + 1]
+
+// Month bounds in WITA (UTC+8), expressed in UTC for the query.
+const start = new Date(Date.UTC(year, month - 1, 1, -8))
+const end = new Date(Date.UTC(year, month, 1, -8))
+const label = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)))
+const shift = (delta: number) => {
+  const d = new Date(Date.UTC(year, month - 1 + delta, 1))
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`
+}
+
+const events = await safe(
+  list<CmsEvent>('events', {
+    'where[startDate][greater_than_equal]': start.toISOString(),
+    'where[startDate][less_than]': end.toISOString(),
+    sort: 'startDate',
+    limit: 200,
+  }),
+  emptyList<CmsEvent>(),
+)
+---
+<Base title={`Calendar — ${label}`} description={`Ceremonies, festivals and events in Bali in ${label}.`}>
+  <p class="eyebrow">Calendar</p>
+  <h1>{label}</h1>
+  <nav class="months" aria-label="Month">
+    <a href={`?month=${shift(-1)}`}>← Previous month</a>
+    <a href={`?month=${shift(1)}`}>Next month →</a>
+  </nav>
+  {events.docs.length ? (
+    <ol class="agenda">
+      {events.docs.map((e) => (
+        <li>
+          <time datetime={e.startDate}>{formatDate(e.startDate)}</time>
+          <div>
+            <a href={`/events/${e.slug}/`}>{e.title}</a>
+            <p class="meta">{[e.type, e.balinese?.wuku && `Wuku ${e.balinese.wuku}`, e.venue].filter(Boolean).join(' · ')}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  ) : <p class="empty">Nothing listed for this month yet.</p>}
+</Base>
+
+<style>
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .4rem 0 1rem; }
+  .months { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
+  .agenda { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .agenda li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+  .agenda time { color: var(--muted); }
+  .agenda p { margin: .2rem 0 0; }
+  @media (max-width: 600px) { .agenda li { grid-template-columns: 1fr; gap: .25rem; } }
+</style>

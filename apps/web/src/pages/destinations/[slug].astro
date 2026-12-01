@@ -1,0 +1,45 @@
+---
+import TourCard from '../../components/TourCard.astro'
+import Base from '../../layouts/Base.astro'
+import { bySlug, emptyList, imageUrl, list, safe, type Destination, type Tour } from '../../lib/cms'
+import { richTextToHtml } from '../../lib/richtext'
+
+const place = await safe(bySlug<Destination>('destinations', Astro.params.slug ?? ''), null)
+if (!place) return Astro.rewrite('/404/')
+
+const [towns, tours] = await Promise.all([
+  safe(list<Destination>('destinations', { 'where[parent][equals]': place.id, sort: 'title', limit: 100 }), emptyList<Destination>()),
+  safe(list<Tour>('tours', { 'where[destination][equals]': place.id, limit: 24 }), emptyList<Tour>()),
+])
+const hero = imageUrl(place.heroImage, 'hero')
+const parent = typeof place.parent === 'object' && place.parent ? place.parent : undefined
+---
+<Base title={place.seo?.title || place.title} description={place.seo?.description || place.excerpt} image={hero} noindex={place.seo?.noindex}>
+  <p class="eyebrow">{parent ? <a href={`/destinations/${parent.slug}/`}>{parent.title}</a> : 'Destination'}</p>
+  <h1>{place.title}</h1>
+  {hero && <img class="hero" src={hero} alt={place.heroImage?.alt ?? ''} width="1920" height="1080" />}
+  <div class="prose">
+    {place.excerpt && <p class="lead">{place.excerpt}</p>}
+    <Fragment set:html={richTextToHtml(place.body)} />
+  </div>
+
+  {towns.docs.length > 0 && (
+    <section>
+      <h2>Places in {place.title}</h2>
+      <ul class="towns">{towns.docs.map((t) => <li><a href={`/destinations/${t.slug}/`}>{t.title}</a></li>)}</ul>
+    </section>
+  )}
+
+  <section>
+    <h2>Things to do</h2>
+    {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">No tours here yet.</p>}
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0 1.25rem; }
+  .hero { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; margin-bottom: 1.5rem; }
+  .lead { font-size: 1.15rem; }
+  section { margin-top: 2.5rem; }
+  .towns { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; }
+</style>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'
+import { bySlug, safe, type Page } from '../lib/cms'
+import { richTextToHtml } from '../lib/richtext'
+
+const page = await safe(bySlug<Page>('pages', Astro.params.slug ?? ''), null)
+if (!page) return Astro.rewrite('/404/')
+---
+<Base title={page.seo?.title || page.title} description={page.seo?.description} noindex={page.seo?.noindex}>
+  <article class="prose">
+    <h1>{page.title}</h1>
+    <Fragment set:html={richTextToHtml(page.body)} />
+  </article>
+</Base>

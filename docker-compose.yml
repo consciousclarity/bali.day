@@ -1,0 +1,47 @@
+# bali.day on the Hostinger VPS (KVM 4).
+#
+# - Postgres: reuses the existing `shared-postgres` container (database `bali_day`),
+#   reached over the `shared_default` network that the `shared` project already creates.
+# - Both apps listen on 127.0.0.1 only; the host's reverse proxy terminates TLS:
+#     bali.day      -> 127.0.0.1:4400  (web)
+#     cms.bali.day  -> 127.0.0.1:4401  (cms)
+# - Secrets live in /opt/bali.day/.env on the server (see .env.example), never in Git.
+
+name: bali-day
+
+services:
+  cms:
+    build: { context: ., dockerfile: apps/cms/Dockerfile }
+    image: bali-day-cms
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    ports: ["127.0.0.1:4401:3001"]
+    volumes:
+      - cms-media:/app/apps/cms/media
+    networks: [default, shared]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/users/me').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    image: bali-day-web
+    restart: unless-stopped
+    environment:
+      CMS_URL: http://cms:3001
+      PUBLIC_SITE_URL: https://bali.day
+    ports: ["127.0.0.1:4400:4321"]
+    depends_on:
+      cms: { condition: service_healthy }
+
+volumes:
+  cms-media:
+
+networks:
+  shared:
+    external: true
+    name: shared_default

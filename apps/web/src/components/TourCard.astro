@@ -1,0 +1,20 @@
+---
+import { imageUrl, type Tour } from '../lib/cms'
+
+type Props = { tour: Tour }
+const { tour } = Astro.props
+const img = imageUrl(tour.heroImage, 'card')
+const place = typeof tour.destination === 'object' && tour.destination ? tour.destination.title : undefined
+---
+<li class="card">
+  {img && <img src={img} alt={tour.heroImage?.alt ?? ''} loading="lazy" width="800" height="600" />}
+  <div class="body">
+    <h3><a href={`/tours/${tour.slug}/`}>{tour.title}</a></h3>
+    <p class="meta">
+      {[place, tour.durationHours ? `${tour.durationHours} h` : undefined, tour.pickupTime ? `Pick-up ${tour.pickupTime}` : undefined]
+        .filter(Boolean)
+        .join(' · ')}
+    </p>
+    {tour.excerpt && <p>{tour.excerpt}</p>}
+  </div>
+</li>

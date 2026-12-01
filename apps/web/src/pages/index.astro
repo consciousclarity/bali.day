@@ -1,0 +1,63 @@
+---
+import TourCard from '../components/TourCard.astro'
+import Base from '../layouts/Base.astro'
+import { emptyList, imageUrl, list, safe, type CmsEvent, type Destination, type Tour } from '../lib/cms'
+import { formatDate } from '../lib/format'
+
+const now = new Date().toISOString()
+const [tours, destinations, events] = await Promise.all([
+  safe(list<Tour>('tours', { 'where[featured][equals]': true, limit: 6 }), emptyList<Tour>()),
+  safe(list<Destination>('destinations', { 'where[parent][exists]': false, limit: 12, sort: 'title' }), emptyList<Destination>()),
+  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': now, limit: 5, sort: 'startDate' }), emptyList<CmsEvent>()),
+])
+---
+<Base title="Bali Day" description="Tours, ceremonies and places worth the detour — planned around Bali's own calendar.">
+  <section class="hero">
+    <p class="eyebrow">Bali Day</p>
+    <h1>Every day in Bali, well spent.</h1>
+    <p>Tours, ceremonies and places worth the detour, planned around the island's own calendar.</p>
+  </section>
+
+  <section aria-labelledby="upcoming">
+    <h2 id="upcoming">Coming up</h2>
+    {events.docs.length ? (
+      <ul class="events">
+        {events.docs.map((e) => (
+          <li><time datetime={e.startDate}>{formatDate(e.startDate)}</time> <a href={`/events/${e.slug}/`}>{e.title}</a></li>
+        ))}
+      </ul>
+    ) : <p class="empty">No upcoming events yet.</p>}
+    <p><a href="/events/">Full calendar →</a></p>
+  </section>
+
+  <section aria-labelledby="featured">
+    <h2 id="featured">Featured tours</h2>
+    {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">Tours are being added.</p>}
+  </section>
+
+  <section aria-labelledby="where">
+    <h2 id="where">Where to go</h2>
+    {destinations.docs.length ? (
+      <ul class="grid">
+        {destinations.docs.map((d) => {
+          const img = imageUrl(d.heroImage, 'card')
+          return (
+            <li class="card">
+              {img && <img src={img} alt={d.heroImage?.alt ?? ''} loading="lazy" width="800" height="600" />}
+              <div class="body"><h3><a href={`/destinations/${d.slug}/`}>{d.title}</a></h3>{d.excerpt && <p>{d.excerpt}</p>}</div>
+            </li>
+          )
+        })}
+      </ul>
+    ) : <p class="empty">Destinations are being added.</p>}
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 3rem 0 2rem; max-width: 40rem; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); margin: .6rem 0 1rem; }
+  .hero p:last-child { font-size: 1.15rem; color: var(--muted); }
+  section { margin-top: 2.5rem; }
+  .events { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .events time { display: inline-block; min-width: 10rem; color: var(--muted); }
+</style>

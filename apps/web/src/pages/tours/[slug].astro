@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro'
+import { bySlug, imageUrl, safe, type Tour } from '../../lib/cms'
+import { formatPrice } from '../../lib/format'
+import { richTextToHtml } from '../../lib/richtext'
+
+const tour = await safe(bySlug<Tour>('tours', Astro.params.slug ?? ''), null)
+if (!tour) return Astro.rewrite('/404/')
+
+const hero = imageUrl(tour.heroImage, 'hero')
+const place = typeof tour.destination === 'object' && tour.destination ? tour.destination : undefined
+const price = formatPrice(tour.price?.from, tour.price?.currency)
+const providerName: Record<string, string> = { getyourguide: 'GetYourGuide', klook: 'Klook', viator: 'Viator', direct: 'Bali Day' }
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: tour.title,
+  description: tour.seo?.description || tour.excerpt,
+  image: hero,
+  ...(place ? { itinerary: { '@type': 'Place', name: place.title } } : {}),
+  ...(tour.booking?.url && tour.price?.from
+    ? { offers: { '@type': 'Offer', price: tour.price.from, priceCurrency: tour.price.currency ?? 'IDR', url: tour.booking.url } }
+    : {}),
+}
+---
+<Base title={tour.seo?.title || tour.title} description={tour.seo?.description || tour.excerpt} image={hero} noindex={tour.seo?.noindex} jsonLd={jsonLd}>
+  <article>
+    <p class="eyebrow">{place ? <a href={`/destinations/${place.slug}/`}>{place.title}</a> : 'Tour'}</p>
+    <h1>{tour.title}</h1>
+    {hero && <img class="hero" src={hero} alt={tour.heroImage?.alt ?? ''} width="1920" height="1080" />}
+    <div class="layout">
+      <div class="prose">
+        {tour.excerpt && <p class="lead">{tour.excerpt}</p>}
+        {tour.highlights?.length ? <ul>{tour.highlights.map((h) => <li>{h.text}</li>)}</ul> : null}
+        <Fragment set:html={richTextToHtml(tour.body)} />
+      </div>
+      <aside class="book">
+        <dl>
+          {tour.durationHours && <><dt>Duration</dt><dd>{tour.durationHours} hours</dd></>}
+          {tour.pickupTime && <><dt>Pick-up</dt><dd>{tour.pickupTime}</dd></>}
+          {price && <><dt>From</dt><dd>{price}</dd></>}
+        </dl>
+        {tour.booking?.url && (
+          <a class="btn" href={tour.booking.url} rel="sponsored noopener" target="_blank">
+            Check availability{tour.booking.provider ? ` on ${providerName[tour.booking.provider] ?? tour.booking.provider}` : ''}
+          </a>
+        )}
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0 1.25rem; }
+  .hero { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .layout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
+  @media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr) 20rem; } }
+  .lead { font-size: 1.15rem; }
+  .book { background: var(--sand); border-radius: var(--radius); padding: 1.25rem; align-self: start; position: sticky; top: 1rem; }
+  .book dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: 0 0 1.25rem; }
+  .book dt { color: var(--muted); }
+  .book dd { margin: 0; font-weight: 600; }
+</style>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'
+import { emptyList, list, safe, type Faq } from '../lib/cms'
+import { richTextToHtml, richTextToPlain } from '../lib/richtext'
+
+const faqs = await safe(list<Faq>('faqs', { limit: 200, sort: 'order' }), emptyList<Faq>())
+const jsonLd = faqs.docs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.docs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: richTextToPlain(f.answer) } })),
+    }
+  : undefined
+---
+<Base title="Plan your trip" description="Practical answers for visiting Bali: arriving, getting around, money, culture and booking." jsonLd={jsonLd}>
+  <h1>Plan your trip</h1>
+  {faqs.docs.length ? (
+    <div class="faqs">
+      {faqs.docs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="prose" set:html={richTextToHtml(f.answer)} />
+        </details>
+      ))}
+    </div>
+  ) : <p class="empty">Answers are being added.</p>}
+</Base>
+
+<style>
+  .faqs { max-width: 46rem; }
+  details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+</style>
