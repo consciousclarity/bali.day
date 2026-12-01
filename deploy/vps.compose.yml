@@ -1,0 +1,56 @@
+# Production stack for the Hostinger VPS, deployed with Hostinger's Docker manager
+# (project "bali-day"). Images are built on the server straight from this public repo,
+# so no registry or SSH is needed. Variables come from the project's .env on the server.
+#
+#   cms  -> 127.0.0.1:4401  (Caddy: cms.bali.day)
+#   web  -> 127.0.0.1:4400  (Caddy: bali.day, at launch)
+
+name: bali-day
+
+services:
+  cms:
+    build:
+      context: https://github.com/consciousclarity/bali.day.git#${GIT_REF:-main}
+      dockerfile: apps/cms/Dockerfile
+    image: bali-day-cms
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URI: ${DATABASE_URI}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+      PAYLOAD_PUBLIC_SERVER_URL: ${PAYLOAD_PUBLIC_SERVER_URL:-https://cms.bali.day}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://bali.day,https://www.bali.day}
+      WP_IMPORT: ${WP_IMPORT:-false}
+      WP_IMPORT_URL: ${WP_IMPORT_URL:-https://wp.bali.day}
+    ports: ["127.0.0.1:4401:3001"]
+    volumes:
+      - cms-media:/app/apps/cms/media
+    networks: [default, shared]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/users/me').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  web:
+    build:
+      context: https://github.com/consciousclarity/bali.day.git#${GIT_REF:-main}
+      dockerfile: apps/web/Dockerfile
+    image: bali-day-web
+    restart: unless-stopped
+    environment:
+      CMS_URL: http://cms:3001
+      PUBLIC_CMS_URL: ${PAYLOAD_PUBLIC_SERVER_URL:-https://cms.bali.day}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://bali.day}
+    ports: ["127.0.0.1:4400:4321"]
+    depends_on:
+      cms: { condition: service_healthy }
+
+volumes:
+  cms-media:
+
+networks:
+  shared:
+    external: true
+    name: shared_default

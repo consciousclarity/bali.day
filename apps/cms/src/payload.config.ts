@@ -11,6 +11,7 @@ import { Media } from './collections/Media'
 import { Categories, Faqs, Pages, Redirects } from './collections/Taxonomies'
 import { Tours } from './collections/Tours'
 import { Users } from './collections/Users'
+import { importWordPress } from './import/wordpress'
 import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -61,4 +62,11 @@ export default buildConfig({
   sharp,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   graphQL: { disable: true },
+  // One-off content import from the old WordPress site; enable with WP_IMPORT=true.
+  onInit: async (payload) => {
+    if (process.env.WP_IMPORT !== 'true') return
+    importWordPress(payload, process.env.WP_IMPORT_URL || 'https://wp.bali.day').catch((error) =>
+      payload.logger.error(`[wp-import] failed: ${(error as Error).message}`),
+    )
+  },
 })

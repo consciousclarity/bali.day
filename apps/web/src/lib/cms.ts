@@ -3,7 +3,9 @@
  * Every request asks for published content only; drafts never reach the site.
  */
 
-const CMS_URL = (import.meta.env.CMS_URL || process.env.CMS_URL || 'http://localhost:3001').replace(/\/$/, '')
+const CMS_URL = (process.env.CMS_URL || import.meta.env.CMS_URL || 'http://localhost:3001').replace(/\/$/, '')
+/** Browser-facing CMS origin for images (CMS_URL may be an internal Docker hostname). */
+const PUBLIC_CMS_URL = (process.env.PUBLIC_CMS_URL || CMS_URL).replace(/\/$/, '')
 
 export type Media = {
   id: number
@@ -103,7 +105,7 @@ export function imageUrl(media: Media | null | undefined, size: 'thumb' | 'card'
   if (!media) return undefined
   const path = media.sizes?.[size]?.url || media.url
   if (!path) return undefined
-  return path.startsWith('http') ? path : `${CMS_URL}${path}`
+  return path.startsWith('http') ? path : `${PUBLIC_CMS_URL}${path}`
 }
 
 let redirectCache: { at: number; map: Map<string, Redirect> } | null = null

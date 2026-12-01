@@ -11,7 +11,7 @@ The previous WordPress site lives on at **wp.bali.day** (read-only reference and
 apps/
   cms/   Payload 3 CMS (Next.js) — admin at /admin, REST API at /api
   web/   Astro site (server-rendered) — reads published content from the CMS
-docker-compose.yml   VPS deployment (web + cms; Postgres from the shared stack)
+deploy/vps.compose.yml   VPS deployment (web + cms; Postgres from the shared stack)
 ```
 
 ### Content model (apps/cms/src/collections)
@@ -50,11 +50,13 @@ Production applies pending migrations automatically on start.
 
 ## Deployment (Hostinger VPS)
 
-- Database `bali_day` and user `bali_day_app` already exist on `shared-postgres` (`/home/deploy/shared`).
-- Put the real environment in `/opt/bali.day/.env` on the server (never in Git).
-- `docker compose up -d --build` from the repo checkout.
-- Host Caddy routes `bali.day` → `127.0.0.1:4400` (web) and `cms.bali.day` → `127.0.0.1:4401` (cms).
-- DNS for bali.day is at Spaceship; switch `@`/`www` to the VPS only at launch.
+- Deployed as Docker project `bali-day` through Hostinger's Docker manager using `deploy/vps.compose.yml`.
+  Images build on the server from this public repo (`GIT_REF`, default `main`); redeploying the project rebuilds.
+- Postgres: database `bali_day`, user `bali_day_app` on `shared-postgres` (`/home/deploy/shared`).
+- Secrets (`DATABASE_URI`, `PAYLOAD_SECRET`) live only in the project's environment on the server.
+- Host Caddy: `cms.bali.day` → `127.0.0.1:4401`; at launch `bali.day` → `127.0.0.1:4400`.
+- `WP_IMPORT=true` imports locations, tours, featured images and old-URL redirects from wp.bali.day on start
+  (idempotent, everything as draft). Set it back to `false` afterwards.
 
 ## Placeholder
 
