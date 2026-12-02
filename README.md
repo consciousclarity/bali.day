@@ -61,3 +61,18 @@ Production applies pending migrations automatically on start.
 ## Placeholder
 
 The `placeholder` branch holds the static coming-soon page that bali.day shows until launch.
+
+## Navigation
+
+`apps/web/src/components/SiteHeader.astro` + `apps/web/src/lib/nav.ts`. The menu is built from published CMS content
+(cached 5 min) and hides sections that have nothing to show:
+
+- **Things to do**: tour categories (only those with tours) + all tours; `/tours/?category=<slug>` filters.
+- **Events**: `/events/` monthly calendar.
+- **Destinations**: Bali regencies with their towns, and "Beyond Bali" (top-level destinations without a regency).
+- **Plan your trip**: appears once the pages listed in `PLAN_PAGES` are published (and FAQ once FAQs exist).
+- **Map**: `nav.map` stays `null` until the map exists.
+- **Search**: `/search/?q=` over tours, destinations and events.
+
+`tools/navtest.py` runs Playwright checks (desktop/tablet/mobile, keyboard, Escape, tap targets) against a local build.
+`tools/categorise.py` and `tools/apply_cats.py` are the one-off scripts that created and assigned the tour categories.
