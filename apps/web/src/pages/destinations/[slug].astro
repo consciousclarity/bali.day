@@ -1,45 +1,57 @@
 ---
 import TourCard from '../../components/TourCard.astro'
+import Img from '../../components/Img.astro'
+import PageHead from '../../components/PageHead.astro'
 import Base from '../../layouts/Base.astro'
 import { bySlug, emptyList, imageUrl, list, safe, type Destination, type Tour } from '../../lib/cms'
+import { shortTitle } from '../../lib/nav'
 import { richTextToHtml } from '../../lib/richtext'
 
 const place = await safe(bySlug<Destination>('destinations', Astro.params.slug ?? ''), null)
 if (!place) return Astro.rewrite('/404/')
 
-const [towns, tours] = await Promise.all([
-  safe(list<Destination>('destinations', { 'where[parent][equals]': place.id, sort: 'title', limit: 100 }), emptyList<Destination>()),
-  safe(list<Tour>('tours', { 'where[destination][equals]': place.id, limit: 24 }), emptyList<Tour>()),
+const name = shortTitle(place.title)
+const [towns, linked, named] = await Promise.all([
+  safe(list<Destination>('destinations', { 'where[parent][equals]': place.id, sort: 'title', limit: 100, depth: 1 }), emptyList<Destination>()),
+  safe(list<Tour>('tours', { 'where[destination][equals]': place.id, limit: 12, sort: '-featured,title', depth: 1 }), emptyList<Tour>()),
+  // Until every tour is linked to a destination, also match tours that name the place.
+  safe(list<Tour>('tours', { 'where[title][like]': name, limit: 12, sort: '-featured,title', depth: 1 }), emptyList<Tour>()),
 ])
+const tours = [...linked.docs, ...named.docs.filter((t) => !linked.docs.some((l) => l.id === t.id))].slice(0, 12)
 const hero = imageUrl(place.heroImage, 'hero')
 const parent = typeof place.parent === 'object' && place.parent ? place.parent : undefined
+const bodyHtml = richTextToHtml(place.body)
+const subtitle = place.title.includes(':') ? place.title.split(':').slice(1).join(':').trim() : undefined
+const showLead = place.excerpt && !bodyHtml.replace(/<[^>]+>/g, '').trimStart().startsWith(place.excerpt.slice(0, 60))
+const crumbs = [{ href: '/destinations/', label: 'Destinations' }, ...(parent ? [{ href: `/destinations/${parent.slug}/`, label: shortTitle(parent.title) }] : [])]
 ---
-<Base title={place.seo?.title || place.title} description={place.seo?.description || place.excerpt} image={hero} noindex={place.seo?.noindex}>
-  <p class="eyebrow">{parent ? <a href={`/destinations/${parent.slug}/`}>{parent.title}</a> : 'Destination'}</p>
-  <h1>{place.title}</h1>
-  {hero && <img class="hero" src={hero} alt={place.heroImage?.alt ?? ''} width="1920" height="1080" />}
+<Base title={place.seo?.title || name} description={place.seo?.description || place.excerpt} image={hero} noindex={place.seo?.noindex}>
+  <PageHead crumbs={crumbs} title={name} lede={subtitle} media={place.heroImage} />
+
   <div class="prose">
-    {place.excerpt && !richTextToHtml(place.body).replace(/<[^>]+>/g, '').trimStart().startsWith(place.excerpt.slice(0, 60)) && <p class="lead">{place.excerpt}</p>}
-    <Fragment set:html={richTextToHtml(place.body)} />
+    {showLead && <p class="lede">{place.excerpt}</p>}
+    <Fragment set:html={bodyHtml} />
   </div>
 
   {towns.docs.length > 0 && (
-    <section>
-      <h2>Places in {place.title}</h2>
-      <ul class="towns">{towns.docs.map((t) => <li><a href={`/destinations/${t.slug}/`}>{t.title}</a></li>)}</ul>
+    <section class="section" aria-labelledby="towns-h">
+      <div class="section-head"><h2 id="towns-h">Places in {name}</h2></div>
+      <ul class="grid">
+        {towns.docs.map((t) => (
+          <li class="card">
+            <div class="frame"><Img media={t.heroImage} /></div>
+            <div class="body">
+              <h3><a href={`/destinations/${t.slug}/`}>{shortTitle(t.title)}</a></h3>
+              {t.excerpt && <p class="clamp-2">{t.excerpt}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 
-  <section>
-    <h2>Things to do</h2>
-    {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">No tours here yet.</p>}
+  <section class="section" aria-labelledby="tours-h">
+    <div class="section-head"><h2 id="tours-h">Things to do in {name}</h2><a class="more" href="/tours/">All tours</a></div>
+    {tours.length ? <ul class="grid">{tours.map((tour) => <TourCard tour={tour} excerpt={false} />)}</ul> : <p class="empty">No tours listed here yet. <a href="/tours/">Browse all tours</a>.</p>}
   </section>
 </Base>
-
-<style>
-  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0 1.25rem; }
-  .hero { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; margin-bottom: 1.5rem; }
-  .lead { font-size: 1.15rem; }
-  section { margin-top: 2.5rem; }
-  .towns { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; }
-</style>

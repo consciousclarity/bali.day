@@ -20,7 +20,7 @@ const [tours, places, events] = active
 const total = tours.totalDocs + places.totalDocs + events.totalDocs
 ---
 <Base title={active ? `Search: ${q}` : 'Search'} description="Search tours, places and events on Bali Day." noindex>
-  <h1>Search</h1>
+  <h1>Search Bali Day</h1>
   <form class="big-search" role="search" action="/search/" method="get">
     <label class="sr-only" for="q">Search tours, places and events</label>
     <input id="q" name="q" type="search" value={q} placeholder="e.g. waterfall, Ubud, snorkelling" minlength="2" required />
@@ -43,17 +43,18 @@ const total = tours.totalDocs + places.totalDocs + events.totalDocs
   )}
   {tours.docs.length > 0 && (
     <section><h2>Things to do{tours.totalDocs > tours.docs.length && ` (first ${tours.docs.length} of ${tours.totalDocs})`}</h2>
-      <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul>
+      <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} excerpt={false} />)}</ul>
     </section>
   )}
 </Base>
 
 <style>
   .big-search { display: flex; gap: .5rem; max-width: 36rem; margin: 1rem 0; }
-  .big-search input { flex: 1; font: inherit; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; min-height: 48px; }
-  .big-search input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-  .big-search .btn { border: 0; cursor: pointer; }
-  section { margin-top: 2rem; }
+  .big-search input { flex: 1; font: inherit; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); min-height: 52px; font-size: var(--step-1); }
+  .big-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .big-search .btn { min-height: 52px; }
+  section { margin-top: var(--s-7); }
+  section h2 { font-size: var(--step-3); border-top: 1px solid var(--ink); padding-top: var(--s-4); }
   .places { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   .places a { display: inline-block; padding: .35rem 0; font-weight: 600; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

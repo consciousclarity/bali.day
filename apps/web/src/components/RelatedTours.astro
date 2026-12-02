@@ -2,26 +2,25 @@
 import TourCard from './TourCard.astro'
 import { emptyList, list, safe, type Tour } from '../lib/cms'
 
-type Props = { slugs?: string[]; ids?: number[]; title?: string; limit?: number }
-const { slugs = [], ids = [], title = 'Tours to experience it', limit = 3 } = Astro.props
+/** Picked tours first (by slug or id), then tours from the given categories (default: culture), never `exclude`. */
+type Props = { slugs?: string[]; ids?: number[]; categoryIds?: number[]; exclude?: number; title?: string; limit?: number }
+const { slugs = [], ids = [], categoryIds = [], exclude, title = 'Tours to experience it', limit = 3 } = Astro.props
 
-// Picked tours first, then fill up with culture & temple tours.
 const picked = slugs.length || ids.length
-  ? await safe(list<Tour>('tours', { ...(slugs.length ? { 'where[slug][in]': slugs.join(',') } : { 'where[id][in]': ids.join(',') }), limit }), emptyList<Tour>())
+  ? await safe(list<Tour>('tours', { ...(slugs.length ? { 'where[slug][in]': slugs.join(',') } : { 'where[id][in]': ids.join(',') }), limit, depth: 1 }), emptyList<Tour>())
   : emptyList<Tour>()
-let tours = picked.docs
+let tours = picked.docs.filter((t) => t.id !== exclude)
 if (tours.length < limit) {
-  const fill = await safe(list<Tour>('tours', { 'where[categories][in]': '1', sort: '-featured', limit: limit + tours.length }), emptyList<Tour>())
-  tours = [...tours, ...fill.docs.filter((t) => !tours.some((x) => x.id === t.id))].slice(0, limit)
+  const fill = await safe(
+    list<Tour>('tours', { 'where[categories][in]': (categoryIds.length ? categoryIds : [1]).join(','), sort: '-featured,title', limit: limit + tours.length + 1, depth: 1 }),
+    emptyList<Tour>(),
+  )
+  tours = [...tours, ...fill.docs.filter((t) => t.id !== exclude && !tours.some((x) => x.id === t.id))].slice(0, limit)
 }
 ---
 {tours.length > 0 && (
-  <section class="related" aria-labelledby="related-h">
-    <h2 id="related-h">{title}</h2>
-    <ul class="grid">{tours.map((tour) => <TourCard tour={tour} />)}</ul>
+  <section class="section related" aria-labelledby="related-h">
+    <div class="section-head"><h2 id="related-h">{title}</h2><a class="more" href="/tours/">All tours</a></div>
+    <ul class="grid">{tours.map((tour) => <TourCard tour={tour} excerpt={false} />)}</ul>
   </section>
 )}
-
-<style>
-  .related { margin-top: 3rem; }
-</style>

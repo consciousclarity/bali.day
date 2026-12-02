@@ -3,6 +3,22 @@ import Base from '../layouts/Base.astro'
 Astro.response.status = 404
 ---
 <Base title="Page not found" noindex>
-  <h1>That page wandered off.</h1>
-  <p>Try the <a href="/tours/">tours</a>, the <a href="/destinations/">destinations</a> or the <a href="/events/">calendar</a>.</p>
+  <div class="nf">
+    <h1>That page wandered off.</h1>
+    <p class="lede">It may have moved when Bali Day was rebuilt. Search for it, or start from one of these.</p>
+    <form role="search" action="/search/" method="get" class="nf-search">
+      <label class="sr-only" for="q404">Search</label>
+      <input id="q404" name="q" type="search" placeholder="Search tours and places" minlength="2" required />
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <p class="nf-links"><a class="pill" href="/tours/">Things to do</a> <a class="pill" href="/destinations/">Destinations</a> <a class="pill" href="/events/">This month's calendar</a></p>
+  </div>
 </Base>
+
+<style>
+  .nf { padding-block: var(--s-8); max-width: 44rem; }
+  .nf-search { display: flex; gap: var(--s-2); margin: var(--s-5) 0; }
+  .nf-search input { flex: 1; font: inherit; min-height: 48px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .nf-links { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

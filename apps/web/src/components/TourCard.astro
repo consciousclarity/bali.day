@@ -1,20 +1,18 @@
 ---
-import { imageUrl, type Tour } from '../lib/cms'
+import Img from './Img.astro'
+import type { Tour } from '../lib/cms'
 
-type Props = { tour: Tour }
-const { tour } = Astro.props
-const img = imageUrl(tour.heroImage, 'card')
-const place = typeof tour.destination === 'object' && tour.destination ? tour.destination.title : undefined
+type Props = { tour: Tour; sizes?: string; eager?: boolean; excerpt?: boolean }
+const { tour, sizes, eager, excerpt = true } = Astro.props
+const place = typeof tour.destination === 'object' && tour.destination ? tour.destination.title.split(':')[0] : undefined
+const hours = tour.durationHours ? (tour.durationHours >= 24 ? `${Math.round(tour.durationHours / 24)} days` : `${tour.durationHours} hours`) : undefined
+const meta = [place, hours].filter(Boolean).join(' · ')
 ---
 <li class="card">
-  {img && <img src={img} alt={tour.heroImage?.alt ?? ''} loading="lazy" width="800" height="600" />}
+  <div class="frame"><Img media={tour.heroImage} sizes={sizes} eager={eager} /></div>
   <div class="body">
+    {meta && <span class="kicker">{meta}</span>}
     <h3><a href={`/tours/${tour.slug}/`}>{tour.title}</a></h3>
-    <p class="meta">
-      {[place, tour.durationHours ? `${tour.durationHours} h` : undefined, tour.pickupTime ? `Pick-up ${tour.pickupTime}` : undefined]
-        .filter(Boolean)
-        .join(' · ')}
-    </p>
-    {tour.excerpt && <p>{tour.excerpt}</p>}
+    {excerpt && tour.excerpt && <p class="clamp-2">{tour.excerpt}</p>}
   </div>
 </li>

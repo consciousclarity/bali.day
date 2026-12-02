@@ -1,80 +1,283 @@
 ---
-import TourCard from '../components/TourCard.astro'
 import Base from '../layouts/Base.astro'
-import { emptyList, imageUrl, list, safe, type CmsEvent, type Destination, type Tour } from '../lib/cms'
-import { formatDate } from '../lib/format'
-import { holyDays } from '../lib/balinese'
-import { baliToday, ymd } from '../lib/calendar'
+import Img from '../components/Img.astro'
+import TourCard from '../components/TourCard.astro'
+import { emptyList, list, safe, type CmsEvent, type Destination, type Tour } from '../lib/cms'
+import { holyDays, pawukon } from '../lib/balinese'
+import { baliDate, baliToday, daysUntil, ymd } from '../lib/calendar'
+import { getNav, shortTitle } from '../lib/nav'
+import { PUBLIC_HOLIDAYS } from '../lib/holidays'
 
-const now = new Date().toISOString()
-let [tours, destinations, events] = await Promise.all([
-  safe(list<Tour>('tours', { 'where[featured][equals]': true, limit: 6 }), emptyList<Tour>()),
-  safe(list<Destination>('destinations', { 'where[parent][exists]': false, limit: 12, sort: 'title' }), emptyList<Destination>()),
-  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': now, limit: 5, sort: 'startDate' }), emptyList<CmsEvent>()),
-])
-// Until tours are marked as featured, show the most recently updated ones.
-if (!tours.docs.length) tours = await safe(list<Tour>('tours', { limit: 6, sort: '-updatedAt' }), emptyList<Tour>())
-
-// Next major Balinese holy days (next 120 days), merged with CMS events by date.
 const [ty, tm, td] = baliToday()
-const upcoming: { date: string; title: string; href: string; label: string }[] = events.docs.map((e) => ({ date: e.startDate, title: e.title, href: `/events/${e.slug}/`, label: formatDate(e.startDate) }))
-for (let i = 0; i < 120; i++) {
+const todayKey = ymd(ty, tm, td)
+const now = new Date(Date.UTC(ty, tm - 1, td) - 8 * 3600_000).toISOString()
+
+let [tours, regions, events, heroDest, nav, total] = await Promise.all([
+  safe(list<Tour>('tours', { 'where[featured][equals]': true, limit: 8, sort: 'title', depth: 1 }), emptyList<Tour>()),
+  safe(list<Destination>('destinations', { 'where[parent][exists]': false, limit: 12, sort: 'title', depth: 1 }), emptyList<Destination>()),
+  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': now, limit: 6, sort: 'startDate' }), emptyList<CmsEvent>()),
+  safe(list<Destination>('destinations', { 'where[slug][equals]': 'bangli', limit: 1, depth: 1 }), emptyList<Destination>()),
+  getNav(),
+  safe(list<Tour>('tours', { limit: 0, depth: 0 }), emptyList<Tour>()),
+])
+// Before any tour is featured, show tours that have a photo, never an arbitrary import order.
+if (!tours.docs.length) tours = await safe(list<Tour>('tours', { 'where[heroImage][exists]': true, limit: 8, sort: 'title' }), emptyList<Tour>())
+const [lead, ...rest] = tours.docs
+
+// Today in Bali
+const p = pawukon(ty, tm, td)
+const todayHoly = holyDays(ty, tm, td)
+const todayHoliday = PUBLIC_HOLIDAYS[todayKey]
+const longDate = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(ty, tm - 1, td)))
+
+// Coming up: festivals from the CMS plus major holy days, next ~4 months.
+type Item = { date: string; title: string; href: string; kind: string; note?: string }
+const items: Item[] = events.docs.map((e) => ({ date: baliDate(e.startDate), title: e.title.replace(/\s+\d{4}$/, ''), href: `/events/${e.slug}/`, kind: e.type === 'holiday' ? 'Holiday' : 'Festival', note: e.venue ?? undefined }))
+for (let i = 1; i < 130; i++) {
   const d = new Date(Date.UTC(ty, tm - 1, td + i))
   const [y, m, day] = [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]
-  for (const h of holyDays(y, m, day).filter((h) => h.major && h.slug !== 'tilem' && h.slug !== 'umanis-galungan')) {
-    upcoming.push({ date: `${ymd(y, m, day)}T00:00:00+08:00`, title: h.name, href: `/events/balinese-calendar/${h.slug}/`, label: formatDate(`${ymd(y, m, day)}T12:00:00+08:00`) })
+  for (const h of holyDays(y, m, day)) {
+    if (h.major && !['tilem', 'umanis-galungan', 'penampahan-galungan', 'ngembak-geni'].includes(h.slug)) {
+      items.push({ date: ymd(y, m, day), title: h.name, href: `/events/balinese-calendar/${h.slug}/`, kind: 'Holy day' })
+    }
   }
 }
-upcoming.sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
-const coming = upcoming.slice(0, 6)
+const coming = items.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5)
+const dm = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00Z`)
+  return { day: d.getUTCDate(), month: new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' }).format(d), weekday: new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' }).format(d) }
+}
+
+const hero = heroDest.docs[0]?.heroImage ?? lead?.heroImage
+const cats = nav.thingsToDo.categories
+// One big tile + 8 small fills four columns (and two on tablets) without gaps.
+const places = regions.docs.filter((d) => d.heroImage).slice(0, 9)
 ---
-<Base title="Bali Day" description="Tours, ceremonies and places worth the detour — planned around Bali's own calendar.">
-  <section class="hero">
-    <p class="eyebrow">Bali Day</p>
-    <h1>Every day in Bali, well spent.</h1>
-    <p>Tours, ceremonies and places worth the detour, planned around the island's own calendar.</p>
+<Base
+  title="Bali Day"
+  description="Tours, ceremonies and places worth the detour in Bali, planned around the island's own calendar: Galungan, full moons, festivals and today's Balinese day."
+  image={hero?.sizes?.wide?.url}
+  bleed
+>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-photo">
+      <Img media={hero} shape="full" sizes="100vw" eager alt="" />
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-card">
+        <h1 id="hero-h">Bali, day by day.</h1>
+        <p class="hero-sub">Tours, temple days and places worth the detour, planned around the island's own calendar.</p>
+        <div class="today" aria-label="Today in Bali">
+          <p class="today-date">{longDate}</p>
+          <p class="today-bali">
+            <strong>{p.saptawara} {p.pancawara}</strong>, wuku {p.wuku}
+            {todayHoly.length > 0 && <> · {todayHoly.map((h, i) => <>{i > 0 && ', '}<a href={`/events/balinese-calendar/${h.slug}/`}>{h.name}</a></>)}</>}
+            {todayHoliday && <> · {todayHoliday.name}</>}
+          </p>
+        </div>
+        <p class="hero-actions">
+          <a class="btn" href="/events/">See what's on this month</a>
+          <a class="text-link" href="/tours/">Browse {total.totalDocs} tours</a>
+        </p>
+      </div>
+    </div>
   </section>
 
-  <section aria-labelledby="upcoming">
-    <h2 id="upcoming">Coming up</h2>
-    {coming.length ? (
-      <ul class="events">
-        {coming.map((e) => (
-          <li><time datetime={e.date}>{e.label}</time> <a href={e.href}>{e.title}</a></li>
-        ))}
-      </ul>
-    ) : <p class="empty">No upcoming events yet.</p>}
-    <p><a href="/events/">Full calendar →</a></p>
-  </section>
-
-  <section aria-labelledby="featured">
-    <h2 id="featured">Things to do</h2>
-    {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">Tours are being added.</p>}
-  </section>
-
-  <section aria-labelledby="where">
-    <h2 id="where">Where to go</h2>
-    {destinations.docs.length ? (
-      <ul class="grid">
-        {destinations.docs.map((d) => {
-          const img = imageUrl(d.heroImage, 'card')
+  <div class="wrap">
+    <section class="section coming" aria-labelledby="coming-h">
+      <div class="section-head">
+        <h2 id="coming-h">Coming up</h2>
+        <a class="more" href="/events/">Full calendar</a>
+      </div>
+      <ol class="dates">
+        {coming.map((c) => {
+          const { day, month, weekday } = dm(c.date)
+          const n = daysUntil(c.date)
           return (
-            <li class="card">
-              {img && <img src={img} alt={d.heroImage?.alt ?? ''} loading="lazy" width="800" height="600" />}
-              <div class="body"><h3><a href={`/destinations/${d.slug}/`}>{d.title}</a></h3>{d.excerpt && <p>{d.excerpt}</p>}</div>
+            <li>
+              <a href={c.href}>
+                <span class="d num">{day}</span>
+                <span class="m">{month} · {weekday}</span>
+                <span class="t">{c.title}</span>
+                <span class="k">{c.kind} · {n === 1 ? 'tomorrow' : `in ${n} days`}</span>
+              </a>
             </li>
           )
         })}
-      </ul>
-    ) : <p class="empty">Destinations are being added.</p>}
+      </ol>
+    </section>
+
+    {lead && (
+      <section class="section" aria-labelledby="tours-h">
+        <div class="section-head">
+          <h2 id="tours-h">Worth getting up early for</h2>
+          <a class="more" href="/tours/">All tours</a>
+        </div>
+        <div class="feature">
+          <ul class="lead-card"><TourCard tour={lead} sizes="(min-width: 64rem) 46rem, 92vw" /></ul>
+          <ul class="side-cards">
+            {rest.slice(0, 4).map((t) => <TourCard tour={t} excerpt={false} sizes="(min-width: 64rem) 14rem, 45vw" />)}
+          </ul>
+        </div>
+        {rest.length > 4 && (
+          <ul class="grid more-tours">{rest.slice(4, 7).map((t) => <TourCard tour={t} excerpt={false} />)}</ul>
+        )}
+      </section>
+    )}
+
+    {cats.length > 0 && (
+      <section class="section" aria-labelledby="cats-h">
+        <div class="section-head">
+          <h2 id="cats-h">Choose by what you love</h2>
+        </div>
+        <ol class="index">
+          {cats.map((c, i) => (
+            <li>
+              <a href={c.href}>
+                <span class="i num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="l">{c.label}</span>
+                <span class="d">{c.description}</span>
+                <span class="c num">{c.count} tours</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {places.length > 0 && (
+      <section class="section" aria-labelledby="places-h">
+        <div class="section-head">
+          <h2 id="places-h">Where to go</h2>
+          <a class="more" href="/destinations/">All destinations</a>
+        </div>
+        <ul class="mosaic">
+          {places.map((d, i) => (
+            <li class:list={['tile', { big: i === 0 }]}>
+              <a href={`/destinations/${d.slug}/`}>
+                <Img media={d.heroImage} sizes={i === 0 ? '(min-width: 64rem) 38rem, 92vw' : '(min-width: 64rem) 19rem, 46vw'} />
+                <span class="name">{shortTitle(d.title)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+
+  <section class="band calendar-band" aria-labelledby="cal-h">
+    <div class="wrap cal-grid">
+      <div>
+        <h2 id="cal-h">The island keeps its own time</h2>
+        <p>
+          Bali runs a 210-day ceremonial cycle alongside the lunar Saka year. That is why Galungan moves every year, why a
+          temple near you may be decorated on a Tuesday, and why the whole island goes silent for Nyepi.
+        </p>
+        <p class="cal-actions">
+          <a class="btn" href="/events/balinese-calendar/">How the calendar works</a>
+          <a class="pill" href="/events/bali.ics">Add holy days to your calendar</a>
+        </p>
+      </div>
+      <dl class="facts">
+        <div><dt class="num">210</dt><dd>days in the pawukon cycle, then Galungan returns</dd></div>
+        <div><dt class="num">30</dt><dd>named weeks, or wuku. This week is {p.wuku}</dd></div>
+        <div><dt class="num">15</dt><dd>days between each Kajeng Kliwon offering day</dd></div>
+      </dl>
+    </div>
   </section>
 </Base>
 
 <style>
-  .hero { padding: 3rem 0 2rem; max-width: 40rem; }
-  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); margin: .6rem 0 1rem; }
-  .hero p:last-child { font-size: 1.15rem; color: var(--muted); }
-  section { margin-top: 2.5rem; }
-  .events { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
-  .events time { display: inline-block; min-width: 10rem; color: var(--muted); }
+  /* Hero: full-bleed photo, solid paper panel bottom-left (no gradient scrim). */
+  .hero { position: relative; min-height: min(78vh, 46rem); display: flex; align-items: flex-end; overflow: hidden; background: var(--ink); }
+  .hero-photo { position: absolute; inset: 0; }
+  .hero-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero-inner { position: relative; width: 100%; padding-block: var(--s-7) var(--s-6); }
+  .hero-card { background: var(--paper); max-width: 36rem; padding: var(--s-6) var(--s-6) var(--s-5); border-radius: var(--radius); }
+  .hero-card h1 { margin-bottom: var(--s-3); }
+  .hero-sub { font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
+  .today { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--s-3) 0; margin: var(--s-5) 0; }
+  .today p { margin: 0; }
+  .today-date { font-size: var(--step--1); color: var(--muted); }
+  .today-bali { font-size: var(--step-0); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin: 0; }
+  .text-link { font-weight: 600; font-size: var(--step--1); }
+
+  /* Coming up: an editorial date index. */
+  .dates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-left: 1px solid var(--line); }
+  .dates li { border-right: 1px solid var(--line); }
+  .dates a { display: grid; gap: var(--s-1); padding: var(--s-2) var(--s-4) var(--s-4); height: 100%; text-decoration: none; color: var(--ink); }
+  .dates a:hover { background: var(--sand); }
+  .dates a:hover .t { text-decoration: underline; text-decoration-color: var(--accent); }
+  .dates .d { font: 500 var(--step-5) / 1 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; }
+  .dates .m { font-size: var(--step--1); color: var(--muted); }
+  .dates .t { font: 600 var(--step-1) / 1.2 var(--serif); margin-top: var(--s-2); }
+  .dates .k { font-size: var(--step--2); color: var(--accent-strong); font-weight: 600; }
+
+  /* Featured tours: one lead, four companions. */
+  .feature { display: grid; grid-template-columns: 1.55fr 1fr; gap: var(--s-6); align-items: start; }
+  .feature ul { list-style: none; margin: 0; padding: 0; }
+  .lead-card :global(h3) { font-size: var(--step-3); }
+  .lead-card :global(.frame) { aspect-ratio: 4 / 3; }
+  .side-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .more-tours { margin-top: var(--s-6); }
+
+  /* Categories as a numbered index. */
+  .index { list-style: none; margin: 0; padding: 0; }
+  .index li { border-bottom: 1px solid var(--line); }
+  .index a { display: grid; grid-template-columns: 3rem minmax(10rem, 16rem) 1fr auto; align-items: baseline; gap: var(--s-4); padding: var(--s-4) var(--s-2); text-decoration: none; color: var(--ink); }
+  .index a:hover { background: var(--sand); }
+  .index a:hover .l { text-decoration: underline; text-decoration-color: var(--accent); }
+  .index .i { color: var(--muted); font-size: var(--step--1); }
+  .index .l { font: 600 var(--step-2) / 1.2 var(--serif); }
+  .index .d { color: var(--ink-2); font-size: var(--step--1); }
+  .index .c { color: var(--muted); font-size: var(--step--1); white-space: nowrap; }
+
+  /* Destinations mosaic. */
+  .mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 13rem; gap: var(--s-3); }
+  .tile { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--sand); }
+  .tile.big { grid-column: span 2; grid-row: span 2; }
+  .tile a { display: block; height: 100%; color: #fff; text-decoration: none; }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .tile:hover :global(img) { transform: scale(1.03); }
+  .tile .name { position: absolute; left: var(--s-3); bottom: var(--s-3); background: var(--paper); color: var(--ink); font: 600 var(--step-0) / 1.2 var(--serif); padding: var(--s-2) var(--s-3); border-radius: var(--radius); }
+  .tile.big .name { font-size: var(--step-2); }
+  .tile a:hover .name { text-decoration: underline; text-decoration-color: var(--accent); }
+
+  /* Calendar band. */
+  .calendar-band { margin-top: var(--s-9); }
+  .cal-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-7); align-items: center; }
+  .cal-grid p { color: var(--ink-2); max-width: 36rem; font-size: var(--step-1); line-height: 1.5; }
+  .cal-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .facts { margin: 0; display: grid; gap: var(--s-4); }
+  .facts div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; gap: var(--s-4); border-top: 1px solid var(--line-strong); padding-top: var(--s-3); }
+  .facts dt { font: 500 var(--step-4) / 1 var(--serif); color: var(--accent-strong); }
+  .facts dd { margin: 0; color: var(--ink-2); }
+
+  @media (max-width: 64rem) {
+    .dates { grid-template-columns: repeat(3, 1fr); }
+    .dates li:nth-child(n + 4) { display: none; }
+    .feature { grid-template-columns: 1fr; }
+    .side-cards { grid-template-columns: repeat(2, 1fr); }
+    .index a { grid-template-columns: 2.5rem 1fr auto; }
+    .index .d { grid-column: 2 / -1; grid-row: 2; }
+    .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; }
+    .cal-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .hero { min-height: 0; display: block; }
+    .hero-photo { position: relative; height: 16rem; }
+    .hero-inner { padding: 0; }
+    .hero-card { border-radius: 0; padding: var(--s-5) var(--gutter) var(--s-4); max-width: none; }
+    .dates { grid-template-columns: 1fr; border-left: 0; }
+    .dates li { border-right: 0; border-bottom: 1px solid var(--line); }
+    .dates li:nth-child(n + 4) { display: block; }
+    .dates a { grid-template-columns: 3.5rem 1fr; grid-template-areas: 'd t' 'd m' 'd k'; column-gap: var(--s-4); padding: var(--s-3) 0; }
+    .dates .d { grid-area: d; font-size: var(--step-4); }
+    .dates .t { grid-area: t; margin: 0; }
+    .dates .m { grid-area: m; }
+    .dates .k { grid-area: k; }
+    .side-cards { gap: var(--s-4); }
+    .mosaic { grid-auto-rows: 9rem; }
+  }
 </style>

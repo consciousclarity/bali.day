@@ -15,7 +15,6 @@ const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
 ---
 <Base title="The Balinese calendar: holy days and when they fall" description="Galungan, Kuningan, Saraswati, Nyepi, Purnama, Tilem and the Tumpek days: what each Balinese holy day means and its next dates.">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a></nav>
-  <p class="eyebrow">Balinese calendar</p>
   <h1>Balinese holy days</h1>
   <p class="lede">
     Today in Bali is <strong>{p.saptawara} {p.pancawara}</strong>, wuku <strong>{p.wuku}</strong> ({p.wukuNumber} of 30).
@@ -53,12 +52,10 @@ const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
 </Base>
 
 <style>
-  .crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: .4rem 0 .6rem; }
   .lede { font-size: 1.15rem; max-width: 44rem; }
   section h2 { margin-top: 2.5rem; }
   .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
-  .list li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+  .list li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
   .list a { font-weight: 700; font-size: 1.08rem; }
   .next { display: block; font-size: .88rem; color: var(--leaf); margin-top: .2rem; }
   .list p { margin: .45rem 0 0; color: var(--muted); font-size: .95rem; }

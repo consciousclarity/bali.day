@@ -1,0 +1,34 @@
+---
+import { imageSrcset, imageUrl, type Media } from '../lib/cms'
+
+/**
+ * Responsive CMS image. shape="crop" uses the 4:3 card crops (400/800/1200 px),
+ * shape="full" the uncropped photo (1024/1920 px). `sizes` tells the browser how wide it shows.
+ */
+type Props = {
+  media?: Media | null
+  shape?: 'crop' | 'full'
+  sizes?: string
+  alt?: string
+  eager?: boolean
+  class?: string
+}
+const { media, shape = 'crop', sizes = '(min-width: 70rem) 25rem, (min-width: 40rem) 45vw, 92vw', alt, eager = false, class: className } = Astro.props
+const src = shape === 'crop' ? imageUrl(media, 'card') : imageUrl(media, 'wide') ?? imageUrl(media, 'hero')
+const srcset = imageSrcset(media, shape)
+const [w, h] = shape === 'crop' ? [800, 600] : [media?.sizes?.wide?.width ?? 1600, media?.sizes?.wide?.height ?? 1067]
+---
+{src && (
+  <img
+    src={src}
+    srcset={srcset}
+    sizes={srcset ? sizes : undefined}
+    alt={alt ?? media?.alt ?? ''}
+    width={w}
+    height={h}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+    class={className}
+  />
+)}

@@ -85,13 +85,13 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
 <Base title={`Events in Bali — ${label}`} description={`Festivals, ceremonies, Balinese holy days, full and new moons and public holidays in Bali in ${label}.`}>
   <header class="head">
     <div>
-      <p class="eyebrow">Events & Balinese calendar</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/balinese-calendar/">Events and the Balinese calendar</a></nav>
       <h1>{label}</h1>
     </div>
     <nav class="months" aria-label="Month">
-      <a href={href(shift(-1))} rel="prev" aria-label="Previous month">← <span>Previous</span></a>
-      {!isCurrent && <a href={href(`${ty}-${String(tm).padStart(2, '0')}`)}>Today</a>}
-      <a href={href(shift(1))} rel="next" aria-label="Next month"><span>Next</span> →</a>
+      <a class="pill" href={href(shift(-1))} rel="prev" aria-label="Previous month">← <span>Previous</span></a>
+      {!isCurrent && <a class="pill" href={href(`${ty}-${String(tm).padStart(2, '0')}`)}>Today</a>}
+      <a class="pill" href={href(shift(1))} rel="next" aria-label="Next month"><span>Next</span> →</a>
     </nav>
   </header>
 
@@ -114,9 +114,9 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
 
   <div class="bar">
     <nav class="filters" aria-label="Show">
-      <a href={href(monthKey, 'all')} aria-current={show === 'all' ? 'page' : undefined}>Everything</a>
-      <a href={href(monthKey, 'events')} aria-current={show === 'events' ? 'page' : undefined}>Festivals & events</a>
-      <a href={href(monthKey, 'holy')} aria-current={show === 'holy' ? 'page' : undefined}>Balinese holy days</a>
+      <a class="pill" href={href(monthKey, 'all')} aria-current={show === 'all' ? 'page' : undefined}>Everything</a>
+      <a class="pill" href={href(monthKey, 'events')} aria-current={show === 'events' ? 'page' : undefined}>Festivals & events</a>
+      <a class="pill" href={href(monthKey, 'holy')} aria-current={show === 'holy' ? 'page' : undefined}>Balinese holy days</a>
     </nav>
     <div class="links">
       <a href="/events/balinese-calendar/">About each holy day</a>
@@ -273,22 +273,20 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
 
 <style>
   .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
-  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .4rem 0 0; }
   .months { display: flex; gap: .5rem; }
-  .months a, .filters a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
   .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .filters a[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin: 1.25rem 0; }
   .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-weight: 600; font-size: .92rem; }
 
   .next-big ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; }
-  .next-big a { display: grid; align-content: start; gap: .2rem; height: 100%; box-sizing: border-box; padding: .9rem 1rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+  .next-big a { display: grid; align-content: start; gap: .2rem; height: 100%; box-sizing: border-box; padding: .9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
   .next-big a:hover strong { text-decoration: underline; }
-  .next-big .kind { font: 600 .7rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .next-big a:hover { border-color: var(--line-strong); border-top-color: var(--accent); }
+  .next-big .kind { font: 600 .7rem/1.2 var(--sans); color: var(--accent-strong); }
   .next-big strong { font-size: 1.1rem; }
   .next-big time { color: var(--leaf); font-size: .9rem; }
 
-  .grid-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .grid-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
   .cal { width: 100%; min-width: 720px; border-collapse: collapse; table-layout: fixed; }
   .cal th { font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: .7rem .5rem; text-align: left; border-bottom: 1px solid var(--line); }
   .cal abbr { text-decoration: none; }
@@ -300,24 +298,25 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
   .day.out a { color: inherit; }
   .day.today { box-shadow: inset 0 0 0 2px var(--sun); }
   .day.major { background: #fdf0e8; }
-  .day.red .num { color: #c0392b; }
+  .day.red .num { color: #b42318; }
   .num { font-weight: 700; }
   .moon { margin-left: .3rem; font-size: .8rem; color: var(--ink); }
   .pasar { float: right; font-size: .68rem; color: var(--muted); }
   .day ul { list-style: none; margin: .3rem 0 0; padding: 0; font-size: .78rem; line-height: 1.25; display: grid; gap: .2rem; }
-  .day .holy a { color: #a4441b; font-weight: 600; text-decoration: none; }
+  .day .holy a { color: var(--accent-strong); font-weight: 600; text-decoration: none; }
   .day .holy.minor a { color: var(--muted); font-weight: 400; }
   .day a:hover { text-decoration: underline; }
-  .day .hol { color: #c0392b; font-weight: 600; }
+  .day .hol { color: #b42318; font-weight: 600; }
   .day .ev a { color: var(--leaf); font-weight: 600; }
   .day .more { color: var(--muted); }
   .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .82rem; color: var(--muted); margin: .7rem 0 0; }
   .k { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; border: 1px solid var(--line); }
   .k.major { background: #fdf0e8; }
-  .k.red { background: #c0392b; border-color: #c0392b; }
+  .k.red { background: #b42318; border-color: #b42318; }
   .note { font-size: .9rem; color: var(--muted); margin: .5rem 0 0; }
 
-  .agenda { margin-top: 2.5rem; }
+  .agenda { margin-top: var(--s-8); }
+  .agenda > h2, .ahead > h2, .regular > h2 { font-size: var(--step-3); border-top: 1px solid var(--ink); padding-top: var(--s-4); margin-bottom: var(--s-5); }
   .agenda > ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
   .agenda h3 { font: 700 1rem/1.3 var(--sans); margin: 0 0 .4rem; }
   .agenda h3 small { font-weight: 400; color: var(--muted); margin-left: .4rem; }
@@ -326,7 +325,7 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
   .item.holy { border-color: var(--sun); }
   .item.minor { border-color: var(--line); }
   .item.moonday { border-color: var(--ink); }
-  .item.hol { border-color: #c0392b; }
+  .item.hol { border-color: #b42318; }
   .item p { margin: .2rem 0 0; color: var(--muted); max-width: 46rem; }
   .item a, .item strong { font-weight: 700; }
   .tag { display: inline-block; font: 600 .68rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: .5rem; }
@@ -337,7 +336,7 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
   .ahead .meta { color: var(--muted); font-size: .92rem; }
   .regular .intro { color: var(--muted); max-width: 46rem; }
   .regular ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
-  .regular li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+  .regular li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
   .regular h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
   .regular p { margin: .4rem 0 0; }
   .regular .when { color: var(--leaf); font-size: .92rem; }

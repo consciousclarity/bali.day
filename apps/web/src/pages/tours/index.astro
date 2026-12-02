@@ -1,5 +1,6 @@
 ---
 import TourCard from '../../components/TourCard.astro'
+import PageHead from '../../components/PageHead.astro'
 import Base from '../../layouts/Base.astro'
 import { emptyList, list, safe, type Tour } from '../../lib/cms'
 import { getNav } from '../../lib/nav'
@@ -9,42 +10,38 @@ const nav = await getNav()
 const slug = Astro.url.searchParams.get('category')
 const category = nav.thingsToDo.categories.find((c) => c.href.endsWith(`=${slug}`))
 
-const query: Record<string, string | number> = { limit: 24, page, sort: 'title' }
+// Tours with a photo first (featured on top), then alphabetical.
+const query: Record<string, string | number> = { limit: 24, page, sort: '-featured,title', depth: 1 }
 if (category) query['where[categories.slug][equals]'] = slug!
 const tours = await safe(list<Tour>('tours', query), emptyList<Tour>())
 
 const pageLink = (p: number) => `?${new URLSearchParams({ ...(category ? { category: slug! } : {}), ...(p > 1 ? { page: String(p) } : {}) })}`
-const title = category ? category.label : 'Things to do'
+const title = category ? category.label : 'Things to do in Bali'
+const lede = category?.description ?? 'Day trips, classes and multi-day tours across the island, from sunrise on Mount Batur to the reefs of Menjangan.'
 ---
-<Base title={title} description={category?.description ?? 'Tours and day trips across Bali, from rice terraces to reef snorkelling.'}>
-  <p class="eyebrow">Things to do</p>
-  <h1>{title}</h1>
-  {category?.description && <p class="lead">{category.description}</p>}
+<Base title={title} description={lede}>
+  <PageHead crumbs={category ? [{ href: '/tours/', label: 'Things to do' }] : []} title={title} lede={lede} />
 
-  <nav class="chips" aria-label="Categories">
-    <a href="/tours/" aria-current={!category ? 'page' : undefined}>All <span>{nav.thingsToDo.all.count}</span></a>
+  <nav class="filters" aria-label="Categories">
+    <a class="pill" href="/tours/" aria-current={!category ? 'page' : undefined}>All <span class="num">{nav.thingsToDo.all.count}</span></a>
     {nav.thingsToDo.categories.map((c) => (
-      <a href={c.href} aria-current={c === category ? 'page' : undefined}>{c.label} <span>{c.count}</span></a>
+      <a class="pill" href={c.href} aria-current={c === category ? 'page' : undefined}>{c.label} <span class="num">{c.count}</span></a>
     ))}
   </nav>
 
-  {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">Nothing here yet.</p>}
+  {tours.docs.length ? <ul class="grid">{tours.docs.map((tour, i) => <TourCard tour={tour} eager={i < 3} />)}</ul> : <p class="empty">Nothing here yet.</p>}
   {tours.totalPages > 1 && (
     <nav class="pager" aria-label="Pages">
-      {page > 1 && <a href={pageLink(page - 1)}>← Previous</a>}
-      <span>Page {page} of {tours.totalPages}</span>
-      {page < tours.totalPages && <a href={pageLink(page + 1)}>Next →</a>}
+      {page > 1 ? <a class="pill" href={pageLink(page - 1)} rel="prev">Previous</a> : <span />}
+      <span class="num">Page {page} of {tours.totalPages}</span>
+      {page < tours.totalPages ? <a class="pill" href={pageLink(page + 1)} rel="next">Next</a> : <span />}
     </nav>
   )}
 </Base>
 
 <style>
-  h1 { margin: .4rem 0 .5rem; font-size: clamp(2rem, 5vw, 3rem); }
-  .lead { color: var(--muted); max-width: 40rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
-  .chips a { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9rem; }
-  .chips a span { color: var(--muted); font-weight: 400; }
-  .chips a[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .chips a[aria-current='page'] span { color: var(--line); }
-  .pager { display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: calc(var(--s-5) * -1) 0 var(--s-7); }
+  .filters span { color: var(--muted); font-weight: 400; }
+  .filters [aria-current='page'] span { color: var(--sand-2); }
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); color: var(--muted); }
 </style>

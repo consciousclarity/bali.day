@@ -1,29 +1,49 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { emptyList, imageUrl, list, safe, type Destination } from '../../lib/cms'
+import Img from '../../components/Img.astro'
+import PageHead from '../../components/PageHead.astro'
+import { emptyList, list, safe, type Destination } from '../../lib/cms'
+import { shortTitle } from '../../lib/nav'
 
-const all = await safe(list<Destination>('destinations', { limit: 200, sort: 'title', depth: 1 }), emptyList<Destination>())
-const regencies = all.docs.filter((d) => !d.parent)
-const childrenOf = (id: number) =>
-  all.docs.filter((d) => (typeof d.parent === 'object' ? d.parent?.id : d.parent) === id)
+const all = await safe(list<Destination>('destinations', { limit: 300, sort: 'title', depth: 1 }), emptyList<Destination>())
+const parentId = (d: Destination) => (typeof d.parent === 'object' ? d.parent?.id : d.parent) ?? null
+const top = all.docs.filter((d) => parentId(d) === null)
+const childrenOf = (id: number) => all.docs.filter((d) => parentId(d) === id)
+// Bali's regencies first, then the islands beyond (destinations without a regency).
+const bali = top.filter((d) => d.regency)
+const beyond = top.filter((d) => !d.regency)
 ---
-<Base title="Destinations" description="Bali by region: regencies, towns and the places worth the detour.">
-  <h1>Destinations</h1>
-  {regencies.length ? (
-    <ul class="grid">
-      {regencies.map((r) => {
-        const img = imageUrl(r.heroImage, 'card')
-        const towns = childrenOf(r.id)
-        return (
-          <li class="card">
-            {img && <img src={img} alt={r.heroImage?.alt ?? ''} loading="lazy" width="800" height="600" />}
-            <div class="body">
-              <h3><a href={`/destinations/${r.slug}/`}>{r.title}</a></h3>
-              {towns.length > 0 && <p class="meta">{towns.map((t, i) => <>{i > 0 && ' · '}<a href={`/destinations/${t.slug}/`}>{t.title}</a></>)}</p>}
-            </div>
-          </li>
-        )
-      })}
-    </ul>
-  ) : <p class="empty">Destinations are being added.</p>}
+<Base title="Destinations in Bali" description="Bali by regency: Gianyar and Ubud, Badung's beaches, the temples of Karangasem, the north coast and the islands beyond.">
+  <PageHead title="Where to go in Bali" lede="Bali's regencies, each with its own temples, coastline and character. Start with a region, then pick the town." />
+
+  {[{ title: 'Bali', items: bali }, { title: 'Beyond Bali', items: beyond }].filter((g) => g.items.length).map((g) => (
+    <section class="region-group" aria-label={g.title}>
+      <div class="section-head"><h2>{g.title}</h2></div>
+      <ul class="regions">
+        {g.items.map((r) => {
+          const towns = childrenOf(r.id)
+          return (
+            <li class="card">
+              <div class="frame"><Img media={r.heroImage} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw" /></div>
+              <div class="body">
+                <h3><a href={`/destinations/${r.slug}/`}>{shortTitle(r.title)}</a></h3>
+                {r.excerpt && <p class="clamp-2">{r.excerpt}</p>}
+                {towns.length > 0 && (
+                  <ul class="towns">{towns.slice(0, 8).map((t) => <li><a href={`/destinations/${t.slug}/`}>{shortTitle(t.title)}</a></li>)}</ul>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  ))}
 </Base>
+
+<style>
+  .region-group + .region-group { margin-top: var(--s-8); }
+  .regions { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-7) var(--s-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .regions h3 { font-size: var(--step-2); }
+  .towns { list-style: none; padding: 0; margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: var(--step--1); position: relative; z-index: 2; }
+  .towns a { color: var(--ink-2); }
+</style>

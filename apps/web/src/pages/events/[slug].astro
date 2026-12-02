@@ -43,7 +43,7 @@ const gDates = event.allDay
 const google = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: event.title, dates: gDates, details: `${event.excerpt ?? ''}\n\nhttps://bali.day/events/${event.slug}/`, location: event.venue || place?.title || 'Bali, Indonesia', ctz: 'Asia/Makassar' })}`
 ---
 <Base title={event.title} description={event.excerpt} image={hero} jsonLd={jsonLd}>
-  <p class="eyebrow"><a href="/events/">Calendar</a></p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a></nav>
   <h1>{event.title}</h1>
   <p class="when">
     <time datetime={event.startDate}>{formatDate(event.startDate)}{!event.allDay && `, ${formatTime(event.startDate)}`}</time>
@@ -74,14 +74,11 @@ const google = `https://calendar.google.com/calendar/render?${new URLSearchParam
 </Base>
 
 <style>
-  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .4rem 0 .5rem; }
   .when { color: var(--muted); margin-bottom: 1.5rem; }
   .hero { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; margin-bottom: 1.5rem; }
   .lead { font-size: 1.15rem; }
   .bali-day { font-size: .9rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.75rem; }
-  .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
-  .actions .btn { min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
   .prose { max-width: 46rem; }
   .same-day { margin-top: 2rem; padding: 1.25rem 1.5rem; background: var(--sand); border-radius: var(--radius); max-width: 46rem; }
   .same-day h2 { margin: 0 0 .5rem; font-size: 1.2rem; }

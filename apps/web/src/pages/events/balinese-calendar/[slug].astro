@@ -47,7 +47,7 @@ const jsonLd = next && {
 ---
 <Base title={`${h.name} — Balinese calendar`} description={description}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a> / <a href="/events/balinese-calendar/">Balinese calendar</a></nav>
-  <p class="eyebrow">{h.major ? 'Balinese holy day' : 'Balinese observance'}</p>
+  <p class="kind">{h.major ? 'Balinese holy day' : 'Balinese observance'}</p>
   <h1>{h.name}</h1>
   <p class="lede">{h.summary}</p>
 
@@ -83,10 +83,9 @@ const jsonLd = next && {
 </Base>
 
 <style>
-  .crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: .4rem 0 .6rem; }
+  .kind { color: var(--accent-strong); font-weight: 600; font-size: var(--step--1); margin: 0 0 var(--s-2); }
   .lede { font-size: 1.2rem; max-width: 42rem; }
-  .dates { margin: 2rem 0; padding: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); max-width: 42rem; }
+  .dates { margin: 2rem 0; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); max-width: 42rem; }
   .dates h2, .tips h2 { margin-top: 0; font-size: 1.3rem; }
   .dates ol { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .7rem; }
   .dates li { display: grid; gap: .15rem; }

@@ -1,0 +1,35 @@
+---
+import Img from './Img.astro'
+import type { Media } from '../lib/cms'
+
+/** Title block used by every inner page: breadcrumb, headline, lede, optional wide photo. */
+type Props = { crumbs?: { href: string; label: string }[]; title: string; lede?: string | null; media?: Media | null; meta?: string }
+const { crumbs = [], title, lede, media, meta } = Astro.props
+---
+<header class="page-head">
+  {crumbs.length > 0 && (
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}<a href={c.href}>{c.label}</a></>)}
+    </nav>
+  )}
+  <h1>{title}</h1>
+  {meta && <p class="ph-meta">{meta}</p>}
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+  {media && (
+    <figure class="ph-photo">
+      <Img media={media} shape="full" sizes="(min-width: 76rem) 72rem, 100vw" eager />
+    </figure>
+  )}
+</header>
+
+<style>
+  .page-head { margin-bottom: var(--s-7); }
+  .page-head h1 { max-width: 52rem; font-size: var(--step-5); }
+  .ph-meta { color: var(--accent-strong); font-weight: 600; font-size: var(--step--1); margin-bottom: var(--s-3); }
+  .ph-photo { margin: var(--s-6) 0 0; border-radius: var(--radius); overflow: hidden; background: var(--sand); aspect-ratio: 21 / 9; }
+  .ph-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 40rem) {
+    .ph-photo { aspect-ratio: 4 / 3; margin-inline: calc(var(--gutter) * -1); border-radius: 0; }
+  }
+</style>

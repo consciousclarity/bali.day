@@ -1,5 +1,9 @@
 ---
+import '../styles/global.css'
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url'
+import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url'
 import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
 
 type Props = {
   title: string
@@ -7,11 +11,13 @@ type Props = {
   image?: string
   noindex?: boolean
   jsonLd?: Record<string, unknown>
+  /** Full-width page: the page provides its own .wrap containers. */
+  bleed?: boolean
 }
 
-const { title, description, image, noindex = false, jsonLd } = Astro.props
+const { title, description, image, noindex = false, jsonLd, bleed = false } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
-const fullTitle = title === 'Bali Day' ? title : `${title} · Bali Day`
+const fullTitle = title === 'Bali Day' ? 'Bali Day · Tours, ceremonies and the Balinese calendar' : `${title} · Bali Day`
 ---
 <!doctype html>
 <html lang="en">
@@ -22,54 +28,25 @@ const fullTitle = title === 'Bali Day' ? title : `${title} · Bali Day`
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://cms.bali.day" />
+    <link rel="alternate" type="text/calendar" title="Bali Day calendar" href="/events/bali.ics" />
+    <meta name="theme-color" content="#17150f" />
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     {image && <meta property="og:image" content={image} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bali Day" />
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Bali Day · Gianyar, Bali</p>
-    </footer>
+    <main id="main">
+      {bleed ? <slot /> : <div class="wrap page"><slot /></div>}
+    </main>
+    <SiteFooter />
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --sand: #f4ecdf;
-    --paper: #fbf7f0;
-    --ink: #1f2a24;
-    --muted: #5c6a60;
-    --line: #e2d7c5;
-    --sun: #e86a33;
-    --leaf: #2f5d4a;
-    --radius: 14px;
-    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
-  a { color: var(--leaf); }
-  img { max-width: 100%; height: auto; display: block; }
-  .skip { position: absolute; left: -999px; }
-  .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 10; }
-  main { max-width: 72rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
-  .site-footer { border-top: 1px solid var(--line); padding: 2rem; text-align: center; color: var(--muted); font-size: .85rem; }
-  .eyebrow { font: 600 .75rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--leaf); }
-  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); padding: 0; list-style: none; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-  .card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
-  .card .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
-  .card h3 { margin: 0; font-size: 1.2rem; }
-  .card h3 a { color: inherit; text-decoration: none; }
-  .meta { color: var(--muted); font-size: .88rem; }
-  .btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: .8rem 1.25rem; border-radius: 999px; font-weight: 600; }
-  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-  .prose { max-width: 42rem; }
-  .empty { color: var(--muted); font-style: italic; }
-</style>

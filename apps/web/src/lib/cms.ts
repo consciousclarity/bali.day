@@ -103,11 +103,25 @@ export async function safe<T>(promise: Promise<T>, fallback: T): Promise<T> {
 
 export const emptyList = <T>(): List<T> => ({ docs: [], totalDocs: 0, page: 1, totalPages: 0 })
 
-export function imageUrl(media: Media | null | undefined, size: 'thumb' | 'card' | 'hero' = 'card'): string | undefined {
+export type ImageSize = 'thumb' | 'card' | 'cardLarge' | 'wide' | 'hero'
+
+export function imageUrl(media: Media | null | undefined, size: ImageSize = 'card'): string | undefined {
   if (!media) return undefined
   const path = media.sizes?.[size]?.url || media.url
   if (!path) return undefined
   return path.startsWith('http') ? path : `${PUBLIC_CMS_URL}${path}`
+}
+
+/** srcset for a 4:3 crop (cards) or the uncropped photo (heroes), from the sizes that exist. */
+export function imageSrcset(media: Media | null | undefined, shape: 'crop' | 'full'): string | undefined {
+  if (!media?.sizes) return undefined
+  const names: ImageSize[] = shape === 'crop' ? ['thumb', 'card', 'cardLarge'] : ['wide', 'hero']
+  const abs = (u: string) => (u.startsWith('http') ? u : `${PUBLIC_CMS_URL}${u}`)
+  const parts = names
+    .map((n) => media.sizes?.[n])
+    .filter((s): s is { url: string; width: number } => Boolean(s?.url && s.width))
+    .map((s) => `${abs(s.url)} ${s.width}w`)
+  return parts.length ? parts.join(', ') : undefined
 }
 
 let redirectCache: { at: number; map: Map<string, Redirect> } | null = null

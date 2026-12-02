@@ -1,0 +1,61 @@
+---
+import { getNav } from '../lib/nav'
+const nav = await getNav()
+const year = new Date().getFullYear()
+---
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div class="brand">
+      <a href="/" class="logo">Bali Day</a>
+      <p>Tours, ceremonies and places worth the detour, planned around the island's own calendar.</p>
+      <p><a href="/events/bali.ics" class="sub">Subscribe to the Bali calendar</a></p>
+    </div>
+    <nav aria-label="Things to do">
+      <h2>Things to do</h2>
+      <ul>
+        {nav.thingsToDo.categories.slice(0, 7).map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        <li><a href="/tours/">All tours</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Destinations">
+      <h2>Destinations</h2>
+      <ul>
+        {nav.destinations.bali.slice(0, 7).map((d) => <li><a href={d.href}>{d.label}</a></li>)}
+        <li><a href="/destinations/">All destinations</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Calendar and planning">
+      <h2>Calendar</h2>
+      <ul>
+        <li><a href="/events/">Events this month</a></li>
+        <li><a href="/events/balinese-calendar/">Balinese holy days</a></li>
+        <li><a href="/events/balinese-calendar/galungan/">Galungan</a></li>
+        <li><a href="/events/balinese-calendar/purnama/">Full moon days</a></li>
+        <li><a href="/search/">Search</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap"><div class="legal">
+    <p>© {year} Bali Day · Gianyar, Bali</p>
+    <p>Holy days are calculated from the pawukon cycle; moon and holiday dates follow the published Balinese calendar and government decree.</p>
+  </div></div>
+</footer>
+
+<style>
+  .grid-foot { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--s-6); }
+  .logo { font: 600 var(--step-3) / 1 var(--serif); color: #fff; display: inline-block; margin-bottom: var(--s-4); }
+  .brand p { max-width: 22rem; color: #d9d3c7; }
+  .sub { font-weight: 600; border-bottom: 1px solid var(--accent); }
+  h2 { font: 600 var(--step--1) / 1.3 var(--sans); color: #fff; letter-spacing: 0; margin: 0 0 var(--s-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  ul a { display: inline-block; padding-block: 2px; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / 0.14); color: #a9a294; font-size: var(--step--2); }
+  .legal p { margin: 0; }
+  @media (max-width: 52rem) {
+    .grid-foot { grid-template-columns: 1fr 1fr; }
+    .brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 30rem) {
+    .grid-foot { grid-template-columns: 1fr; }
+  }
+</style>
