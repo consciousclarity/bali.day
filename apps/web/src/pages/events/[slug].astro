@@ -32,7 +32,7 @@ const jsonLd = {
   </p>
   {hero && <img class="hero" src={hero} alt={event.heroImage?.alt ?? ''} width="1920" height="1080" />}
   <div class="prose">
-    {event.excerpt && <p class="lead">{event.excerpt}</p>}
+    {event.excerpt && !richTextToHtml(event.body).replace(/<[^>]+>/g, '').trimStart().startsWith(event.excerpt.slice(0, 60)) && <p class="lead">{event.excerpt}</p>}
     <Fragment set:html={richTextToHtml(event.body)} />
   </div>
 </Base>

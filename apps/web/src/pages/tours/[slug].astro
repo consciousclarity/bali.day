@@ -10,6 +10,10 @@ if (!tour) return Astro.rewrite('/404/')
 const hero = imageUrl(tour.heroImage, 'hero')
 const place = typeof tour.destination === 'object' && tour.destination ? tour.destination : undefined
 const price = formatPrice(tour.price?.from, tour.price?.currency)
+const bodyHtml = richTextToHtml(tour.body)
+// Imported bodies already open with the excerpt; only show it as a lead when the body doesn't.
+const showLead = tour.excerpt && !bodyHtml.replace(/<[^>]+>/g, '').trimStart().startsWith(tour.excerpt.slice(0, 60))
+const hasBooking = Boolean(tour.durationHours || tour.pickupTime || price || tour.booking?.url)
 const providerName: Record<string, string> = { getyourguide: 'GetYourGuide', klook: 'Klook', viator: 'Viator', direct: 'Bali Day' }
 
 const jsonLd = {
@@ -31,11 +35,11 @@ const jsonLd = {
     {hero && <img class="hero" src={hero} alt={tour.heroImage?.alt ?? ''} width="1920" height="1080" />}
     <div class="layout">
       <div class="prose">
-        {tour.excerpt && <p class="lead">{tour.excerpt}</p>}
+        {showLead && <p class="lead">{tour.excerpt}</p>}
         {tour.highlights?.length ? <ul>{tour.highlights.map((h) => <li>{h.text}</li>)}</ul> : null}
-        <Fragment set:html={richTextToHtml(tour.body)} />
+        <Fragment set:html={bodyHtml} />
       </div>
-      <aside class="book">
+      {hasBooking && <aside class="book">
         <dl>
           {tour.durationHours && <><dt>Duration</dt><dd>{tour.durationHours} hours</dd></>}
           {tour.pickupTime && <><dt>Pick-up</dt><dd>{tour.pickupTime}</dd></>}
@@ -46,7 +50,7 @@ const jsonLd = {
             Check availability{tour.booking.provider ? ` on ${providerName[tour.booking.provider] ?? tour.booking.provider}` : ''}
           </a>
         )}
-      </aside>
+      </aside>}
     </div>
   </article>
 </Base>
@@ -55,7 +59,7 @@ const jsonLd = {
   h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0 1.25rem; }
   .hero { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
   .layout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
-  @media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr) 20rem; } }
+  @media (min-width: 900px) { .layout:has(.book) { grid-template-columns: minmax(0, 1fr) 20rem; } }
   .lead { font-size: 1.15rem; }
   .book { background: var(--sand); border-radius: var(--radius); padding: 1.25rem; align-self: start; position: sticky; top: 1rem; }
   .book dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: 0 0 1.25rem; }

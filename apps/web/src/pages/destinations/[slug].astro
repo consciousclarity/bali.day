@@ -19,7 +19,7 @@ const parent = typeof place.parent === 'object' && place.parent ? place.parent :
   <h1>{place.title}</h1>
   {hero && <img class="hero" src={hero} alt={place.heroImage?.alt ?? ''} width="1920" height="1080" />}
   <div class="prose">
-    {place.excerpt && <p class="lead">{place.excerpt}</p>}
+    {place.excerpt && !richTextToHtml(place.body).replace(/<[^>]+>/g, '').trimStart().startsWith(place.excerpt.slice(0, 60)) && <p class="lead">{place.excerpt}</p>}
     <Fragment set:html={richTextToHtml(place.body)} />
   </div>
 
