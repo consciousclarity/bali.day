@@ -1,0 +1,38 @@
+import type { APIRoute } from 'astro'
+import { list } from '../lib/cms'
+
+type Doc = { slug: string; updatedAt?: string }
+
+const sections: [collection: string, prefix: string][] = [
+  ['tours', '/tours/'],
+  ['destinations', '/destinations/'],
+  ['events', '/events/'],
+  ['pages', '/'],
+]
+
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+
+/** Published content only; regenerated on every request (cached for an hour by clients). */
+export const GET: APIRoute = async ({ site }) => {
+  const base = (site?.toString() ?? 'https://bali.day/').replace(/\/$/, '')
+  const urls: { loc: string; lastmod?: string }[] = ['/', '/tours/', '/destinations/', '/events/', '/faq/'].map((p) => ({ loc: base + p }))
+
+  for (const [collection, prefix] of sections) {
+    try {
+      for (let page = 1; ; page++) {
+        const result = await list<Doc>(collection, { limit: 500, page, depth: 0 })
+        for (const doc of result.docs) urls.push({ loc: `${base}${prefix}${doc.slug}/`, lastmod: doc.updatedAt })
+        if (page >= result.totalPages) break
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${escape(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod.slice(0, 10)}</lastmod>` : ''}</url>`).join('\n')}
+</urlset>
+`
+  return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
+}
