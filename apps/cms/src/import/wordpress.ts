@@ -132,6 +132,7 @@ export async function importWordPress(payload: Payload, baseUrl: string): Promis
 
   async function redirect(from: string, to: string) {
     for (const path of new Set([from, from.replace(/^\/en\//, '/')])) {
+      if (path === to) continue // same URL on both sites: no redirect needed
       const found = await payload.find({ collection: 'redirects', where: { from: { equals: path } }, limit: 1, depth: 0 })
       if (!found.docs.length) await payload.create({ collection: 'redirects', data: { from: path, to, code: '301' } })
     }

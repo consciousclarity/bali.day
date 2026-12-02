@@ -22,7 +22,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const path = context.url.pathname.replace(/\/?$/, '/')
   const map = await redirects()
   const match = map.get(path)
-  if (match) {
+  // Ignore redirects that point back at the same path (would loop).
+  if (match && match.to.replace(/\/?$/, '/') !== path) {
     if (match.code === '410') return new Response('Gone', { status: 410 })
     return context.redirect(match.to, Number(match.code) as 301 | 302)
   }
