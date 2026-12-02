@@ -3,8 +3,10 @@ import Base from '../../layouts/Base.astro'
 import { bySlug, imageUrl, safe, type CmsEvent } from '../../lib/cms'
 import { formatDate, formatTime } from '../../lib/format'
 import { richTextToHtml } from '../../lib/richtext'
-import { pawukon } from '../../lib/balinese'
+import { holyDays, pawukon } from '../../lib/balinese'
 import { baliDate } from '../../lib/calendar'
+import { PUBLIC_HOLIDAYS } from '../../lib/holidays'
+import RelatedTours from '../../components/RelatedTours.astro'
 
 const event = await safe(bySlug<CmsEvent>('events', Astro.params.slug ?? ''), null)
 if (!event) return Astro.rewrite('/404/')
@@ -25,21 +27,50 @@ const jsonLd = {
 }
 const [by, bm, bd] = baliDate(event.startDate).split('-').map(Number)
 const pw = pawukon(by, bm, bd)
+const startKey = baliDate(event.startDate)
+const lastKey = event.endDate ? baliDate(event.endDate) : startKey
+const sameDay = [...holyDays(by, bm, bd).map((h) => ({ name: h.name, href: `/events/balinese-calendar/${h.slug}/` })),
+  ...(PUBLIC_HOLIDAYS[startKey] ? [{ name: `${PUBLIC_HOLIDAYS[startKey].name} (public holiday)`, href: '' }] : [])]
+  .filter((x) => !event.title.toLowerCase().startsWith(x.name.toLowerCase().split(',')[0]))
+const relatedIds = (event.relatedTours ?? []).map((t) => (typeof t === 'object' ? t.id : t)).filter(Boolean) as number[]
+// Google Calendar: all-day events use exclusive end dates.
+const gDate = (iso: string) => iso.replace(/-/g, '')
+const plusDay = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
+const gStamp = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+const gDates = event.allDay
+  ? `${gDate(startKey)}/${gDate(plusDay(lastKey))}`
+  : `${gStamp(event.startDate)}/${gStamp(event.endDate ?? new Date(Date.parse(event.startDate) + 2 * 3600_000).toISOString())}`
+const google = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: event.title, dates: gDates, details: `${event.excerpt ?? ''}\n\nhttps://bali.day/events/${event.slug}/`, location: event.venue || place?.title || 'Bali, Indonesia', ctz: 'Asia/Makassar' })}`
 ---
 <Base title={event.title} description={event.excerpt} image={hero} jsonLd={jsonLd}>
   <p class="eyebrow"><a href="/events/">Calendar</a></p>
   <h1>{event.title}</h1>
   <p class="when">
     <time datetime={event.startDate}>{formatDate(event.startDate)}{!event.allDay && `, ${formatTime(event.startDate)}`}</time>
-    <span class="bali-day"> · {pw.saptawara} {pw.pancawara}, wuku {pw.wuku}</span>
-    {event.endDate && <> – <time datetime={event.endDate}>{formatDate(event.endDate)}</time></>}
+    {lastKey !== startKey && <> – <time datetime={event.endDate}>{formatDate(event.endDate!)}</time></>}
+    {!event.allDay && event.endDate && lastKey === startKey && <> – {formatTime(event.endDate)}</>}
+    {event.venue && !place?.title.startsWith(event.venue) && <> · {event.venue}</>}
     {place && <> · <a href={`/destinations/${place.slug}/`}>{place.title}</a></>}
+    <br /><span class="bali-day">Balinese calendar: {pw.saptawara} {pw.pancawara}, wuku {pw.wuku}</span>
   </p>
+  <div class="actions">
+    {event.externalUrl && <a class="btn" href={event.externalUrl} rel="noopener" target="_blank">Official website ↗</a>}
+    <a class="pill" href={google} rel="noopener" target="_blank">Add to Google Calendar</a>
+    <a class="pill" href={`/events/${event.slug}.ics`} type="text/calendar">Download .ics</a>
+    <a class="pill" href={`/events/?month=${startKey.slice(0, 7)}`}>See the month</a>
+  </div>
   {hero && <img class="hero" src={hero} alt={event.heroImage?.alt ?? ''} width="1920" height="1080" />}
   <div class="prose">
     {event.excerpt && !richTextToHtml(event.body).replace(/<[^>]+>/g, '').trimStart().startsWith(event.excerpt.slice(0, 60)) && <p class="lead">{event.excerpt}</p>}
     <Fragment set:html={richTextToHtml(event.body)} />
   </div>
+  {sameDay.length > 0 && (
+    <aside class="same-day">
+      <h2>Also on this day</h2>
+      <ul>{sameDay.map((x) => <li>{x.href ? <a href={x.href}>{x.name}</a> : x.name}</li>)}</ul>
+    </aside>
+  )}
+  <RelatedTours ids={relatedIds} title="Tours around this event" />
 </Base>
 
 <style>
@@ -47,4 +78,12 @@ const pw = pawukon(by, bm, bd)
   .when { color: var(--muted); margin-bottom: 1.5rem; }
   .hero { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; margin-bottom: 1.5rem; }
   .lead { font-size: 1.15rem; }
+  .bali-day { font-size: .9rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.75rem; }
+  .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
+  .actions .btn { min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+  .prose { max-width: 46rem; }
+  .same-day { margin-top: 2rem; padding: 1.25rem 1.5rem; background: var(--sand); border-radius: var(--radius); max-width: 46rem; }
+  .same-day h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+  .same-day ul { margin: 0; padding-left: 1.2rem; }
 </style>

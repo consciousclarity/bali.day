@@ -5,6 +5,7 @@ import { baliDate, baliToday, calendarRange, daysUntil, ymd, type DayItems } fro
 import { emptyList, list, safe, type CmsEvent } from '../../lib/cms'
 import { formatTime } from '../../lib/format'
 import { HOLIDAYS_UNTIL } from '../../lib/holidays'
+import { REGULAR } from '../../lib/regular'
 
 // ?month=2027-01  ·  ?show=all|events|holy
 const [ty, tm, td] = baliToday()
@@ -26,7 +27,7 @@ const parts = (d: Date): [number, number, number] => [d.getUTCFullYear(), d.getU
 const SKIP = new Set(['penampahan-galungan', 'umanis-galungan', 'ngembak-geni'])
 const [days, upcomingEvents] = await Promise.all([
   calendarRange(parts(gridStart), parts(gridEnd)),
-  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': new Date(Date.UTC(ty, tm - 1, td) - 8 * 3600_000).toISOString(), sort: 'startDate', limit: 8 }), emptyList<CmsEvent>()),
+  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': new Date(Date.UTC(ty, tm - 1, td) - 8 * 3600_000).toISOString(), sort: 'startDate', limit: 30 }), emptyList<CmsEvent>()),
 ])
 const highlights: { date: string; title: string; href: string; kind: string }[] = upcomingEvents.docs
   .filter((e) => e.type === 'festival' || e.type === 'holiday' || e.type === 'ceremony')
@@ -41,6 +42,15 @@ const nextBig = highlights
   .sort((a, b) => a.date.localeCompare(b.date))
   .filter((h, i, a) => a.findIndex((x) => x.title === h.title) === i)
   .slice(0, 4)
+
+// Festivals beyond the month on screen, so a quiet month still shows what is coming.
+const ahead = upcomingEvents.docs.filter((e) => baliDate(e.startDate) > `${monthKey}-31`).slice(0, 6)
+const range = (e: CmsEvent) => {
+  const a = baliDate(e.startDate), b = e.endDate ? baliDate(e.endDate) : a
+  const f = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+  if (a === b) return f(a, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+  return a.slice(0, 7) === b.slice(0, 7) ? `${f(a, { day: 'numeric' })}–${f(b, { day: 'numeric', month: 'short', year: 'numeric' })}` : `${f(a, { day: 'numeric', month: 'short' })} – ${f(b, { day: 'numeric', month: 'short', year: 'numeric' })}`
+}
 
 const filtered = (d: DayItems): DayItems => ({
   ...d,
@@ -212,13 +222,49 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
     )}
   </section>
 
+  {show !== 'holy' && ahead.length > 0 && (
+    <section class="ahead" aria-labelledby="ahead-h">
+      <h2 id="ahead-h">Festivals ahead</h2>
+      <ul>
+        {ahead.map((e) => (
+          <li>
+            <span class="tag">{typeLabel[e.type ?? 'other'] ?? 'Event'}</span>
+            <a href={`/events/${e.slug}/`}>{e.title}</a>
+            <span class="meta">{range(e)}{e.venue && ` · ${e.venue}`}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {show !== 'holy' && (
+    <section class="regular" aria-labelledby="regular-h">
+      <h2 id="regular-h">Every evening</h2>
+      <p class="intro">Not every show needs a festival. These performances run all year, except on Nyepi and some major holy days.</p>
+      <ul>
+        {REGULAR.map((r) => (
+          <li>
+            <h3>{r.title}</h3>
+            <p class="when"><strong>{r.when}</strong> · {r.where}, {r.area}</p>
+            <p>{r.summary}</p>
+            <p class="tip">{r.tip}</p>
+            <p class="go">
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.mapsQuery)}`} rel="noopener" target="_blank">Map ↗</a>
+              {r.tours[0] && <a href={`/tours/${r.tours[0]}/`}>Go with a tour →</a>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <aside class="about">
     <h2>About the Balinese calendar</h2>
     <p>
       Bali runs on two calendars at once. The <strong>pawukon</strong> is a 210-day cycle of 30 weeks (<em>wuku</em>) with
       several overlapping weeks, such as the 5-day market week (Umanis, Paing, Pon, Wage, Kliwon). Galungan, Kuningan,
-      Saraswati and the Tumpek days follow the pawukon, so they return every 210 days. The lunar <strong>Saka</strong>
-      calendar sets Nyepi, Siwaratri and the full and new moon temple days.
+      Saraswati and the Tumpek days follow the pawukon, so they return every 210 days. The lunar
+      <strong>Saka</strong> calendar sets Nyepi, Siwaratri and the full and new moon temple days.
     </p>
     <p><a href="/events/balinese-calendar/">What each holy day means →</a></p>
     <p class="meta">Temple ceremonies welcome respectful visitors in a sarong and sash; on major holy days some roads close for processions.</p>
@@ -284,6 +330,19 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
   .item p { margin: .2rem 0 0; color: var(--muted); max-width: 46rem; }
   .item a, .item strong { font-weight: 700; }
   .tag { display: inline-block; font: 600 .68rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: .5rem; }
+  .ahead, .regular { margin-top: 3rem; }
+  .ahead ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .ahead li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .ahead li a { font-weight: 700; }
+  .ahead .meta { color: var(--muted); font-size: .92rem; }
+  .regular .intro { color: var(--muted); max-width: 46rem; }
+  .regular ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  .regular li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+  .regular h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
+  .regular p { margin: .4rem 0 0; }
+  .regular .when { color: var(--leaf); font-size: .92rem; }
+  .regular .tip { color: var(--muted); font-size: .92rem; }
+  .regular .go { display: flex; gap: 1.25rem; font-weight: 600; margin-top: .75rem; }
   .about { margin-top: 3rem; padding: 1.5rem; background: var(--sand); border-radius: var(--radius); max-width: 48rem; }
   .about h2 { margin-top: 0; font-size: 1.4rem; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

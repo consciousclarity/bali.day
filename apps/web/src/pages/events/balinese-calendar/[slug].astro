@@ -3,6 +3,20 @@ import Base from '../../../layouts/Base.astro'
 import { holyDayBySlug, nextDates, pawukon } from '../../../lib/balinese'
 import { baliToday, daysUntil } from '../../../lib/calendar'
 import { LUNAR_UNTIL, MOON_DAYS } from '../../../lib/lunar'
+import RelatedTours from '../../../components/RelatedTours.astro'
+
+// Tours that fit a holy day: temples busy with ceremonies, purification springs, Ubud's art scene.
+const TOURS: Record<string, string[]> = {
+  galungan: ['besakih-great-mother-temple-cultural-tour', 'bali-culture-history-tour-ancient-temples-royal-legacies'],
+  kuningan: ['besakih-great-mother-temple-cultural-tour', 'bali-culture-history-tour-ancient-temples-royal-legacies'],
+  'penampahan-galungan': ['bali-full-day-ubud-rice-terraces-tour-temples-art-jungle'],
+  purnama: ['tirta-empul-holy-water-temple-purification-experience', 'besakih-great-mother-temple-cultural-tour'],
+  tilem: ['tirta-empul-holy-water-temple-purification-experience'],
+  'banyu-pinaruh': ['tirta-empul-holy-water-temple-purification-experience'],
+  'tumpek-krulut': ['friday-night-ubud-dinner-dance-local-arts', 'ubud-art-and-culture-tour'],
+  'tumpek-wayang': ['ubud-art-and-culture-tour', 'friday-night-ubud-dinner-dance-local-arts'],
+  saraswati: ['ubud-art-and-culture-tour', 'bali-art-architecture-tour-temples-galleries-design'],
+}
 
 const h = holyDayBySlug(Astro.params.slug ?? '')
 if (!h) return new Response(null, { status: 404 })
@@ -64,6 +78,7 @@ const jsonLd = next && {
   ) : null}
 
   <p><a href="/events/balinese-calendar/">All Balinese holy days →</a></p>
+  {h.major || TOURS[h.slug] ? <RelatedTours slugs={TOURS[h.slug] ?? []} title={`Temples and culture around ${h.name.split(' (')[0]}`} /> : null}
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </Base>
 

@@ -58,6 +58,8 @@ export type CmsEvent = {
   body?: unknown
   heroImage?: Media | null
   destination?: Destination | number | null
+  relatedTours?: (Tour | number)[] | null
+  externalUrl?: string | null
 }
 
 export type Faq = { id: number; question: string; answer: unknown; topic?: string }
