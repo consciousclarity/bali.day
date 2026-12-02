@@ -1,0 +1,54 @@
+/**
+ * Calendar items for a date range: CMS events plus Balinese holy days, keyed by Bali date (WITA, UTC+8).
+ */
+import { holyDays, pawukon, type HolyDay } from './balinese'
+import { list, safe, emptyList, type CmsEvent } from './cms'
+
+const WITA = 8 * 3600 * 1000
+
+/** "YYYY-MM-DD" in Bali time for an ISO timestamp. */
+export const baliDate = (iso: string) => new Date(new Date(iso).getTime() + WITA).toISOString().slice(0, 10)
+
+/** Today in Bali as [year, month (1–12), day]. */
+export function baliToday(): [number, number, number] {
+  const d = new Date(Date.now() + WITA)
+  return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]
+}
+
+export const ymd = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+
+export type DayItems = { date: string; events: CmsEvent[]; holy: HolyDay[] }
+
+/** Every day from start to end (inclusive, Bali dates) with its events and holy days. */
+export async function calendarRange(start: [number, number, number], end: [number, number, number]): Promise<Map<string, DayItems>> {
+  const from = new Date(Date.UTC(start[0], start[1] - 1, start[2]) - WITA).toISOString()
+  const to = new Date(Date.UTC(end[0], end[1] - 1, end[2] + 1) - WITA).toISOString()
+  // Events that overlap the range: start before the range ends, and end (or start) after it begins.
+  const events = await safe(
+    list<CmsEvent>('events', {
+      'where[startDate][less_than]': to,
+      'where[or][0][endDate][greater_than_equal]': from,
+      'where[or][1][and][0][endDate][exists]': false,
+      'where[or][1][and][1][startDate][greater_than_equal]': from,
+      sort: 'startDate',
+      limit: 500,
+      depth: 1,
+    }),
+    emptyList<CmsEvent>(),
+  )
+
+  const days = new Map<string, DayItems>()
+  for (let t = Date.UTC(start[0], start[1] - 1, start[2]); t <= Date.UTC(end[0], end[1] - 1, end[2]); t += 86_400_000) {
+    const d = new Date(t)
+    const key = d.toISOString().slice(0, 10)
+    days.set(key, { date: key, events: [], holy: holyDays(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()) })
+  }
+  for (const e of events.docs) {
+    const first = baliDate(e.startDate)
+    const last = e.endDate ? baliDate(e.endDate) : first
+    for (const [key, day] of days) if (key >= first && key <= last) day.events.push(e)
+  }
+  return days
+}
+
+export { pawukon }

@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro'
 import { bySlug, imageUrl, safe, type CmsEvent } from '../../lib/cms'
 import { formatDate, formatTime } from '../../lib/format'
 import { richTextToHtml } from '../../lib/richtext'
+import { pawukon } from '../../lib/balinese'
+import { baliDate } from '../../lib/calendar'
 
 const event = await safe(bySlug<CmsEvent>('events', Astro.params.slug ?? ''), null)
 if (!event) return Astro.rewrite('/404/')
@@ -21,12 +23,15 @@ const jsonLd = {
   ...(hero ? { image: [hero] } : {}),
   ...(event.excerpt ? { description: event.excerpt } : {}),
 }
+const [by, bm, bd] = baliDate(event.startDate).split('-').map(Number)
+const pw = pawukon(by, bm, bd)
 ---
 <Base title={event.title} description={event.excerpt} image={hero} jsonLd={jsonLd}>
   <p class="eyebrow"><a href="/events/">Calendar</a></p>
   <h1>{event.title}</h1>
   <p class="when">
     <time datetime={event.startDate}>{formatDate(event.startDate)}{!event.allDay && `, ${formatTime(event.startDate)}`}</time>
+    <span class="bali-day"> · {pw.saptawara} {pw.pancawara}, wuku {pw.wuku}</span>
     {event.endDate && <> – <time datetime={event.endDate}>{formatDate(event.endDate)}</time></>}
     {place && <> · <a href={`/destinations/${place.slug}/`}>{place.title}</a></>}
   </p>
