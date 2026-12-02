@@ -21,8 +21,8 @@ const upcoming: { date: string; title: string; href: string; label: string }[] =
 for (let i = 0; i < 120; i++) {
   const d = new Date(Date.UTC(ty, tm - 1, td + i))
   const [y, m, day] = [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]
-  for (const h of holyDays(y, m, day).filter((h) => h.major)) {
-    upcoming.push({ date: `${ymd(y, m, day)}T00:00:00+08:00`, title: h.name, href: `/events/?month=${ymd(y, m, 1).slice(0, 7)}`, label: formatDate(`${ymd(y, m, day)}T12:00:00+08:00`) })
+  for (const h of holyDays(y, m, day).filter((h) => h.major && h.slug !== 'tilem' && h.slug !== 'umanis-galungan')) {
+    upcoming.push({ date: `${ymd(y, m, day)}T00:00:00+08:00`, title: h.name, href: `/events/balinese-calendar/${h.slug}/`, label: formatDate(`${ymd(y, m, day)}T12:00:00+08:00`) })
   }
 }
 upcoming.sort((a, b) => Date.parse(a.date) - Date.parse(b.date))

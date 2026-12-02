@@ -1,0 +1,84 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { holyDayBySlug, nextDates, pawukon } from '../../../lib/balinese'
+import { baliToday, daysUntil } from '../../../lib/calendar'
+import { LUNAR_UNTIL, MOON_DAYS } from '../../../lib/lunar'
+
+const h = holyDayBySlug(Astro.params.slug ?? '')
+if (!h) return new Response(null, { status: 404 })
+
+const lunar = ['purnama', 'tilem', 'siwaratri', 'ngembak-geni'].includes(h.slug)
+const dates = nextDates(h.slug, baliToday(), lunar ? 6 : h.cycle.startsWith('Every 15') ? 8 : h.cycle.startsWith('Every 35') ? 6 : 3)
+const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
+const when = (n: number) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`)
+const balinese = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  const p = pawukon(y, m, d)
+  const moon = MOON_DAYS[iso]
+  return `${p.saptawara} ${p.pancawara}, wuku ${p.wuku}${moon ? ` · sasih ${moon.sasih}` : ''}`
+}
+const next = dates[0]
+const description = `${h.summary}${next ? ` Next: ${label(next)}.` : ''}`
+const jsonLd = next && {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `${h.name} in Bali`,
+  description: h.summary,
+  startDate: next,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: 'Bali', address: { '@type': 'PostalAddress', addressRegion: 'Bali', addressCountry: 'ID' } },
+}
+---
+<Base title={`${h.name} — Balinese calendar`} description={description}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a> / <a href="/events/balinese-calendar/">Balinese calendar</a></nav>
+  <p class="eyebrow">{h.major ? 'Balinese holy day' : 'Balinese observance'}</p>
+  <h1>{h.name}</h1>
+  <p class="lede">{h.summary}</p>
+
+  <section class="dates" aria-labelledby="dates-h">
+    <h2 id="dates-h">Next dates</h2>
+    {dates.length ? (
+      <ol>
+        {dates.map((iso, i) => (
+          <li class:list={{ first: i === 0 }}>
+            <a href={`/events/?month=${iso.slice(0, 7)}`}><time datetime={iso}>{label(iso)}</time></a>
+            <span class="meta">{balinese(iso)} · {when(daysUntil(iso))}</span>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p>Dates after {label(LUNAR_UNTIL)} will be added once the next Balinese calendar is published.</p>
+    )}
+    <p class="meta">{h.cycle}.</p>
+  </section>
+
+  {h.details?.length ? <section class="body">{h.details.map((p) => <p>{p}</p>)}</section> : null}
+
+  {h.tips?.length ? (
+    <section class="tips" aria-labelledby="tips-h">
+      <h2 id="tips-h">For visitors</h2>
+      <ul>{h.tips.map((t) => <li>{t}</li>)}</ul>
+    </section>
+  ) : null}
+
+  <p><a href="/events/balinese-calendar/">All Balinese holy days →</a></p>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</Base>
+
+<style>
+  .crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: .4rem 0 .6rem; }
+  .lede { font-size: 1.2rem; max-width: 42rem; }
+  .dates { margin: 2rem 0; padding: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); max-width: 42rem; }
+  .dates h2, .tips h2 { margin-top: 0; font-size: 1.3rem; }
+  .dates ol { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .7rem; }
+  .dates li { display: grid; gap: .15rem; }
+  .dates li a { font-weight: 700; }
+  .dates li.first a { font-size: 1.15rem; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .body { max-width: 42rem; }
+  .tips { max-width: 42rem; padding: 1.25rem 1.5rem; background: var(--sand); border-radius: var(--radius); margin: 2rem 0; }
+  .tips ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+</style>

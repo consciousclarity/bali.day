@@ -2,6 +2,7 @@
  * Calendar items for a date range: CMS events plus Balinese holy days, keyed by Bali date (WITA, UTC+8).
  */
 import { holyDays, pawukon, type HolyDay } from './balinese'
+import { PUBLIC_HOLIDAYS, type PublicHoliday } from './holidays'
 import { list, safe, emptyList, type CmsEvent } from './cms'
 
 const WITA = 8 * 3600 * 1000
@@ -17,7 +18,7 @@ export function baliToday(): [number, number, number] {
 
 export const ymd = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 
-export type DayItems = { date: string; events: CmsEvent[]; holy: HolyDay[] }
+export type DayItems = { date: string; events: CmsEvent[]; holy: HolyDay[]; holiday?: PublicHoliday }
 
 /** Every day from start to end (inclusive, Bali dates) with its events and holy days. */
 export async function calendarRange(start: [number, number, number], end: [number, number, number]): Promise<Map<string, DayItems>> {
@@ -41,7 +42,7 @@ export async function calendarRange(start: [number, number, number], end: [numbe
   for (let t = Date.UTC(start[0], start[1] - 1, start[2]); t <= Date.UTC(end[0], end[1] - 1, end[2]); t += 86_400_000) {
     const d = new Date(t)
     const key = d.toISOString().slice(0, 10)
-    days.set(key, { date: key, events: [], holy: holyDays(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()) })
+    days.set(key, { date: key, events: [], holy: holyDays(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()), holiday: PUBLIC_HOLIDAYS[key] })
   }
   for (const e of events.docs) {
     const first = baliDate(e.startDate)
@@ -49,6 +50,12 @@ export async function calendarRange(start: [number, number, number], end: [numbe
     for (const [key, day] of days) if (key >= first && key <= last) day.events.push(e)
   }
   return days
+}
+
+/** Days until a Bali date from today (0 = today). */
+export function daysUntil(iso: string): number {
+  const [y, m, d] = baliToday()
+  return Math.round((Date.parse(`${iso.slice(0, 10)}T00:00:00Z`) - Date.UTC(y, m - 1, d)) / 86_400_000)
 }
 
 export { pawukon }

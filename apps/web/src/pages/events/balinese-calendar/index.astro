@@ -1,0 +1,67 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { ALL_HOLY_DAYS, nextDates, pawukon } from '../../../lib/balinese'
+import { baliToday, daysUntil } from '../../../lib/calendar'
+
+const today = baliToday()
+const p = pawukon(...today)
+const rows = ALL_HOLY_DAYS.map((h) => ({ h, next: nextDates(h.slug, today, 1)[0] }))
+const groups = [
+  { title: 'Major holy days', items: rows.filter((r) => r.h.major) },
+  { title: 'Other observances', items: rows.filter((r) => !r.h.major) },
+].map((g) => ({ ...g, items: g.items.sort((a, b) => (a.next ?? '9999').localeCompare(b.next ?? '9999')) }))
+const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
+---
+<Base title="The Balinese calendar: holy days and when they fall" description="Galungan, Kuningan, Saraswati, Nyepi, Purnama, Tilem and the Tumpek days: what each Balinese holy day means and its next dates.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a></nav>
+  <p class="eyebrow">Balinese calendar</p>
+  <h1>Balinese holy days</h1>
+  <p class="lede">
+    Today in Bali is <strong>{p.saptawara} {p.pancawara}</strong>, wuku <strong>{p.wuku}</strong> ({p.wukuNumber} of 30).
+    Here is what each holy day means and when it next falls.
+  </p>
+
+  {groups.map((g) => (
+    <section aria-label={g.title}>
+      <h2>{g.title}</h2>
+      <ul class="list">
+        {g.items.map(({ h, next }) => (
+          <li>
+            <a href={`/events/balinese-calendar/${h.slug}/`}>{h.name}</a>
+            <span class="next">{next ? <><time datetime={next}>{label(next)}</time> · {daysUntil(next) === 0 ? 'today' : `in ${daysUntil(next)} days`}</> : 'Date to be published'}</span>
+            <p>{h.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <aside class="about">
+    <h2>How the calendar works</h2>
+    <p>
+      The <strong>pawukon</strong> is a 210-day cycle of 30 weeks (wuku). Several weeks of different lengths run alongside each
+      other, the 3-day, 5-day and 7-day weeks being the most important. Galungan, Kuningan, Saraswati, Pagerwesi and the Tumpek
+      days are fixed combinations of these, so they return every 210 days.
+    </p>
+    <p>
+      The <strong>Saka</strong> calendar is lunar, with twelve months (sasih). Purnama (full moon), Tilem (new moon), Siwaratri
+      and Nyepi follow it. Nyepi, the Balinese New Year, falls the day after Tilem Kesanga, usually in March.
+    </p>
+    <p>Village temples also hold their own anniversaries (odalan), so there is a ceremony somewhere in Bali almost every day.</p>
+  </aside>
+</Base>
+
+<style>
+  .crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: .4rem 0 .6rem; }
+  .lede { font-size: 1.15rem; max-width: 44rem; }
+  section h2 { margin-top: 2.5rem; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .list li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+  .list a { font-weight: 700; font-size: 1.08rem; }
+  .next { display: block; font-size: .88rem; color: var(--leaf); margin-top: .2rem; }
+  .list p { margin: .45rem 0 0; color: var(--muted); font-size: .95rem; }
+  .about { margin-top: 3rem; padding: 1.5rem; background: var(--sand); border-radius: var(--radius); max-width: 48rem; }
+  .about h2 { margin-top: 0; }
+</style>

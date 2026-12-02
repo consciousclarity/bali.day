@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { pawukon } from '../../lib/balinese'
-import { baliToday, calendarRange, ymd, type DayItems } from '../../lib/calendar'
+import { holyDays, lunarKnown, pawukon } from '../../lib/balinese'
+import { baliDate, baliToday, calendarRange, daysUntil, ymd, type DayItems } from '../../lib/calendar'
+import { emptyList, list, safe, type CmsEvent } from '../../lib/cms'
 import { formatTime } from '../../lib/format'
+import { HOLIDAYS_UNTIL } from '../../lib/holidays'
 
 // ?month=2027-01  ·  ?show=all|events|holy
 const [ty, tm, td] = baliToday()
@@ -11,6 +13,7 @@ const [year, month] = param && /^\d{4}-(0[1-9]|1[0-2])$/.test(param) ? param.spl
 const showParam = Astro.url.searchParams.get('show')
 const show = showParam === 'events' || showParam === 'holy' ? showParam : 'all'
 const todayKey = ymd(ty, tm, td)
+const monthKey = `${year}-${String(month).padStart(2, '0')}`
 
 // Grid runs Sunday–Saturday so each row is exactly one wuku (Balinese week).
 const first = new Date(Date.UTC(year, month - 1, 1))
@@ -18,19 +21,40 @@ const last = new Date(Date.UTC(year, month, 0))
 const gridStart = new Date(first.getTime() - first.getUTCDay() * 86_400_000)
 const gridEnd = new Date(last.getTime() + (6 - last.getUTCDay()) * 86_400_000)
 const parts = (d: Date): [number, number, number] => [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]
-const days = await calendarRange(parts(gridStart), parts(gridEnd))
+
+// Next big days: major Balinese holy days and festivals from the CMS, from today on.
+const SKIP = new Set(['penampahan-galungan', 'umanis-galungan', 'ngembak-geni'])
+const [days, upcomingEvents] = await Promise.all([
+  calendarRange(parts(gridStart), parts(gridEnd)),
+  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': new Date(Date.UTC(ty, tm - 1, td) - 8 * 3600_000).toISOString(), sort: 'startDate', limit: 8 }), emptyList<CmsEvent>()),
+])
+const highlights: { date: string; title: string; href: string; kind: string }[] = upcomingEvents.docs
+  .filter((e) => e.type === 'festival' || e.type === 'holiday' || e.type === 'ceremony')
+  .map((e) => ({ date: baliDate(e.startDate), title: e.title.replace(/\s+\d{4}$/, ''), href: `/events/${e.slug}/`, kind: e.type === 'holiday' ? 'Holiday' : 'Festival' }))
+for (let i = 0; i < 400; i++) {
+  const [y, m, d] = parts(new Date(Date.UTC(ty, tm - 1, td + i)))
+  for (const h of holyDays(y, m, d)) {
+    if (h.major && !SKIP.has(h.slug) && h.slug !== 'tilem') highlights.push({ date: ymd(y, m, d), title: h.name, href: `/events/balinese-calendar/${h.slug}/`, kind: 'Holy day' })
+  }
+}
+const nextBig = highlights
+  .sort((a, b) => a.date.localeCompare(b.date))
+  .filter((h, i, a) => a.findIndex((x) => x.title === h.title) === i)
+  .slice(0, 4)
 
 const filtered = (d: DayItems): DayItems => ({
   ...d,
   events: show === 'holy' ? [] : d.events,
   holy: show === 'events' ? [] : d.holy,
+  holiday: show === 'all' ? d.holiday : undefined,
 })
 const weeks: DayItems[][] = []
 const all = [...days.values()].map(filtered)
 for (let i = 0; i < all.length; i += 7) weeks.push(all.slice(i, i + 7))
 
-const inMonth = (key: string) => key.startsWith(`${year}-${String(month).padStart(2, '0')}`)
-const agenda = all.filter((d) => inMonth(d.date) && (d.events.length || d.holy.length) && d.date >= (year === ty && month === tm ? todayKey : '0'))
+const inMonth = (key: string) => key.startsWith(monthKey)
+const isCurrent = year === ty && month === tm
+const agenda = all.filter((d) => inMonth(d.date) && (d.events.length || d.holy.length || d.holiday) && (!isCurrent || d.date >= todayKey))
 
 const label = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first)
 const shift = (delta: number) => {
@@ -39,11 +63,16 @@ const shift = (delta: number) => {
 }
 const href = (m: string, s = show) => `?${new URLSearchParams({ month: m, ...(s !== 'all' ? { show: s } : {}) })}`
 const dayLabel = (key: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${key}T00:00:00Z`))
+const shortLabel = (key: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${key}T00:00:00Z`))
 const wukuOf = (key: string) => { const [y, m, d] = key.split('-').map(Number); return pawukon(y, m, d) }
 const typeLabel: Record<string, string> = { ceremony: 'Ceremony', festival: 'Festival', performance: 'Performance', market: 'Market', holiday: 'Holiday', other: 'Event' }
-const isCurrent = year === ty && month === tm
+const holyHref = (slug: string) => `/events/balinese-calendar/${slug}/`
+const isMoon = (slug: string) => slug === 'purnama' || slug === 'tilem'
+const countdown = (iso: string) => { const n = daysUntil(iso); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days` }
+const lunarMissing = !lunarKnown(`${monthKey}-15`) && monthKey > '2026-12'
+const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
 ---
-<Base title={`Events in Bali — ${label}`} description={`Festivals, ceremonies and Balinese holy days in ${label}, with the pawukon calendar.`}>
+<Base title={`Events in Bali — ${label}`} description={`Festivals, ceremonies, Balinese holy days, full and new moons and public holidays in Bali in ${label}.`}>
   <header class="head">
     <div>
       <p class="eyebrow">Events & Balinese calendar</p>
@@ -56,11 +85,34 @@ const isCurrent = year === ty && month === tm
     </nav>
   </header>
 
-  <nav class="filters" aria-label="Show">
-    <a href={href(`${year}-${String(month).padStart(2, '0')}`, 'all')} aria-current={show === 'all' ? 'page' : undefined}>Everything</a>
-    <a href={href(`${year}-${String(month).padStart(2, '0')}`, 'events')} aria-current={show === 'events' ? 'page' : undefined}>Festivals & events</a>
-    <a href={href(`${year}-${String(month).padStart(2, '0')}`, 'holy')} aria-current={show === 'holy' ? 'page' : undefined}>Balinese holy days</a>
-  </nav>
+  {isCurrent && nextBig.length > 0 && (
+    <section class="next-big" aria-labelledby="next-big-h">
+      <h2 id="next-big-h" class="sr-only">Next big days</h2>
+      <ul>
+        {nextBig.map((h) => (
+          <li>
+            <a href={h.href}>
+              <span class="kind">{h.kind} · {countdown(h.date)}</span>
+              <strong>{h.title}</strong>
+              <time datetime={h.date}>{shortLabel(h.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="bar">
+    <nav class="filters" aria-label="Show">
+      <a href={href(monthKey, 'all')} aria-current={show === 'all' ? 'page' : undefined}>Everything</a>
+      <a href={href(monthKey, 'events')} aria-current={show === 'events' ? 'page' : undefined}>Festivals & events</a>
+      <a href={href(monthKey, 'holy')} aria-current={show === 'holy' ? 'page' : undefined}>Balinese holy days</a>
+    </nav>
+    <div class="links">
+      <a href="/events/balinese-calendar/">About each holy day</a>
+      <a href="/events/bali.ics" type="text/calendar">Add to your calendar</a>
+    </div>
+  </div>
 
   <div class="grid-wrap">
     <table class="cal">
@@ -83,12 +135,14 @@ const isCurrent = year === ty && month === tm
                 const p = wukuOf(day.date)
                 const n = Number(day.date.slice(8))
                 const major = day.holy.some((h) => h.major)
+                const moon = day.holy.find((h) => isMoon(h.slug))
                 return (
-                  <td class:list={['day', { out: !inMonth(day.date), today: day.date === todayKey, major }]}>
-                    <span class="num">{n}</span>
+                  <td class:list={['day', { out: !inMonth(day.date), today: day.date === todayKey, major, red: day.holiday?.type === 'national' }]}>
+                    <span class="num">{n}{moon && <span class="moon" title={moon.name}>{moon.slug === 'purnama' ? '○' : '●'}</span>}</span>
                     <span class="pasar" title={`${p.saptawara} ${p.pancawara}`}>{p.pancawara}</span>
                     <ul>
-                      {day.holy.map((h) => <li class:list={['holy', { minor: !h.major }]}>{h.name}</li>)}
+                      {day.holiday && <li class="hol">{day.holiday.name}</li>}
+                      {day.holy.map((h) => <li class:list={['holy', { minor: !h.major }]}><a href={holyHref(h.slug)}>{h.name}</a></li>)}
                       {day.events.slice(0, 3).map((e) => <li class="ev"><a href={`/events/${e.slug}/`}>{e.title}</a></li>)}
                       {day.events.length > 3 && <li class="more">+{day.events.length - 3} more</li>}
                     </ul>
@@ -101,6 +155,19 @@ const isCurrent = year === ty && month === tm
       </tbody>
     </table>
   </div>
+  <p class="legend" aria-hidden="true">
+    <span><i class="k major"></i>Major holy day</span>
+    <span><i class="k red"></i>Public holiday</span>
+    <span>○ Purnama (full moon)</span>
+    <span>● Tilem (new moon)</span>
+    <span>Small text: day of the 5-day market week</span>
+  </p>
+  {(lunarMissing || holidaysMissing) && (
+    <p class="note">
+      {lunarMissing && 'Full and new moon days for this month will be added once the Balinese calendar for the year is published. '}
+      {holidaysMissing && 'Public holidays for this year are added once the government announces them (usually in September).'}
+    </p>
+  )}
 
   <section class="agenda" aria-labelledby="agenda-h">
     <h2 id="agenda-h">{isCurrent ? 'Coming up this month' : `In ${label}`}</h2>
@@ -121,10 +188,17 @@ const isCurrent = year === ty && month === tm
                     {e.excerpt && <p>{e.excerpt}</p>}
                   </li>
                 ))}
+                {day.holiday && (
+                  <li class="item hol">
+                    <span class="tag">{day.holiday.type === 'national' ? 'Public holiday' : 'Collective leave'}</span>
+                    <strong>{day.holiday.name}</strong>
+                    <p>{day.holiday.type === 'national' ? 'Banks and government offices are closed across Indonesia.' : 'Many offices close; shops and tourism run as usual.'}</p>
+                  </li>
+                )}
                 {day.holy.map((h) => (
-                  <li class:list={['item', 'holy', { minor: !h.major }]}>
-                    <span class="tag">{h.major ? 'Holy day' : 'Observance'}</span>
-                    <strong>{h.name}</strong>
+                  <li class:list={['item', 'holy', { minor: !h.major, moonday: isMoon(h.slug) }]}>
+                    <span class="tag">{h.major ? 'Holy day' : isMoon(h.slug) ? (h.slug === 'purnama' ? 'Full moon' : 'New moon') : 'Observance'}</span>
+                    <a href={holyHref(h.slug)}>{h.name}</a>
                     <p>{h.summary}</p>
                   </li>
                 ))}
@@ -142,10 +216,11 @@ const isCurrent = year === ty && month === tm
     <h2>About the Balinese calendar</h2>
     <p>
       Bali runs on two calendars at once. The <strong>pawukon</strong> is a 210-day cycle of 30 weeks (<em>wuku</em>) with
-      several overlapping weeks, such as the 5-day market week shown in each day above. Galungan, Kuningan, Saraswati and the
-      Tumpek days follow the pawukon, so they return every 210 days. The lunar <strong>Saka</strong> calendar sets Nyepi and the
-      full and new moon temple days; those are listed as events once their dates are confirmed.
+      several overlapping weeks, such as the 5-day market week (Umanis, Paing, Pon, Wage, Kliwon). Galungan, Kuningan,
+      Saraswati and the Tumpek days follow the pawukon, so they return every 210 days. The lunar <strong>Saka</strong>
+      calendar sets Nyepi, Siwaratri and the full and new moon temple days.
     </p>
+    <p><a href="/events/balinese-calendar/">What each holy day means →</a></p>
     <p class="meta">Temple ceremonies welcome respectful visitors in a sarong and sash; on major holy days some roads close for processions.</p>
   </aside>
 </Base>
@@ -155,27 +230,46 @@ const isCurrent = year === ty && month === tm
   h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .4rem 0 0; }
   .months { display: flex; gap: .5rem; }
   .months a, .filters a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
-  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
   .filters a[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin: 1.25rem 0; }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-weight: 600; font-size: .92rem; }
+
+  .next-big ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; }
+  .next-big a { display: grid; align-content: start; gap: .2rem; height: 100%; box-sizing: border-box; padding: .9rem 1rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+  .next-big a:hover strong { text-decoration: underline; }
+  .next-big .kind { font: 600 .7rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .next-big strong { font-size: 1.1rem; }
+  .next-big time { color: var(--leaf); font-size: .9rem; }
 
   .grid-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
   .cal { width: 100%; min-width: 720px; border-collapse: collapse; table-layout: fixed; }
   .cal th { font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: .7rem .5rem; text-align: left; border-bottom: 1px solid var(--line); }
   .cal abbr { text-decoration: none; }
-  .cal .wk { width: 6.5rem; background: var(--sand); }
+  .cal .wk { width: 7.75rem; background: var(--sand); overflow-wrap: anywhere; }
   .cal tbody .wk { text-transform: none; letter-spacing: 0; font: 600 .9rem/1.2 var(--sans); color: var(--leaf); vertical-align: top; border-bottom: 1px solid var(--line); }
   .cal tbody .wk small { display: block; color: var(--muted); font-weight: 400; font-size: .75rem; margin-top: .2rem; }
   .day { vertical-align: top; height: 6.5rem; padding: .4rem .45rem; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .day.out { background: #faf7f2; color: #a7a59e; }
+  .day.out a { color: inherit; }
   .day.today { box-shadow: inset 0 0 0 2px var(--sun); }
   .day.major { background: #fdf0e8; }
+  .day.red .num { color: #c0392b; }
   .num { font-weight: 700; }
+  .moon { margin-left: .3rem; font-size: .8rem; color: var(--ink); }
   .pasar { float: right; font-size: .68rem; color: var(--muted); }
   .day ul { list-style: none; margin: .3rem 0 0; padding: 0; font-size: .78rem; line-height: 1.25; display: grid; gap: .2rem; }
-  .day .holy { color: #a4441b; font-weight: 600; }
-  .day .holy.minor { color: var(--muted); font-weight: 400; }
+  .day .holy a { color: #a4441b; font-weight: 600; text-decoration: none; }
+  .day .holy.minor a { color: var(--muted); font-weight: 400; }
+  .day a:hover { text-decoration: underline; }
+  .day .hol { color: #c0392b; font-weight: 600; }
   .day .ev a { color: var(--leaf); font-weight: 600; }
   .day .more { color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .82rem; color: var(--muted); margin: .7rem 0 0; }
+  .k { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; border: 1px solid var(--line); }
+  .k.major { background: #fdf0e8; }
+  .k.red { background: #c0392b; border-color: #c0392b; }
+  .note { font-size: .9rem; color: var(--muted); margin: .5rem 0 0; }
 
   .agenda { margin-top: 2.5rem; }
   .agenda > ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
@@ -185,8 +279,10 @@ const isCurrent = year === ty && month === tm
   .item { border-left: 3px solid var(--leaf); padding: .2rem 0 .2rem .8rem; }
   .item.holy { border-color: var(--sun); }
   .item.minor { border-color: var(--line); }
+  .item.moonday { border-color: var(--ink); }
+  .item.hol { border-color: #c0392b; }
   .item p { margin: .2rem 0 0; color: var(--muted); max-width: 46rem; }
-  .item a { font-weight: 700; }
+  .item a, .item strong { font-weight: 700; }
   .tag { display: inline-block; font: 600 .68rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: .5rem; }
   .about { margin-top: 3rem; padding: 1.5rem; background: var(--sand); border-radius: var(--radius); max-width: 48rem; }
   .about h2 { margin-top: 0; font-size: 1.4rem; }
@@ -194,6 +290,9 @@ const isCurrent = year === ty && month === tm
 
   @media (max-width: 640px) {
     .months span { display: none; }
-    .grid-wrap { display: none; }
+    .grid-wrap, .legend { display: none; }
+    .next-big ul { grid-template-columns: 1fr 1fr; }
+    .next-big a { padding: .75rem; }
+    .next-big strong { font-size: 1rem; }
   }
 </style>
