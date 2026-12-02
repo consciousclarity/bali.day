@@ -1,0 +1,60 @@
+---
+import TourCard from '../components/TourCard.astro'
+import Base from '../layouts/Base.astro'
+import { emptyList, list, safe, type CmsEvent, type Destination, type Tour } from '../lib/cms'
+import { formatDate } from '../lib/format'
+import { shortTitle } from '../lib/nav'
+
+const q = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 80)
+const active = q.length >= 2
+// Title or excerpt contains the query (case-insensitive).
+const match = { 'where[or][0][title][like]': q, 'where[or][1][excerpt][like]': q }
+
+const [tours, places, events] = active
+  ? await Promise.all([
+      safe(list<Tour>('tours', { ...match, limit: 24, depth: 1 }), emptyList<Tour>()),
+      safe(list<Destination>('destinations', { ...match, limit: 24, depth: 0, sort: 'title' }), emptyList<Destination>()),
+      safe(list<CmsEvent>('events', { ...match, limit: 12, depth: 0, sort: 'startDate' }), emptyList<CmsEvent>()),
+    ])
+  : [emptyList<Tour>(), emptyList<Destination>(), emptyList<CmsEvent>()]
+const total = tours.totalDocs + places.totalDocs + events.totalDocs
+---
+<Base title={active ? `Search: ${q}` : 'Search'} description="Search tours, places and events on Bali Day." noindex>
+  <h1>Search</h1>
+  <form class="big-search" role="search" action="/search/" method="get">
+    <label class="sr-only" for="q">Search tours, places and events</label>
+    <input id="q" name="q" type="search" value={q} placeholder="e.g. waterfall, Ubud, snorkelling" minlength="2" required />
+    <button class="btn" type="submit">Search</button>
+  </form>
+
+  {active && (
+    <p class="meta" aria-live="polite">{total ? `${total} result${total === 1 ? '' : 's'} for “${q}”` : `Nothing found for “${q}”. Try a place name or an activity.`}</p>
+  )}
+
+  {places.docs.length > 0 && (
+    <section><h2>Places</h2>
+      <ul class="places">{places.docs.map((d) => <li><a href={`/destinations/${d.slug}/`}>{shortTitle(d.title)}</a></li>)}</ul>
+    </section>
+  )}
+  {events.docs.length > 0 && (
+    <section><h2>Events</h2>
+      <ul class="places">{events.docs.map((e) => <li><a href={`/events/${e.slug}/`}>{e.title}</a> <span class="meta">{formatDate(e.startDate)}</span></li>)}</ul>
+    </section>
+  )}
+  {tours.docs.length > 0 && (
+    <section><h2>Things to do{tours.totalDocs > tours.docs.length && ` (first ${tours.docs.length} of ${tours.totalDocs})`}</h2>
+      <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .big-search { display: flex; gap: .5rem; max-width: 36rem; margin: 1rem 0; }
+  .big-search input { flex: 1; font: inherit; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; min-height: 48px; }
+  .big-search input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .big-search .btn { border: 0; cursor: pointer; }
+  section { margin-top: 2rem; }
+  .places { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .places a { display: inline-block; padding: .35rem 0; font-weight: 600; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

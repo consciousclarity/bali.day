@@ -1,0 +1,264 @@
+---
+/**
+ * Main navigation. Desktop: dropdown panels. Mobile (< 960px): "Menu" opens a full-height panel
+ * with the same sections as accordions. Disclosure pattern (buttons with aria-expanded),
+ * Escape closes and returns focus, clicking outside closes, one panel open at a time.
+ */
+import { getNav } from '../lib/nav'
+
+const nav = await getNav()
+const path = Astro.url.pathname
+const q = Astro.url.searchParams.get('q') ?? ''
+const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefined)
+---
+<header class="site-header" data-nav>
+  <div class="bar">
+    <a class="brand" href="/">Bali Day</a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="menu-label">Menu</span>
+    </button>
+
+    <nav id="site-menu" class="menu" aria-label="Main">
+      <ul class="top">
+        <li>
+          <button type="button" class="top-item" aria-expanded="false" aria-controls="panel-todo" data-current={current('/tours/')}>
+            Things to do <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="panel-todo" class="panel panel-todo" hidden>
+            <ul class="cat-list">
+              {nav.thingsToDo.categories.map((c) => (
+                <li>
+                  <a href={c.href}>
+                    <span class="label">{c.label}</span>
+                    {c.description && <span class="desc">{c.description}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="panel-all" href={nav.thingsToDo.all.href}>
+              {nav.thingsToDo.all.label}{nav.thingsToDo.all.count ? ` (${nav.thingsToDo.all.count})` : ''} →
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <a class="top-item" href="/events/" aria-current={current('/events/') && 'page'}>Events</a>
+        </li>
+
+        <li>
+          <button type="button" class="top-item" aria-expanded="false" aria-controls="panel-dest" data-current={current('/destinations/')}>
+            Destinations <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="panel-dest" class="panel panel-dest" hidden>
+            <div class="dest-cols">
+              <section aria-labelledby="dest-bali">
+                <h2 id="dest-bali" class="panel-heading">Bali by region</h2>
+                <ul class="regions">
+                  {nav.destinations.bali.map((g) => (
+                    <li>
+                      <a class="region" href={g.href}>{g.label}</a>
+                      {g.children.length > 0 && (
+                        <ul class="towns">{g.children.map((t) => <li><a href={t.href}>{t.label}</a></li>)}</ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              {nav.destinations.beyond.length > 0 && (
+                <section aria-labelledby="dest-beyond" class="beyond">
+                  <h2 id="dest-beyond" class="panel-heading">Beyond Bali</h2>
+                  <ul class="regions">
+                    {nav.destinations.beyond.map((g) => (
+                      <li>
+                        <a class="region" href={g.href}>{g.label}</a>
+                        {g.children.length > 0 && (
+                          <ul class="towns">{g.children.map((t) => <li><a href={t.href}>{t.label}</a></li>)}</ul>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+            <a class="panel-all" href="/destinations/">All destinations →</a>
+          </div>
+        </li>
+
+        {nav.map && (
+          <li><a class="top-item" href={nav.map.href} aria-current={current(nav.map.href) && 'page'}>{nav.map.label}</a></li>
+        )}
+
+        {nav.plan.length > 0 && (
+          <li>
+            <button type="button" class="top-item" aria-expanded="false" aria-controls="panel-plan">
+              Plan your trip <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="panel-plan" class="panel panel-plan" hidden>
+              <ul class="plan-list">{nav.plan.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+            </div>
+          </li>
+        )}
+      </ul>
+
+      <form class="search" role="search" action="/search/" method="get">
+        <label class="sr-only" for="site-search">Search Bali Day</label>
+        <input id="site-search" name="q" type="search" placeholder="Search tours & places" value={q} autocomplete="off" required minlength="2" />
+        <button type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-nav]')
+  if (root) {
+    const menuToggle = root.querySelector<HTMLButtonElement>('[data-menu-toggle]')!
+    const menu = root.querySelector<HTMLElement>('#site-menu')!
+    const toggles = [...root.querySelectorAll<HTMLButtonElement>('.top-item[aria-controls]')]
+    const mobile = window.matchMedia('(max-width: 959px)')
+
+    const panelOf = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls')!)!
+    const setPanel = (b: HTMLButtonElement, open: boolean) => {
+      b.setAttribute('aria-expanded', String(open))
+      panelOf(b).hidden = !open
+    }
+    const closePanels = (except?: HTMLButtonElement) => toggles.forEach((b) => b !== except && setPanel(b, false))
+    const setMenu = (open: boolean) => {
+      document.documentElement.style.setProperty('--header-h', `${root.getBoundingClientRect().bottom}px`)
+      menuToggle.setAttribute('aria-expanded', String(open))
+      menu.classList.toggle('open', open)
+      document.documentElement.classList.toggle('menu-open', open)
+      if (!open) closePanels()
+    }
+
+    toggles.forEach((b) =>
+      b.addEventListener('click', () => {
+        const open = b.getAttribute('aria-expanded') !== 'true'
+        if (!mobile.matches) closePanels(b)
+        setPanel(b, open)
+      }),
+    )
+    menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'))
+
+    // Escape: close the innermost open thing and put focus back on its button.
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return
+      const open = toggles.find((b) => b.getAttribute('aria-expanded') === 'true')
+      if (open) {
+        setPanel(open, false)
+        open.focus()
+      } else if (menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false)
+        menuToggle.focus()
+      }
+    })
+
+    // Desktop: clicking elsewhere or tabbing out of the nav closes dropdowns.
+    document.addEventListener('click', (e) => {
+      if (!mobile.matches && !root.contains(e.target as Node)) closePanels()
+    })
+    root.addEventListener('focusout', (e) => {
+      if (!mobile.matches && !root.contains(e.relatedTarget as Node | null)) closePanels()
+    })
+
+    mobile.addEventListener('change', () => setMenu(false))
+  }
+</script>
+
+<style is:global>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--sand); border-bottom: 1px solid var(--line); }
+  .site-header .bar { max-width: 76rem; margin: 0 auto; padding: .65rem clamp(1rem, 4vw, 2rem); display: flex; align-items: center; gap: 1rem; position: relative; }
+  .site-header .brand { font: 400 1.5rem/1 var(--serif); color: var(--ink); text-decoration: none; margin-right: auto; padding: .4rem 0; }
+
+  .site-header .menu { display: flex; align-items: center; gap: .5rem; }
+  .site-header .top { display: flex; align-items: center; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+  .site-header .top > li { position: static; }
+  .site-header .top-item {
+    display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .8rem;
+    font: 600 .95rem/1 var(--sans); color: var(--ink); background: none; border: 0; border-radius: 999px;
+    text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .site-header .top-item:hover, .site-header .top-item[aria-expanded='true'] { background: rgba(31, 42, 36, .07); }
+  .site-header .top-item[aria-current='page'], .site-header .top-item[data-current='true'] { color: var(--sun); }
+  .site-header .chev { transition: transform .15s; }
+  .site-header [aria-expanded='true'] > .chev { transform: rotate(180deg); }
+  .site-header :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+  .site-header .panel {
+    position: absolute; left: clamp(1rem, 4vw, 2rem); right: clamp(1rem, 4vw, 2rem); top: calc(100% - .25rem);
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 18px 40px rgba(31, 42, 36, .14); padding: 1.25rem 1.5rem 1rem;
+    max-height: calc(100vh - 6rem); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .site-header .panel[hidden] { display: none; }
+  .site-header .panel a { color: var(--ink); text-decoration: none; }
+  .site-header .panel a:hover .label, .site-header .panel a:hover, .site-header .region:hover { color: var(--leaf); text-decoration: underline; }
+  .site-header .panel-heading { font: 600 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); margin: 0 0 .9rem; }
+  .site-header .panel-all { display: inline-block; margin-top: 1rem; padding: .6rem 0; font-weight: 600; color: var(--leaf) !important; }
+
+  .site-header .cat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .site-header .cat-list a { display: block; padding: .6rem .5rem; border-radius: 10px; }
+  .site-header .cat-list a:hover { background: var(--paper); text-decoration: none; }
+  .site-header .cat-list .label { display: block; font-weight: 600; }
+  .site-header .cat-list .desc { display: block; font-size: .85rem; color: var(--muted); margin-top: .15rem; }
+
+  .site-header .dest-cols { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  .site-header .regions { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+  .site-header .beyond .regions { grid-template-columns: 1fr; }
+  .site-header .region { display: inline-block; font-weight: 700; padding: .2rem 0; }
+  .site-header .towns { list-style: none; margin: .2rem 0 0; padding: 0; }
+  .site-header .towns a { display: inline-block; padding: .22rem 0; font-size: .92rem; color: var(--muted); }
+
+  .site-header .plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+  .site-header .plan-list a { display: block; padding: .6rem .5rem; font-weight: 600; }
+
+  .site-header .search { display: flex; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding-left: .9rem; margin-left: .5rem; }
+  .site-header .search input { border: 0; background: none; font: inherit; font-size: .92rem; width: 11rem; min-height: 40px; outline: none; }
+  .site-header .search:focus-within { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .site-header .search button { border: 0; background: none; color: var(--ink); width: 44px; height: 40px; display: grid; place-items: center; cursor: pointer; border-radius: 999px; }
+
+  .site-header .menu-toggle { display: none; }
+  .site-header .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Mobile & small tablet ---------- */
+  @media (max-width: 959px) {
+    .site-header .menu-toggle {
+      display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem;
+      background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; font: 600 .95rem/1 var(--sans); cursor: pointer;
+    }
+    .site-header .menu-icon, .site-header .menu-icon::before, .site-header .menu-icon::after { display: block; width: 16px; height: 2px; background: currentColor; position: relative; transition: transform .15s, background .15s; }
+    .site-header .menu-icon::before, .site-header .menu-icon::after { content: ''; position: absolute; left: 0; }
+    .site-header .menu-icon::before { top: -5px; }
+    .site-header .menu-icon::after { top: 5px; }
+    .site-header [aria-expanded='true'] > .menu-icon { background: transparent; }
+    .site-header [aria-expanded='true'] > .menu-icon::before { transform: translateY(5px) rotate(45deg); }
+    .site-header [aria-expanded='true'] > .menu-icon::after { transform: translateY(-5px) rotate(-45deg); }
+
+    .site-header .menu {
+      display: none; position: fixed; inset: var(--header-h, 61px) 0 0 0; background: var(--paper);
+      flex-direction: column; align-items: stretch; gap: 0; padding: 1rem clamp(1rem, 4vw, 2rem) 2rem;
+      overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--line);
+    }
+    .site-header .menu.open { display: flex; }
+    .site-header .search { order: -1; margin: 0 0 1rem; }
+    .site-header .search input { width: 100%; flex: 1; font-size: 1rem; }
+    .site-header .top { flex-direction: column; align-items: stretch; gap: 0; }
+    .site-header .top > li { border-bottom: 1px solid var(--line); }
+    .site-header .top-item { width: 100%; justify-content: space-between; min-height: 56px; padding: 0 .25rem; border-radius: 0; font-size: 1.05rem; }
+    .site-header .top-item:hover, .site-header .top-item[aria-expanded='true'] { background: none; }
+    .site-header .panel { position: static; background: transparent; box-shadow: none; border: 0; border-radius: 0; padding: 0 .25rem 1rem; max-height: none; overflow: visible; }
+    .site-header .dest-cols { grid-template-columns: 1fr; }
+    .site-header .regions { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+    .site-header .beyond .regions { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+    .site-header .cat-list { grid-template-columns: 1fr; }
+    .site-header .cat-list a, .site-header .plan-list a, .site-header .towns a, .site-header .region { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+  }
+</style>
+
+<style is:global>
+  html.menu-open { overflow: hidden; }
+</style>

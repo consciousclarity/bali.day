@@ -1,4 +1,6 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro'
+
 type Props = {
   title: string
   description?: string
@@ -10,12 +12,6 @@ type Props = {
 const { title, description, image, noindex = false, jsonLd } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const fullTitle = title === 'Bali Day' ? title : `${title} · Bali Day`
-const nav = [
-  { href: '/destinations/', label: 'Destinations' },
-  { href: '/tours/', label: 'Things to do' },
-  { href: '/events/', label: 'Calendar' },
-  { href: '/faq/', label: 'Plan your trip' },
-]
 ---
 <!doctype html>
 <html lang="en">
@@ -34,16 +30,7 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="/">Bali Day</a>
-      <nav aria-label="Main">
-        <ul>
-          {nav.map((item) => (
-            <li><a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-    </header>
+    <SiteHeader />
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <p>© {new Date().getFullYear()} Bali Day · Gianyar, Bali</p>
@@ -71,12 +58,6 @@ const nav = [
   img { max-width: 100%; height: auto; display: block; }
   .skip { position: absolute; left: -999px; }
   .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 10; }
-  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-    padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); background: var(--sand); }
-  .brand { font: 400 1.5rem/1 var(--serif); color: var(--ink); text-decoration: none; }
-  .site-header ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-  .site-header a:not(.brand) { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
-  .site-header a[aria-current='page'] { color: var(--sun); }
   main { max-width: 72rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
   .site-footer { border-top: 1px solid var(--line); padding: 2rem; text-align: center; color: var(--muted); font-size: .85rem; }
   .eyebrow { font: 600 .75rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--leaf); }

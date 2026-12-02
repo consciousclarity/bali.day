@@ -2,22 +2,49 @@
 import TourCard from '../../components/TourCard.astro'
 import Base from '../../layouts/Base.astro'
 import { emptyList, list, safe, type Tour } from '../../lib/cms'
+import { getNav } from '../../lib/nav'
 
 const page = Math.max(1, Number(Astro.url.searchParams.get('page')) || 1)
-const tours = await safe(list<Tour>('tours', { limit: 24, page, sort: 'title' }), emptyList<Tour>())
+const nav = await getNav()
+const slug = Astro.url.searchParams.get('category')
+const category = nav.thingsToDo.categories.find((c) => c.href.endsWith(`=${slug}`))
+
+const query: Record<string, string | number> = { limit: 24, page, sort: 'title' }
+if (category) query['where[categories.slug][equals]'] = slug!
+const tours = await safe(list<Tour>('tours', query), emptyList<Tour>())
+
+const pageLink = (p: number) => `?${new URLSearchParams({ ...(category ? { category: slug! } : {}), ...(p > 1 ? { page: String(p) } : {}) })}`
+const title = category ? category.label : 'Things to do'
 ---
-<Base title="Things to do" description="Tours and day trips across Bali, from rice terraces to reef snorkelling.">
-  <h1>Things to do</h1>
-  {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">Tours are being added.</p>}
+<Base title={title} description={category?.description ?? 'Tours and day trips across Bali, from rice terraces to reef snorkelling.'}>
+  <p class="eyebrow">Things to do</p>
+  <h1>{title}</h1>
+  {category?.description && <p class="lead">{category.description}</p>}
+
+  <nav class="chips" aria-label="Categories">
+    <a href="/tours/" aria-current={!category ? 'page' : undefined}>All <span>{nav.thingsToDo.all.count}</span></a>
+    {nav.thingsToDo.categories.map((c) => (
+      <a href={c.href} aria-current={c === category ? 'page' : undefined}>{c.label} <span>{c.count}</span></a>
+    ))}
+  </nav>
+
+  {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">Nothing here yet.</p>}
   {tours.totalPages > 1 && (
     <nav class="pager" aria-label="Pages">
-      {page > 1 && <a href={`?page=${page - 1}`}>← Previous</a>}
+      {page > 1 && <a href={pageLink(page - 1)}>← Previous</a>}
       <span>Page {page} of {tours.totalPages}</span>
-      {page < tours.totalPages && <a href={`?page=${page + 1}`}>Next →</a>}
+      {page < tours.totalPages && <a href={pageLink(page + 1)}>Next →</a>}
     </nav>
   )}
 </Base>
 
 <style>
+  h1 { margin: .4rem 0 .5rem; font-size: clamp(2rem, 5vw, 3rem); }
+  .lead { color: var(--muted); max-width: 40rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
+  .chips a { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .chips a span { color: var(--muted); font-weight: 400; }
+  .chips a[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chips a[aria-current='page'] span { color: var(--line); }
   .pager { display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem; }
 </style>
