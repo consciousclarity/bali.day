@@ -5,11 +5,13 @@ import { emptyList, imageUrl, list, safe, type CmsEvent, type Destination, type 
 import { formatDate } from '../lib/format'
 
 const now = new Date().toISOString()
-const [tours, destinations, events] = await Promise.all([
+let [tours, destinations, events] = await Promise.all([
   safe(list<Tour>('tours', { 'where[featured][equals]': true, limit: 6 }), emptyList<Tour>()),
   safe(list<Destination>('destinations', { 'where[parent][exists]': false, limit: 12, sort: 'title' }), emptyList<Destination>()),
   safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': now, limit: 5, sort: 'startDate' }), emptyList<CmsEvent>()),
 ])
+// Until tours are marked as featured, show the most recently updated ones.
+if (!tours.docs.length) tours = await safe(list<Tour>('tours', { limit: 6, sort: '-updatedAt' }), emptyList<Tour>())
 ---
 <Base title="Bali Day" description="Tours, ceremonies and places worth the detour — planned around Bali's own calendar.">
   <section class="hero">
@@ -31,7 +33,7 @@ const [tours, destinations, events] = await Promise.all([
   </section>
 
   <section aria-labelledby="featured">
-    <h2 id="featured">Featured tours</h2>
+    <h2 id="featured">Things to do</h2>
     {tours.docs.length ? <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} />)}</ul> : <p class="empty">Tours are being added.</p>}
   </section>
 
