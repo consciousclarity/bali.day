@@ -22,6 +22,7 @@ services:
       PAYLOAD_PUBLIC_SERVER_URL: ${PAYLOAD_PUBLIC_SERVER_URL:-https://cms.bali.day}
       CORS_ORIGINS: ${CORS_ORIGINS:-https://bali.day,https://www.bali.day}
       WP_IMPORT: ${WP_IMPORT:-false}
+      CMS_TASKS: ${CMS_TASKS:-}
       WP_IMPORT_URL: ${WP_IMPORT_URL:-https://wp.bali.day}
     ports: ["127.0.0.1:4401:3001"]
     volumes:
