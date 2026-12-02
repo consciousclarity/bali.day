@@ -3,7 +3,7 @@ import { isAdmin } from '../access'
 
 export const Users: CollectionConfig = {
   slug: 'users',
-  auth: { tokenExpiration: 60 * 60 * 8, maxLoginAttempts: 5, lockTime: 15 * 60 * 1000 },
+  auth: { tokenExpiration: 60 * 60 * 8, maxLoginAttempts: 5, lockTime: 15 * 60 * 1000, useAPIKey: true },
   admin: { useAsTitle: 'email', group: 'Admin' },
   access: {
     create: isAdmin,
