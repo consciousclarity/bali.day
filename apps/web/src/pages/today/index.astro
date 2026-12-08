@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import { formatTime } from '../../lib/format'
 import { KIND_LABEL } from '../../lib/odalan'
+import { PURPOSE_LABEL } from '../../lib/dewasa'
 import { addDays, baliDay, baliTodayKey, ceremonyName } from '../../lib/today'
 
 // /today/  ·  /today/?date=2027-01-13
@@ -17,6 +18,7 @@ const short = (iso: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'shor
 const p = day.pawukon
 const s = day.sasih
 const phaseText = s?.phase === 'purnama' ? 'Purnama (full moon)' : s?.phase === 'tilem' ? 'Tilem (new moon)' : s?.phase === 'waxing' ? 'waxing moon (penanggal)' : s?.phase === 'waning' ? 'waning moon (pangelong)' : ''
+const lunarText = day.lunar && !day.lunar.purnama && !day.lunar.tilem ? `${day.lunar.phase === 'penanggal' ? 'Penanggal' : 'Pangelong'} ${day.lunar.days.join('/')}` : ''
 const nextMoon = s?.next ? `${s.next.kind === 'purnama' ? 'Purnama' : 'Tilem'} ${s.next.inDays === 1 ? 'tomorrow' : `in ${s.next.inDays} days`}` : ''
 const levelLabel = { urgent: 'Urgent', important: 'Important', info: 'Good to know' }
 const noticeKind = { road: 'Road', temple: 'Temple', traffic: 'Traffic', transport: 'Transport', nature: 'Weather', other: 'Notice' }
@@ -46,7 +48,7 @@ const timeRange = (a: string, b: string) => `${formatTime(a)} to ${new Date(b).g
 
   <section class="facts" aria-label="Balinese calendar">
     <div><span class="k">Balinese day</span><strong>{p.saptawara} {p.pancawara}</strong><span>wuku {p.wuku} ({p.wukuNumber} of 30)</span></div>
-    <div><span class="k">Saka month</span><strong>{s ? `Sasih ${s.sasih}` : 'Not yet published'}</strong><span>{[phaseText, nextMoon].filter(Boolean).join(' · ')}</span></div>
+    <div><span class="k">Saka month</span><strong>{s ? `Sasih ${s.sasih}` : 'Not yet published'}</strong><span>{[lunarText || phaseText, nextMoon].filter(Boolean).join(' · ')}</span></div>
     <div><span class="k">Sun</span><strong class="num">{day.sun.sunrise} · {day.sun.sunset}</strong><span>Sunrise and sunset, central Bali (approx.)</span></div>
     <div><span class="k">3-day week</span><strong>{p.triwara}</strong><span>{p.triwara === 'Kajeng' && p.pancawara === 'Kliwon' ? 'Kajeng Kliwon today' : 'Day of the triwara'}</span></div>
   </section>
@@ -114,6 +116,27 @@ const timeRange = (a: string, b: string) => `${formatTime(a)} to ${new Date(b).g
     </section>
   </div>
 
+  <section class="block" aria-labelledby="dewasa-h">
+    <h2 id="dewasa-h">Good days for locals</h2>
+    {day.dewasa.known ? (
+      <>
+        {day.dewasa.good.length ? (
+          <>
+            <ul class="chips">
+              {day.dewasa.good.map((d) => <li class="good"><a href={`/events/dewasa-ayu/#${d.slug}`} title={d.summary}>{d.name}</a></li>)}
+              {day.dewasa.bad.map((d) => <li class="bad"><a href={`/events/dewasa-ayu/#${d.slug}`} title={d.summary}>{d.name}</a></li>)}
+            </ul>
+            <p class="for"><strong>Good for:</strong> {[...new Set(day.dewasa.good.flatMap((d) => d.purposes))].map((x) => PURPOSE_LABEL[x].toLowerCase()).join(', ')}.</p>
+          </>
+        ) : <p class="empty">No general dewasa ayu {isToday ? 'today' : 'that day'}.</p>}
+        {day.dewasa.bad.length > 0 && (
+          <p class="for avoid"><strong>Avoid:</strong> {day.dewasa.bad.map((d) => `${d.name}: ${d.summary.charAt(0).toLowerCase()}${d.summary.slice(1)}`).join(' ')}</p>
+        )}
+      </>
+    ) : <p class="empty">Not calculated yet for this date: the lunar days are published one year at a time.</p>}
+    <p class="more"><a href="/events/dewasa-ayu/">Next good days for ceremonies, building, business and planting</a></p>
+  </section>
+
   <section class="block" aria-labelledby="week-h">
     <h2 id="week-h">Next days</h2>
     <ol class="week">
@@ -161,6 +184,12 @@ const timeRange = (a: string, b: string) => `${formatTime(a)} to ${new Date(b).g
   .notice strong { font-size: var(--step-1); display: block; margin: var(--s-1) 0; }
   .notice p { margin: var(--s-1) 0 0; }
   .src { font-size: var(--step--1); color: var(--muted); }
+  .chips { list-style: none; margin: var(--s-3) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chips a { display: inline-block; font-size: var(--step--1); padding: 3px 12px; border-radius: 999px; text-decoration: none; }
+  .chips .good a { background: #e6efe9; color: var(--leaf); }
+  .chips .bad a { background: #fdecea; color: #b42318; }
+  .for { margin: var(--s-2) 0 0; }
+  .for.avoid strong { color: #b42318; }
   .tag { display: block; font: 600 var(--step--2) / 1.3 var(--sans); color: var(--accent-strong); text-transform: capitalize; }
   .advice li { padding: var(--s-3) 0 var(--s-3) var(--s-5); border-bottom: 1px solid var(--line); position: relative; }
   .advice li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 9px; height: 9px; border-radius: 50%; background: var(--leaf); }

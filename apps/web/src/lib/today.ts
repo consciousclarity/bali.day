@@ -8,6 +8,8 @@ import { PUBLIC_HOLIDAYS, type PublicHoliday } from './holidays'
 import { MOON_DAYS } from './lunar'
 import { getTemples, odalanDates } from './odalan'
 import { REGULAR, type Regular } from './regular'
+import { dewasaFor, type Dewasa } from './dewasa'
+import { lunarDay, type LunarDay } from './wariga'
 
 const DAY = 86_400_000
 const WITA = 8 * 3600_000
@@ -16,34 +18,8 @@ const keyMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`)
 export const addDays = (iso: string, n: number) => toKey(keyMs(iso) + n * DAY)
 export const baliTodayKey = () => toKey(Date.now() + WITA)
 
-/* ---------- Saka month (sasih) from the published moon table ---------- */
-
-export type SasihInfo = {
-  sasih: string
-  /** waxing = penanggal, waning = pangelong; purnama/tilem on the day itself. */
-  phase: 'waxing' | 'waning' | 'purnama' | 'tilem' | null
-  next: { kind: 'purnama' | 'tilem'; date: string; inDays: number } | null
-} | null
-
-/**
- * The sasih runs from the day after one Tilem to the next Tilem and takes that Tilem's name.
- * Lunar days occasionally skip (ngunaratri), so we give the phase and the exact days to the next
- * Purnama or Tilem from the published table rather than a penanggal number that could be off by one.
- */
-export function sasihOf(iso: string): SasihInfo {
-  const moons = Object.entries(MOON_DAYS).sort(([a], [b]) => a.localeCompare(b))
-  const nextTilem = moons.find(([d, m]) => d >= iso && m.kind === 'tilem')
-  if (!nextTilem) return null
-  const today = MOON_DAYS[iso]
-  const prev = [...moons].reverse().find(([d]) => d < iso)
-  const upcoming = moons.find(([d]) => d > iso)
-  const phase = today ? today.kind : prev ? (prev[1].kind === 'tilem' ? 'waxing' : 'waning') : null
-  return {
-    sasih: nextTilem[1].sasih,
-    phase,
-    next: upcoming ? { kind: upcoming[1].kind, date: upcoming[0], inDays: Math.round((keyMs(upcoming[0]) - keyMs(iso)) / DAY) } : null,
-  }
-}
+export { sasihOf, type SasihInfo } from './sasih'
+import { sasihOf, type SasihInfo } from './sasih'
 
 /* ---------- Sunrise and sunset (NOAA approximation, central Bali) ---------- */
 
@@ -89,6 +65,8 @@ export type BaliDay = {
   regular: Regular[]
   notices: Notice[]
   advice: Advice[]
+  lunar: LunarDay | null
+  dewasa: { known: boolean; good: Dewasa[]; bad: Dewasa[] }
 }
 
 const nameOf = (t: Temple) => (t.odalan.ceremony && t.odalan.ceremony !== 'Odalan' ? `${t.odalan.ceremony} at ${t.name}` : `Odalan at ${t.name}`)
@@ -161,6 +139,8 @@ export async function baliDay(iso: string): Promise<BaliDay> {
     regular: isNyepi ? [] : REGULAR,
     notices: activeNotices,
     advice,
+    lunar: lunarDay(iso),
+    dewasa: dewasaFor(iso),
   }
 }
 

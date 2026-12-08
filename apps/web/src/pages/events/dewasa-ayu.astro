@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro'
+import { ALL_DEWASA, PURPOSE_LABEL, dewasaFor, goodDays, type Purpose } from '../../lib/dewasa'
+import { LUNAR_UNTIL } from '../../lib/lunar'
+import { baliTodayKey } from '../../lib/today'
+import { lunarDay, wewaran } from '../../lib/wariga'
+
+const PURPOSES: Purpose[] = ['ceremony', 'temple', 'building', 'business', 'planting', 'learning', 'spiritual']
+const q = Astro.url.searchParams.get('for') as Purpose | null
+const purpose = q && PURPOSES.includes(q) ? q : undefined
+const today = baliTodayKey()
+const days = goodDays(today, 92, purpose)
+const todays = dewasaFor(today)
+
+const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
+const until = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${LUNAR_UNTIL}T00:00:00Z`))
+const moon = (iso: string) => {
+  const l = lunarDay(iso)
+  if (!l) return ''
+  if (l.purnama) return 'Purnama'
+  if (l.tilem) return 'Tilem'
+  return `${l.phase === 'penanggal' ? 'Penanggal' : 'Pangelong'} ${l.days.join('/')}`
+}
+const good = ALL_DEWASA.filter((d) => d.good)
+const bad = ALL_DEWASA.filter((d) => !d.good)
+---
+<Base title={purpose ? `Good days for ${PURPOSE_LABEL[purpose].toLowerCase()} in Bali (dewasa ayu)` : 'Dewasa ayu: good days in the Balinese calendar'}
+  description="Dewasa ayu, the auspicious days Balinese families use to start ceremonies, building, business and planting, worked out from the wariga for the next three months.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/balinese-calendar/">Balinese calendar</a></nav>
+  <h1>Dewasa ayu: good days</h1>
+  <p class="lede">
+    Before laying a foundation, opening a shop, planting rice or holding a ceremony, Balinese families look for a <em>dewasa ayu</em>,
+    a day whose combination of weekday, wuku and moon is right for that work. These are the
+    general good days from the wariga for the next three months.
+  </p>
+
+  <nav class="filters" aria-label="What for">
+    <a class="pill" href="/events/dewasa-ayu/" aria-current={!purpose && 'page'}>All</a>
+    {PURPOSES.map((p) => <a class="pill" href={`?for=${p}`} aria-current={purpose === p && 'page'}>{PURPOSE_LABEL[p]}</a>)}
+  </nav>
+
+  {todays.known && (
+    <p class="today-line">
+      <strong>Today</strong> ({label(today)}, {moon(today)}):
+      {todays.good.length ? ` ${todays.good.map((d) => d.name).join(', ')}.` : ' no general dewasa ayu.'}
+      {todays.bad.length > 0 && ` Avoid: ${todays.bad.map((d) => d.name).join(', ')}.`}
+    </p>
+  )}
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">{purpose ? `Next good days for ${PURPOSE_LABEL[purpose].toLowerCase()}` : 'Next good days'}</h2>
+    {days.length ? (
+      <ol class="days">
+        {days.map((d) => {
+          const w = wewaran(d.date)
+          return (
+            <li class:list={{ today: d.date === today }}>
+              <div class="when">
+                <a href={`/today/?date=${d.date}`}><time datetime={d.date}>{label(d.date)}</time></a>
+                <span>{w.saptawara} {w.pancawara} {w.wuku} · {moon(d.date)}</span>
+              </div>
+              <ul class="names">
+                {d.good.map((g) => <li class="good"><a href={`#${g.slug}`}>{g.name}</a></li>)}
+                {d.bad.map((b) => <li class="bad"><a href={`#${b.slug}`}>{b.name}</a></li>)}
+              </ul>
+            </li>
+          )
+        })}
+      </ol>
+    ) : <p class="empty">No dates yet: the published moon table runs until {until}.</p>}
+    <p class="meta">Days marked in red also carry a dewasa to avoid for some work; check what it covers before choosing the day.</p>
+  </section>
+
+  <section aria-labelledby="good-h">
+    <h2 id="good-h">The good days</h2>
+    <dl class="gloss">
+      {good.map((d) => (
+        <div id={d.slug}>
+          <dt>{d.name}</dt>
+          <dd>{d.summary}<span class="when-rule">Falls on {d.when}.</span></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="bad-h">
+    <h2 id="bad-h">Days to avoid</h2>
+    <dl class="gloss">
+      {bad.map((d) => (
+        <div id={d.slug}>
+          <dt>{d.name}</dt>
+          <dd>{d.summary}<span class="when-rule">Falls on {d.when}.</span></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <aside class="about">
+    <h2>Before you pick a date</h2>
+    <p>These are the general dewasa from the wariga, calculated from the pawukon and the lunar days of the published Saka calendar. Printed Balinese calendars list many more, and a day can be good for one thing and bad for another.</p>
+    <p>For weddings, cremations, tooth filing, a new house's first ceremony or anything large, families ask a priest (pedanda or pemangku) or a wariga expert, who also weighs the birthdays (otonan) of the people involved. Use this page to see the options, then confirm the day with them.</p>
+    <p class="meta">Calculated up to {until}. Rules from the traditional wariga padewasan, checked against published daily dewasa for December 2026 to September 2027.</p>
+  </aside>
+</Base>
+
+<style>
+  .lede { max-width: 46rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0; }
+  .today-line { background: var(--sand); border-radius: var(--radius); padding: var(--s-3) var(--s-4); }
+  section { margin-top: var(--s-7); }
+  section h2 { font-size: var(--step-3); border-top: 1px solid var(--ink); padding-top: var(--s-4); }
+  .days { list-style: none; margin: 0; padding: 0; }
+  .days > li { display: grid; grid-template-columns: 17rem 1fr; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .days > li.today { background: var(--sand); }
+  .when { display: grid; }
+  .when a { font-weight: 700; }
+  .when span { font-size: var(--step--1); color: var(--muted); }
+  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); align-content: start; }
+  .names li a { display: inline-block; font-size: var(--step--1); padding: 2px 10px; border-radius: 999px; text-decoration: none; }
+  .names .good a { background: #e6efe9; color: var(--leaf); }
+  .names .bad a { background: #fdecea; color: #b42318; }
+  .gloss { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 var(--s-6); margin: 0; }
+  .gloss div { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+  .gloss dt { font: 600 var(--step-1) / 1.3 var(--serif); }
+  .gloss dd { margin: var(--s-1) 0 0; color: var(--ink-2); }
+  .when-rule { display: block; font-size: var(--step--1); color: var(--muted); margin-top: var(--s-1); }
+  .gloss div:target { background: var(--sand); }
+  .about { margin-top: var(--s-8); background: var(--sand); border-radius: var(--radius); padding: var(--s-5) var(--s-6); max-width: 48rem; }
+  .about h2 { font-size: var(--step-2); border: 0; padding: 0; }
+  @media (max-width: 48rem) {
+    .days > li { grid-template-columns: 1fr; gap: var(--s-2); }
+    .gloss { grid-template-columns: 1fr; }
+  }
+</style>

@@ -17,7 +17,7 @@ const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 /** Published content only; regenerated on every request (cached for an hour by clients). */
 export const GET: APIRoute = async ({ site }) => {
   const base = (site?.toString() ?? 'https://bali.day/').replace(/\/$/, '')
-  const urls: { loc: string; lastmod?: string }[] = ['/', '/tours/', '/destinations/', '/events/', '/events/balinese-calendar/', '/temples/', '/today/', '/faq/', ...ALL_HOLY_DAYS.map((h) => `/events/balinese-calendar/${h.slug}/`)].map((p) => ({ loc: base + p }))
+  const urls: { loc: string; lastmod?: string }[] = ['/', '/tours/', '/destinations/', '/events/', '/events/balinese-calendar/', '/temples/', '/today/', '/events/dewasa-ayu/', '/faq/', ...ALL_HOLY_DAYS.map((h) => `/events/balinese-calendar/${h.slug}/`)].map((p) => ({ loc: base + p }))
 
   for (const [collection, prefix] of sections) {
     try {

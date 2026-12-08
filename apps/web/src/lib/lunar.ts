@@ -14,6 +14,9 @@ export const LUNAR_UNTIL = '2027-12-31'
 type Moon = { kind: 'purnama' | 'tilem'; sasih: string }
 
 export const MOON_DAYS: Record<string, Moon> = {
+  // Derived, not from the table source: 15 Nov 2026 was penanggal 6 and no ngunaratri falls in that half-month;
+  // BMKG gives the astronomical full moon on 24 Nov 2026. Lets lunar days (wariga.ts) start on 25 Nov.
+  '2026-11-24': { kind: 'purnama', sasih: 'Kenem' },
   '2026-12-09': { kind: 'tilem', sasih: 'Kenem' },
   '2026-12-23': { kind: 'purnama', sasih: 'Kepitu' },
   '2027-01-07': { kind: 'tilem', sasih: 'Kepitu' },
