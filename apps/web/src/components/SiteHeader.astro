@@ -165,6 +165,12 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
     root.addEventListener('focusout', (e) => {
       if (!mobile.matches && !root.contains(e.relatedTarget as Node | null)) closePanels()
     })
+    // Desktop: moving focus to another top-level item (e.g. Today, Events) closes the open dropdown.
+    root.addEventListener('focusin', (e) => {
+      const t = e.target as HTMLElement
+      if (mobile.matches || !t.classList.contains('top-item')) return
+      closePanels(toggles.includes(t as HTMLButtonElement) && t.getAttribute('aria-expanded') === 'true' ? (t as HTMLButtonElement) : undefined)
+    })
 
     mobile.addEventListener('change', () => setMenu(false))
   }
