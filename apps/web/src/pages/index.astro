@@ -7,6 +7,7 @@ import { holyDays, pawukon } from '../lib/balinese'
 import { baliDate, baliToday, daysUntil, ymd } from '../lib/calendar'
 import { getNav, shortTitle } from '../lib/nav'
 import { PUBLIC_HOLIDAYS } from '../lib/holidays'
+import { getTemples, odalanDates } from '../lib/odalan'
 
 const [ty, tm, td] = baliToday()
 const todayKey = ymd(ty, tm, td)
@@ -40,6 +41,12 @@ for (let i = 1; i < 130; i++) {
     if (h.major && !['tilem', 'umanis-galungan', 'penampahan-galungan', 'ngembak-geni'].includes(h.slug)) {
       items.push({ date: ymd(y, m, day), title: h.name, href: `/events/balinese-calendar/${h.slug}/`, kind: 'Holy day' })
     }
+  }
+}
+for (const t of (await getTemples()).filter((t) => t.kind === 'sad-kahyangan' || t.kind === 'kahyangan-jagat')) {
+  const iso = (n: number) => new Date(Date.UTC(ty, tm - 1, td + n)).toISOString().slice(0, 10)
+  for (const date of odalanDates(t, iso(1), iso(130))) {
+    items.push({ date, title: t.odalan.ceremony && t.odalan.ceremony !== 'Odalan' ? `${t.odalan.ceremony}, ${t.name.replace(/^Pura (Luhur )?/, '')}` : `Odalan at ${t.name.replace(/^Pura (Luhur )?/, '')}`, href: `/temples/${t.slug}/`, kind: 'Temple' })
   }
 }
 const coming = items.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5)

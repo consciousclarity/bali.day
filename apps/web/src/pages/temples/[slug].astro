@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHead from '../../components/PageHead.astro'
+import RelatedTours from '../../components/RelatedTours.astro'
+import { holyDays, pawukon } from '../../lib/balinese'
+import { baliToday, daysUntil, ymd } from '../../lib/calendar'
+import { emptyList, list, safe, type Tour } from '../../lib/cms'
+import { shortTitle } from '../../lib/nav'
+import { getTemples, KIND_LABEL, nextOdalan, ruleText, VISITOR_LABEL } from '../../lib/odalan'
+import { richTextToHtml } from '../../lib/richtext'
+import { LUNAR_UNTIL } from '../../lib/lunar'
+
+const t = (await getTemples()).find((x) => x.slug === Astro.params.slug)
+if (!t) return Astro.rewrite('/404/')
+
+const [y, m, d] = baliToday()
+const dates = nextOdalan(t, ymd(y, m, d), t.odalan.system === 'pawukon' ? 3 : 2)
+const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
+const when = (iso: string) => { const n = daysUntil(iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days` }
+const alsoThatDay = (iso: string) => { const [a, b, c] = iso.split('-').map(Number); return holyDays(a, b, c).filter((h) => h.major).map((h) => h.name) }
+const bali = (iso: string) => { const [a, b, c] = iso.split('-').map(Number); const p = pawukon(a, b, c); return `${p.saptawara} ${p.pancawara}, wuku ${p.wuku}` }
+const place = typeof t.destination === 'object' && t.destination ? t.destination : undefined
+const ceremony = t.odalan.ceremony || 'Odalan'
+const short = t.name.replace(/^Pura (Luhur )?/, '')
+const tours = await safe(list<Tour>('tours', { 'where[title][like]': short, limit: 3, depth: 1 }), emptyList<Tour>())
+const maps = t.geo?.lat && t.geo?.lng ? `https://www.google.com/maps/search/?api=1&query=${t.geo.lat},${t.geo.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.name} ${t.village ?? 'Bali'}`)}`
+const jsonLd = dates[0] && {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `${ceremony} at ${t.name}`,
+  startDate: dates[0],
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: t.name, address: { '@type': 'PostalAddress', addressLocality: t.village ?? undefined, addressRegion: 'Bali', addressCountry: 'ID' }, ...(t.geo?.lat ? { geo: { '@type': 'GeoCoordinates', latitude: t.geo.lat, longitude: t.geo.lng } } : {}) },
+  description: t.excerpt ?? undefined,
+}
+---
+<Base title={`${t.name}: ${ceremony.toLowerCase() === 'odalan' ? 'odalan' : ceremony} dates`} description={`${t.excerpt ?? t.name} Next ${ceremony}: ${dates[0] ? label(dates[0]) : 'to be published'}.`} jsonLd={jsonLd || undefined}>
+  <PageHead crumbs={[{ href: '/events/', label: 'Events' }, { href: '/temples/', label: 'Temple ceremonies' }]} title={t.name} meta={[KIND_LABEL[t.kind ?? 'other'], t.village].filter(Boolean).join(' · ')} lede={t.excerpt} media={t.heroImage} />
+
+  <div class="layout">
+    <section class="dates" aria-labelledby="dates-h">
+      <h2 id="dates-h">Next {ceremony}</h2>
+      {dates.length ? (
+        <ol>
+          {dates.map((iso, i) => (
+            <li class:list={{ first: i === 0 }}>
+              <a href={`/events/?month=${iso.slice(0, 7)}`}><time datetime={iso}>{label(iso)}</time></a>
+              <span class="meta">{bali(iso)} · {when(iso)}{alsoThatDay(iso).length ? ` · also ${alsoThatDay(iso).join(', ')}` : ''}</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p>Dates after {label(LUNAR_UNTIL)} follow once the next Balinese calendar is published.</p>
+      )}
+      <p class="rule"><strong>Rule:</strong> {ruleText(t)}{t.odalan.days && t.odalan.days > 1 ? `. Ceremonies usually continue for about ${t.odalan.days} days from the peak day.` : '.'}</p>
+      {t.confidence === 'single' && <p class="warn">This date comes from a single source. Please check locally before you travel.</p>}
+    </section>
+
+    <aside class="visit" aria-label="Visiting">
+      <h2>Visiting</h2>
+      <p class="v"><strong>{VISITOR_LABEL[t.visitors ?? 'outer']}</strong></p>
+      {t.visitorNote && <p>{t.visitorNote}</p>}
+      <p>Wear a sarong and sash, keep to the side of the worshippers, and never step over offerings.</p>
+      <p class="links">
+        <a class="pill" href={maps} rel="noopener" target="_blank">Map ↗</a>
+        {place && <a class="pill" href={`/destinations/${place.slug}/`}>{shortTitle(place.title)}</a>}
+      </p>
+    </aside>
+  </div>
+
+  {t.body ? <div class="prose section"><Fragment set:html={richTextToHtml(t.body)} /></div> : null}
+
+  {t.sources?.length ? (
+    <section class="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ul>{t.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener nofollow" target="_blank">{s.label}</a> : s.label}</li>)}</ul>
+      <p class="meta">Know this temple? Corrections from the temple community are welcome.</p>
+    </section>
+  ) : null}
+
+  {tours.docs.length > 0 && <RelatedTours ids={tours.docs.map((x) => x.id)} title={`Tours that visit ${short}`} />}
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s-7); align-items: start; }
+  .dates { border-top: 1px solid var(--ink); padding-top: var(--s-4); }
+  .dates h2, .visit h2, .sources h2 { font-size: var(--step-2); margin-bottom: var(--s-4); }
+  .dates ol { list-style: none; padding: 0; margin: 0 0 var(--s-5); display: grid; gap: var(--s-4); }
+  .dates li { display: grid; gap: var(--s-1); }
+  .dates li a { font: 600 var(--step-1) / 1.2 var(--serif); text-decoration: none; }
+  .dates li.first a { font-size: var(--step-3); }
+  .dates li a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .rule { color: var(--ink-2); }
+  .warn { background: var(--accent-soft); padding: var(--s-3) var(--s-4); border-radius: var(--radius); font-size: var(--step--1); }
+  .visit { background: var(--sand); border-radius: var(--radius); padding: var(--s-5); font-size: var(--step--1); }
+  .visit .v { font-size: var(--step-0); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-4) 0 0; }
+  .sources { margin-top: var(--s-8); border-top: 1px solid var(--line); padding-top: var(--s-4); max-width: var(--measure); font-size: var(--step--1); }
+  .sources ul { padding-left: 1.2rem; }
+  @media (max-width: 56rem) { .layout { grid-template-columns: 1fr; } }
+</style>

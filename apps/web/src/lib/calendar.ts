@@ -3,7 +3,8 @@
  */
 import { holyDays, pawukon, type HolyDay } from './balinese'
 import { PUBLIC_HOLIDAYS, type PublicHoliday } from './holidays'
-import { list, safe, emptyList, type CmsEvent } from './cms'
+import { list, safe, emptyList, type CmsEvent, type Temple } from './cms'
+import { getTemples, odalanDates } from './odalan'
 
 const WITA = 8 * 3600 * 1000
 
@@ -18,14 +19,14 @@ export function baliToday(): [number, number, number] {
 
 export const ymd = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 
-export type DayItems = { date: string; events: CmsEvent[]; holy: HolyDay[]; holiday?: PublicHoliday }
+export type DayItems = { date: string; events: CmsEvent[]; holy: HolyDay[]; holiday?: PublicHoliday; temples: Temple[] }
 
 /** Every day from start to end (inclusive, Bali dates) with its events and holy days. */
 export async function calendarRange(start: [number, number, number], end: [number, number, number]): Promise<Map<string, DayItems>> {
   const from = new Date(Date.UTC(start[0], start[1] - 1, start[2]) - WITA).toISOString()
   const to = new Date(Date.UTC(end[0], end[1] - 1, end[2] + 1) - WITA).toISOString()
   // Events that overlap the range: start before the range ends, and end (or start) after it begins.
-  const events = await safe(
+  const [events, temples] = await Promise.all([safe(
     list<CmsEvent>('events', {
       'where[startDate][less_than]': to,
       'where[or][0][endDate][greater_than_equal]': from,
@@ -36,19 +37,21 @@ export async function calendarRange(start: [number, number, number], end: [numbe
       depth: 1,
     }),
     emptyList<CmsEvent>(),
-  )
+  ), getTemples()])
 
   const days = new Map<string, DayItems>()
   for (let t = Date.UTC(start[0], start[1] - 1, start[2]); t <= Date.UTC(end[0], end[1] - 1, end[2]); t += 86_400_000) {
     const d = new Date(t)
     const key = d.toISOString().slice(0, 10)
-    days.set(key, { date: key, events: [], holy: holyDays(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()), holiday: PUBLIC_HOLIDAYS[key] })
+    days.set(key, { date: key, events: [], holy: holyDays(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()), holiday: PUBLIC_HOLIDAYS[key], temples: [] })
   }
   for (const e of events.docs) {
     const first = baliDate(e.startDate)
     const last = e.endDate ? baliDate(e.endDate) : first
     for (const [key, day] of days) if (key >= first && key <= last) day.events.push(e)
   }
+  const keys = [...days.keys()]
+  for (const t of temples) for (const d of odalanDates(t, keys[0], keys[keys.length - 1])) days.get(d)?.temples.push(t)
   return days
 }
 

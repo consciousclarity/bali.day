@@ -70,6 +70,7 @@ export interface Config {
     tours: Tour;
     destinations: Destination;
     events: Event;
+    temples: Temple;
     categories: Category;
     faqs: Faq;
     pages: Page;
@@ -86,6 +87,7 @@ export interface Config {
     tours: ToursSelect<false> | ToursSelect<true>;
     destinations: DestinationsSelect<false> | DestinationsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    temples: TemplesSelect<false> | TemplesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -311,6 +313,22 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    cardLarge?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    wide?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
     hero?: {
       url?: string | null;
       width?: number | null;
@@ -404,6 +422,132 @@ export interface Event {
   legacy?: {
     wpId?: number | null;
     url?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "temples".
+ */
+export interface Temple {
+  id: number;
+  name: string;
+  /**
+   * Leave empty to generate from name.
+   */
+  slug: string;
+  status?: ('draft' | 'published' | 'archived') | null;
+  kind?: ('sad-kahyangan' | 'kahyangan-jagat' | 'sea' | 'water' | 'royal' | 'village' | 'other') | null;
+  destination?: (number | null) | Destination;
+  /**
+   * Village and district, e.g. "Beraban, Kediri, Tabanan".
+   */
+  village?: string | null;
+  odalan: {
+    /**
+     * Name of the ceremony, e.g. Odalan, Ngusaba Kedasa, Bhatara Turun Kabeh.
+     */
+    ceremony?: string | null;
+    system: 'pawukon' | 'saka';
+    wuku?:
+      | (
+          | 'Sinta'
+          | 'Landep'
+          | 'Ukir'
+          | 'Kulantir'
+          | 'Tolu'
+          | 'Gumbreg'
+          | 'Wariga'
+          | 'Warigadean'
+          | 'Julungwangi'
+          | 'Sungsang'
+          | 'Dungulan'
+          | 'Kuningan'
+          | 'Langkir'
+          | 'Medangsia'
+          | 'Pujut'
+          | 'Pahang'
+          | 'Krulut'
+          | 'Merakih'
+          | 'Tambir'
+          | 'Medangkungan'
+          | 'Matal'
+          | 'Uye'
+          | 'Menail'
+          | 'Prangbakat'
+          | 'Bala'
+          | 'Ugu'
+          | 'Wayang'
+          | 'Klawu'
+          | 'Dukut'
+          | 'Watugunung'
+        )
+      | null;
+    saptawara?: ('Redite' | 'Soma' | 'Anggara' | 'Buda' | 'Wraspati' | 'Sukra' | 'Saniscara') | null;
+    /**
+     * Used to check the rule.
+     */
+    pancawara?: ('Umanis' | 'Paing' | 'Pon' | 'Wage' | 'Kliwon') | null;
+    sasih?:
+      | (
+          | 'Kasa'
+          | 'Karo'
+          | 'Katiga'
+          | 'Kapat'
+          | 'Kelima'
+          | 'Kenem'
+          | 'Kepitu'
+          | 'Kewulu'
+          | 'Kesanga'
+          | 'Kedasa'
+          | 'Jiyestha'
+          | 'Sadha'
+        )
+      | null;
+    moon?: ('purnama' | 'tilem') | null;
+    /**
+     * How many days the ceremony usually lasts (the peak is day one).
+     */
+    days?: number | null;
+  };
+  visitors?: ('welcome' | 'outer' | 'closed') | null;
+  visitorNote?: string | null;
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  heroImage?: (number | null) | Media;
+  confidence?: ('confirmed' | 'single') | null;
+  sources: {
+    label: string;
+    url?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * Bali only (lat −9.2…−8.0, lng 114.4…115.8).
+   */
+  geo?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    image?: (number | null) | Media;
+    noindex?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -554,6 +698,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'events';
         value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'temples';
+        value: number | Temple;
       } | null)
     | ({
         relationTo: 'categories';
@@ -768,6 +916,59 @@ export interface EventsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "temples_select".
+ */
+export interface TemplesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  status?: T;
+  kind?: T;
+  destination?: T;
+  village?: T;
+  odalan?:
+    | T
+    | {
+        ceremony?: T;
+        system?: T;
+        wuku?: T;
+        saptawara?: T;
+        pancawara?: T;
+        sasih?: T;
+        moon?: T;
+        days?: T;
+      };
+  visitors?: T;
+  visitorNote?: T;
+  excerpt?: T;
+  body?: T;
+  heroImage?: T;
+  confidence?: T;
+  sources?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  geo?:
+    | T
+    | {
+        lat?: T;
+        lng?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
@@ -844,6 +1045,26 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
         card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        cardLarge?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        wide?:
           | T
           | {
               url?: T;

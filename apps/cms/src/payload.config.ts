@@ -9,6 +9,7 @@ import { Destinations } from './collections/Destinations'
 import { Events } from './collections/Events'
 import { Media } from './collections/Media'
 import { Categories, Faqs, Pages, Redirects } from './collections/Taxonomies'
+import { Temples } from './collections/Temples'
 import { Tours } from './collections/Tours'
 import { Users } from './collections/Users'
 import { importWordPress } from './import/wordpress'
@@ -38,7 +39,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · Bali Day CMS' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Tours, Destinations, Events, Categories, Faqs, Pages, Media, Redirects, Users],
+  collections: [Tours, Destinations, Events, Temples, Categories, Faqs, Pages, Media, Redirects, Users],
   editor: lexicalEditor(),
   localization: {
     locales: [

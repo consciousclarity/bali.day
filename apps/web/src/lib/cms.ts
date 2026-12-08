@@ -62,6 +62,34 @@ export type CmsEvent = {
   externalUrl?: string | null
 }
 
+export type Temple = {
+  id: number
+  name: string
+  slug: string
+  kind?: 'sad-kahyangan' | 'kahyangan-jagat' | 'sea' | 'water' | 'royal' | 'village' | 'other' | null
+  destination?: Destination | number | null
+  village?: string | null
+  odalan: {
+    ceremony?: string | null
+    system: 'pawukon' | 'saka'
+    wuku?: string | null
+    saptawara?: string | null
+    pancawara?: string | null
+    sasih?: string | null
+    moon?: 'purnama' | 'tilem' | null
+    days?: number | null
+  }
+  visitors?: 'welcome' | 'outer' | 'closed' | null
+  visitorNote?: string | null
+  excerpt?: string | null
+  body?: unknown
+  heroImage?: Media | null
+  confidence?: 'confirmed' | 'single' | null
+  sources?: { label: string; url?: string | null }[] | null
+  geo?: { lat?: number | null; lng?: number | null } | null
+  seo?: Tour['seo']
+}
+
 export type Faq = { id: number; question: string; answer: unknown; topic?: string }
 export type Page = { id: number; title: string; slug: string; body?: unknown; seo?: Tour['seo'] }
 export type Redirect = { from: string; to: string; code: '301' | '302' | '410' }

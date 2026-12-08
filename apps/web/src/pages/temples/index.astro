@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHead from '../../components/PageHead.astro'
+import Img from '../../components/Img.astro'
+import { baliToday, daysUntil, ymd } from '../../lib/calendar'
+import { getTemples, KIND_LABEL, nextOdalan, ruleText } from '../../lib/odalan'
+import { shortTitle } from '../../lib/nav'
+
+const [y, m, d] = baliToday()
+const today = ymd(y, m, d)
+const temples = (await getTemples())
+  .map((t) => ({ t, next: nextOdalan(t, today, 1)[0] }))
+  .sort((a, b) => (a.next ?? '9999').localeCompare(b.next ?? '9999'))
+const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
+const when = (iso: string) => { const n = daysUntil(iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days` }
+---
+<Base title="Temple ceremonies in Bali: odalan dates" description="When Bali's great temples hold their odalan: Uluwatu, Tanah Lot, Besakih, Lempuyang, Ulun Danu Beratan and more, with the next dates and what visitors should know.">
+  <PageHead
+    crumbs={[{ href: '/events/', label: 'Events' }]}
+    title="Temple ceremonies"
+    lede="Every temple in Bali celebrates its anniversary, the odalan, on a fixed day of the Balinese calendar. These are the next ceremonies at the temples visitors know best, sorted by date."
+  />
+
+  <ol class="list">
+    {temples.map(({ t, next }) => (
+      <li class="row">
+        <div class="frame">{t.heroImage ? <Img media={t.heroImage} sizes="12rem" /> : <span class="ph" aria-hidden="true">{t.name.replace(/^Pura (Luhur )?/, '').slice(0, 1)}</span>}</div>
+        <div class="main">
+          <p class="kind">{KIND_LABEL[t.kind ?? 'other']}{typeof t.destination === 'object' && t.destination ? ` · ${shortTitle(t.destination.title)}` : ''}</p>
+          <h2><a href={`/temples/${t.slug}/`}>{t.name}</a></h2>
+          {t.excerpt && <p class="ex clamp-2">{t.excerpt}</p>}
+          <p class="rule">{t.odalan.ceremony && t.odalan.ceremony !== 'Odalan' ? `${t.odalan.ceremony}: ` : 'Odalan: '}{ruleText(t)}</p>
+        </div>
+        <p class="next">
+          {next ? <><time datetime={next}>{label(next)}</time><span>{when(next)}</span></> : <span>Date not yet published</span>}
+        </p>
+      </li>
+    ))}
+  </ol>
+
+  <aside class="note">
+    <h2>Visiting a temple ceremony</h2>
+    <p>Wear a sarong and sash, keep your shoulders covered, and stay behind the worshippers. Do not stand higher than the priest, step over offerings or use a flash. Women who are menstruating are asked not to enter temples. Ceremonies often run late into the night, and the peak day can bring road closures and heavy traffic.</p>
+    <p class="meta">Dates follow each temple's rule on the Balinese calendar. Big ceremonies can be moved or extended by the temple community, so check locally before you travel.</p>
+  </aside>
+</Base>
+
+<style>
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .row { position: relative; display: grid; grid-template-columns: 8rem 1fr 11rem; gap: var(--s-5); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .frame { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--sand); display: grid; place-items: center; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ph { font: 600 var(--step-4) / 1 var(--serif); color: var(--accent-strong); }
+  .kind { margin: 0; font-size: var(--step--2); font-weight: 600; color: var(--accent-strong); }
+  h2 { font-size: var(--step-2); margin: var(--s-1) 0; }
+  h2 a { text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  .row:hover h2 a { text-decoration: underline; text-decoration-color: var(--accent); }
+  .ex { margin: 0; color: var(--ink-2); font-size: var(--step--1); }
+  .rule { margin: var(--s-1) 0 0; font-size: var(--step--1); color: var(--muted); }
+  .next { margin: 0; text-align: right; display: grid; }
+  .next time { font: 600 var(--step-1) / 1.2 var(--serif); }
+  .next span { color: var(--leaf); font-size: var(--step--1); font-weight: 600; }
+  .note { margin-top: var(--s-8); background: var(--sand); padding: var(--s-6); border-radius: var(--radius); max-width: 48rem; }
+  .note h2 { font-size: var(--step-2); }
+  @media (max-width: 44rem) {
+    .row { grid-template-columns: 5rem 1fr; }
+    .next { grid-column: 2; text-align: left; }
+    .ex { display: none; }
+  }
+</style>

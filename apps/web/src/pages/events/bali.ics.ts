@@ -38,6 +38,10 @@ export const GET: APIRoute = async ({ site }) => {
     }
     if (item.holiday) allDay(`holiday-${item.date}`, item.date, item.holiday.type === 'national' ? `${item.holiday.name} (public holiday)` : item.holiday.name,
       item.holiday.type === 'national' ? 'National public holiday in Indonesia: banks and government offices are closed.' : 'Collective leave day in Indonesia: many offices are closed.', `${base}/events/?month=${item.date.slice(0, 7)}`)
+    for (const t of item.temples) {
+      const name = t.odalan.ceremony && t.odalan.ceremony !== 'Odalan' ? `${t.odalan.ceremony} at ${t.name}` : `Odalan at ${t.name}`
+      allDay(`odalan-${t.slug}-${item.date}`, item.date, name, `${t.excerpt ?? ''}${t.visitorNote ? `\n\n${t.visitorNote}` : ''}`, `${base}/temples/${t.slug}/`)
+    }
     for (const e of item.events) {
       if (seen.has(e.slug)) continue
       seen.add(e.slug)
