@@ -13,7 +13,6 @@ const SECTIONS: Record<string, string> = {
   '/location/': '/destinations/',
   '/events/': '/events/',
   '/calendar/': '/events/',
-  '/plan/': '/',
   // Old "Things to do" categories -> new categories (the rest go to the full list).
   '/organized-tours/adventure/': '/tours/?category=adventure',
   '/organized-tours/culture-and-history/': '/tours/?category=culture-temples',

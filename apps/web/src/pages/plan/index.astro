@@ -1,0 +1,185 @@
+---
+import Base from '../../layouts/Base.astro'
+import { buildPlan, MAX_DAYS, planQuery, readPlanRequest } from '../../lib/plan-request'
+import { BASE_LABEL, INTEREST_LABEL, REGION_LABEL, SLOT_LABEL, type Interest } from '../../lib/planner'
+import { addDays, baliTodayKey, sunTimes } from '../../lib/today'
+
+const today = baliTodayKey()
+const { input, ready, errors, beyond } = readPlanRequest(Astro.url, today)
+const plan = ready ? await buildPlan(input) : null
+const qs = planQuery(input)
+const defFrom = ready ? input.from : addDays(today, 30)
+const defTo = ready ? input.to : addDays(today, 37)
+
+const long = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+const short = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+const d = (iso: string) => new Date(`${iso}T00:00:00Z`)
+const hrs = (h: number) => { const m = Math.round(h * 4) * 15; return h < 0.4 ? 'nearby' : m < 60 ? `about ${m} min` : `about ${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` }
+const nights = plan ? plan.days.length - 1 : 0
+const intro = plan ? `${nights} night${nights === 1 ? '' : 's'} based in ${BASE_LABEL[input.base]}, ${short.format(d(input.from))} to ${short.format(d(input.to))}` : ''
+---
+<Base title={plan ? `Your Bali plan: ${intro}` : 'Bali trip planner that knows the Balinese calendar'}
+  description="Plan your days in Bali around Nyepi, Galungan, temple ceremonies, full moons and holidays: a day-by-day plan from your dates, base and interests."
+  noindex={!!plan}>
+  <div class="head">
+    <h1>{plan ? 'Your Bali plan' : 'Plan your days around the Balinese calendar'}</h1>
+    <p class="lede">
+      {plan ? `${intro}.` : 'Tell us your dates, where you are staying and what you like. The plan works around Nyepi, Galungan, temple ceremonies, full moons and holidays, and keeps the driving sensible.'}
+    </p>
+  </div>
+
+  <form class="planner" method="get" action="/plan/">
+    <div class="row">
+      <label>Arrive<input type="date" name="from" value={defFrom} min={today} required /></label>
+      <label>Leave<input type="date" name="to" value={defTo} min={today} required /></label>
+      <label>Staying in
+        <select name="base">{Object.entries(BASE_LABEL).map(([k, v]) => <option value={k} selected={k === input.base}>{v}</option>)}</select>
+      </label>
+      <fieldset class="pace">
+        <legend>Pace</legend>
+        <label><input type="radio" name="pace" value="relaxed" checked={input.pace === 'relaxed'} /> Relaxed</label>
+        <label><input type="radio" name="pace" value="full" checked={input.pace === 'full'} /> Full days</label>
+      </fieldset>
+    </div>
+    <fieldset class="likes">
+      <legend>I like</legend>
+      {(Object.entries(INTEREST_LABEL) as [Interest, string][]).map(([k, v]) => (
+        <label class="check"><input type="checkbox" value={k} checked={input.interests.includes(k)} data-like />{v}</label>
+      ))}
+    </fieldset>
+    <input type="hidden" name="like" value={input.interests.join(',')} />
+    <button class="btn" type="submit">{plan ? 'Update the plan' : 'Make my plan'}</button>
+    {errors.map((e) => <p class="error" role="alert">{e}</p>)}
+  </form>
+
+  {plan && (
+    <>
+      {plan.warnings.map((w) => <p class="warning" role="status">{w}</p>)}
+      {beyond && <p class="note">Temple ceremonies and moon days are published up to the end of 2027, so later days show only the pawukon holy days.</p>}
+
+      {plan.highlights.length > 0 && (
+        <section class="highlights" aria-labelledby="hl-h">
+          <h2 id="hl-h">On the calendar while you're here</h2>
+          <ul>
+            {plan.highlights.map((h) => <li><time datetime={h.date}>{short.format(d(h.date))}</time> {h.href ? <a href={h.href}>{h.text}</a> : h.text}</li>)}
+          </ul>
+        </section>
+      )}
+
+      <ol class="days">
+        {plan.days.map((day, n) => {
+          const sun = sunTimes(day.date)
+          const special = [...day.cal.holy.filter((h) => h.major || h.slug === 'purnama' || h.slug === 'tilem' || h.slug === 'kajeng-kliwon'), ...(day.cal.holiday ? [{ name: day.cal.holiday.name }] : [])]
+          return (
+            <li class:list={['day', day.kind]}>
+              <header>
+                <span class="n">Day {n + 1}</span>
+                <h2><time datetime={day.date}>{long.format(d(day.date))}</time></h2>
+                <p class="bali"><a href={`/today/?date=${day.date}`}>Balinese calendar for this day</a> · sunrise {sun.sunrise}, sunset {sun.sunset}</p>
+                {special.length > 0 && <ul class="tags">{special.map((s) => <li>{s.name}</li>)}</ul>}
+              </header>
+              <ul class="items">
+                {day.items.map((it) => (
+                  <li>
+                    <span class="slot">{SLOT_LABEL[it.slot]}</span>
+                    <div>
+                      <h3>{it.href ? <a href={it.href}>{it.title}</a> : it.title}</h3>
+                      {it.outing && <p class="meta">{REGION_LABEL[it.outing.region]} · {hrs(it.drive ?? 0)} from {BASE_LABEL[input.base].split(' (')[0]}</p>}
+                      {it.why && <p class="why">{it.why}</p>}
+                      <p>{it.summary}</p>
+                      {it.tip && <p class="tip">{it.tip}</p>}
+                      {it.outing?.tours && it.outing.tours.length > 0 && it.href?.startsWith('/temples/') && <p class="meta"><a href={`/tours/${it.outing.tours[0]}/`}>A guided tour that includes it</a></p>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {day.notes.length > 0 && <ul class="notes">{day.notes.map((t) => <li>{t}</li>)}</ul>}
+            </li>
+          )
+        })}
+      </ol>
+
+      <div class="actions">
+        <a class="btn" href={`/plan.ics?${qs}`}>Add the plan to your calendar</a>
+        <button class="pill" type="button" data-copy={`https://bali.day/plan/?${qs}`}>Copy link to this plan</button>
+        <button class="pill" type="button" data-print>Print</button>
+      </div>
+
+      <aside class="about">
+        <h2>How this plan is made</h2>
+        <p>Each day is picked from places we know, by your interests and the drive from {BASE_LABEL[input.base]}. Days with a temple ceremony, Galungan or a full moon get the outing that fits them; temples closed to visitors for a ceremony are left out; Nyepi is kept free. Drive times are typical and grow in the afternoon rush and on holidays.</p>
+        <p class="meta">It is a starting point, not a booking. Opening times, ceremonies and boat schedules can change; check locally, and ask your driver or hotel about anything that falls on a holy day.</p>
+      </aside>
+    </>
+  )}
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.planner')
+  form?.addEventListener('submit', () => {
+    const likes = [...form.querySelectorAll<HTMLInputElement>('[data-like]:checked')].map((i) => i.value)
+    form.querySelector<HTMLInputElement>('input[name=like]')!.value = likes.join(',')
+  })
+  document.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement
+    try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Link copied' } catch { prompt('Copy this link', b.dataset.copy) }
+  })
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print())
+</script>
+
+<style>
+  .head { max-width: 48rem; }
+  .planner { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s-5); margin: var(--s-5) 0 var(--s-6); display: grid; gap: var(--s-4); }
+  .planner .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--s-4); align-items: end; }
+  .planner label { display: grid; gap: var(--s-1); font-weight: 600; font-size: var(--step--1); }
+  .planner input[type=date], .planner select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-weight: 400; font-size: var(--step-0); padding: .55rem .7rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); min-height: 44px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-weight: 600; font-size: var(--step--1); margin-bottom: var(--s-1); }
+  .pace label { display: inline-flex; align-items: center; gap: var(--s-1); font-weight: 400; margin-right: var(--s-3); min-height: 44px; }
+  .likes { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .likes legend { width: 100%; }
+  .check { display: inline-flex !important; grid-template-columns: none; align-items: center; gap: var(--s-2); font-weight: 400 !important; font-size: var(--step-0) !important; border: 1px solid var(--line-strong); border-radius: 999px; padding: .4rem .9rem; min-height: 44px; cursor: pointer; }
+  .check:has(input:checked) { border-color: var(--ink); background: var(--sand); }
+  .planner .btn { justify-self: start; }
+  .error { color: #b42318; margin: 0; }
+  .warning { background: #fdecea; border: 1px solid #b42318; border-radius: var(--radius); padding: var(--s-3) var(--s-4); }
+  .note { background: var(--sand); border-radius: var(--radius); padding: var(--s-3) var(--s-4); }
+  .highlights { margin: var(--s-6) 0; }
+  .highlights h2 { font-size: var(--step-2); }
+  .highlights ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--s-2) var(--s-5); }
+  .highlights time { font-weight: 700; margin-right: var(--s-2); }
+  .days { list-style: none; margin: 0; padding: 0; }
+  .day { border-top: 1px solid var(--ink); padding: var(--s-5) 0; display: grid; grid-template-columns: 16rem 1fr; gap: var(--s-5); }
+  .day header h2 { font-size: var(--step-2); margin: 0; }
+  .day .n { font-size: var(--step--1); font-weight: 600; color: var(--accent-strong); }
+  .bali { font-size: var(--step--1); color: var(--muted); margin: var(--s-1) 0 0; }
+  .tags { list-style: none; padding: 0; margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .tags li { font-size: var(--step--2); font-weight: 600; background: var(--accent-soft); color: var(--accent-strong); border-radius: 999px; padding: 2px 10px; }
+  .items { list-style: none; margin: 0; padding: 0; grid-column: 2; }
+  .items > li { display: grid; grid-template-columns: 7rem 1fr; gap: var(--s-3); padding: 0 0 var(--s-4); }
+  .slot { font-size: var(--step--1); font-weight: 600; color: var(--muted); padding-top: .2rem; }
+  .items h3 { font: 600 var(--step-1) / 1.3 var(--serif); margin: 0; }
+  .items p { margin: var(--s-1) 0 0; }
+  .why { background: #e6efe9; color: var(--leaf); border-radius: var(--radius); padding: var(--s-2) var(--s-3); font-size: var(--step--1); }
+  .tip { font-size: var(--step--1); color: var(--ink-2); }
+  .notes { grid-column: 2; margin: 0; padding-left: 1.1rem; font-size: var(--step--1); color: var(--ink-2); }
+  .day.nyepi .items h3 { color: var(--accent-strong); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-6) 0; border-top: 1px solid var(--ink); padding-top: var(--s-5); }
+  .about { background: var(--sand); border-radius: var(--radius); padding: var(--s-5) var(--s-6); max-width: 48rem; }
+  .about h2 { font-size: var(--step-2); }
+  @media (max-width: 56rem) {
+    .planner .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .planner .row > * { min-width: 0; }
+    .day { grid-template-columns: 1fr; gap: var(--s-3); }
+    .items, .notes { grid-column: 1; }
+    .items > li { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media (max-width: 30rem) {
+    .planner { padding: var(--s-4); }
+    .planner .row { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    .planner, .actions, :global(.site-header), :global(.site-footer), :global(.notice-banner) { display: none !important; }
+    .day { break-inside: avoid; }
+  }
+</style>
