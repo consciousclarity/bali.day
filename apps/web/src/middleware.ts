@@ -4,6 +4,13 @@ import { redirects } from './lib/cms'
 /** Old WordPress (TranslatePress) language prefixes. */
 const LANG_PREFIX = /^\/(en|id|de|fr|es|nl|it|ru|ja|zh|ko)(\/|$)/
 
+/** TranslatePress translated the first path segment of two sections (es, de, it, id; fr kept English). */
+const TRANSLATED_SECTION: [RegExp, string][] = [
+  [/^\/(destinos|reiseziele|destinazioni|destinasi)\//, '/destinations/'],
+  [/^\/(excursiones-organizadas|organisierte-touren|visites-organisees|tour-organizzati|tur-terorganisir)\//, '/organized-tours/'],
+]
+const untranslate = (p: string) => TRANSLATED_SECTION.reduce((acc, [re, en]) => acc.replace(re, en), p)
+
 /** Old WordPress section URLs that have a direct equivalent. */
 const SECTIONS: Record<string, string> = {
   '/organized-tours/': '/tours/',
@@ -32,9 +39,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return context.redirect(match.to, Number(match.code) as 301 | 302)
   }
 
-  // /en/, /de/tour/x/ … -> same path without the language, then known section mappings.
-  if (LANG_PREFIX.test(path)) {
-    const rest = path.replace(LANG_PREFIX, '/')
+  // /en/, /de/reiseziele/x/ … -> the English path without the language, then known section mappings.
+  // Also catches /reiseziele/x/ left over from an earlier redirect that kept the translated slug.
+  const english = untranslate(path)
+  if (LANG_PREFIX.test(path) || english !== path) {
+    const rest = untranslate(path.replace(LANG_PREFIX, '/'))
     const target = map.get(rest)?.to ?? SECTIONS[rest] ?? (rest.startsWith('/organized-tours/') ? '/tours/' : rest)
     return context.redirect(target, 301)
   }
