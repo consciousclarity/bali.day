@@ -4,6 +4,7 @@ import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-no
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url'
 import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
+import NoticeBanner from '../components/NoticeBanner.astro'
 
 type Props = {
   title: string
@@ -43,6 +44,7 @@ const fullTitle = title === 'Bali Day' ? 'Bali Day · Tours, ceremonies and the 
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <NoticeBanner />
     <SiteHeader />
     <main id="main">
       {bleed ? <slot /> : <div class="wrap page"><slot /></div>}

@@ -71,6 +71,7 @@ export interface Config {
     destinations: Destination;
     events: Event;
     temples: Temple;
+    notices: Notice;
     categories: Category;
     faqs: Faq;
     pages: Page;
@@ -88,6 +89,7 @@ export interface Config {
     destinations: DestinationsSelect<false> | DestinationsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     temples: TemplesSelect<false> | TemplesSelect<true>;
+    notices: NoticesSelect<false> | NoticesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -554,6 +556,42 @@ export interface Temple {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices".
+ */
+export interface Notice {
+  id: number;
+  /**
+   * Short and specific, e.g. "Jl. Raya Ubud closed for a cremation procession".
+   */
+  title: string;
+  status?: ('draft' | 'published' | 'archived') | null;
+  kind: 'road' | 'temple' | 'traffic' | 'transport' | 'nature' | 'other';
+  /**
+   * Urgent notices also show as a banner on every page.
+   */
+  severity: 'info' | 'important' | 'urgent';
+  startsAt: string;
+  /**
+   * The notice disappears after this time.
+   */
+  endsAt: string;
+  /**
+   * Where, in words: "Ubud centre", "Bypass Ngurah Rai near Sanur".
+   */
+  area?: string | null;
+  destination?: (number | null) | Destination;
+  temple?: (number | null) | Temple;
+  details?: string | null;
+  /**
+   * Who says so: "NusaBali", "Polres Gianyar Instagram", "Klian banjar (phone)".
+   */
+  sourceLabel: string;
+  sourceUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs".
  */
 export interface Faq {
@@ -702,6 +740,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'temples';
         value: number | Temple;
+      } | null)
+    | ({
+        relationTo: 'notices';
+        value: number | Notice;
       } | null)
     | ({
         relationTo: 'categories';
@@ -964,6 +1006,26 @@ export interface TemplesSelect<T extends boolean = true> {
         image?: T;
         noindex?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices_select".
+ */
+export interface NoticesSelect<T extends boolean = true> {
+  title?: T;
+  status?: T;
+  kind?: T;
+  severity?: T;
+  startsAt?: T;
+  endsAt?: T;
+  area?: T;
+  destination?: T;
+  temple?: T;
+  details?: T;
+  sourceLabel?: T;
+  sourceUrl?: T;
   updatedAt?: T;
   createdAt?: T;
 }

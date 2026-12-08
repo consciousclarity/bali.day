@@ -90,6 +90,21 @@ export type Temple = {
   seo?: Tour['seo']
 }
 
+export type Notice = {
+  id: number
+  title: string
+  kind: 'road' | 'temple' | 'traffic' | 'transport' | 'nature' | 'other'
+  severity: 'info' | 'important' | 'urgent'
+  startsAt: string
+  endsAt: string
+  area?: string | null
+  destination?: Destination | number | null
+  temple?: Temple | number | null
+  details?: string | null
+  sourceLabel: string
+  sourceUrl?: string | null
+}
+
 export type Faq = { id: number; question: string; answer: unknown; topic?: string }
 export type Page = { id: number; title: string; slug: string; body?: unknown; seo?: Tour['seo'] }
 export type Redirect = { from: string; to: string; code: '301' | '302' | '410' }

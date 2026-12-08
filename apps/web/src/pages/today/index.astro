@@ -1,0 +1,190 @@
+---
+import Base from '../../layouts/Base.astro'
+import { formatTime } from '../../lib/format'
+import { KIND_LABEL } from '../../lib/odalan'
+import { addDays, baliDay, baliTodayKey, ceremonyName } from '../../lib/today'
+
+// /today/  ·  /today/?date=2027-01-13
+const todayKey = baliTodayKey()
+const param = Astro.url.searchParams.get('date')
+const date = param && /^\d{4}-\d{2}-\d{2}$/.test(param) && !Number.isNaN(Date.parse(param)) ? param : todayKey
+const isToday = date === todayKey
+const day = await baliDay(date)
+const week = await Promise.all([1, 2, 3, 4, 5, 6].map((i) => baliDay(addDays(date, i))))
+
+const long = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
+const short = (iso: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+const p = day.pawukon
+const s = day.sasih
+const phaseText = s?.phase === 'purnama' ? 'Purnama (full moon)' : s?.phase === 'tilem' ? 'Tilem (new moon)' : s?.phase === 'waxing' ? 'waxing moon (penanggal)' : s?.phase === 'waning' ? 'waning moon (pangelong)' : ''
+const nextMoon = s?.next ? `${s.next.kind === 'purnama' ? 'Purnama' : 'Tilem'} ${s.next.inDays === 1 ? 'tomorrow' : `in ${s.next.inDays} days`}` : ''
+const levelLabel = { urgent: 'Urgent', important: 'Important', info: 'Good to know' }
+const noticeKind = { road: 'Road', temple: 'Temple', traffic: 'Traffic', transport: 'Transport', nature: 'Weather', other: 'Notice' }
+const quiet = !day.holy.length && !day.ceremonies.length && !day.events.length && !day.holiday && !day.notices.length
+const highlights = (d: Awaited<ReturnType<typeof baliDay>>) => [
+  ...d.notices.filter((n) => n.severity !== 'info').map((n) => n.title),
+  ...d.holy.filter((h) => h.major || h.slug === 'purnama' || h.slug === 'tilem').map((h) => h.name),
+  ...d.ceremonies.filter((c) => c.day === 1).map((c) => ceremonyName(c.temple)),
+  ...d.events.map((e) => e.title),
+  ...(d.holiday ? [d.holiday.name] : []),
+]
+const timeRange = (a: string, b: string) => `${formatTime(a)} to ${new Date(b).getTime() - new Date(a).getTime() > 86_400_000 ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Makassar' }).format(new Date(b)) + ' ' : ''}${formatTime(b)}`
+---
+<Base title={isToday ? 'Today in Bali' : `Bali on ${long}`} description={`What is happening in Bali ${isToday ? 'today' : `on ${long}`}: the Balinese day, holy days, temple ceremonies, closures and practical advice.`} noindex={!isToday}>
+  <header class="head">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a></nav>
+      <h1>{isToday ? 'Today in Bali' : short(date)}</h1>
+      <p class="date">{long}</p>
+    </div>
+    <nav class="days" aria-label="Day">
+      <a class="pill" href={`?date=${addDays(date, -1)}`} aria-label="Previous day">←</a>
+      {!isToday && <a class="pill" href="/today/">Today</a>}
+      <a class="pill" href={`?date=${addDays(date, 1)}`} aria-label="Next day">→</a>
+    </nav>
+  </header>
+
+  <section class="facts" aria-label="Balinese calendar">
+    <div><span class="k">Balinese day</span><strong>{p.saptawara} {p.pancawara}</strong><span>wuku {p.wuku} ({p.wukuNumber} of 30)</span></div>
+    <div><span class="k">Saka month</span><strong>{s ? `Sasih ${s.sasih}` : 'Not yet published'}</strong><span>{[phaseText, nextMoon].filter(Boolean).join(' · ')}</span></div>
+    <div><span class="k">Sun</span><strong class="num">{day.sun.sunrise} · {day.sun.sunset}</strong><span>Sunrise and sunset, central Bali (approx.)</span></div>
+    <div><span class="k">3-day week</span><strong>{p.triwara}</strong><span>{p.triwara === 'Kajeng' && p.pancawara === 'Kliwon' ? 'Kajeng Kliwon today' : 'Day of the triwara'}</span></div>
+  </section>
+
+  {day.notices.length > 0 && (
+    <section class="block" aria-labelledby="live-h">
+      <h2 id="live-h">Live notices</h2>
+      <ul class="notices">
+        {day.notices.map((n) => (
+          <li class:list={['notice', n.severity]}>
+            <span class="tag">{noticeKind[n.kind]} · {levelLabel[n.severity]}</span>
+            <strong>{n.title}</strong>
+            <p class="meta">{n.area && `${n.area} · `}{timeRange(n.startsAt, n.endsAt)}</p>
+            {n.details && <p>{n.details}</p>}
+            <p class="src">Source: {n.sourceUrl ? <a href={n.sourceUrl} rel="noopener nofollow" target="_blank">{n.sourceLabel}</a> : n.sourceLabel}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {day.advice.length > 0 && (
+    <section class="block" aria-labelledby="advice-h">
+      <h2 id="advice-h">What it means {isToday ? 'today' : 'that day'}</h2>
+      <ul class="advice">
+        {day.advice.map((a) => <li class={a.level}>{a.href ? <a href={a.href}>{a.text}</a> : a.text}</li>)}
+      </ul>
+    </section>
+  )}
+
+  <div class="cols">
+    <section class="block" aria-labelledby="cer-h">
+      <h2 id="cer-h">Ceremonies</h2>
+      {day.holy.length || day.ceremonies.length ? (
+        <ul class="items">
+          {day.holy.map((h) => (
+            <li><span class="tag">{h.major ? 'Holy day' : 'Observance'}</span><a href={`/events/balinese-calendar/${h.slug}/`}>{h.name}</a><p>{h.summary}</p></li>
+          ))}
+          {day.ceremonies.map((c) => (
+            <li>
+              <span class="tag">{KIND_LABEL[c.temple.kind ?? 'other']}{c.of > 1 ? ` · day ${c.day} of about ${c.of}` : ''}</span>
+              <a href={`/temples/${c.temple.slug}/`}>{ceremonyName(c.temple)}</a>
+              {c.temple.village && <p class="meta">{c.temple.village}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty">No major holy day or listed temple ceremony. Village temples may still hold their own odalan; look for penjor and offerings.</p>
+      )}
+      <p class="more"><a href="/temples/">All temple ceremonies</a></p>
+    </section>
+
+    <section class="block" aria-labelledby="on-h">
+      <h2 id="on-h">What's on</h2>
+      <ul class="items">
+        {day.holiday && <li><span class="tag">{day.holiday.type === 'national' ? 'Public holiday' : 'Collective leave'}</span><strong>{day.holiday.name}</strong></li>}
+        {day.events.map((e) => (
+          <li><span class="tag">{e.type ?? 'Event'}</span><a href={`/events/${e.slug}/`}>{e.title}</a>{e.venue && <p class="meta">{e.venue}</p>}</li>
+        ))}
+        {day.regular.map((r) => (
+          <li><span class="tag">Every evening</span><strong>{r.title}</strong><p class="meta">{r.when} · {r.area}</p></li>
+        ))}
+      </ul>
+      {!day.regular.length && <p class="empty">No performances: Nyepi.</p>}
+    </section>
+  </div>
+
+  <section class="block" aria-labelledby="week-h">
+    <h2 id="week-h">Next days</h2>
+    <ol class="week">
+      {week.map((w) => {
+        const h = highlights(w)
+        return (
+          <li>
+            <a href={`?date=${w.date}`}>
+              <span class="wd">{short(w.date)}</span>
+              <span class="bd">{w.pawukon.saptawara} {w.pawukon.pancawara}</span>
+              <span class="hl">{h.length ? h.slice(0, 3).join(' · ') : 'Ordinary day'}</span>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  </section>
+
+  {quiet && <p class="meta">A quiet day on the calendar.</p>}
+
+  <aside class="about">
+    <h2>About this page</h2>
+    <p>The Balinese day, holy days, temple ceremonies and moon phases are calculated from the pawukon and the published Saka calendar. Live notices (road closures, processions, temple closures) are added by Bali Day editors with a named source and disappear when they end.</p>
+    <p class="meta">Developers: the same data is available as <a href="/today.json">JSON</a> (add <code>?date=YYYY-MM-DD</code>).</p>
+  </aside>
+</Base>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .head h1 { margin: 0; }
+  .date { font-size: var(--step-1); color: var(--ink-2); margin: var(--s-2) 0 0; }
+  .days { display: flex; gap: var(--s-2); }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .facts div { display: grid; gap: 2px; padding: var(--s-4) var(--s-4) var(--s-4) 0; }
+  .facts div + div { border-left: 1px solid var(--line); padding-left: var(--s-4); }
+  .facts .k { font-size: var(--step--2); font-weight: 600; color: var(--accent-strong); }
+  .facts strong { font: 600 var(--step-2) / 1.2 var(--serif); }
+  .facts span:last-child { font-size: var(--step--1); color: var(--muted); }
+  .block { margin-top: var(--s-7); }
+  .block h2 { font-size: var(--step-3); border-top: 1px solid var(--ink); padding-top: var(--s-4); }
+  .notices, .advice, .items, .week { list-style: none; margin: 0; padding: 0; }
+  .notice { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s-4) var(--s-5); margin-bottom: var(--s-3); }
+  .notice.urgent { border-color: #b42318; background: #fdecea; }
+  .notice.important { border-color: var(--accent); background: var(--accent-soft); }
+  .notice strong { font-size: var(--step-1); display: block; margin: var(--s-1) 0; }
+  .notice p { margin: var(--s-1) 0 0; }
+  .src { font-size: var(--step--1); color: var(--muted); }
+  .tag { display: block; font: 600 var(--step--2) / 1.3 var(--sans); color: var(--accent-strong); text-transform: capitalize; }
+  .advice li { padding: var(--s-3) 0 var(--s-3) var(--s-5); border-bottom: 1px solid var(--line); position: relative; }
+  .advice li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 9px; height: 9px; border-radius: 50%; background: var(--leaf); }
+  .advice li.important::before { background: var(--accent); }
+  .advice li.urgent::before { background: #b42318; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7); }
+  .items li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .items a, .items strong { font: 600 var(--step-1) / 1.3 var(--serif); }
+  .items p { margin: var(--s-1) 0 0; color: var(--ink-2); font-size: var(--step--1); }
+  .more { margin-top: var(--s-3); font-weight: 600; font-size: var(--step--1); }
+  .week { display: grid; grid-template-columns: repeat(6, 1fr); border-left: 1px solid var(--line); }
+  .week li { border-right: 1px solid var(--line); }
+  .week a { display: grid; gap: 2px; padding: var(--s-2) var(--s-3) var(--s-3); height: 100%; text-decoration: none; color: var(--ink); }
+  .week a:hover { background: var(--sand); }
+  .wd { font-weight: 700; }
+  .bd { font-size: var(--step--2); color: var(--muted); }
+  .hl { font-size: var(--step--1); color: var(--ink-2); margin-top: var(--s-1); }
+  .about { margin-top: var(--s-8); background: var(--sand); border-radius: var(--radius); padding: var(--s-5) var(--s-6); max-width: 48rem; }
+  .about h2 { font-size: var(--step-2); }
+  @media (max-width: 56rem) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .cols { grid-template-columns: 1fr; gap: 0; }
+    .week { grid-template-columns: 1fr 1fr; }
+  }
+</style>

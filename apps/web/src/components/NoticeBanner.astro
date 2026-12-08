@@ -1,0 +1,20 @@
+---
+import { getNotices } from '../lib/today'
+
+// Urgent live notices, shown on every page while they are active.
+const now = new Date().toISOString()
+const urgent = (await getNotices()).filter((n) => n.severity === 'urgent' && n.startsAt <= now && n.endsAt > now).slice(0, 2)
+---
+{urgent.length > 0 && (
+  <div class="notice-banner" role="status">
+    <div class="wrap">
+      {urgent.map((n) => <p><strong>{n.title}</strong>{n.area && <span> · {n.area}</span>} <a href="/today/">Details</a></p>)}
+    </div>
+  </div>
+)}
+
+<style>
+  .notice-banner { background: #b42318; color: #fff; font-size: var(--step--1); }
+  .notice-banner p { margin: 0; padding: var(--s-2) 0; }
+  .notice-banner a { color: #fff; font-weight: 600; margin-left: var(--s-2); }
+</style>

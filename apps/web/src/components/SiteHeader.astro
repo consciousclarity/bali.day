@@ -44,6 +44,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
         </li>
 
         <li>
+          <a class="top-item" href="/today/" aria-current={current('/today/') && 'page'}>Today</a>
           <a class="top-item" href="/events/" aria-current={current('/events/') && 'page'}>Events</a>
         </li>
 

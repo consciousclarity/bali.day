@@ -13,13 +13,12 @@ const [ty, tm, td] = baliToday()
 const todayKey = ymd(ty, tm, td)
 const now = new Date(Date.UTC(ty, tm - 1, td) - 8 * 3600_000).toISOString()
 
-let [tours, regions, events, heroDest, nav, total] = await Promise.all([
+let [tours, regions, events, heroDest, nav] = await Promise.all([
   safe(list<Tour>('tours', { 'where[featured][equals]': true, limit: 8, sort: 'title', depth: 1 }), emptyList<Tour>()),
   safe(list<Destination>('destinations', { 'where[parent][exists]': false, limit: 12, sort: 'title', depth: 1 }), emptyList<Destination>()),
   safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': now, limit: 6, sort: 'startDate' }), emptyList<CmsEvent>()),
   safe(list<Destination>('destinations', { 'where[slug][equals]': 'bangli', limit: 1, depth: 1 }), emptyList<Destination>()),
   getNav(),
-  safe(list<Tour>('tours', { limit: 0, depth: 0 }), emptyList<Tour>()),
 ])
 // Before any tour is featured, show tours that have a photo, never an arbitrary import order.
 if (!tours.docs.length) tours = await safe(list<Tour>('tours', { 'where[heroImage][exists]': true, limit: 8, sort: 'title' }), emptyList<Tour>())
@@ -83,8 +82,8 @@ const places = regions.docs.filter((d) => d.heroImage).slice(0, 9)
           </p>
         </div>
         <p class="hero-actions">
-          <a class="btn" href="/events/">See what's on this month</a>
-          <a class="text-link" href="/tours/">Browse {total.totalDocs} tours</a>
+          <a class="btn" href="/today/">What's happening today</a>
+          <a class="text-link" href="/events/">This month's calendar</a>
         </p>
       </div>
     </div>
