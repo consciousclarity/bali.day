@@ -15,13 +15,25 @@ export const GLOSSARY = [
 ]
 
 const key = () => process.env.DEEPL_API_KEY?.trim() || ''
-const host = () => (key().endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com')
+const FREE = 'https://api-free.deepl.com'
+const PAID = 'https://api.deepl.com'
+// Free keys end in ":fx" and use api-free; paid plans (Developer, Growth, Pro) use api.deepl.com.
+// DEEPL_API_URL overrides; a 403 on one endpoint is retried once on the other.
+let host = process.env.DEEPL_API_URL?.replace(/\/$/, '') || ''
+const defaultHost = () => (key().endsWith(':fx') ? FREE : PAID)
 
 async function deepl<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${host()}${path}`, {
+  const call = (base: string) => fetch(`${base}${path}`, {
     ...init,
     headers: { Authorization: `DeepL-Auth-Key ${key()}`, 'Content-Type': 'application/json', ...(init.headers ?? {}) },
   })
+  const base = host || defaultHost()
+  let res = await call(base)
+  if (res.status === 403 && !process.env.DEEPL_API_URL) {
+    const other = base === FREE ? PAID : FREE
+    const retry = await call(other)
+    if (retry.ok) { host = other; res = retry }
+  }
   if (!res.ok) throw new Error(`DeepL ${res.status} ${path}: ${(await res.text()).slice(0, 200)}`)
   return (await res.json()) as T
 }
@@ -30,8 +42,9 @@ export const deeplConfigured = () => Boolean(key())
 
 /** Characters left this billing period. */
 export async function remainingChars(): Promise<number> {
-  const u = await deepl<{ character_count: number; character_limit: number }>('/v2/usage')
-  return Math.max(0, u.character_limit - u.character_count)
+  const u = await deepl<{ character_count?: number; character_limit?: number }>('/v2/usage')
+  const left = Number(u.character_limit) - Number(u.character_count ?? 0)
+  return Number.isFinite(left) ? Math.max(0, left) : Number.POSITIVE_INFINITY // no limit reported: TRANSLATE_MAX_CHARS caps the run
 }
 
 const glossaryIds: Partial<Record<Target, string>> = {}
