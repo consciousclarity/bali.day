@@ -3,6 +3,8 @@
  * unchanged, placeholder protection ({name}), Lexical rich-text support and automatic checks.
  */
 
+import { applyLexicalUnits, lexicalUnits, unitText } from './lexical'
+
 export type Target = 'id' | 'fr'
 
 /** Balinese and brand terms that must stay exactly as they are in every language. */
@@ -96,55 +98,28 @@ export async function translateTexts(texts: string[], target: Target): Promise<s
   return out
 }
 
-/* ---------- Lexical rich text ---------- */
+/* ---------- Lexical rich text (see lexical.ts) ---------- */
 
-type LexNode = { type?: string; text?: string; children?: LexNode[]; [k: string]: unknown }
-
-/** Blocks whose text is translated as one unit (keeps sentence context and inline formatting). */
-function blocks(node: LexNode, acc: LexNode[][] = []): LexNode[][] {
-  const kids = node.children ?? []
-  if (kids.some((c) => c.type === 'text')) {
-    const leaves: LexNode[] = []
-    const walk = (n: LexNode) => (n.type === 'text' ? leaves.push(n) : (n.children ?? []).forEach(walk))
-    kids.forEach(walk)
-    acc.push(leaves)
-  } else kids.forEach((c) => blocks(c, acc))
-  return acc
-}
-
-/** Translate a Lexical document in place (returns a translated copy). */
+/** Translate a Lexical document (returns a translated copy). */
 export async function translateLexical(doc: unknown, target: Target): Promise<unknown> {
-  if (!doc || typeof doc !== 'object' || !(doc as { root?: LexNode }).root) return doc
-  const copy = JSON.parse(JSON.stringify(doc)) as { root: LexNode }
-  const units = blocks(copy.root).filter((leaves) => leaves.some((l) => l.text?.trim()))
-  const xml = units.map((leaves) => leaves.map((l, i) => `<s i="${i}">${protect(l.text ?? '')}</s>`).join(''))
-  if (!xml.length) return copy
+  const units = lexicalUnits(doc)
+  if (!units.length) return doc
   const gid = await glossary(target)
   const res: string[] = []
-  for (let i = 0; i < xml.length; i += 40) {
-    const part = xml.slice(i, i + 40)
+  for (let i = 0; i < units.length; i += 40) {
+    const part = units.slice(i, i + 40).map((u) => u.replace(/\{(\w+)\}/g, '<ph>$1</ph>'))
     const r = await deepl<{ translations: { text: string }[] }>('/v2/translate', {
       method: 'POST',
       body: JSON.stringify({ text: part, source_lang: 'EN', target_lang: target.toUpperCase(), glossary_id: gid, tag_handling: 'xml', ignore_tags: ['ph'], preserve_formatting: true }),
     })
-    usage.chars += part.reduce((n, t) => n + t.replace(/<[^>]+>/g, '').length, 0)
-    res.push(...r.translations.map((t) => t.text))
+    usage.chars += part.reduce((n, t) => n + unitText(t).length, 0)
+    res.push(...r.translations.map((t) => t.text.replace(/<ph>(\w+)<\/ph>/g, '{$1}')))
   }
-  for (let u = 0; u < units.length; u++) {
-    const parts = [...res[u].matchAll(/<s i="(\d+)">([\s\S]*?)<\/s>/g)]
-    if (parts.length === units[u].length) parts.forEach((m) => (units[u][Number(m[1])].text = unprotect(m[2])))
-    else {
-      // Tags were merged: put the whole sentence in the first leaf, keeping its formatting.
-      units[u][0].text = unprotect(res[u].replace(/<\/?s[^>]*>/g, ''))
-      for (let k = 1; k < units[u].length; k++) units[u][k].text = ''
-    }
-  }
-  return copy
+  return applyLexicalUnits(doc, res).doc
 }
 
 /** Plain text of a Lexical document, for checks and character counts. */
-export const lexicalText = (doc: unknown): string =>
-  doc && typeof doc === 'object' && (doc as { root?: LexNode }).root ? blocks((doc as { root: LexNode }).root).map((l) => l.map((n) => n.text ?? '').join('')).join('\n') : ''
+export const lexicalText = (doc: unknown): string => lexicalUnits(doc).map(unitText).join('\n')
 
 /* ---------- Checks ---------- */
 

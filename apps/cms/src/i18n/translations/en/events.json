@@ -1,0 +1,38 @@
+[
+ {
+  "id": 1,
+  "slug": "nyepi-2027",
+  "hash": "437ba29a02",
+  "fields": {
+   "title": "Nyepi: Balinese Day of Silence 2027",
+   "excerpt": "Saka New Year 1949. From 6 am on Monday 8 March to 6 am the next day all of Bali stops: no traffic, no lights, no flights, and everyone, visitors included, stays inside. Hotels stay open for guests."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "ogoh-ogoh-2027",
+  "hash": "72b93a647e",
+  "fields": {
+   "title": "Ogoh-Ogoh parades (Nyepi eve) 2027",
+   "excerpt": "On the evening before Nyepi, villages across Bali parade giant ogoh-ogoh demon effigies through the streets with gamelan and torches, then burn them. Roads close in many areas from late afternoon."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "balispirit-festival-2027",
+  "hash": "72a245410c",
+  "fields": {
+   "title": "BaliSpirit Festival 2027",
+   "excerpt": "Yoga, dance, healing and world music in Ubud. Thursday 22 April is a community day with a free opening party; Friday to Sunday are the full festival days."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ubud-writers-readers-festival-2027",
+  "hash": "5d6376b6d4",
+  "fields": {
+   "title": "Ubud Writers & Readers Festival 2027",
+   "excerpt": "One of Southeast Asia's leading literary festivals: five days of talks, readings, workshops, book launches and music with writers from Indonesia and around the world, across venues in Ubud."
+  }
+ }
+]

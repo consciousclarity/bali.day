@@ -1,0 +1,153 @@
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "Pengunjung yang tidak berpakaian adat ke pura tetap di bawah pura; tirta diberikan di mata air di kakinya.",
+   "excerpt": "Pura segara di atas batu karang di lepas pantai Tabanan, yang dikaitkan dengan Dang Hyang Nirartha. Odalannya jatuh empat hari setelah Kuningan."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "Jalan setapak di tebing tetap dibuka, tetapi sebagian pura tertutup untuk pengunjung selama upacara; pertunjukan Kecak bisa ditiadakan.",
+   "excerpt": "Salah satu Sad Kahyangan, di atas tebing di ujung barat daya Semenanjung Bukit. Pura-pura pendampingnya, termasuk Pura Dalem Selonding, merayakan odalan pada hari yang sama."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "Pura kerajaan Mengwi, dibangun tahun 1634 dan dikelilingi kolam; bagian dari lanskap subak yang diakui UNESCO."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "Pura Dewi Danu di Danau Beratan, dibangun oleh kerajaan Mengwi. Setelah hari puncak, upacara nganyarin berlangsung tiga hari."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "Pura, termasuk gerbang terkenal di Pura Penataran Agung, tertutup untuk wisatawan selama sekitar lima hari di sekitar pujawali.",
+   "excerpt": "Pura-pura di Gunung Lempuyang, salah satu Sad Kahyangan dan penjaga arah timur. Pujawalinya jatuh sehari setelah Galungan."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "Pura hutan di lereng Gunung Batukaru, dipersembahkan kepada Mahadewa dan penjaga arah barat. Odalannya sehari setelah Galungan."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "Pura di tepi pantai antara Seminyak dan Canggu, yang dikaitkan dengan Dang Hyang Nirartha. Pada hari puncak seluruh warga Kerobokan datang bersembahyang."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Ribuan umat datang saat Kuningan; jalan menuju Serangan akan sangat padat.",
+   "excerpt": "Pura di Pulau Serangan yang odalan besarnya bertepatan dengan Kuningan, didatangi umat dari seluruh Bali selatan selama beberapa hari."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "Pura induk ini memiliki banyak odalan sepanjang tahun; Bhatara Turun Kabeh adalah yang terbesar, berlangsung sekitar sebelas hari dengan umat yang sangat ramai.",
+   "excerpt": "Pura induk Bali di lereng Gunung Agung. Saat Bhatara Turun Kabeh, semua dewa diyakini turun bersama-sama."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "Pura agung Danau Batur dan Dewi Danu, dibangun kembali di bibir kaldera setelah letusan tahun 1926. Ngusaba Kedasa adalah puncak upacaranya setiap tahun."
+  }
+ },
+ {
+  "id": 11,
+  "slug": "goa-lawah",
+  "hash": "852668f061",
+  "fields": {
+   "excerpt": "Pura gua kelelawar di jalan pesisir timur Klungkung, termasuk pura agung penjaga arah mata angin. Hari odalannya sama dengan Uluwatu."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "kehen",
+  "hash": "9724219768",
+  "fields": {
+   "excerpt": "Pura negara berundak dari kerajaan Bangli kuno, yang disebut dalam prasasti dari abad ke-9. Odalannya jatuh pada Pagerwesi."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "goa-gajah",
+  "hash": "13d12f2ef2",
+  "fields": {
+   "excerpt": "Goa Gajah di timur Ubud: gua pertapaan abad ke-11 dengan pintu berbentuk mulut raksasa dan kolam pemandian kuno."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "penataran-ped",
+  "hash": "164a005ae4",
+  "fields": {
+   "visitorNote": "Umat dari seluruh Bali menyeberang ke Nusa Penida untuk odalan; kapal dari Sanur dan Kusamba sangat ramai.",
+   "excerpt": "Disebut juga Pura Dalem Ped: pura agung Nusa Penida, yang dikaitkan dengan Ratu Gede Mas Macaling dan didatangi umat yang memohon perlindungan."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "pulaki",
+  "hash": "1d8a9f7b95",
+  "fields": {
+   "visitorNote": "Selama pujawali, upacara Wanaralaba memberi makan monyet-monyet pura dengan buah dan bunga.",
+   "excerpt": "Pura di atas tebing di pesisir barat laut dekat Pemuteran, yang dikaitkan dengan Dang Hyang Nirartha dan menjadi rumah sekawanan besar monyet."
+  }
+ },
+ {
+  "id": 16,
+  "slug": "andakasa",
+  "hash": "99b8858e6c",
+  "fields": {
+   "excerpt": "Kahyangan Jagat di puncak bukit di atas pesisir antara Padangbai dan Candidasa, penjaga arah tenggara."
+  }
+ },
+ {
+  "id": 17,
+  "slug": "silawana-hyang-sari",
+  "hash": "be6d1ec8c2",
+  "fields": {
+   "excerpt": "Kahyangan Jagat kuno di Buleleng, yang konon merupakan pertapaan Danghyang Gnijaya, dengan pelinggih yang ditata melingkar."
+  }
+ },
+ {
+  "id": 18,
+  "slug": "pucak-tedung",
+  "hash": "63e72c634b",
+  "fields": {
+   "excerpt": "Tempat suci berkabut di puncak bukit dataran tinggi Tabanan yang upacara utamanya jatuh pada Tumpek Krulut."
+  }
+ }
+]

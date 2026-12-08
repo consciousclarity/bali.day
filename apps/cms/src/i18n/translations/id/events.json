@@ -1,0 +1,38 @@
+[
+ {
+  "id": 1,
+  "slug": "nyepi-2027",
+  "hash": "437ba29a02",
+  "fields": {
+   "title": "Nyepi: Hari Sunyi Bali 2027",
+   "excerpt": "Tahun Baru Saka 1949. Mulai pukul 6 pagi pada Senin 8 Maret hingga pukul 6 pagi keesokan harinya seluruh Bali berhenti: tidak ada lalu lintas, lampu, atau penerbangan, dan semua orang, termasuk wisatawan, tetap di dalam. Hotel tetap buka bagi tamunya."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "ogoh-ogoh-2027",
+  "hash": "72b93a647e",
+  "fields": {
+   "title": "Pawai Ogoh-Ogoh (malam Pengerupukan) 2027",
+   "excerpt": "Pada malam sebelum Nyepi, desa-desa di seluruh Bali mengarak ogoh-ogoh raksasa di jalanan diiringi gamelan dan obor, lalu membakarnya. Banyak jalan ditutup mulai sore hari."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "balispirit-festival-2027",
+  "hash": "72a245410c",
+  "fields": {
+   "title": "BaliSpirit Festival 2027",
+   "excerpt": "Yoga, tari, penyembuhan, dan musik dunia di Ubud. Kamis 22 April adalah hari komunitas dengan pesta pembukaan gratis; Jumat sampai Minggu adalah hari-hari festival penuh."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ubud-writers-readers-festival-2027",
+  "hash": "5d6376b6d4",
+  "fields": {
+   "title": "Ubud Writers & Readers Festival 2027",
+   "excerpt": "Salah satu festival sastra terkemuka di Asia Tenggara: lima hari diskusi, pembacaan karya, lokakarya, peluncuran buku, dan musik bersama penulis dari Indonesia dan mancanegara, di berbagai tempat di Ubud."
+  }
+ }
+]

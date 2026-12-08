@@ -1,6 +1,7 @@
 import path from 'node:path'
 import fs from 'node:fs'
 import type { Payload } from 'payload'
+import { importTranslations } from './i18n/import'
 import { syncStrings, translate } from './i18n/tasks'
 
 /**
@@ -12,6 +13,8 @@ const tasks: Record<string, (payload: Payload) => Promise<void>> = {
   'sync-strings': syncStrings,
   /** Machine-translate what has no translation yet (DeepL). */
   translate,
+  /** Load checked translation files (Claude, MiniMax, Gemini, people) into the CMS. */
+  'import-translations': importTranslations,
 
   /** Publish every top-level destination (the regencies; towns keep their status). */
   'publish-regencies': async (payload) => {

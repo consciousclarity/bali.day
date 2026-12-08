@@ -1,0 +1,65 @@
+[
+ {
+  "id": 1,
+  "slug": "culture-temples",
+  "hash": "e9a4b971a6",
+  "fields": {
+   "title": "Budaya & pura",
+   "description": "Pura, upacara, desa adat, serta seni dan kerajinan Bali."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "nature-waterfalls",
+  "hash": "93e399853d",
+  "fields": {
+   "title": "Alam & air terjun",
+   "description": "Air terjun, sawah terasering, gunung api, danau, dan jalan-jalan di hutan."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "beaches-islands",
+  "hash": "b38f755189",
+  "fields": {
+   "title": "Pantai, pulau & laut",
+   "description": "Pantai, wisata pulau, snorkeling, menyelam, dan berselancar."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "adventure",
+  "hash": "fa472b531b",
+  "fields": {
+   "title": "Petualangan",
+   "description": "Arung jeram, ATV, ayunan, flying fox, dan hari-hari aktif lainnya."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "food-cooking",
+  "hash": "f635c995d2",
+  "fields": {
+   "title": "Kuliner & memasak",
+   "description": "Kelas memasak, pasar, kopi, dan hidangan yang berkesan."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "wellness",
+  "hash": "6a68ac5ff1",
+  "fields": {
+   "title": "Kebugaran",
+   "description": "Yoga, spa, meditasi, pemandian air panas, dan pengobatan tradisional."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "multi-day-tours",
+  "hash": "89e21b9dad",
+  "fields": {
+   "title": "Tur beberapa hari",
+   "description": "Tur dua hari atau lebih, dengan perencanaan yang sudah kami siapkan."
+  }
+ }
+]

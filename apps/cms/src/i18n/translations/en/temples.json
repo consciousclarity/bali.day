@@ -1,0 +1,153 @@
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "Visitors not in temple dress stay below the temple; holy water blessings are given at the spring at its foot.",
+   "excerpt": "The sea temple on a rock off the Tabanan coast, linked to the priest Dang Hyang Nirartha. Its odalan falls four days after Kuningan."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "The clifftop paths stay open but parts of the temple close to visitors during the ceremony; the Kecak show may be cancelled.",
+   "excerpt": "One of the Sad Kahyangan, on a cliff at the south-west tip of the Bukit peninsula. Its companion temples, including Pura Dalem Selonding, share the same odalan."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "The royal temple of the Mengwi kingdom, built in 1634 and surrounded by a moat; part of the UNESCO-listed subak landscape."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "The lake temple of Dewi Danu on Lake Beratan, built by the Mengwi kingdom. After the peak day, nganyarin ceremonies continue for three days."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "The temple, including the famous gate at Pura Penataran Agung, closes to tourists for about five days around the pujawali.",
+   "excerpt": "The temples of Mount Lempuyang, one of the Sad Kahyangan and the guardian of the east. The pujawali falls the day after Galungan."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "The forest temple on the slopes of Mount Batukaru, dedicated to Mahadewa and guardian of the west. Its odalan is the day after Galungan."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "The beachfront temple between Seminyak and Canggu, linked to Dang Hyang Nirartha. On the peak day the whole of Kerobokan comes to pray."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Thousands of worshippers come on Kuningan; expect heavy traffic to Serangan.",
+   "excerpt": "The temple on Serangan island whose great odalan coincides with Kuningan, drawing worshippers from across south Bali for several days."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "The mother temple has many odalan through the year; Bhatara Turun Kabeh is the biggest, lasting about eleven days with huge crowds.",
+   "excerpt": "The mother temple of Bali on the slopes of Mount Agung. During Bhatara Turun Kabeh all the gods are believed to descend together."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "The great temple of Lake Batur and the goddess Dewi Danu, rebuilt on the caldera rim after the 1926 eruption. Ngusaba Kedasa is its yearly peak."
+  }
+ },
+ {
+  "id": 11,
+  "slug": "goa-lawah",
+  "hash": "852668f061",
+  "fields": {
+   "excerpt": "The bat cave temple on the coast road east of Klungkung, counted among the great directional temples. It shares its odalan day with Uluwatu."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "kehen",
+  "hash": "9724219768",
+  "fields": {
+   "excerpt": "The terraced state temple of the old Bangli kingdom, mentioned in inscriptions from the 9th century. Its odalan falls on Pagerwesi."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "goa-gajah",
+  "hash": "13d12f2ef2",
+  "fields": {
+   "excerpt": "The Elephant Cave east of Ubud: an 11th-century meditation cave with a demon-mouth entrance and ancient bathing pools."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "penataran-ped",
+  "hash": "164a005ae4",
+  "fields": {
+   "visitorNote": "Pilgrims from all over Bali cross to Nusa Penida for the odalan; boats from Sanur and Kusamba are busy.",
+   "excerpt": "Also called Pura Dalem Ped: the great temple of Nusa Penida, linked to Ratu Gede Mas Macaling and visited by pilgrims seeking protection."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "pulaki",
+  "hash": "1d8a9f7b95",
+  "fields": {
+   "visitorNote": "During the pujawali the Wanaralaba ritual feeds the temple monkeys with fruit and flowers.",
+   "excerpt": "The clifftop temple on the north-west coast near Pemuteran, linked to Dang Hyang Nirartha and home to a large troop of monkeys."
+  }
+ },
+ {
+  "id": 16,
+  "slug": "andakasa",
+  "hash": "99b8858e6c",
+  "fields": {
+   "excerpt": "A hilltop Kahyangan Jagat above the coast between Padangbai and Candidasa, guardian of the south-east."
+  }
+ },
+ {
+  "id": 17,
+  "slug": "silawana-hyang-sari",
+  "hash": "be6d1ec8c2",
+  "fields": {
+   "excerpt": "An ancient Kahyangan Jagat in Buleleng, said to have been the hermitage of Danghyang Gnijaya, with shrines set in a circle."
+  }
+ },
+ {
+  "id": 18,
+  "slug": "pucak-tedung",
+  "hash": "63e72c634b",
+  "fields": {
+   "excerpt": "A misty hilltop sanctuary in the Tabanan highlands whose main festival falls on Tumpek Krulut."
+  }
+ }
+]
