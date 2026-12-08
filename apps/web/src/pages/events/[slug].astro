@@ -5,7 +5,7 @@ import { formatDate, formatTime } from '../../lib/format'
 import { richTextToHtml } from '../../lib/richtext'
 import { holyDays, pawukon } from '../../lib/balinese'
 import { baliDate } from '../../lib/calendar'
-import { PUBLIC_HOLIDAYS } from '../../lib/holidays'
+import { holidayName, PUBLIC_HOLIDAYS } from '../../lib/holidays'
 import RelatedTours from '../../components/RelatedTours.astro'
 
 const event = await safe(bySlug<CmsEvent>('events', Astro.params.slug ?? ''), null)
@@ -30,7 +30,7 @@ const pw = pawukon(by, bm, bd)
 const startKey = baliDate(event.startDate)
 const lastKey = event.endDate ? baliDate(event.endDate) : startKey
 const sameDay = [...holyDays(by, bm, bd).map((h) => ({ name: h.name, href: `/events/balinese-calendar/${h.slug}/` })),
-  ...(PUBLIC_HOLIDAYS[startKey] ? [{ name: `${PUBLIC_HOLIDAYS[startKey].name} (public holiday)`, href: '' }] : [])]
+  ...(PUBLIC_HOLIDAYS[startKey] ? [{ name: t('event.public-holiday', "{name} (public holiday)", { name: holidayName(PUBLIC_HOLIDAYS[startKey]) }), href: '' }] : [])]
   .filter((x) => !event.title.toLowerCase().startsWith(x.name.toLowerCase().split(',')[0]))
 const relatedIds = (event.relatedTours ?? []).map((t) => (typeof t === 'object' ? t.id : t)).filter(Boolean) as number[]
 // Google Calendar: all-day events use exclusive end dates.
@@ -41,9 +41,10 @@ const gDates = event.allDay
   ? `${gDate(startKey)}/${gDate(plusDay(lastKey))}`
   : `${gStamp(event.startDate)}/${gStamp(event.endDate ?? new Date(Date.parse(event.startDate) + 2 * 3600_000).toISOString())}`
 const google = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: event.title, dates: gDates, details: `${event.excerpt ?? ''}\n\nhttps://bali.day/events/${event.slug}/`, location: event.venue || place?.title || 'Bali, Indonesia', ctz: 'Asia/Makassar' })}`
+import { t } from '../../lib/i18n'
 ---
 <Base title={event.title} description={event.excerpt} image={hero} jsonLd={jsonLd}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a></nav>
+  <nav class="crumbs" aria-label={t('event.breadcrumb', "Breadcrumb")}><a href="/events/">{t('event.events', "Events")}</a></nav>
   <h1>{event.title}</h1>
   <p class="when">
     <time datetime={event.startDate}>{formatDate(event.startDate)}{!event.allDay && `, ${formatTime(event.startDate)}`}</time>
@@ -54,10 +55,10 @@ const google = `https://calendar.google.com/calendar/render?${new URLSearchParam
     <br /><span class="bali-day">Balinese calendar: {pw.saptawara} {pw.pancawara}, wuku {pw.wuku}</span>
   </p>
   <div class="actions">
-    {event.externalUrl && <a class="btn" href={event.externalUrl} rel="noopener" target="_blank">Official website ↗</a>}
-    <a class="pill" href={google} rel="noopener" target="_blank">Add to Google Calendar</a>
-    <a class="pill" href={`/events/${event.slug}.ics`} type="text/calendar">Download .ics</a>
-    <a class="pill" href={`/events/?month=${startKey.slice(0, 7)}`}>See the month</a>
+    {event.externalUrl && <a class="btn" href={event.externalUrl} rel="noopener" target="_blank">{t('event.official-website', "Official website ↗")}</a>}
+    <a class="pill" href={google} rel="noopener" target="_blank">{t('event.add-to-google-calendar', "Add to Google Calendar")}</a>
+    <a class="pill" href={`/events/${event.slug}.ics`} type="text/calendar">{t('event.download-ics', "Download .ics")}</a>
+    <a class="pill" href={`/events/?month=${startKey.slice(0, 7)}`}>{t('event.see-the-month', "See the month")}</a>
   </div>
   {hero && <img class="hero" src={hero} alt={event.heroImage?.alt ?? ''} width="1920" height="1080" />}
   <div class="prose">
@@ -66,11 +67,11 @@ const google = `https://calendar.google.com/calendar/render?${new URLSearchParam
   </div>
   {sameDay.length > 0 && (
     <aside class="same-day">
-      <h2>Also on this day</h2>
+      <h2>{t('event.also-on-this-day', "Also on this day")}</h2>
       <ul>{sameDay.map((x) => <li>{x.href ? <a href={x.href}>{x.name}</a> : x.name}</li>)}</ul>
     </aside>
   )}
-  <RelatedTours ids={relatedIds} title="Tours around this event" />
+  <RelatedTours ids={relatedIds} title={t('event.tours-around-this-event', "Tours around this event")} />
 </Base>
 
 <style>

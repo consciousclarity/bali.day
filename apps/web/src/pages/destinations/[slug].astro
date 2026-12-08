@@ -24,6 +24,7 @@ const bodyHtml = richTextToHtml(place.body)
 const subtitle = place.title.includes(':') ? place.title.split(':').slice(1).join(':').trim() : undefined
 const showLead = place.excerpt && !bodyHtml.replace(/<[^>]+>/g, '').trimStart().startsWith(place.excerpt.slice(0, 60))
 const crumbs = [{ href: '/destinations/', label: 'Destinations' }, ...(parent ? [{ href: `/destinations/${parent.slug}/`, label: shortTitle(parent.title) }] : [])]
+import { t } from '../../lib/i18n'
 ---
 <Base title={place.seo?.title || name} description={place.seo?.description || place.excerpt} image={hero} noindex={place.seo?.noindex}>
   <PageHead crumbs={crumbs} title={name} lede={subtitle} media={place.heroImage} />
@@ -51,7 +52,7 @@ const crumbs = [{ href: '/destinations/', label: 'Destinations' }, ...(parent ? 
   )}
 
   <section class="section" aria-labelledby="tours-h">
-    <div class="section-head"><h2 id="tours-h">Things to do in {name}</h2><a class="more" href="/tours/">All tours</a></div>
-    {tours.length ? <ul class="grid">{tours.map((tour) => <TourCard tour={tour} excerpt={false} />)}</ul> : <p class="empty">No tours listed here yet. <a href="/tours/">Browse all tours</a>.</p>}
+    <div class="section-head"><h2 id="tours-h">Things to do in {name}</h2><a class="more" href="/tours/">{t('destination.all-tours', "All tours")}</a></div>
+    {tours.length ? <ul class="grid">{tours.map((tour) => <TourCard tour={tour} excerpt={false} />)}</ul> : <p class="empty"><Fragment set:html={t('destination.no-tours-listed-here-yet-a', "No tours listed here yet. <a href=\"/tours/\">Browse all tours</a>.")} /></p>}
   </section>
 </Base>

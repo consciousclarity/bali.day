@@ -5,26 +5,28 @@
  * Escape closes and returns focus, clicking outside closes, one panel open at a time.
  */
 import { getNav } from '../lib/nav'
+import LanguageSwitch from './LanguageSwitch.astro'
 
 const nav = await getNav()
 const path = Astro.url.pathname
 const q = Astro.url.searchParams.get('q') ?? ''
 const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefined)
+import { t } from '../lib/i18n'
 ---
 <header class="site-header" data-nav>
   <div class="bar">
-    <a class="brand" href="/">Bali Day</a>
+    <a class="brand" href="/">{t('header.bali-day', "Bali Day")}</a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
       <span class="menu-icon" aria-hidden="true"></span>
-      <span class="menu-label">Menu</span>
+      <span class="menu-label">{t('header.menu', "Menu")}</span>
     </button>
 
-    <nav id="site-menu" class="menu" aria-label="Main">
+    <nav id="site-menu" class="menu" aria-label={t('header.main', "Main")}>
       <ul class="top">
         <li>
           <button type="button" class="top-item" aria-expanded="false" aria-controls="panel-todo" data-current={current('/tours/')}>
-            Things to do <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {t('header.things-to-do', "Things to do")} <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div id="panel-todo" class="panel panel-todo" hidden>
             <ul class="cat-list">
@@ -44,18 +46,18 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
         </li>
 
         <li>
-          <a class="top-item" href="/today/" aria-current={current('/today/') && 'page'}>Today</a>
-          <a class="top-item" href="/events/" aria-current={current('/events/') && 'page'}>Events</a>
+          <a class="top-item" href="/today/" aria-current={current('/today/') && 'page'}>{t('header.today', "Today")}</a>
+          <a class="top-item" href="/events/" aria-current={current('/events/') && 'page'}>{t('header.events', "Events")}</a>
         </li>
 
         <li>
           <button type="button" class="top-item" aria-expanded="false" aria-controls="panel-dest" data-current={current('/destinations/')}>
-            Destinations <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {t('header.destinations', "Destinations")} <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div id="panel-dest" class="panel panel-dest" hidden>
             <div class="dest-cols">
               <section aria-labelledby="dest-bali">
-                <h2 id="dest-bali" class="panel-heading">Bali by region</h2>
+                <h2 id="dest-bali" class="panel-heading">{t('header.bali-by-region', "Bali by region")}</h2>
                 <ul class="regions">
                   {nav.destinations.bali.map((g) => (
                     <li>
@@ -69,7 +71,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
               </section>
               {nav.destinations.beyond.length > 0 && (
                 <section aria-labelledby="dest-beyond" class="beyond">
-                  <h2 id="dest-beyond" class="panel-heading">Beyond Bali</h2>
+                  <h2 id="dest-beyond" class="panel-heading">{t('header.beyond-bali', "Beyond Bali")}</h2>
                   <ul class="regions">
                     {nav.destinations.beyond.map((g) => (
                       <li>
@@ -83,7 +85,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
                 </section>
               )}
             </div>
-            <a class="panel-all" href="/destinations/">All destinations →</a>
+            <a class="panel-all" href="/destinations/">{t('header.all-destinations', "All destinations →")}</a>
           </div>
         </li>
 
@@ -94,7 +96,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
         {nav.plan.length > 0 && (
           <li>
             <button type="button" class="top-item" aria-expanded="false" aria-controls="panel-plan">
-              Plan your trip <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {t('header.plan-your-trip', "Plan your trip")} <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div id="panel-plan" class="panel panel-plan" hidden>
               <ul class="plan-list">{nav.plan.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
@@ -104,12 +106,13 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
       </ul>
 
       <form class="search" role="search" action="/search/" method="get">
-        <label class="sr-only" for="site-search">Search Bali Day</label>
-        <input id="site-search" name="q" type="search" placeholder="Search tours & places" value={q} autocomplete="off" required minlength="2" />
-        <button type="submit" aria-label="Search">
+        <label class="sr-only" for="site-search">{t('header.search-bali-day', "Search Bali Day")}</label>
+        <input id="site-search" name="q" type="search" placeholder={t('header.search-tours-places', "Search tours & places")} value={q} autocomplete="off" required minlength="2" />
+        <button type="submit" aria-label={t('header.search', "Search")}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </form>
+      <LanguageSwitch compact />
     </nav>
   </div>
 </header>
@@ -233,6 +236,9 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'true' : undefine
 
   /* ---------- Mobile & small tablet ---------- */
   @media (max-width: 959px) {
+    /* backdrop-filter would make the header the containing block of the fixed menu panel,
+       squeezing the full-screen menu into the header's height. */
+    .site-header { backdrop-filter: none; background: var(--paper); }
     .site-header .menu-toggle {
       display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem;
       background: var(--ink); color: var(--paper); border: 0; border-radius: var(--radius); font: 600 .95rem/1 var(--sans); cursor: pointer;

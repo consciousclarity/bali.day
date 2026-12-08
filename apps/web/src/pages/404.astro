@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro'
 Astro.response.status = 404
+import { t } from '../lib/i18n'
 ---
-<Base title="Page not found" noindex>
+<Base title={t('notfound.page-not-found', "Page not found")} noindex>
   <div class="nf">
-    <h1>That page wandered off.</h1>
-    <p class="lede">It may have moved when Bali Day was rebuilt. Search for it, or start from one of these.</p>
+    <h1>{t('notfound.that-page-wandered-off', "That page wandered off.")}</h1>
+    <p class="lede">{t('notfound.it-may-have-moved-when-bali', "It may have moved when Bali Day was rebuilt. Search for it, or start from one of these.")}</p>
     <form role="search" action="/search/" method="get" class="nf-search">
-      <label class="sr-only" for="q404">Search</label>
-      <input id="q404" name="q" type="search" placeholder="Search tours and places" minlength="2" required />
-      <button class="btn" type="submit">Search</button>
+      <label class="sr-only" for="q404">{t('notfound.search', "Search")}</label>
+      <input id="q404" name="q" type="search" placeholder={t('notfound.search-tours-and-places', "Search tours and places")} minlength="2" required />
+      <button class="btn" type="submit">{t('notfound.search', "Search")}</button>
     </form>
-    <p class="nf-links"><a class="pill" href="/tours/">Things to do</a> <a class="pill" href="/destinations/">Destinations</a> <a class="pill" href="/events/">This month's calendar</a></p>
+    <p class="nf-links"><a class="pill" href="/tours/">{t('notfound.things-to-do', "Things to do")}</a> <a class="pill" href="/destinations/">{t('notfound.destinations', "Destinations")}</a> <a class="pill" href="/events/">{t('notfound.this-month-s-calendar', "This month's calendar")}</a></p>
   </div>
 </Base>
 

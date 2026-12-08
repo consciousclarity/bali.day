@@ -11,9 +11,10 @@ const jsonLd = faqs.docs.length
       mainEntity: faqs.docs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: richTextToPlain(f.answer) } })),
     }
   : undefined
+import { t } from '../lib/i18n'
 ---
-<Base title="Plan your trip" description="Practical answers for visiting Bali: arriving, getting around, money, culture and booking." jsonLd={jsonLd}>
-  <h1>Plan your trip</h1>
+<Base title={t('faq.plan-your-trip', "Plan your trip")} description={t('faq.practical-answers-for-visiting-bali-arriving', "Practical answers for visiting Bali: arriving, getting around, money, culture and booking.")} jsonLd={jsonLd}>
+  <h1>{t('faq.plan-your-trip', "Plan your trip")}</h1>
   {faqs.docs.length ? (
     <div class="faqs">
       {faqs.docs.map((f) => (
@@ -23,7 +24,7 @@ const jsonLd = faqs.docs.length
         </details>
       ))}
     </div>
-  ) : <p class="empty">Answers are being added.</p>}
+  ) : <p class="empty">{t('faq.answers-are-being-added', "Answers are being added.")}</p>}
 </Base>
 
 <style>

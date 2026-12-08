@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isLoggedIn, publishedOrLoggedIn } from '../access'
 import { geoField, seoField, slugField, statusField } from '../fields'
+import { translationField } from '../fields'
 
 export const WUKU = ['Sinta', 'Landep', 'Ukir', 'Kulantir', 'Tolu', 'Gumbreg', 'Wariga', 'Warigadean', 'Julungwangi', 'Sungsang', 'Dungulan', 'Kuningan', 'Langkir', 'Medangsia', 'Pujut', 'Pahang', 'Krulut', 'Merakih', 'Tambir', 'Medangkungan', 'Matal', 'Uye', 'Menail', 'Prangbakat', 'Bala', 'Ugu', 'Wayang', 'Klawu', 'Dukut', 'Watugunung']
 export const SAPTAWARA = ['Redite', 'Soma', 'Anggara', 'Buda', 'Wraspati', 'Sukra', 'Saniscara']
@@ -21,6 +22,7 @@ export const Temples: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     slugField('name'),
     statusField,
+    translationField,
     {
       name: 'kind',
       type: 'select',
@@ -70,9 +72,9 @@ export const Temples: CollectionConfig = {
         { label: 'Closed to tourists during the ceremony', value: 'closed' },
       ],
     },
-    { name: 'visitorNote', type: 'textarea' },
-    { name: 'excerpt', type: 'textarea' },
-    { name: 'body', type: 'richText' },
+    { name: 'visitorNote', type: 'textarea', localized: true },
+    { name: 'excerpt', type: 'textarea', localized: true },
+    { name: 'body', type: 'richText', localized: true },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
     {
       name: 'confidence',

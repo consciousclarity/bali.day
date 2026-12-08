@@ -5,10 +5,11 @@ import type { Media } from '../lib/cms'
 /** Title block used by every inner page: breadcrumb, headline, lede, optional wide photo. */
 type Props = { crumbs?: { href: string; label: string }[]; title: string; lede?: string | null; media?: Media | null; meta?: string }
 const { crumbs = [], title, lede, media, meta } = Astro.props
+import { t } from '../lib/i18n'
 ---
 <header class="page-head">
   {crumbs.length > 0 && (
-    <nav class="crumbs" aria-label="Breadcrumb">
+    <nav class="crumbs" aria-label={t('page-head.breadcrumb', "Breadcrumb")}>
       {crumbs.map((c, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}<a href={c.href}>{c.label}</a></>)}
     </nav>
   )}

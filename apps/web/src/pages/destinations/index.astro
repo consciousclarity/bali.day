@@ -12,11 +12,12 @@ const childrenOf = (id: number) => all.docs.filter((d) => parentId(d) === id)
 // Bali's regencies first, then the islands beyond (destinations without a regency).
 const bali = top.filter((d) => d.regency)
 const beyond = top.filter((d) => !d.regency)
+import { t } from '../../lib/i18n'
 ---
-<Base title="Destinations in Bali" description="Bali by regency: Gianyar and Ubud, Badung's beaches, the temples of Karangasem, the north coast and the islands beyond.">
-  <PageHead title="Where to go in Bali" lede="Bali's regencies, each with its own temples, coastline and character. Start with a region, then pick the town." />
+<Base title={t('destinations.destinations-in-bali', "Destinations in Bali")} description={t('destinations.bali-by-regency-gianyar-and-ubud', "Bali by regency: Gianyar and Ubud, Badung's beaches, the temples of Karangasem, the north coast and the islands beyond.")}>
+  <PageHead title={t('destinations.where-to-go-in-bali', "Where to go in Bali")} lede={t('destinations.bali-s-regencies-each-with-its', "Bali's regencies, each with its own temples, coastline and character. Start with a region, then pick the town.")} />
 
-  {[{ title: 'Bali', items: bali }, { title: 'Beyond Bali', items: beyond }].filter((g) => g.items.length).map((g) => (
+  {[{ title: 'Bali', items: bali }, { title: t('destinations.beyond-bali', "Beyond Bali"), items: beyond }].filter((g) => g.items.length).map((g) => (
     <section class="region-group" aria-label={g.title}>
       <div class="section-head"><h2>{g.title}</h2></div>
       <ul class="regions">

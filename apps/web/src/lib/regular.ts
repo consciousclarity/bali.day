@@ -3,6 +3,7 @@
  * hundreds of CMS events. Last checked against ticket sellers' published schedules: 2026-12-02.
  * Schedules change on big holy days and Nyepi (no shows), so the page says to check locally.
  */
+import { localizedItem } from './i18n'
 export type Regular = {
   slug: string
   title: string
@@ -16,7 +17,7 @@ export type Regular = {
   tours: string[]
 }
 
-export const REGULAR: Regular[] = [
+const REGULAR_DATA: Regular[] = [
   {
     slug: 'kecak-uluwatu',
     title: 'Kecak & Fire Dance at Uluwatu Temple',
@@ -40,3 +41,5 @@ export const REGULAR: Regular[] = [
     tours: ['friday-night-ubud-dinner-dance-local-arts', 'ubud-art-and-culture-tour'],
   },
 ]
+/** Evening performances; titles and descriptions come back in the page's language. */
+export const REGULAR: Regular[] = REGULAR_DATA.map((r) => localizedItem(`regular.${r.slug}`, r, ['title', 'when', 'where', 'area', 'summary', 'tip']))

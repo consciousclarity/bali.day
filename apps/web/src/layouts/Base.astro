@@ -5,6 +5,7 @@ import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-norma
 import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import NoticeBanner from '../components/NoticeBanner.astro'
+import { currentLocale, localePath, LOCALES, REVIEWED, t } from '../lib/i18n'
 
 type Props = {
   title: string
@@ -17,33 +18,41 @@ type Props = {
 }
 
 const { title, description, image, noindex = false, jsonLd, bleed = false } = Astro.props
-const canonical = new URL(Astro.url.pathname, Astro.site)
-const fullTitle = title === 'Bali Day' ? 'Bali Day · Tours, ceremonies and the Balinese calendar' : `${title} · Bali Day`
+const lang = currentLocale()
+// Astro.url is the English route here (the middleware serves /id/ and /fr/ from it).
+const canonical = new URL(localePath(Astro.url.pathname, lang), Astro.site)
+// Languages not yet reviewed by a person stay out of search engines.
+const robotsNoindex = noindex || !REVIEWED[lang]
+const alternates = noindex ? [] : LOCALES.filter((l) => REVIEWED[l])
+const fullTitle = title === 'Bali Day' ? `Bali Day · ${t('site.tagline', 'Tours, ceremonies and the Balinese calendar')}` : `${title} · Bali Day`
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {robotsNoindex && <meta name="robots" content="noindex" />}
+    {alternates.length > 1 && alternates.map((l) => <link rel="alternate" hreflang={l} href={new URL(localePath(Astro.url.pathname, l), Astro.site)} />)}
+    {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(Astro.url.pathname, Astro.site)} />}
     <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://cms.bali.day" />
-    <link rel="alternate" type="text/calendar" title="Bali Day calendar" href="/events/bali.ics" />
+    <link rel="alternate" type="text/calendar" title={t('base.bali-day-calendar', "Bali Day calendar")} href="/events/bali.ics" />
     <meta name="theme-color" content="#17150f" />
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     {image && <meta property="og:image" content={image} />}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={{ en: 'en_GB', id: 'id_ID', fr: 'fr_FR' }[lang]} />
     <meta property="og:site_name" content="Bali Day" />
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t('site.skip', 'Skip to content')}</a>
     <NoticeBanner />
     <SiteHeader />
     <main id="main">

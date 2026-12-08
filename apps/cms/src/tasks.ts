@@ -1,12 +1,18 @@
 import path from 'node:path'
 import fs from 'node:fs'
 import type { Payload } from 'payload'
+import { syncStrings, translate } from './i18n/tasks'
 
 /**
  * One-off maintenance tasks, run on CMS start when CMS_TASKS lists them (comma-separated).
  * Each task is idempotent; remove it from CMS_TASKS after it has run.
  */
 const tasks: Record<string, (payload: Payload) => Promise<void>> = {
+  /** Interface texts from the website code into the CMS (see i18n/tasks.ts). */
+  'sync-strings': syncStrings,
+  /** Machine-translate what has no translation yet (DeepL). */
+  translate,
+
   /** Publish every top-level destination (the regencies; towns keep their status). */
   'publish-regencies': async (payload) => {
     const result = await payload.update({

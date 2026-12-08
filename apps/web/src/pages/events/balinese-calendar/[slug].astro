@@ -23,7 +23,7 @@ if (!h) return new Response(null, { status: 404 })
 
 const lunar = ['purnama', 'tilem', 'siwaratri', 'ngembak-geni'].includes(h.slug)
 const dates = nextDates(h.slug, baliToday(), lunar ? 6 : h.cycle.startsWith('Every 15') ? 8 : h.cycle.startsWith('Every 35') ? 6 : 3)
-const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const fmt = new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
 const when = (n: number) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`)
 const balinese = (iso: string) => {
@@ -37,22 +37,23 @@ const description = `${h.summary}${next ? ` Next: ${label(next)}.` : ''}`
 const jsonLd = next && {
   '@context': 'https://schema.org',
   '@type': 'Event',
-  name: `${h.name} in Bali`,
+  name: t('holyday.in-bali', "{name} in Bali", { name: h.name }),
   description: h.summary,
   startDate: next,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
   location: { '@type': 'Place', name: 'Bali', address: { '@type': 'PostalAddress', addressRegion: 'Bali', addressCountry: 'ID' } },
 }
+import { t, intlLocale } from '../../../lib/i18n'
 ---
-<Base title={`${h.name} — Balinese calendar`} description={description}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/">Events</a> / <a href="/events/balinese-calendar/">Balinese calendar</a></nav>
-  <p class="kind">{h.major ? 'Balinese holy day' : 'Balinese observance'}</p>
+<Base title={t('holyday.page-title', "{name}: Balinese calendar", { name: h.name })} description={description}>
+  <nav class="crumbs" aria-label={t('holyday.breadcrumb', "Breadcrumb")}><a href="/events/">{t('holyday.events', "Events")}</a> / <a href="/events/balinese-calendar/">{t('holyday.balinese-calendar', "Balinese calendar")}</a></nav>
+  <p class="kind">{h.major ? t('holyday.kind-major', "Balinese holy day") : t('holyday.kind-minor', "Balinese observance")}</p>
   <h1>{h.name}</h1>
   <p class="lede">{h.summary}</p>
 
   <section class="dates" aria-labelledby="dates-h">
-    <h2 id="dates-h">Next dates</h2>
+    <h2 id="dates-h">{t('holyday.next-dates', "Next dates")}</h2>
     {dates.length ? (
       <ol>
         {dates.map((iso, i) => (
@@ -72,12 +73,12 @@ const jsonLd = next && {
 
   {h.tips?.length ? (
     <section class="tips" aria-labelledby="tips-h">
-      <h2 id="tips-h">For visitors</h2>
+      <h2 id="tips-h">{t('holyday.for-visitors', "For visitors")}</h2>
       <ul>{h.tips.map((t) => <li>{t}</li>)}</ul>
     </section>
   ) : null}
 
-  <p><a href="/events/balinese-calendar/">All Balinese holy days →</a></p>
+  <p><a href="/events/balinese-calendar/">{t('holyday.all-balinese-holy-days', "All Balinese holy days →")}</a></p>
   {h.major || TOURS[h.slug] ? <RelatedTours slugs={TOURS[h.slug] ?? []} title={`Temples and culture around ${h.name.split(' (')[0]}`} /> : null}
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </Base>

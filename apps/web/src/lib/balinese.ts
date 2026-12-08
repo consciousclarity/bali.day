@@ -49,6 +49,7 @@ export function pawukon(year: number, month: number, date: number): Pawukon {
   }
 }
 
+import { localizedItem } from './i18n'
 import { LUNAR_FROM, LUNAR_HOLY, LUNAR_UNTIL, MOON_DAYS } from './lunar'
 
 export type HolyDay = {
@@ -167,7 +168,9 @@ const LUNAR_DAYS: HolyDay[] = [
     tips: ['Traffic, shops and the airport return to normal from 6 am; expect busy roads.'] },
 ]
 
-export const ALL_HOLY_DAYS: HolyDay[] = [...DAYS, KAJENG_KLIWON, PURNAMA, TILEM, ...LUNAR_DAYS]
+/** Holy day names stay Balinese; the explanations come back in the page's language. */
+export const ALL_HOLY_DAYS: HolyDay[] = [...DAYS, KAJENG_KLIWON, PURNAMA, TILEM, ...LUNAR_DAYS].map((h) =>
+  localizedItem(`holy.${h.slug}`, h, ['summary', 'cycle', 'details', 'tips']))
 export const holyDayBySlug = (slug: string) => ALL_HOLY_DAYS.find((h) => h.slug === slug)
 
 const bySlug = Object.fromEntries(ALL_HOLY_DAYS.map((h) => [h.slug, h])) as Record<string, HolyDay>
@@ -193,10 +196,10 @@ export function holyDays(year: number, month: number, date: number): HolyDay[] {
   if (LUNAR_HOLY[iso]) out.push(bySlug[LUNAR_HOLY[iso]])
   const moon = MOON_DAYS[iso]
   if (moon) {
-    const base = moon.kind === 'purnama' ? PURNAMA : TILEM
+    const base = bySlug[moon.kind]
     out.push({ ...base, name: `${base.name} ${moon.sasih}`, major: moon.kind === 'tilem' && moon.sasih === 'Kesanga' })
   }
-  if (p.triwara === 'Kajeng' && p.pancawara === 'Kliwon') out.push(KAJENG_KLIWON)
+  if (p.triwara === 'Kajeng' && p.pancawara === 'Kliwon') out.push(bySlug['kajeng-kliwon'])
   // Weekly Kliwon observances, unless a bigger day already falls on them (Galungan, Pagerwesi…).
   if (!PAWUKON[p.day] && p.pancawara === 'Kliwon') {
     if (p.saptawara === 'Anggara') out.push(bySlug['anggar-kasih'])

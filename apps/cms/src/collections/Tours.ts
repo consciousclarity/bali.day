@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isLoggedIn, publishedOrLoggedIn } from '../access'
 import { geoField, legacyField, seoField, slugField, statusField } from '../fields'
+import { translationField } from '../fields'
 
 export const PROVIDERS = ['getyourguide', 'klook', 'viator', 'direct'] as const
 
@@ -16,6 +17,7 @@ export const Tours: CollectionConfig = {
     { name: 'title', type: 'text', required: true, localized: true },
     slugField(),
     statusField,
+    translationField,
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
     { name: 'destination', type: 'relationship', relationTo: 'destinations', index: true },
     { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true },

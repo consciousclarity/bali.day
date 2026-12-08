@@ -2,6 +2,7 @@
  * Thin client for the Payload REST API.
  * Every request asks for published content only; drafts never reach the site.
  */
+import { currentLocale } from './i18n'
 
 const CMS_URL = (process.env.CMS_URL || import.meta.env.CMS_URL || 'http://localhost:3001').replace(/\/$/, '')
 /** Browser-facing CMS origin for images (CMS_URL may be an internal Docker hostname). */
@@ -105,6 +106,9 @@ export type Notice = {
   sourceUrl?: string | null
 }
 
+/** Per-language translation state (see the CMS); empty = not translated. */
+export type Translation = 'machine' | 'reviewed' | null | undefined
+
 export type Faq = { id: number; question: string; answer: unknown; topic?: string }
 export type Page = { id: number; title: string; slug: string; body?: unknown; seo?: Tour['seo'] }
 export type Redirect = { from: string; to: string; code: '301' | '302' | '410' }
@@ -115,6 +119,12 @@ type Query = Record<string, string | number | boolean | undefined>
 
 async function request<T>(path: string, query: Query = {}): Promise<T> {
   const url = new URL(`${CMS_URL}/api/${path}`)
+  // Ask for the page's language; anything not translated yet comes back in English.
+  const lang = currentLocale()
+  if (lang !== 'en' && !('locale' in query)) {
+    url.searchParams.set('locale', lang)
+    url.searchParams.set('fallback-locale', 'en')
+  }
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined) url.searchParams.set(key, String(value))
   }

@@ -11,6 +11,7 @@
  * This is the general calendar only. For weddings, cremations, tooth filing and large ceremonies,
  * families set the day with a priest or wariga expert, who also weighs the people involved.
  */
+import { localizedItem, localizedRecord } from './i18n'
 import { lunarDay, wewaran } from './wariga'
 import { sasihOf } from './sasih'
 
@@ -81,12 +82,14 @@ const RULES: (Dewasa & { test: (c: Ctx) => boolean })[] = [
     test: wuku({ Buda: ['Bala', 'Kulantir', 'Dungulan', 'Merakih'] }) },
 ]
 
-export const ALL_DEWASA: Dewasa[] = RULES.map(({ test, ...d }) => d)
+/** Dewasa names stay Balinese; what they are for and when they fall come back in the page's language. */
+export const ALL_DEWASA: Dewasa[] = RULES.map(({ test, ...d }) => localizedItem(`dewasa.${d.slug}`, d, ['summary', 'when']))
+const DEWASA_BY_SLUG = new Map(ALL_DEWASA.map((d) => [d.slug, d]))
 
-export const PURPOSE_LABEL: Record<Purpose, string> = {
+export const PURPOSE_LABEL: Record<Purpose, string> = localizedRecord('dewasa.purpose', {
   ceremony: 'Ceremonies', temple: 'Shrines and temples', building: 'Building', business: 'Business',
   planting: 'Planting', learning: 'Learning and teaching', spiritual: 'Meditation and purification', meeting: 'Meetings and appointments', travel: 'Travel',
-}
+})
 
 /** Dewasa for a date. `known` is false outside the published moon table (lunar rules can't be checked). */
 export function dewasaFor(iso: string): { known: boolean; good: Dewasa[]; bad: Dewasa[] } {
@@ -94,7 +97,7 @@ export function dewasaFor(iso: string): { known: boolean; good: Dewasa[]; bad: D
   if (!ld) return { known: false, good: [], bad: [] }
   const w = wewaran(iso)
   const c: Ctx = { sapta: w.saptawara, panca: w.pancawara, wuku: w.wuku, phase: ld.phase, days: ld.days, purnama: ld.purnama, tilem: ld.tilem, sasih: sasihOf(iso)?.sasih ?? null }
-  const hits = RULES.filter((r) => r.test(c)).map(({ test, ...d }) => d)
+  const hits = RULES.filter((r) => r.test(c)).map((r) => DEWASA_BY_SLUG.get(r.slug)!)
   return { known: true, good: hits.filter((d) => d.good), bad: hits.filter((d) => !d.good) }
 }
 

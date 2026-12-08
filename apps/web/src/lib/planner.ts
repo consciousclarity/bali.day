@@ -15,6 +15,7 @@ import { holyDays, type HolyDay } from './balinese'
 import type { Temple } from './cms'
 import { PUBLIC_HOLIDAYS, type PublicHoliday } from './holidays'
 import { odalanDates } from './odalan'
+import { intlLocale, localizedItem, localizedRecord, t as tr } from './i18n'
 import { lunarDay } from './wariga'
 
 export type Interest = 'culture' | 'nature' | 'beaches' | 'food' | 'wellness' | 'adventure'
@@ -23,21 +24,21 @@ export type Pace = 'relaxed' | 'full'
 type Region = 'south' | 'bukit' | 'sanur' | 'ubud' | 'batur' | 'bedugul' | 'north' | 'east' | 'klungkung' | 'west' | 'penida'
 export type Slot = 'sunrise' | 'morning' | 'fullday' | 'afternoon' | 'sunset' | 'evening'
 
-export const INTEREST_LABEL: Record<Interest, string> = {
+export const INTEREST_LABEL: Record<Interest, string> = localizedRecord('plan.interest', {
   culture: 'Culture and temples', nature: 'Nature and rice terraces', beaches: 'Beaches and the sea',
   food: 'Food and cooking', wellness: 'Wellness and yoga', adventure: 'Adventure',
-}
-export const BASE_LABEL: Record<Base, string> = {
+})
+export const BASE_LABEL: Record<Base, string> = localizedRecord('plan.base', {
   ubud: 'Ubud', seminyak: 'Seminyak, Canggu or Kuta', uluwatu: 'Uluwatu or Jimbaran', 'nusa-dua': 'Nusa Dua',
   sanur: 'Sanur', amed: 'Amed or Candidasa (east)', lovina: 'Lovina (north)', munduk: 'Munduk or Bedugul',
-}
-export const REGION_LABEL: Record<Region, string> = {
+})
+export const REGION_LABEL: Record<Region, string> = localizedRecord('plan.region', {
   south: 'Seminyak and Canggu', bukit: 'Bukit peninsula', sanur: 'Sanur and Denpasar', ubud: 'Ubud', batur: 'Kintamani',
   bedugul: 'Bedugul and Munduk', north: 'North Bali', east: 'East Bali', klungkung: 'Klungkung and Bangli', west: 'Tabanan', penida: 'Nusa Penida',
-}
-export const SLOT_LABEL: Record<Slot, string> = {
+})
+export const SLOT_LABEL: Record<Slot, string> = localizedRecord('plan.slot', {
   sunrise: 'Before dawn', morning: 'Morning', fullday: 'All day', afternoon: 'Afternoon', sunset: 'Sunset', evening: 'Evening',
-}
+})
 /** Approximate local times, for the calendar export. */
 export const SLOT_TIME: Record<Slot, [string, string]> = {
   sunrise: ['03:30', '11:00'], morning: ['08:30', '12:30'], fullday: ['07:30', '18:00'],
@@ -77,7 +78,7 @@ export type Outing = {
   long?: boolean
 }
 
-export const OUTINGS: Outing[] = [
+const OUTING_DATA: Outing[] = [
   // Ubud and around
   { slug: 'tegallalang', title: 'Tegallalang rice terraces', region: 'ubud', slot: 'morning', interests: ['nature'],
     summary: 'Walk down into the terraces north of Ubud before the tour buses arrive.', tip: 'Go before 9 am; small donations are asked at several paths.',
@@ -189,6 +190,8 @@ export const OUTINGS: Outing[] = [
     summary: 'Fast boat from Sanur to Kelingking cliff, Broken Beach and Crystal Bay.', tip: 'Roads on Penida are rough and the boat can be cancelled in high swell. A long day.',
     tours: ['nusa-penida-island-day-trip-kelingking-beach-crystal-ba', 'nusa-penida-private-exploration-island-wonders-tailored'], long: true },
 ]
+/** Places stay as named; titles, descriptions and tips come back in the page's language. */
+export const OUTINGS: Outing[] = OUTING_DATA.map((o) => localizedItem(`outing.${o.slug}`, o, ['title', 'summary', 'tip']))
 
 /* ---------- Calendar for one day ---------- */
 
@@ -241,23 +244,28 @@ function calendarFit(o: Outing, cal: DayCalendar): { score: number; why?: string
     if (cer.temple.visitors === 'closed') return { score: -Infinity }
     const peak = cer.day === 1
     score += peak ? 7 : 3
-    why = `${cer.temple.odalan.ceremony && cer.temple.odalan.ceremony !== 'Odalan' ? cer.temple.odalan.ceremony : 'Temple ceremony (odalan)'} ${cer.of > 1 ? `day ${cer.day} of about ${cer.of}` : 'today'}: offerings, gamelan and processions. Dress respectfully${cer.temple.visitors === 'outer' ? '; visitors stay in the outer courtyard' : ''}.`
+    const ceremony = cer.temple.odalan.ceremony && cer.temple.odalan.ceremony !== 'Odalan' ? cer.temple.odalan.ceremony : tr('plan.why.odalan-name', "Temple ceremony (odalan)")
+    const when = cer.of > 1 ? tr('plan.why.day-of', "day {day} of about {of}", { day: cer.day, of: cer.of }) : tr('plan.why.today', "today")
+    why = cer.temple.visitors === 'outer'
+      ? tr('plan.why.ceremony-outer', "{ceremony} {when}: offerings, gamelan and processions. Dress respectfully; visitors stay in the outer courtyard.", { ceremony, when })
+      : tr('plan.why.ceremony', "{ceremony} {when}: offerings, gamelan and processions. Dress respectfully.", { ceremony, when })
   }
   if (o.tags?.includes('village') && has(cal, 'galungan', 'umanis-galungan', 'kuningan', 'penampahan-galungan')) {
     score += has(cal, 'galungan', 'umanis-galungan') ? 5 : has(cal, 'kuningan') ? 4 : 2
-    why = 'Galungan time: tall penjor arch over the street outside every house.'
+    why = tr('plan.why.galungan', "Galungan time: tall penjor arch over the street outside every house.")
   }
   if (o.tags?.includes('holy-spring') && (cal.purnama || cal.tilem)) {
-    score += 2; why = `${cal.purnama ? 'Full moon' : 'New moon'}: Balinese come to pray and purify. Go early and give worshippers space.`
+    score += 2; why = cal.purnama ? tr('plan.why.purnama', "Full moon: Balinese come to pray and purify. Go early and give worshippers space.") : tr('plan.why.tilem', "New moon: Balinese come to pray and purify. Go early and give worshippers space.")
   }
   if (has(cal, 'kuningan') && o.slot !== 'sunrise' && o.slot !== 'morning' && (o.temple || o.tags?.includes('village'))) score -= 3 // rites end by midday
   if ((cal.holiday || has(cal, 'galungan', 'kuningan')) && o.tags?.includes('domestic-favourite')) score -= 2
   return { score, why }
 }
 
-const WEEKLY_EVENING: Partial<Record<Region, { title: string; summary: string; href: string }>> = {
+const WEEKLY_EVENING_DATA: Partial<Record<Region, { title: string; summary: string; href: string }>> = {
   ubud: { title: 'Balinese dance at Ubud Palace', summary: 'Legong, Barong or Ramayana in the palace courtyard, 7:30 pm.', href: '/events/#every-evening' },
 }
+const WEEKLY_EVENING = Object.fromEntries(Object.entries(WEEKLY_EVENING_DATA).map(([k, v]) => [k, localizedItem(`plan.evening.${k}`, v!, ['title', 'summary'])])) as typeof WEEKLY_EVENING_DATA
 
 export function planTrip(input: PlanInput, temples: Temple[], tourSlugs: Set<string>): Plan {
   const { from, to, base, interests, pace } = input
@@ -314,13 +322,13 @@ export function planTrip(input: PlanInput, temples: Temple[], tourSlugs: Set<str
   days.forEach((day, i) => {
     const cal = day.cal
     if (day.kind === 'nyepi') {
-      day.items.push({ slot: 'fullday', title: 'Nyepi: a day of silence', summary: 'From 6 am to 6 am the next day nobody goes out, works or lights fires; the airport is closed. Hotels serve guests inside. Enjoy a day off and a sky full of stars.' })
+      day.items.push({ slot: 'fullday', title: tr('plan.nyepi.title', "Nyepi: a day of silence"), summary: tr('plan.nyepi.summary', "From 6 am to 6 am the next day nobody goes out, works or lights fires; the airport is closed. Hotels serve guests inside. Enjoy a day off and a sky full of stars.") })
       return
     }
     if (day.kind === 'arrival') {
-      day.items.push({ slot: 'evening', title: 'Arrive and settle in', summary: `Get to ${BASE_LABEL[base]} and keep the first evening easy.` })
+      day.items.push({ slot: 'evening', title: tr('plan.arrive.title', "Arrive and settle in"), summary: tr('plan.arrive.summary', "Get to {base} and keep the first evening easy.", { base: BASE_LABEL[base] }) })
     } else if (day.kind === 'departure') {
-      day.items.push({ slot: 'morning', title: 'Last morning', summary: 'Keep it near your base. Allow at least 1 hour to the airport from the south and 1.5 to 2 hours from Ubud, more in the late afternoon.' })
+      day.items.push({ slot: 'morning', title: tr('plan.last.title', "Last morning"), summary: tr('plan.last.summary', "Keep it near your base. Allow at least 1 hour to the airport from the south and 1.5 to 2 hours from Ubud, more in the late afternoon.") })
     } else {
       const hasSlot = (slots: Slot[]) => day.items.some((it) => slots.includes(it.slot))
       const pick = (slots: Slot[], regionNear?: Region) =>
@@ -337,7 +345,7 @@ export function planTrip(input: PlanInput, temples: Temple[], tourSlugs: Set<str
         const s = pick(SECOND, anchor ?? BASE_REGION[base])
         if (s) put(day, i, s.o, s.r.why)
       }
-      if (!day.items.length) day.items.push({ slot: 'morning', title: 'Free day', summary: 'Pool, beach or a walk around your neighbourhood.' })
+      if (!day.items.length) day.items.push({ slot: 'morning', title: tr('plan.free.title', "Free day"), summary: tr('plan.free.summary', "Pool, beach or a walk around your neighbourhood.") })
     }
     // Evenings: Kecak or the Ubud Palace dance once per trip, when you are nearby.
     const region = regionByDay[i] ?? BASE_REGION[base]
@@ -349,17 +357,17 @@ export function planTrip(input: PlanInput, temples: Temple[], tourSlugs: Set<str
     const seafood = OUTINGS.find((o) => o.slug === 'jimbaran-seafood')!
     if (pace === 'full' && interests.includes('food') && !used.has(seafood.slug) && day.kind === 'day' && driveHours(base, 'bukit') <= 0.75 && !day.items.some((it) => it.slot === 'evening') && !cal.nyepiEve) put(day, i, seafood)
     if (cal.nyepiEve) {
-      day.items.push({ slot: 'evening', title: 'Ogoh-ogoh parades', summary: 'On the eve of Nyepi every banjar carries its giant demon effigy through the streets at dusk, then burns it. Watch near your base; roads close.' })
-      day.notes.push('Stock up today: shops and warungs close tomorrow, and hotels ask guests to stay inside.')
+      day.items.push({ slot: 'evening', title: tr('plan.ogoh.title', "Ogoh-ogoh parades"), summary: tr('plan.ogoh.summary', "On the eve of Nyepi every banjar carries its giant demon effigy through the streets at dusk, then burns it. Watch near your base; roads close.") })
+      day.notes.push(tr('plan.note.nyepi-eve', "Stock up today: shops and warungs close tomorrow, and hotels ask guests to stay inside."))
     }
-    if (has(cal, 'ngembak-geni')) day.notes.push('Ngembak Geni: families visit each other. In Sesetan, Denpasar, young people hold the Omed-omedan kissing festival in the afternoon.')
-    if (has(cal, 'galungan')) day.notes.push('Galungan: Balinese spend the day at family and village temples. Some drivers, shops and restaurants take the day off; book ahead.')
-    if (has(cal, 'kuningan')) day.notes.push('Kuningan: rites finish by midday, so see temples in the morning.')
-    if (cal.holiday && !cal.nyepi) day.notes.push(`${cal.holiday.name}${cal.holiday.name.includes('(') ? '' : ` (${cal.holiday.type === 'national' ? 'public holiday' : 'collective leave'})`}: expect domestic crowds at Bedugul, Kintamani and Tanah Lot.`)
+    if (has(cal, 'ngembak-geni')) day.notes.push(tr('plan.note.ngembak-geni', "Ngembak Geni: families visit each other. In Sesetan, Denpasar, young people hold the Omed-omedan kissing festival in the afternoon."))
+    if (has(cal, 'galungan')) day.notes.push(tr('plan.note.galungan', "Galungan: Balinese spend the day at family and village temples. Some drivers, shops and restaurants take the day off; book ahead."))
+    if (has(cal, 'kuningan')) day.notes.push(tr('plan.note.kuningan', "Kuningan: rites finish by midday, so see temples in the morning."))
+    if (cal.holiday && !cal.nyepi) day.notes.push(cal.holiday.type === 'national' ? tr('plan.note.holiday', "{name} (public holiday): expect domestic crowds at Bedugul, Kintamani and Tanah Lot.", { name: cal.holiday.name.replace(/\s*\([^)]*\)$/, '') }) : tr('plan.note.leave', "{name} (collective leave): expect domestic crowds at Bedugul, Kintamani and Tanah Lot.", { name: cal.holiday.name.replace(/\s*\([^)]*\)$/, '') }))
     for (const c of cal.ceremonies) {
       if (c.temple.visitors !== 'closed' || (c.day > 1 && i > 0)) continue
-      const until = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${addDays(cal.date, c.of - c.day)}T00:00:00Z`))
-      day.notes.push(`${c.temple.name} is closed to tourists for its ceremony until ${until}.`)
+      const until = new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${addDays(cal.date, c.of - c.day)}T00:00:00Z`))
+      day.notes.push(tr('plan.note.temple-closed', "{temple} is closed to tourists for its ceremony until {until}.", { temple: c.temple.name, until }))
     }
   })
 
@@ -371,17 +379,17 @@ export function planTrip(input: PlanInput, temples: Temple[], tourSlugs: Set<str
   const highlights: Plan['highlights'] = []
   const warnings: string[] = []
   for (const cal of cals) {
-    if (cal.nyepi) highlights.push({ date: cal.date, text: 'Nyepi, the Day of Silence', href: '/events/' })
-    if (cal.nyepiEve) highlights.push({ date: cal.date, text: 'Ogoh-ogoh parades (eve of Nyepi)' })
+    if (cal.nyepi) highlights.push({ date: cal.date, text: tr('plan.hl.nyepi', "Nyepi, the Day of Silence"), href: '/events/' })
+    if (cal.nyepiEve) highlights.push({ date: cal.date, text: tr('plan.hl.ogoh-ogoh', "Ogoh-ogoh parades (eve of Nyepi)") })
     for (const h of cal.holy.filter((h) => h.major)) highlights.push({ date: cal.date, text: h.name, href: `/events/balinese-calendar/${h.slug}/` })
-    if (cal.purnama) highlights.push({ date: cal.date, text: 'Purnama (full moon)', href: '/events/balinese-calendar/purnama/' })
+    if (cal.purnama) highlights.push({ date: cal.date, text: tr('plan.hl.purnama', "Purnama (full moon)"), href: '/events/balinese-calendar/purnama/' })
     for (const c of cal.ceremonies.filter((c) => c.day === 1 && (c.temple.kind === 'sad-kahyangan' || c.temple.kind === 'kahyangan-jagat' || c.temple.kind === 'sea'))) {
-      highlights.push({ date: cal.date, text: `${c.temple.odalan.ceremony && c.temple.odalan.ceremony !== 'Odalan' ? c.temple.odalan.ceremony : 'Odalan'} at ${c.temple.name}${c.temple.visitors === 'closed' ? ' (closed to tourists)' : ''}`, href: `/temples/${c.temple.slug}/` })
+      highlights.push({ date: cal.date, text: (c.temple.visitors === 'closed' ? tr('plan.hl.odalan-closed', "{ceremony} at {temple} (closed to tourists)", { ceremony: c.temple.odalan.ceremony || 'Odalan', temple: c.temple.name }) : tr('plan.hl.odalan', "{ceremony} at {temple}", { ceremony: c.temple.odalan.ceremony || 'Odalan', temple: c.temple.name })), href: `/temples/${c.temple.slug}/` })
     }
   }
-  if (cals[0]?.nyepi || cals.at(-1)?.nyepi) warnings.push('Your arrival or departure falls on Nyepi, when Bali airport is closed for 24 hours. Change the flight.')
-  else if (cals.some((c) => c.nyepi)) warnings.push('Nyepi falls during your trip: the whole island, including the airport, shuts down for 24 hours from 6 am. Plan to spend it at your hotel.')
-  if (dates.length > 1 && cals.some((c) => has(c, 'galungan'))) warnings.push('Galungan falls during your trip: the best time to see Balinese life, but book drivers and tours early.')
+  if (cals[0]?.nyepi || cals.at(-1)?.nyepi) warnings.push(tr('plan.warn.nyepi-flight', "Your arrival or departure falls on Nyepi, when Bali airport is closed for 24 hours. Change the flight."))
+  else if (cals.some((c) => c.nyepi)) warnings.push(tr('plan.warn.nyepi', "Nyepi falls during your trip: the whole island, including the airport, shuts down for 24 hours from 6 am. Plan to spend it at your hotel."))
+  if (dates.length > 1 && cals.some((c) => has(c, 'galungan'))) warnings.push(tr('plan.warn.galungan', "Galungan falls during your trip: the best time to see Balinese life, but book drivers and tours early."))
 
   return { input, days, highlights, warnings }
 }

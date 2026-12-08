@@ -3,6 +3,7 @@
  * Pawukon rules repeat every 210 days; Saka rules use the published full/new moon table, so they
  * are only known as far ahead as that table goes (see lunar.ts).
  */
+import { currentLocale, localizedRecord, t as tr } from './i18n'
 import { pawukon } from './balinese'
 import { emptyList, list, safe, type Temple } from './cms'
 import { MOON_DAYS } from './lunar'
@@ -10,12 +11,14 @@ import { MOON_DAYS } from './lunar'
 const DAY = 86_400_000
 const key = (t: number) => new Date(t).toISOString().slice(0, 10)
 
-let cache: { at: number; temples: Temple[] } | undefined
-/** Published temples, cached for 10 minutes. */
+const cache = new Map<string, { at: number; temples: Temple[] }>()
+/** Published temples in the current language, cached for 10 minutes. */
 export async function getTemples(): Promise<Temple[]> {
-  if (cache && Date.now() - cache.at < 600_000) return cache.temples
+  const lang = currentLocale()
+  const hit = cache.get(lang)
+  if (hit && Date.now() - hit.at < 600_000) return hit.temples
   const res = await safe(list<Temple>('temples', { limit: 1000, sort: 'name', depth: 1 }), emptyList<Temple>())
-  cache = { at: Date.now(), temples: res.docs }
+  if (res.docs.length) cache.set(lang, { at: Date.now(), temples: res.docs })
   return res.docs
 }
 
@@ -47,12 +50,12 @@ export function nextOdalan(t: Temple, today: string, count = 3): string[] {
 /** Human description of the rule, e.g. "Buda Wage Langkir, every 210 days". */
 export function ruleText(t: Temple): string {
   const o = t.odalan
-  if (o?.system === 'pawukon') return `${o.saptawara} ${o.pancawara ?? ''} ${o.wuku}`.replace(/\s+/g, ' ') + ', every 210 days'
-  if (o?.system === 'saka') return `${o.moon === 'tilem' ? 'Tilem' : 'Purnama'} of sasih ${o.sasih}, once a year`
+  if (o?.system === 'pawukon') return tr('temple.rule.pawukon', '{day}, every 210 days', { day: `${o.saptawara} ${o.pancawara ?? ''} ${o.wuku}`.replace(/\s+/g, ' ') })
+  if (o?.system === 'saka') return tr('temple.rule.saka', '{moon} of sasih {sasih}, once a year', { moon: o.moon === 'tilem' ? 'Tilem' : 'Purnama', sasih: o.sasih ?? '' })
   return ''
 }
 
-export const KIND_LABEL: Record<string, string> = {
+export const KIND_LABEL: Record<string, string> = localizedRecord('temple.kind', {
   'sad-kahyangan': 'Sad Kahyangan',
   'kahyangan-jagat': 'Kahyangan Jagat',
   sea: 'Sea temple',
@@ -60,9 +63,9 @@ export const KIND_LABEL: Record<string, string> = {
   royal: 'Royal temple',
   village: 'Village temple',
   other: 'Temple',
-}
-export const VISITOR_LABEL: Record<string, string> = {
+})
+export const VISITOR_LABEL: Record<string, string> = localizedRecord('temple.visitors', {
   welcome: 'Visitors welcome in temple dress',
   outer: 'Visitors may watch from the outer courtyard',
   closed: 'Closed to tourists during the ceremony',
-}
+})

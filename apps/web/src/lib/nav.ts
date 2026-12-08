@@ -3,6 +3,7 @@
  * Sections without content are left out, so the menu never links to empty pages.
  * Cached in memory for 5 minutes.
  */
+import { currentLocale, localizedItem, t } from './i18n'
 import { list, type Destination } from './cms'
 
 export type NavLink = { href: string; label: string; description?: string; count?: number }
@@ -17,12 +18,12 @@ export type Nav = {
 }
 
 /** Planning pages shown under "Plan your trip" once they are published in the CMS (Pages collection). */
-export const PLAN_PAGES: { slug: string; label: string }[] = [
+export const PLAN_PAGES: { slug: string; label: string }[] = ([
   { slug: 'getting-around', label: 'Getting around' },
   { slug: 'best-time-to-visit', label: 'Best time to visit' },
   { slug: 'budget-guide', label: 'Budget guide' },
   { slug: 'travel-tips', label: 'Travel tips' },
-]
+] as { slug: string; label: string }[]).map((p) => localizedItem(`nav.${p.slug}`, p, ['label']))
 
 type Category = { id: number; title: string; slug: string; description?: string }
 type Page = { slug: string; title: string }
@@ -30,17 +31,19 @@ type Page = { slug: string; title: string }
 /** "Gianyar: The Beating Heart of Balinese Culture" -> "Gianyar" */
 export const shortTitle = (title: string) => title.split(':')[0].trim()
 
-let cache: { at: number; nav: Nav } | null = null
+const cache = new Map<string, { at: number; nav: Nav }>()
 
 export async function getNav(): Promise<Nav> {
-  if (cache && Date.now() - cache.at < 5 * 60 * 1000) return cache.nav
+  const lang = currentLocale()
+  const hit = cache.get(lang)
+  if (hit && Date.now() - hit.at < 5 * 60 * 1000) return hit.nav
   try {
     const nav = await build()
-    cache = { at: Date.now(), nav }
+    cache.set(lang, { at: Date.now(), nav })
     return nav
   } catch (error) {
     console.error(error)
-    return cache?.nav ?? empty()
+    return hit?.nav ?? empty()
   }
 }
 

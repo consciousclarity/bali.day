@@ -15,7 +15,7 @@ if (!t) return Astro.rewrite('/404/')
 
 const [y, m, d] = baliToday()
 const dates = nextOdalan(t, ymd(y, m, d), t.odalan.system === 'pawukon' ? 3 : 2)
-const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const fmt = new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
 const when = (iso: string) => { const n = daysUntil(iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days` }
 const alsoThatDay = (iso: string) => { const [a, b, c] = iso.split('-').map(Number); return holyDays(a, b, c).filter((h) => h.major).map((h) => h.name) }
@@ -35,9 +35,10 @@ const jsonLd = dates[0] && {
   location: { '@type': 'Place', name: t.name, address: { '@type': 'PostalAddress', addressLocality: t.village ?? undefined, addressRegion: 'Bali', addressCountry: 'ID' }, ...(t.geo?.lat ? { geo: { '@type': 'GeoCoordinates', latitude: t.geo.lat, longitude: t.geo.lng } } : {}) },
   description: t.excerpt ?? undefined,
 }
+import { t as tr, intlLocale } from '../../lib/i18n'
 ---
-<Base title={`${t.name}: ${ceremony.toLowerCase() === 'odalan' ? 'odalan' : ceremony} dates`} description={`${t.excerpt ?? t.name} Next ${ceremony}: ${dates[0] ? label(dates[0]) : 'to be published'}.`} jsonLd={jsonLd || undefined}>
-  <PageHead crumbs={[{ href: '/events/', label: 'Events' }, { href: '/temples/', label: 'Temple ceremonies' }]} title={t.name} meta={[KIND_LABEL[t.kind ?? 'other'], t.village].filter(Boolean).join(' · ')} lede={t.excerpt} media={t.heroImage} />
+<Base title={tr('temple.page-title', "{temple}: {ceremony} dates", { temple: t.name, ceremony: ceremony.toLowerCase() === 'odalan' ? 'odalan' : ceremony })} description={`${t.excerpt ?? t.name} ${tr('temple.page-description-next', "Next {ceremony}: {date}.", { ceremony, date: dates[0] ? label(dates[0]) : tr('temple.tbc', "to be published") })}`} jsonLd={jsonLd || undefined}>
+  <PageHead crumbs={[{ href: '/events/', label: tr('temple.crumb-events', "Events") }, { href: '/temples/', label: tr('temple.crumb', "Temple ceremonies") }]} title={t.name} meta={[KIND_LABEL[t.kind ?? 'other'], t.village].filter(Boolean).join(' · ')} lede={t.excerpt} media={t.heroImage} />
 
   <div class="layout">
     <section class="dates" aria-labelledby="dates-h">
@@ -54,17 +55,17 @@ const jsonLd = dates[0] && {
       ) : (
         <p>Dates after {label(LUNAR_UNTIL)} follow once the next Balinese calendar is published.</p>
       )}
-      <p class="rule"><strong>Rule:</strong> {ruleText(t)}{t.odalan.days && t.odalan.days > 1 ? `. Ceremonies usually continue for about ${t.odalan.days} days from the peak day.` : '.'}</p>
-      {t.confidence === 'single' && <p class="warn">This date comes from a single source. Please check locally before you travel.</p>}
+      <p class="rule"><strong>{tr('temple.rule', "Rule:")}</strong> {ruleText(t)}{t.odalan.days && t.odalan.days > 1 ? '. ' + tr('temple.days-continue', "Ceremonies usually continue for about {n} days from the peak day.", { n: t.odalan.days }) : '.'}</p>
+      {t.confidence === 'single' && <p class="warn">{tr('temple.this-date-comes-from-a-single', "This date comes from a single source. Please check locally before you travel.")}</p>}
     </section>
 
-    <aside class="visit" aria-label="Visiting">
-      <h2>Visiting</h2>
+    <aside class="visit" aria-label={tr('temple.visiting', "Visiting")}>
+      <h2>{tr('temple.visiting', "Visiting")}</h2>
       <p class="v"><strong>{VISITOR_LABEL[t.visitors ?? 'outer']}</strong></p>
       {t.visitorNote && <p>{t.visitorNote}</p>}
-      <p>Wear a sarong and sash, keep to the side of the worshippers, and never step over offerings.</p>
+      <p>{tr('temple.wear-a-sarong-and-sash-keep', "Wear a sarong and sash, keep to the side of the worshippers, and never step over offerings.")}</p>
       <p class="links">
-        <a class="pill" href={maps} rel="noopener" target="_blank">Map ↗</a>
+        <a class="pill" href={maps} rel="noopener" target="_blank">{tr('temple.map', "Map ↗")}</a>
         {place && <a class="pill" href={`/destinations/${place.slug}/`}>{shortTitle(place.title)}</a>}
       </p>
     </aside>
@@ -74,9 +75,9 @@ const jsonLd = dates[0] && {
 
   {t.sources?.length ? (
     <section class="sources" aria-labelledby="src-h">
-      <h2 id="src-h">Sources</h2>
+      <h2 id="src-h">{tr('temple.sources', "Sources")}</h2>
       <ul>{t.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener nofollow" target="_blank">{s.label}</a> : s.label}</li>)}</ul>
-      <p class="meta">Know this temple? Corrections from the temple community are welcome.</p>
+      <p class="meta">{tr('temple.know-this-temple-corrections-from-the', "Know this temple? Corrections from the temple community are welcome.")}</p>
     </section>
   ) : null}
 

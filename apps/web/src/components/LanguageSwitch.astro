@@ -1,0 +1,28 @@
+---
+/**
+ * Links to this page in the other languages. English links are absolute (to the root site), so
+ * the middleware does not prefix them; /id/ and /fr/ links are left alone by it.
+ */
+import { currentLocale, LOCALE_LABEL, LOCALE_SHORT, LOCALES, localePath, t } from '../lib/i18n'
+
+type Props = { compact?: boolean }
+const { compact = false } = Astro.props
+const lang = currentLocale()
+const path = Astro.url.pathname + Astro.url.search
+const href = (l: (typeof LOCALES)[number]) => (l === 'en' ? new URL(path, Astro.site ?? Astro.url).toString() : localePath(path, l))
+---
+<nav class:list={['langs', { compact }]} aria-label={t('lang.label', 'Language')}>
+  {LOCALES.map((l) => (
+    <a href={href(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LOCALE_LABEL[l]}>
+      {compact ? LOCALE_SHORT[l] : LOCALE_LABEL[l]}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .langs { display: flex; gap: var(--s-1); align-items: center; }
+  .langs a { text-decoration: none; padding: .35rem .5rem; border-radius: var(--radius); font-size: var(--step--1); min-height: 32px; display: inline-flex; align-items: center; color: inherit; }
+  .langs a[aria-current='true'] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .langs a:hover { background: rgb(127 127 127 / .12); }
+  .langs:not(.compact) a { padding-inline: 0; margin-right: var(--s-3); }
+</style>

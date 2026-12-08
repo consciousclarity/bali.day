@@ -77,3 +77,19 @@ export const statusField: Field = {
   admin: { position: 'sidebar' },
   index: true,
 }
+
+/**
+ * Translation state of this document in the language being edited. Empty = not translated yet.
+ * "Machine" pages are shown but kept out of search engines; "Reviewed" pages are indexed.
+ * Set per language with the locale switcher at the top of the edit screen.
+ */
+export const translationField: Field = {
+  name: 'translation',
+  type: 'select',
+  localized: true,
+  options: [
+    { label: 'Machine translated (not reviewed)', value: 'machine' },
+    { label: 'Reviewed by a person', value: 'reviewed' },
+  ],
+  admin: { position: 'sidebar', description: 'For Indonesian and French: switch to Reviewed once a person has checked this translation.' },
+}

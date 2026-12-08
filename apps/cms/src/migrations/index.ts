@@ -3,6 +3,7 @@ import * as migration_20261202_054911_api_keys from './20261202_054911_api_keys'
 import * as migration_20261202_131046_image_sizes_webp from './20261202_131046_image_sizes_webp';
 import * as migration_20261208_061024_temples from './20261208_061024_temples';
 import * as migration_20261208_063759_notices from './20261208_063759_notices';
+import * as migration_20261208_124050_i18n from './20261208_124050_i18n';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261208_063759_notices.up,
     down: migration_20261208_063759_notices.down,
-    name: '20261208_063759_notices'
+    name: '20261208_063759_notices',
+  },
+  {
+    up: migration_20261208_124050_i18n.up,
+    down: migration_20261208_124050_i18n.down,
+    name: '20261208_124050_i18n'
   },
 ];

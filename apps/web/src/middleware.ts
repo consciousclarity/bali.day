@@ -1,8 +1,9 @@
 import { defineMiddleware } from 'astro:middleware'
 import { redirects } from './lib/cms'
+import { loadStrings, localePath, runWithLocale, splitLocale, type Locale } from './lib/i18n'
 
 /** Old WordPress (TranslatePress) language prefixes. */
-const LANG_PREFIX = /^\/(en|id|de|fr|es|nl|it|ru|ja|zh|ko)(\/|$)/
+const LANG_PREFIX = /^\/(en|de|es|nl|it|ru|ja|zh|ko)(\/|$)/
 
 /** TranslatePress translated the first path segment of two sections (es, de, it, id; fr kept English). */
 const TRANSLATED_SECTION: [RegExp, string][] = [
@@ -28,27 +29,55 @@ const SECTIONS: Record<string, string> = {
   '/organized-tours/culinary-gastronomy/': '/tours/?category=food-cooking',
 }
 
-/** Applies redirects for old URLs before routing: CMS-managed first, then language prefixes. */
+/** Internal links and form targets in a localized page get the language prefix (files and assets excluded). */
+const INTERNAL = /(\s(?:href|action)=")\/(?!\/|id\/|fr\/|en\/|_astro\/|_image|api\/)([^"]*)"/g
+const isFile = (p: string) => /\.[a-z0-9]{2,5}(?:[?#]|$)/i.test(p)
+
+async function localizeResponse(res: Response, lang: Locale): Promise<Response> {
+  const location = res.headers.get('location')
+  if (location?.startsWith('/') && !splitLocale(location).path.startsWith('/' + lang)) {
+    const headers = new Headers(res.headers)
+    headers.set('location', localePath(location, lang))
+    return new Response(res.body, { status: res.status, headers })
+  }
+  if (!res.headers.get('content-type')?.includes('text/html')) return res
+  const html = (await res.text()).replace(INTERNAL, (m, attr: string, rest: string) => (isFile(rest) ? m : `${attr}/${lang}/${rest}"`))
+  const headers = new Headers(res.headers)
+  headers.delete('content-length')
+  return new Response(html, { status: res.status, headers })
+}
+
+/**
+ * Old URLs first (CMS redirects, old language prefixes and translated WordPress slugs), then the
+ * language: /id/... and /fr/... are served by the same pages as English with the language set.
+ */
 export const onRequest = defineMiddleware(async (context, next) => {
-  const path = context.url.pathname.replace(/\/?$/, '/')
+  const { lang, path: unprefixed } = splitLocale(context.url.pathname)
+  const path = unprefixed.replace(/\/?$/, '/')
   const map = await redirects()
   const match = map.get(path)
   // Ignore redirects that point back at the same path (would loop).
   if (match && match.to.replace(/\/?$/, '/') !== path) {
     if (match.code === '410') return new Response('Gone', { status: 410 })
-    return context.redirect(match.to, Number(match.code) as 301 | 302)
+    return context.redirect(match.to.startsWith('/') ? localePath(match.to, lang) : match.to, Number(match.code) as 301 | 302)
   }
 
-  // /en/, /de/reiseziele/x/ … -> the English path without the language, then known section mappings.
+  // /en/, /de/reiseziele/x/ … (languages we don't serve) -> the English page.
   // Also catches /reiseziele/x/ left over from an earlier redirect that kept the translated slug.
-  const english = untranslate(path)
-  if (LANG_PREFIX.test(path) || english !== path) {
+  if (LANG_PREFIX.test(path)) {
     const rest = untranslate(path.replace(LANG_PREFIX, '/'))
     const target = map.get(rest)?.to ?? SECTIONS[rest] ?? (rest.startsWith('/organized-tours/') ? '/tours/' : rest)
     return context.redirect(target, 301)
   }
-  if (SECTIONS[path] && SECTIONS[path] !== path) return context.redirect(SECTIONS[path], 301)
-  if (path.startsWith('/organized-tours/')) return context.redirect('/tours/', 301)
+  const english = untranslate(path)
+  const section = map.get(english)?.to ?? SECTIONS[english] ?? (english.startsWith('/organized-tours/') ? '/tours/' : undefined)
+  if (english !== path || (section && section !== path)) return context.redirect(localePath(section ?? english, lang), 301)
 
-  return next()
+  const strings = await loadStrings(lang)
+  return runWithLocale(lang, strings, async () => {
+    if (lang === 'en') return next()
+    context.locals.lang = lang
+    const res = await next(new URL(`${unprefixed}${context.url.search}`, context.url))
+    return localizeResponse(res, lang)
+  })
 })

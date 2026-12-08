@@ -11,55 +11,56 @@ const qs = planQuery(input)
 const defFrom = ready ? input.from : addDays(today, 30)
 const defTo = ready ? input.to : addDays(today, 37)
 
-const long = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
-const short = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+const long = new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+const short = new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
 const d = (iso: string) => new Date(`${iso}T00:00:00Z`)
 const hrs = (h: number) => { const m = Math.round(h * 4) * 15; return h < 0.4 ? 'nearby' : m < 60 ? `about ${m} min` : `about ${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` }
 const nights = plan ? plan.days.length - 1 : 0
 const intro = plan ? `${nights} night${nights === 1 ? '' : 's'} based in ${BASE_LABEL[input.base]}, ${short.format(d(input.from))} to ${short.format(d(input.to))}` : ''
+import { t, intlLocale } from '../../lib/i18n'
 ---
-<Base title={plan ? `Your Bali plan: ${intro}` : 'Bali trip planner that knows the Balinese calendar'}
-  description="Plan your days in Bali around Nyepi, Galungan, temple ceremonies, full moons and holidays: a day-by-day plan from your dates, base and interests."
+<Base title={plan ? t('plan.title-with', "Your Bali plan: {intro}", { intro }) : t('plan.title', "Bali trip planner that knows the Balinese calendar")}
+  description={t('plan.plan-your-days-in-bali-around', "Plan your days in Bali around Nyepi, Galungan, temple ceremonies, full moons and holidays: a day-by-day plan from your dates, base and interests.")}
   noindex={!!plan}>
   <div class="head">
-    <h1>{plan ? 'Your Bali plan' : 'Plan your days around the Balinese calendar'}</h1>
+    <h1>{plan ? t('plan.h1-plan', "Your Bali plan") : t('plan.h1', "Plan your days around the Balinese calendar")}</h1>
     <p class="lede">
-      {plan ? `${intro}.` : 'Tell us your dates, where you are staying and what you like. The plan works around Nyepi, Galungan, temple ceremonies, full moons and holidays, and keeps the driving sensible.'}
+      {plan ? `${intro}.` : t('plan.lede', "Tell us your dates, where you are staying and what you like. The plan works around Nyepi, Galungan, temple ceremonies, full moons and holidays, and keeps the driving sensible.")}
     </p>
   </div>
 
   <form class="planner" method="get" action="/plan/">
     <div class="row">
-      <label>Arrive<input type="date" name="from" value={defFrom} min={today} required /></label>
-      <label>Leave<input type="date" name="to" value={defTo} min={today} required /></label>
-      <label>Staying in
+      <label>{t('plan.arrive', "Arrive")}<input type="date" name="from" value={defFrom} min={today} required /></label>
+      <label>{t('plan.leave', "Leave")}<input type="date" name="to" value={defTo} min={today} required /></label>
+      <label>{t('plan.staying-in', "Staying in")}
         <select name="base">{Object.entries(BASE_LABEL).map(([k, v]) => <option value={k} selected={k === input.base}>{v}</option>)}</select>
       </label>
       <fieldset class="pace">
-        <legend>Pace</legend>
-        <label><input type="radio" name="pace" value="relaxed" checked={input.pace === 'relaxed'} /> Relaxed</label>
-        <label><input type="radio" name="pace" value="full" checked={input.pace === 'full'} /> Full days</label>
+        <legend>{t('plan.pace', "Pace")}</legend>
+        <label><input type="radio" name="pace" value="relaxed" checked={input.pace === 'relaxed'} /> {t('plan.relaxed', "Relaxed")}</label>
+        <label><input type="radio" name="pace" value="full" checked={input.pace === 'full'} /> {t('plan.full-days', "Full days")}</label>
       </fieldset>
     </div>
     <fieldset class="likes">
-      <legend>I like</legend>
+      <legend>{t('plan.i-like', "I like")}</legend>
       {(Object.entries(INTEREST_LABEL) as [Interest, string][]).map(([k, v]) => (
         <label class="check"><input type="checkbox" value={k} checked={input.interests.includes(k)} data-like />{v}</label>
       ))}
     </fieldset>
     <input type="hidden" name="like" value={input.interests.join(',')} />
-    <button class="btn" type="submit">{plan ? 'Update the plan' : 'Make my plan'}</button>
+    <button class="btn" type="submit">{plan ? t('plan.update', "Update the plan") : t('plan.make', "Make my plan")}</button>
     {errors.map((e) => <p class="error" role="alert">{e}</p>)}
   </form>
 
   {plan && (
     <>
       {plan.warnings.map((w) => <p class="warning" role="status">{w}</p>)}
-      {beyond && <p class="note">Temple ceremonies and moon days are published up to the end of 2027, so later days show only the pawukon holy days.</p>}
+      {beyond && <p class="note">{t('plan.temple-ceremonies-and-moon-days-are', "Temple ceremonies and moon days are published up to the end of 2027, so later days show only the pawukon holy days.")}</p>}
 
       {plan.highlights.length > 0 && (
         <section class="highlights" aria-labelledby="hl-h">
-          <h2 id="hl-h">On the calendar while you're here</h2>
+          <h2 id="hl-h">{t('plan.on-the-calendar-while-you-re', "On the calendar while you're here")}</h2>
           <ul>
             {plan.highlights.map((h) => <li><time datetime={h.date}>{short.format(d(h.date))}</time> {h.href ? <a href={h.href}>{h.text}</a> : h.text}</li>)}
           </ul>
@@ -75,7 +76,7 @@ const intro = plan ? `${nights} night${nights === 1 ? '' : 's'} based in ${BASE_
               <header>
                 <span class="n">Day {n + 1}</span>
                 <h2><time datetime={day.date}>{long.format(d(day.date))}</time></h2>
-                <p class="bali"><a href={`/today/?date=${day.date}`}>Balinese calendar for this day</a> · sunrise {sun.sunrise}, sunset {sun.sunset}</p>
+                <p class="bali"><a href={`/today/?date=${day.date}`}>{t('plan.balinese-calendar-for-this-day', "Balinese calendar for this day")}</a> · sunrise {sun.sunrise}, sunset {sun.sunset}</p>
                 {special.length > 0 && <ul class="tags">{special.map((s) => <li>{s.name}</li>)}</ul>}
               </header>
               <ul class="items">
@@ -88,7 +89,7 @@ const intro = plan ? `${nights} night${nights === 1 ? '' : 's'} based in ${BASE_
                       {it.why && <p class="why">{it.why}</p>}
                       <p>{it.summary}</p>
                       {it.tip && <p class="tip">{it.tip}</p>}
-                      {it.outing?.tours && it.outing.tours.length > 0 && it.href?.startsWith('/temples/') && <p class="meta"><a href={`/tours/${it.outing.tours[0]}/`}>A guided tour that includes it</a></p>}
+                      {it.outing?.tours && it.outing.tours.length > 0 && it.href?.startsWith('/temples/') && <p class="meta"><a href={`/tours/${it.outing.tours[0]}/`}>{t('plan.a-guided-tour-that-includes-it', "A guided tour that includes it")}</a></p>}
                     </div>
                   </li>
                 ))}
@@ -100,15 +101,15 @@ const intro = plan ? `${nights} night${nights === 1 ? '' : 's'} based in ${BASE_
       </ol>
 
       <div class="actions">
-        <a class="btn" href={`/plan.ics?${qs}`}>Add the plan to your calendar</a>
-        <button class="pill" type="button" data-copy={`https://bali.day/plan/?${qs}`}>Copy link to this plan</button>
-        <button class="pill" type="button" data-print>Print</button>
+        <a class="btn" href={`/plan.ics?${qs}`}>{t('plan.add-the-plan-to-your-calendar', "Add the plan to your calendar")}</a>
+        <button class="pill" type="button" data-copy={`https://bali.day/plan/?${qs}`}>{t('plan.copy-link-to-this-plan', "Copy link to this plan")}</button>
+        <button class="pill" type="button" data-print>{t('plan.print', "Print")}</button>
       </div>
 
       <aside class="about">
-        <h2>How this plan is made</h2>
+        <h2>{t('plan.how-this-plan-is-made', "How this plan is made")}</h2>
         <p>Each day is picked from places we know, by your interests and the drive from {BASE_LABEL[input.base]}. Days with a temple ceremony, Galungan or a full moon get the outing that fits them; temples closed to visitors for a ceremony are left out; Nyepi is kept free. Drive times are typical and grow in the afternoon rush and on holidays.</p>
-        <p class="meta">It is a starting point, not a booking. Opening times, ceremonies and boat schedules can change; check locally, and ask your driver or hotel about anything that falls on a holy day.</p>
+        <p class="meta">{t('plan.it-is-a-starting-point-not', "It is a starting point, not a booking. Opening times, ceremonies and boat schedules can change; check locally, and ask your driver or hotel about anything that falls on a holy day.")}</p>
       </aside>
     </>
   )}

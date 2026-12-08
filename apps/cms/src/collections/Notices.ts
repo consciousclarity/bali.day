@@ -13,7 +13,7 @@ export const Notices: CollectionConfig = {
   access: { read: publishedOrLoggedIn, create: isLoggedIn, update: isLoggedIn, delete: isLoggedIn },
   defaultSort: '-startsAt',
   fields: [
-    { name: 'title', type: 'text', required: true, admin: { description: 'Short and specific, e.g. "Jl. Raya Ubud closed for a cremation procession".' } },
+    { name: 'title', type: 'text', required: true, localized: true, admin: { description: 'Short and specific, e.g. "Jl. Raya Ubud closed for a cremation procession".' } },
     statusField,
     {
       type: 'row',
@@ -38,10 +38,10 @@ export const Notices: CollectionConfig = {
         { name: 'endsAt', type: 'date', required: true, index: true, admin: { width: '50%', date: { pickerAppearance: 'dayAndTime' }, description: 'The notice disappears after this time.' } },
       ],
     },
-    { name: 'area', type: 'text', admin: { description: 'Where, in words: "Ubud centre", "Bypass Ngurah Rai near Sanur".' } },
+    { name: 'area', type: 'text', localized: true, admin: { description: 'Where, in words: "Ubud centre", "Bypass Ngurah Rai near Sanur".' } },
     { name: 'destination', type: 'relationship', relationTo: 'destinations' },
     { name: 'temple', type: 'relationship', relationTo: 'temples' },
-    { name: 'details', type: 'textarea' },
+    { name: 'details', type: 'textarea', localized: true },
     {
       type: 'row',
       fields: [

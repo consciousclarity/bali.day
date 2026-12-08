@@ -4,10 +4,11 @@
  */
 import { holyDays, pawukon, type HolyDay } from './balinese'
 import { emptyList, list, safe, type CmsEvent, type Notice, type Temple } from './cms'
-import { PUBLIC_HOLIDAYS, type PublicHoliday } from './holidays'
+import { holidayName, PUBLIC_HOLIDAYS, type PublicHoliday } from './holidays'
 import { MOON_DAYS } from './lunar'
 import { getTemples, odalanDates } from './odalan'
 import { REGULAR, type Regular } from './regular'
+import { currentLocale, intlLocale, t as tr } from './i18n'
 import { dewasaFor, type Dewasa } from './dewasa'
 import { lunarDay, type LunarDay } from './wariga'
 
@@ -40,12 +41,14 @@ export function sunTimes(iso: string, lat = -8.5, lng = 115.2): { sunrise: strin
 
 /* ---------- Live notices ---------- */
 
-let noticeCache: { at: number; docs: Notice[] } | undefined
-/** Published notices that have not ended yet (cached for one minute). */
+const noticeCache = new Map<string, { at: number; docs: Notice[] }>()
+/** Published notices that have not ended yet, in the current language (cached for one minute). */
 export async function getNotices(): Promise<Notice[]> {
-  if (noticeCache && Date.now() - noticeCache.at < 60_000) return noticeCache.docs
+  const lang = currentLocale()
+  const hit = noticeCache.get(lang)
+  if (hit && Date.now() - hit.at < 60_000) return hit.docs
   const res = await safe(list<Notice>('notices', { 'where[endsAt][greater_than]': new Date().toISOString(), sort: 'startsAt', limit: 100, depth: 1 }), emptyList<Notice>())
-  noticeCache = { at: Date.now(), docs: res.docs }
+  noticeCache.set(lang, { at: Date.now(), docs: res.docs })
   return res.docs
 }
 
@@ -105,25 +108,25 @@ export async function baliDay(iso: string): Promise<BaliDay> {
 
   /* Practical advice that follows from the calendar. */
   const advice: Advice[] = []
-  if (isNyepi) advice.push({ level: 'urgent', text: 'Nyepi: from 6 am until 6 am tomorrow the whole island is silent. No traffic, no lights, no going out; the airport is closed. Stay in your hotel or villa.' })
+  if (isNyepi) advice.push({ level: 'urgent', text: tr('today.advice.nyepi', "Nyepi: from 6 am until 6 am tomorrow the whole island is silent. No traffic, no lights, no going out; the airport is closed. Stay in your hotel or villa.") })
   for (const c of ceremonies) {
-    if (c.temple.visitors === 'closed') advice.push({ level: 'important', text: `${c.temple.name} is closed to tourists for the ceremony (day ${c.day} of about ${c.of}).`, href: `/temples/${c.temple.slug}/` })
+    if (c.temple.visitors === 'closed') advice.push({ level: 'important', text: tr('today.advice.temple-closed', "{temple} is closed to tourists for the ceremony (day {day} of about {of}).", { temple: c.temple.name, day: c.day, of: c.of }), href: `/temples/${c.temple.slug}/` })
   }
   const majors = holy.filter((h) => h.major)
   for (const h of majors) {
-    advice.push({ level: 'important', text: `${h.name}: ${h.tips?.length ? h.tips.slice(0, 2).join(' ') : 'temples are busy and some roads close for processions; allow extra time.'}`, href: `/events/balinese-calendar/${h.slug}/` })
+    advice.push({ level: 'important', text: `${h.name}: ${h.tips?.length ? h.tips.slice(0, 2).join(' ') : tr('today.advice.holy-default', "temples are busy and some roads close for processions; allow extra time.")}`, href: `/events/balinese-calendar/${h.slug}/` })
   }
-  if (holiday?.type === 'national') advice.push({ level: 'info', text: `${holiday.name} is a public holiday: banks and government offices are closed.` })
+  if (holiday?.type === 'national') advice.push({ level: 'info', text: tr('today.advice.holiday', "{name} is a public holiday: banks and government offices are closed.", { name: holidayName(holiday) }) })
   const big = ceremonies.filter((c) => c.day === 1 && c.temple.visitors !== 'closed')
-  if (big.length) advice.push({ level: 'info', text: `Expect crowds and slow traffic near ${big.map((c) => c.temple.name).join(', ')}. Visitors in temple dress can watch respectfully.` })
-  if (holy.some((h) => h.slug === 'purnama')) advice.push({ level: 'info', text: 'Full moon: temples across Bali hold prayers, so it is a good day to see a ceremony.' })
-  if (holy.some((h) => h.slug === 'kajeng-kliwon')) advice.push({ level: 'info', text: 'Kajeng Kliwon: you will see small offerings at gates and crossroads; please step around them.' })
+  if (big.length) advice.push({ level: 'info', text: tr('today.advice.crowds', "Expect crowds and slow traffic near {temples}. Visitors in temple dress can watch respectfully.", { temples: big.map((c) => c.temple.name).join(', ') }) })
+  if (holy.some((h) => h.slug === 'purnama')) advice.push({ level: 'info', text: tr('today.advice.purnama', "Full moon: temples across Bali hold prayers, so it is a good day to see a ceremony.") })
+  if (holy.some((h) => h.slug === 'kajeng-kliwon')) advice.push({ level: 'info', text: tr('today.advice.kajeng-kliwon', "Kajeng Kliwon: you will see small offerings at gates and crossroads; please step around them.") })
   // Nyepi coming up within a week.
   for (let i = 1; i <= 7; i++) {
     const k = addDays(iso, i)
     if (PUBLIC_HOLIDAYS[k]?.name.startsWith('Nyepi')) {
-      const when = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${k}T00:00:00Z`))
-      advice.push({ level: 'important', text: `Nyepi is ${i === 1 ? 'tomorrow' : `in ${i} days`}, ${when}: the island and the airport close for 24 hours from 6 am. Plan flights and supplies around it.`, href: `/today/?date=${k}` })
+      const when = new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${k}T00:00:00Z`))
+      advice.push({ level: 'important', text: i === 1 ? tr('today.advice.nyepi-tomorrow', "Nyepi is tomorrow, {when}: the island and the airport close for 24 hours from 6 am. Plan flights and supplies around it.", { when }) : tr('today.advice.nyepi-soon', "Nyepi is in {days} days, {when}: the island and the airport close for 24 hours from 6 am. Plan flights and supplies around it.", { days: i, when }), href: `/today/?date=${k}` })
     }
   }
 

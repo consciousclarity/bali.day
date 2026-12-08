@@ -29,7 +29,7 @@ for (let i = 0; i < 90 && !nextHoly; i++) {
   const h = holyDays(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()).find((x) => x.major && x.slug !== 'tilem')
   if (h) nextHoly = { name: h.name, slug: h.slug, date: ymd(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()) }
 }
-const nice = (iso: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+const nice = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -40,7 +40,8 @@ const jsonLd = {
   ...(place ? { itinerary: { '@type': 'Place', name: place.title } } : {}),
   ...(tour.booking?.url && tour.price?.from ? { offers: { '@type': 'Offer', price: tour.price.from, priceCurrency: tour.price.currency ?? 'IDR', url: tour.booking.url } } : {}),
 }
-const crumbs = [{ href: '/tours/', label: 'Things to do' }, ...(cats[0] ? [{ href: `/tours/?category=${cats[0].slug}`, label: cats[0].title }] : [])]
+const crumbs = [{ href: '/tours/', label: t('tour.crumb', "Things to do") }, ...(cats[0] ? [{ href: `/tours/?category=${cats[0].slug}`, label: cats[0].title }] : [])]
+import { t, intlLocale } from '../../lib/i18n'
 ---
 <Base title={tour.seo?.title || tour.title} description={tour.seo?.description || tour.excerpt} image={hero} noindex={tour.seo?.noindex} jsonLd={jsonLd}>
   <article>
@@ -49,21 +50,21 @@ const crumbs = [{ href: '/tours/', label: 'Things to do' }, ...(cats[0] ? [{ hre
       <div class="prose">
         {showLead && <p class="lede">{tour.excerpt}</p>}
         {tour.highlights?.length ? (
-          <section class="highlights" aria-label="Highlights">
-            <h2>Highlights</h2>
+          <section class="highlights" aria-label={t('tour.highlights', "Highlights")}>
+            <h2>{t('tour.highlights', "Highlights")}</h2>
             <ul>{tour.highlights.map((h) => <li>{h.text}</li>)}</ul>
           </section>
         ) : null}
         <Fragment set:html={bodyHtml} />
       </div>
-      <aside class="glance" aria-label="At a glance">
-        <h2>At a glance</h2>
+      <aside class="glance" aria-label={t('tour.at-a-glance', "At a glance")}>
+        <h2>{t('tour.at-a-glance', "At a glance")}</h2>
         <dl>
-          {place && <><dt>Where</dt><dd><a href={`/destinations/${place.slug}/`}>{place.title.split(':')[0]}</a></dd></>}
-          {hours && <><dt>Duration</dt><dd>{hours}</dd></>}
-          {tour.pickupTime && <><dt>Pick-up</dt><dd>{tour.pickupTime}</dd></>}
-          {price && <><dt>From</dt><dd class="num">{price}</dd></>}
-          {cats.length > 0 && <><dt>Type</dt><dd>{cats.map((c, i) => <>{i > 0 && ', '}<a href={`/tours/?category=${c.slug}`}>{c.title}</a></>)}</dd></>}
+          {place && <><dt>{t('tour.where', "Where")}</dt><dd><a href={`/destinations/${place.slug}/`}>{place.title.split(':')[0]}</a></dd></>}
+          {hours && <><dt>{t('tour.duration', "Duration")}</dt><dd>{hours}</dd></>}
+          {tour.pickupTime && <><dt>{t('tour.pick-up', "Pick-up")}</dt><dd>{tour.pickupTime}</dd></>}
+          {price && <><dt>{t('tour.from', "From")}</dt><dd class="num">{price}</dd></>}
+          {cats.length > 0 && <><dt>{t('tour.type', "Type")}</dt><dd>{cats.map((c, i) => <>{i > 0 && ', '}<a href={`/tours/?category=${c.slug}`}>{c.title}</a></>)}</dd></>}
         </dl>
         {tour.booking?.url && (
           <a class="btn book" href={tour.booking.url} rel="sponsored noopener" target="_blank">
@@ -72,14 +73,14 @@ const crumbs = [{ href: '/tours/', label: 'Things to do' }, ...(cats[0] ? [{ hre
         )}
         {nextHoly && (
           <p class="holy">
-            <strong>Planning your date?</strong> <a href={`/events/balinese-calendar/${nextHoly.slug}/`}>{nextHoly.name}</a> falls on {nice(nextHoly.date)}
+            <strong>{t('tour.planning-your-date', "Planning your date?")}</strong> <a href={`/events/balinese-calendar/${nextHoly.slug}/`}>{nextHoly.name}</a> falls on {nice(nextHoly.date)}
             {daysUntil(nextHoly.date) > 0 && ` (in ${daysUntil(nextHoly.date)} days)`}: temples are busy and some roads close.
-            <a href="/events/">See the calendar</a>.
+            <a href="/events/">{t('tour.see-the-calendar', "See the calendar")}</a>.
           </p>
         )}
       </aside>
     </div>
-    <RelatedTours ids={[]} categoryIds={cats.map((c) => c.id)} exclude={tour.id} title="You might also like" />
+    <RelatedTours ids={[]} categoryIds={cats.map((c) => c.id)} exclude={tour.id} title={t('tour.you-might-also-like', "You might also like")} />
   </article>
 </Base>
 

@@ -77,6 +77,7 @@ export interface Config {
     pages: Page;
     media: Media;
     redirects: Redirect;
+    'ui-strings': UiString;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -95,6 +96,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    'ui-strings': UiStringsSelect<false> | UiStringsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -148,6 +150,10 @@ export interface Tour {
    */
   slug: string;
   status?: ('draft' | 'published' | 'archived') | null;
+  /**
+   * For Indonesian and French: switch to Reviewed once a person has checked this translation.
+   */
+  translation?: ('machine' | 'reviewed') | null;
   featured?: boolean | null;
   destination?: (number | null) | Destination;
   categories?: (number | Category)[] | null;
@@ -231,6 +237,10 @@ export interface Destination {
    */
   slug: string;
   status?: ('draft' | 'published' | 'archived') | null;
+  /**
+   * For Indonesian and French: switch to Reviewed once a person has checked this translation.
+   */
+  translation?: ('machine' | 'reviewed') | null;
   regency?:
     | ('badung' | 'bangli' | 'buleleng' | 'denpasar' | 'gianyar' | 'jembrana' | 'karangasem' | 'klungkung' | 'tabanan')
     | null;
@@ -372,6 +382,10 @@ export interface Event {
    */
   slug: string;
   status?: ('draft' | 'published' | 'archived') | null;
+  /**
+   * For Indonesian and French: switch to Reviewed once a person has checked this translation.
+   */
+  translation?: ('machine' | 'reviewed') | null;
   type?: ('ceremony' | 'festival' | 'performance' | 'market' | 'holiday' | 'other') | null;
   startDate: string;
   endDate?: string | null;
@@ -440,6 +454,10 @@ export interface Temple {
    */
   slug: string;
   status?: ('draft' | 'published' | 'archived') | null;
+  /**
+   * For Indonesian and French: switch to Reviewed once a person has checked this translation.
+   */
+  translation?: ('machine' | 'reviewed') | null;
   kind?: ('sad-kahyangan' | 'kahyangan-jagat' | 'sea' | 'water' | 'royal' | 'village' | 'other') | null;
   destination?: (number | null) | Destination;
   /**
@@ -671,6 +689,33 @@ export interface Redirect {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-strings".
+ */
+export interface UiString {
+  id: number;
+  key: string;
+  /**
+   * English original from the website code.
+   */
+  source: string;
+  /**
+   * The translation shown on the site in this language. Keep {placeholders} as they are.
+   */
+  text?: string | null;
+  translation?: ('machine' | 'reviewed') | null;
+  /**
+   * The English changed since this was translated; check the translation.
+   */
+  sourceChanged?: boolean | null;
+  /**
+   * Where the text appears.
+   */
+  context?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -766,6 +811,10 @@ export interface PayloadLockedDocument {
         value: number | Redirect;
       } | null)
     | ({
+        relationTo: 'ui-strings';
+        value: number | UiString;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null);
@@ -819,6 +868,7 @@ export interface ToursSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   status?: T;
+  translation?: T;
   featured?: T;
   destination?: T;
   categories?: T;
@@ -879,6 +929,7 @@ export interface DestinationsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   status?: T;
+  translation?: T;
   regency?: T;
   parent?: T;
   excerpt?: T;
@@ -915,6 +966,7 @@ export interface EventsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   status?: T;
+  translation?: T;
   type?: T;
   startDate?: T;
   endDate?: T;
@@ -964,6 +1016,7 @@ export interface TemplesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   status?: T;
+  translation?: T;
   kind?: T;
   destination?: T;
   village?: T;
@@ -1156,6 +1209,20 @@ export interface RedirectsSelect<T extends boolean = true> {
   from?: T;
   to?: T;
   code?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ui-strings_select".
+ */
+export interface UiStringsSelect<T extends boolean = true> {
+  key?: T;
+  source?: T;
+  text?: T;
+  translation?: T;
+  sourceChanged?: T;
+  context?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -11,15 +11,16 @@ const today = ymd(y, m, d)
 const temples = (await getTemples())
   .map((t) => ({ t, next: nextOdalan(t, today, 1)[0] }))
   .sort((a, b) => (a.next ?? '9999').localeCompare(b.next ?? '9999'))
-const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const fmt = new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
 const when = (iso: string) => { const n = daysUntil(iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days` }
+import { t as tr, intlLocale } from '../../lib/i18n'
 ---
-<Base title="Temple ceremonies in Bali: odalan dates" description="When Bali's great temples hold their odalan: Uluwatu, Tanah Lot, Besakih, Lempuyang, Ulun Danu Beratan and more, with the next dates and what visitors should know.">
+<Base title={tr('temples.temple-ceremonies-in-bali-odalan-dates', "Temple ceremonies in Bali: odalan dates")} description={tr('temples.when-bali-s-great-temples-hold', "When Bali's great temples hold their odalan: Uluwatu, Tanah Lot, Besakih, Lempuyang, Ulun Danu Beratan and more, with the next dates and what visitors should know.")}>
   <PageHead
     crumbs={[{ href: '/events/', label: 'Events' }]}
-    title="Temple ceremonies"
-    lede="Every temple in Bali celebrates its anniversary, the odalan, on a fixed day of the Balinese calendar. These are the next ceremonies at the temples visitors know best, sorted by date."
+    title={tr('temples.temple-ceremonies', "Temple ceremonies")}
+    lede={tr('temples.every-temple-in-bali-celebrates-its', "Every temple in Bali celebrates its anniversary, the odalan, on a fixed day of the Balinese calendar. These are the next ceremonies at the temples visitors know best, sorted by date.")}
   />
 
   <ol class="list">
@@ -33,16 +34,16 @@ const when = (iso: string) => { const n = daysUntil(iso); return n === 0 ? 'toda
           <p class="rule">{t.odalan.ceremony && t.odalan.ceremony !== 'Odalan' ? `${t.odalan.ceremony}: ` : 'Odalan: '}{ruleText(t)}</p>
         </div>
         <p class="next">
-          {next ? <><time datetime={next}>{label(next)}</time><span>{when(next)}</span></> : <span>Date not yet published</span>}
+          {next ? <><time datetime={next}>{label(next)}</time><span>{when(next)}</span></> : <span>{tr('temples.date-not-yet-published', "Date not yet published")}</span>}
         </p>
       </li>
     ))}
   </ol>
 
   <aside class="note">
-    <h2>Visiting a temple ceremony</h2>
-    <p>Wear a sarong and sash, keep your shoulders covered, and stay behind the worshippers. Do not stand higher than the priest, step over offerings or use a flash. Women who are menstruating are asked not to enter temples. Ceremonies often run late into the night, and the peak day can bring road closures and heavy traffic.</p>
-    <p class="meta">Dates follow each temple's rule on the Balinese calendar. Big ceremonies can be moved or extended by the temple community, so check locally before you travel.</p>
+    <h2>{tr('temples.visiting-a-temple-ceremony', "Visiting a temple ceremony")}</h2>
+    <p>{tr('temples.wear-a-sarong-and-sash-keep', "Wear a sarong and sash, keep your shoulders covered, and stay behind the worshippers. Do not stand higher than the priest, step over offerings or use a flash. Women who are menstruating are asked not to enter temples. Ceremonies often run late into the night, and the peak day can bring road closures and heavy traffic.")}</p>
+    <p class="meta">{tr('temples.dates-follow-each-temple-s-rule', "Dates follow each temple's rule on the Balinese calendar. Big ceremonies can be moved or extended by the temple community, so check locally before you travel.")}</p>
   </aside>
 </Base>
 

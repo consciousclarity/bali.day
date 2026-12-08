@@ -12,9 +12,9 @@ const today = baliTodayKey()
 const days = goodDays(today, 92, purpose)
 const todays = dewasaFor(today)
 
-const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+const fmt = new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
 const label = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
-const until = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${LUNAR_UNTIL}T00:00:00Z`))
+const until = new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${LUNAR_UNTIL}T00:00:00Z`))
 const moon = (iso: string) => {
   const l = lunarDay(iso)
   if (!l) return ''
@@ -24,32 +24,29 @@ const moon = (iso: string) => {
 }
 const good = ALL_DEWASA.filter((d) => d.good)
 const bad = ALL_DEWASA.filter((d) => !d.good)
+import { t, intlLocale } from '../../lib/i18n'
 ---
-<Base title={purpose ? `Good days for ${PURPOSE_LABEL[purpose].toLowerCase()} in Bali (dewasa ayu)` : 'Dewasa ayu: good days in the Balinese calendar'}
-  description="Dewasa ayu, the auspicious days Balinese families use to start ceremonies, building, business and planting, worked out from the wariga for the next three months.">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/balinese-calendar/">Balinese calendar</a></nav>
-  <h1>Dewasa ayu: good days</h1>
-  <p class="lede">
-    Before laying a foundation, opening a shop, planting rice or holding a ceremony, Balinese families look for a <em>dewasa ayu</em>,
-    a day whose combination of weekday, wuku and moon is right for that work. These are the
-    general good days from the wariga for the next three months.
-  </p>
+<Base title={purpose ? t('dewasa.title-purpose', "Good days for {purpose} in Bali (dewasa ayu)", { purpose: PURPOSE_LABEL[purpose].toLowerCase() }) : t('dewasa.title', "Dewasa ayu: good days in the Balinese calendar")}
+  description={t('dewasa.dewasa-ayu-the-auspicious-days-balinese', "Dewasa ayu, the auspicious days Balinese families use to start ceremonies, building, business and planting, worked out from the wariga for the next three months.")}>
+  <nav class="crumbs" aria-label={t('dewasa.breadcrumb', "Breadcrumb")}><a href="/events/balinese-calendar/">{t('dewasa.balinese-calendar', "Balinese calendar")}</a></nav>
+  <h1>{t('dewasa.dewasa-ayu-good-days', "Dewasa ayu: good days")}</h1>
+  <p class="lede"><Fragment set:html={t('dewasa.before-laying-a-foundation-opening-a', "Before laying a foundation, opening a shop, planting rice or holding a ceremony, Balinese families look for a <em>dewasa ayu</em>, a day whose combination of weekday, wuku and moon is right for that work. These are the general good days from the wariga for the next three months.")} /></p>
 
-  <nav class="filters" aria-label="What for">
-    <a class="pill" href="/events/dewasa-ayu/" aria-current={!purpose && 'page'}>All</a>
+  <nav class="filters" aria-label={t('dewasa.what-for', "What for")}>
+    <a class="pill" href="/events/dewasa-ayu/" aria-current={!purpose && 'page'}>{t('dewasa.all', "All")}</a>
     {PURPOSES.map((p) => <a class="pill" href={`?for=${p}`} aria-current={purpose === p && 'page'}>{PURPOSE_LABEL[p]}</a>)}
   </nav>
 
   {todays.known && (
     <p class="today-line">
-      <strong>Today</strong> ({label(today)}, {moon(today)}):
+      <strong>{t('dewasa.today', "Today")}</strong> ({label(today)}, {moon(today)}):
       {todays.good.length ? ` ${todays.good.map((d) => d.name).join(', ')}.` : ' no general dewasa ayu.'}
       {todays.bad.length > 0 && ` Avoid: ${todays.bad.map((d) => d.name).join(', ')}.`}
     </p>
   )}
 
   <section aria-labelledby="next-h">
-    <h2 id="next-h">{purpose ? `Next good days for ${PURPOSE_LABEL[purpose].toLowerCase()}` : 'Next good days'}</h2>
+    <h2 id="next-h">{purpose ? t('dewasa.next-for', "Next good days for {purpose}", { purpose: PURPOSE_LABEL[purpose].toLowerCase() }) : t('dewasa.next', "Next good days")}</h2>
     {days.length ? (
       <ol class="days">
         {days.map((d) => {
@@ -69,11 +66,11 @@ const bad = ALL_DEWASA.filter((d) => !d.good)
         })}
       </ol>
     ) : <p class="empty">No dates yet: the published moon table runs until {until}.</p>}
-    <p class="meta">Days marked in red also carry a dewasa to avoid for some work; check what it covers before choosing the day.</p>
+    <p class="meta">{t('dewasa.days-marked-in-red-also-carry', "Days marked in red also carry a dewasa to avoid for some work; check what it covers before choosing the day.")}</p>
   </section>
 
   <section aria-labelledby="good-h">
-    <h2 id="good-h">The good days</h2>
+    <h2 id="good-h">{t('dewasa.the-good-days', "The good days")}</h2>
     <dl class="gloss">
       {good.map((d) => (
         <div id={d.slug}>
@@ -85,7 +82,7 @@ const bad = ALL_DEWASA.filter((d) => !d.good)
   </section>
 
   <section aria-labelledby="bad-h">
-    <h2 id="bad-h">Days to avoid</h2>
+    <h2 id="bad-h">{t('dewasa.days-to-avoid', "Days to avoid")}</h2>
     <dl class="gloss">
       {bad.map((d) => (
         <div id={d.slug}>
@@ -97,9 +94,9 @@ const bad = ALL_DEWASA.filter((d) => !d.good)
   </section>
 
   <aside class="about">
-    <h2>Before you pick a date</h2>
-    <p>These are the general dewasa from the wariga, calculated from the pawukon and the lunar days of the published Saka calendar. Printed Balinese calendars list many more, and a day can be good for one thing and bad for another.</p>
-    <p>For weddings, cremations, tooth filing, a new house's first ceremony or anything large, families ask a priest (pedanda or pemangku) or a wariga expert, who also weighs the birthdays (otonan) of the people involved. Use this page to see the options, then confirm the day with them.</p>
+    <h2>{t('dewasa.before-you-pick-a-date', "Before you pick a date")}</h2>
+    <p>{t('dewasa.these-are-the-general-dewasa-from', "These are the general dewasa from the wariga, calculated from the pawukon and the lunar days of the published Saka calendar. Printed Balinese calendars list many more, and a day can be good for one thing and bad for another.")}</p>
+    <p>{t('dewasa.for-weddings-cremations-tooth-filing-a', "For weddings, cremations, tooth filing, a new house's first ceremony or anything large, families ask a priest (pedanda or pemangku) or a wariga expert, who also weighs the birthdays (otonan) of the people involved. Use this page to see the options, then confirm the day with them.")}</p>
     <p class="meta">Calculated up to {until}. Rules from the traditional wariga padewasan, checked against published daily dewasa for December 2026 to September 2027.</p>
   </aside>
 </Base>

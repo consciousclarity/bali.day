@@ -16,25 +16,26 @@ if (category) query['where[categories.slug][equals]'] = slug!
 const tours = await safe(list<Tour>('tours', query), emptyList<Tour>())
 
 const pageLink = (p: number) => `?${new URLSearchParams({ ...(category ? { category: slug! } : {}), ...(p > 1 ? { page: String(p) } : {}) })}`
-const title = category ? category.label : 'Things to do in Bali'
+const title = category ? category.label : t('tours.title', "Things to do in Bali")
 const lede = category?.description ?? 'Day trips, classes and multi-day tours across the island, from sunrise on Mount Batur to the reefs of Menjangan.'
+import { t } from '../../lib/i18n'
 ---
 <Base title={title} description={lede}>
-  <PageHead crumbs={category ? [{ href: '/tours/', label: 'Things to do' }] : []} title={title} lede={lede} />
+  <PageHead crumbs={category ? [{ href: '/tours/', label: t('tours.crumb', "Things to do") }] : []} title={title} lede={lede} />
 
-  <nav class="filters" aria-label="Categories">
-    <a class="pill" href="/tours/" aria-current={!category ? 'page' : undefined}>All <span class="num">{nav.thingsToDo.all.count}</span></a>
+  <nav class="filters" aria-label={t('tours.categories', "Categories")}>
+    <a class="pill" href="/tours/" aria-current={!category ? 'page' : undefined}>{t('tours.all', "All")} <span class="num">{nav.thingsToDo.all.count}</span></a>
     {nav.thingsToDo.categories.map((c) => (
       <a class="pill" href={c.href} aria-current={c === category ? 'page' : undefined}>{c.label} <span class="num">{c.count}</span></a>
     ))}
   </nav>
 
-  {tours.docs.length ? <ul class="grid">{tours.docs.map((tour, i) => <TourCard tour={tour} eager={i < 3} />)}</ul> : <p class="empty">Nothing here yet.</p>}
+  {tours.docs.length ? <ul class="grid">{tours.docs.map((tour, i) => <TourCard tour={tour} eager={i < 3} />)}</ul> : <p class="empty">{t('tours.nothing-here-yet', "Nothing here yet.")}</p>}
   {tours.totalPages > 1 && (
-    <nav class="pager" aria-label="Pages">
-      {page > 1 ? <a class="pill" href={pageLink(page - 1)} rel="prev">Previous</a> : <span />}
+    <nav class="pager" aria-label={t('tours.pages', "Pages")}>
+      {page > 1 ? <a class="pill" href={pageLink(page - 1)} rel="prev">{t('tours.previous', "Previous")}</a> : <span />}
       <span class="num">Page {page} of {tours.totalPages}</span>
-      {page < tours.totalPages ? <a class="pill" href={pageLink(page + 1)} rel="next">Next</a> : <span />}
+      {page < tours.totalPages ? <a class="pill" href={pageLink(page + 1)} rel="next">{t('tours.next', "Next")}</a> : <span />}
     </nav>
   )}
 </Base>

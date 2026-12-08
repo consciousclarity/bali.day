@@ -4,7 +4,8 @@ import { emptyList, list, safe, type Tour } from '../lib/cms'
 
 /** Picked tours first (by slug or id), then tours from the given categories (default: culture), never `exclude`. */
 type Props = { slugs?: string[]; ids?: number[]; categoryIds?: number[]; exclude?: number; title?: string; limit?: number }
-const { slugs = [], ids = [], categoryIds = [], exclude, title = 'Tours to experience it', limit = 3 } = Astro.props
+const { slugs = [], ids = [], categoryIds = [], exclude, title: heading, limit = 3 } = Astro.props
+const title = heading ?? t('related.title', 'Tours to experience it')
 
 const picked = slugs.length || ids.length
   ? await safe(list<Tour>('tours', { ...(slugs.length ? { 'where[slug][in]': slugs.join(',') } : { 'where[id][in]': ids.join(',') }), limit, depth: 1 }), emptyList<Tour>())
@@ -17,10 +18,11 @@ if (tours.length < limit) {
   )
   tours = [...tours, ...fill.docs.filter((t) => t.id !== exclude && !tours.some((x) => x.id === t.id))].slice(0, limit)
 }
+import { t } from '../lib/i18n'
 ---
 {tours.length > 0 && (
   <section class="section related" aria-labelledby="related-h">
-    <div class="section-head"><h2 id="related-h">{title}</h2><a class="more" href="/tours/">All tours</a></div>
+    <div class="section-head"><h2 id="related-h">{title}</h2><a class="more" href="/tours/">{t('related-tours.all-tours', "All tours")}</a></div>
     <ul class="grid">{tours.map((tour) => <TourCard tour={tour} excerpt={false} />)}</ul>
   </section>
 )}

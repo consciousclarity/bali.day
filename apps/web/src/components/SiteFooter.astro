@@ -2,45 +2,48 @@
 import { getNav } from '../lib/nav'
 const nav = await getNav()
 const year = new Date().getFullYear()
+import { t } from '../lib/i18n'
+import LanguageSwitch from './LanguageSwitch.astro'
 ---
 <footer class="site-footer">
   <div class="wrap grid-foot">
     <div class="brand">
-      <a href="/" class="logo">Bali Day</a>
-      <p>Tours, ceremonies and places worth the detour, planned around the island's own calendar.</p>
-      <p><a href="/events/bali.ics" class="sub">Subscribe to the Bali calendar</a></p>
+      <a href="/" class="logo">{t('footer.bali-day', "Bali Day")}</a>
+      <p>{t('footer.tours-ceremonies-and-places-worth-the', "Tours, ceremonies and places worth the detour, planned around the island's own calendar.")}</p>
+      <p><a href="/events/bali.ics" class="sub">{t('footer.subscribe-to-the-bali-calendar', "Subscribe to the Bali calendar")}</a></p>
     </div>
-    <nav aria-label="Things to do">
-      <h2>Things to do</h2>
+    <nav aria-label={t('footer.things-to-do', "Things to do")}>
+      <h2>{t('footer.things-to-do', "Things to do")}</h2>
       <ul>
         {nav.thingsToDo.categories.slice(0, 7).map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-        <li><a href="/tours/">All tours</a></li>
+        <li><a href="/tours/">{t('footer.all-tours', "All tours")}</a></li>
       </ul>
     </nav>
-    <nav aria-label="Destinations">
-      <h2>Destinations</h2>
+    <nav aria-label={t('footer.destinations', "Destinations")}>
+      <h2>{t('footer.destinations', "Destinations")}</h2>
       <ul>
         {nav.destinations.bali.slice(0, 7).map((d) => <li><a href={d.href}>{d.label}</a></li>)}
-        <li><a href="/destinations/">All destinations</a></li>
+        <li><a href="/destinations/">{t('footer.all-destinations', "All destinations")}</a></li>
       </ul>
     </nav>
-    <nav aria-label="Calendar and planning">
-      <h2>Calendar</h2>
+    <nav aria-label={t('footer.calendar-and-planning', "Calendar and planning")}>
+      <h2>{t('footer.calendar', "Calendar")}</h2>
       <ul>
-        <li><a href="/today/">Today in Bali</a></li>
-        <li><a href="/plan/">Trip planner</a></li>
-        <li><a href="/events/">Events this month</a></li>
-        <li><a href="/temples/">Temple ceremonies</a></li>
-        <li><a href="/events/balinese-calendar/">Balinese holy days</a></li>
-        <li><a href="/events/balinese-calendar/purnama/">Full moon days</a></li>
-        <li><a href="/events/dewasa-ayu/">Good days (dewasa ayu)</a></li>
-        <li><a href="/search/">Search</a></li>
+        <li><a href="/today/">{t('footer.today-in-bali', "Today in Bali")}</a></li>
+        <li><a href="/plan/">{t('footer.trip-planner', "Trip planner")}</a></li>
+        <li><a href="/events/">{t('footer.events-this-month', "Events this month")}</a></li>
+        <li><a href="/temples/">{t('footer.temple-ceremonies', "Temple ceremonies")}</a></li>
+        <li><a href="/events/balinese-calendar/">{t('footer.balinese-holy-days', "Balinese holy days")}</a></li>
+        <li><a href="/events/balinese-calendar/purnama/">{t('footer.full-moon-days', "Full moon days")}</a></li>
+        <li><a href="/events/dewasa-ayu/">{t('footer.good-days-dewasa-ayu', "Good days (dewasa ayu)")}</a></li>
+        <li><a href="/search/">{t('footer.search', "Search")}</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap"><div class="legal">
+    <LanguageSwitch />
     <p>© {year} Bali Day · Gianyar, Bali</p>
-    <p>Holy days are calculated from the pawukon cycle; moon and holiday dates follow the published Balinese calendar and government decree.</p>
+    <p>{t('footer.holy-days-are-calculated-from-the', "Holy days are calculated from the pawukon cycle; moon and holiday dates follow the published Balinese calendar and government decree.")}</p>
   </div></div>
 </footer>
 

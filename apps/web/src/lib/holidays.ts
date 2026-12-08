@@ -5,6 +5,10 @@
  * but shops and tourism keep running. Add 2028 once its SKB is published (usually September).
  */
 export type PublicHoliday = { name: string; type: 'national' | 'collective' }
+import { REGISTRY, t } from './i18n'
+const holidayKey = (name: string) => `holiday.${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+/** A holiday's name in the page's language (the data keeps the English name, which code checks rely on). */
+export const holidayName = (h: PublicHoliday) => t(holidayKey(h.name), h.name)
 
 export const HOLIDAYS_UNTIL = '2027-12-31'
 
@@ -38,3 +42,5 @@ export const PUBLIC_HOLIDAYS: Record<string, PublicHoliday> = {
   '2027-12-25': { name: 'Christmas Day', type: 'national' },
   '2027-12-26': { name: "Isra Mi'raj", type: 'national' },
 }
+
+for (const h of Object.values(PUBLIC_HOLIDAYS)) REGISTRY.set(holidayKey(h.name), h.name)

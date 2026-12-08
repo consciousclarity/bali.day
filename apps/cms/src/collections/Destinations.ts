@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isLoggedIn, publishedOrLoggedIn } from '../access'
 import { geoField, legacyField, seoField, slugField, statusField } from '../fields'
+import { translationField } from '../fields'
 
 export const REGENCIES = [
   'badung',
@@ -23,6 +24,7 @@ export const Destinations: CollectionConfig = {
     { name: 'title', type: 'text', required: true, localized: true },
     slugField(),
     statusField,
+    translationField,
     { name: 'regency', type: 'select', options: [...REGENCIES], index: true },
     {
       name: 'parent',

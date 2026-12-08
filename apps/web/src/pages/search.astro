@@ -18,26 +18,27 @@ const [tours, places, events] = active
     ])
   : [emptyList<Tour>(), emptyList<Destination>(), emptyList<CmsEvent>()]
 const total = tours.totalDocs + places.totalDocs + events.totalDocs
+import { t } from '../lib/i18n'
 ---
-<Base title={active ? `Search: ${q}` : 'Search'} description="Search tours, places and events on Bali Day." noindex>
-  <h1>Search Bali Day</h1>
+<Base title={active ? `Search: ${q}` : 'Search'} description={t('search.search-tours-places-and-events-on', "Search tours, places and events on Bali Day.")} noindex>
+  <h1>{t('search.search-bali-day', "Search Bali Day")}</h1>
   <form class="big-search" role="search" action="/search/" method="get">
-    <label class="sr-only" for="q">Search tours, places and events</label>
+    <label class="sr-only" for="q">{t('search.search-tours-places-and-events', "Search tours, places and events")}</label>
     <input id="q" name="q" type="search" value={q} placeholder="e.g. waterfall, Ubud, snorkelling" minlength="2" required />
-    <button class="btn" type="submit">Search</button>
+    <button class="btn" type="submit">{t('search.search', "Search")}</button>
   </form>
 
   {active && (
-    <p class="meta" aria-live="polite">{total ? `${total} result${total === 1 ? '' : 's'} for “${q}”` : `Nothing found for “${q}”. Try a place name or an activity.`}</p>
+    <p class="meta" aria-live="polite">{total ? (total === 1 ? t('search.one-result', "1 result for “{q}”", { q }) : t('search.results', "{n} results for “{q}”", { n: total, q })) : t('search.none', "Nothing found for “{q}”. Try a place name or an activity.", { q })}</p>
   )}
 
   {places.docs.length > 0 && (
-    <section><h2>Places</h2>
+    <section><h2>{t('search.places', "Places")}</h2>
       <ul class="places">{places.docs.map((d) => <li><a href={`/destinations/${d.slug}/`}>{shortTitle(d.title)}</a></li>)}</ul>
     </section>
   )}
   {events.docs.length > 0 && (
-    <section><h2>Events</h2>
+    <section><h2>{t('search.events', "Events")}</h2>
       <ul class="places">{events.docs.map((e) => <li><a href={`/events/${e.slug}/`}>{e.title}</a> <span class="meta">{formatDate(e.startDate)}</span></li>)}</ul>
     </section>
   )}

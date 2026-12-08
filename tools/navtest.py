@@ -42,6 +42,8 @@ with sync_playwright() as p:
         ok(f"{name}: menu button visible, nav hidden", mt.is_visible() and not m.locator("#site-menu").is_visible())
         mt.tap() if name=="mobile" else mt.click()
         ok(f"{name}: menu opens", mt.get_attribute("aria-expanded")=="true" and m.locator("#site-menu").is_visible())
+        mh=m.evaluate("document.querySelector('#site-menu').getBoundingClientRect().height"); vh=m.evaluate("innerHeight")
+        ok(f"{name}: menu fills the screen ({round(mh)}/{vh}px)", mh > vh * 0.6)
         m.screenshot(path=f"/tmp/shots/{name}-menu.png")
         d=m.get_by_role("button",name="Destinations"); d.tap() if name=="mobile" else d.click()
         ok(f"{name}: destinations accordion opens", m.locator("#panel-dest").is_visible())

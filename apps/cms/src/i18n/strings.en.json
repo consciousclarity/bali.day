@@ -1,0 +1,3287 @@
+[
+ {
+  "key": "base.bali-day-calendar",
+  "source": "Bali Day calendar",
+  "context": "layouts/Base.astro"
+ },
+ {
+  "key": "calendar.balinese-holy-days",
+  "source": "Balinese holy days",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.date-tbc",
+  "source": "Date to be published",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.dewasa-ayu",
+  "source": "dewasa ayu",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.events",
+  "source": "Events",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.galungan-kuningan-saraswati-nyepi-purnama-tilem",
+  "source": "Galungan, Kuningan, Saraswati, Nyepi, Purnama, Tilem and the Tumpek days: what each Balinese holy day means and its next dates.",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.how-the-calendar-works",
+  "source": "How the calendar works",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.in-days",
+  "source": "in {n} days",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.major-holy-days",
+  "source": "Major holy days",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.other-observances",
+  "source": "Other observances",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.the-balinese-calendar-holy-days-and",
+  "source": "The Balinese calendar: holy days and when they fall",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.the-strong-pawukon-strong-is-a",
+  "source": "The <strong>pawukon</strong> is a 210-day cycle of 30 weeks (wuku). Several weeks of different lengths run alongside each other, the 3-day, 5-day and 7-day weeks being the most important. Galungan, Kuningan, Saraswati, Pagerwesi and the Tumpek days are fixed combinations of these, so they return every 210 days.",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.the-strong-saka-strong-calendar-is",
+  "source": "The <strong>Saka</strong> calendar is lunar, with twelve months (sasih). Purnama (full moon), Tilem (new moon), Siwaratri and Nyepi follow it. Nyepi, the Balinese New Year, falls the day after Tilem Kesanga, usually in March.",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.today",
+  "source": "today",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.today-in-bali-is",
+  "source": "Today in Bali is",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "calendar.village-temples-also-hold-their-own",
+  "source": "Village temples also hold their own anniversaries (odalan), so there is a ceremony somewhere in Bali almost every day.",
+  "context": "pages/events/balinese-calendar/index.astro"
+ },
+ {
+  "key": "destination.all-tours",
+  "source": "All tours",
+  "context": "pages/destinations/[slug].astro"
+ },
+ {
+  "key": "destination.no-tours-listed-here-yet-a",
+  "source": "No tours listed here yet. <a href=\"/tours/\">Browse all tours</a>.",
+  "context": "pages/destinations/[slug].astro"
+ },
+ {
+  "key": "destinations.bali-by-regency-gianyar-and-ubud",
+  "source": "Bali by regency: Gianyar and Ubud, Badung's beaches, the temples of Karangasem, the north coast and the islands beyond.",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "destinations.bali-s-regencies-each-with-its",
+  "source": "Bali's regencies, each with its own temples, coastline and character. Start with a region, then pick the town.",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "destinations.beyond-bali",
+  "source": "Beyond Bali",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "destinations.destinations-in-bali",
+  "source": "Destinations in Bali",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "destinations.where-to-go-in-bali",
+  "source": "Where to go in Bali",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "dewasa.all",
+  "source": "All",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.amerta-buana.summary",
+  "source": "A full-moon day that is good for any yadnya ceremony.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.amerta-buana.when",
+  "source": "Sunday, Monday or Tuesday on a full moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.amerta-dewa.summary",
+  "source": "Good for offerings to the gods, building places of worship, rice barns and kitchens.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.amerta-dewa.when",
+  "source": "Sunday 6th, Monday 7th, Tuesday 3rd, Wednesday 2nd, Thursday 5th, Friday 1st or Saturday 4th day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.amerta-yoga.summary",
+  "source": "Good for building and for starting work that should earn a living.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.amerta-yoga.when",
+  "source": "Monday in wuku Landep, Krulut, Ugu or Dukut; Thursday 4th or Saturday 5th day of the waxing moon; the 5th day of Sasih Kedasa and the 1st of Sasih Sadha",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.ayu-nulus.summary",
+  "source": "A generally good day: whatever is started should go smoothly. Used for ceremonies, new work and planting.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.ayu-nulus.when",
+  "source": "Sunday 6th, Monday 3rd, Tuesday 7th, Wednesday 12th or 13th, Thursday 5th or Friday 5th day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.balinese-calendar",
+  "source": "Balinese calendar",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.before-laying-a-foundation-opening-a",
+  "source": "Before laying a foundation, opening a shop, planting rice or holding a ceremony, Balinese families look for a <em>dewasa ayu</em>, a day whose combination of weekday, wuku and moon is right for that work. These are the general good days from the wariga for the next three months.",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.before-you-pick-a-date",
+  "source": "Before you pick a date",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.days-marked-in-red-also-carry",
+  "source": "Days marked in red also carry a dewasa to avoid for some work; check what it covers before choosing the day.",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.days-to-avoid",
+  "source": "Days to avoid",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.dewa-ngelayang.summary",
+  "source": "Good for building shrines and temples, and for ceremonies for the gods and the ancestors.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.dewa-ngelayang.when",
+  "source": "Sunday 6th, Monday 3rd, Tuesday 3rd or 7th, Wednesday 3rd or 13th, Thursday 5th, Friday 1st or Saturday 4th day of the waxing moon, and Wednesday on a full moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.dewasa-ayu-good-days",
+  "source": "Dewasa ayu: good days",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.dewasa-ayu-the-auspicious-days-balinese",
+  "source": "Dewasa ayu, the auspicious days Balinese families use to start ceremonies, building, business and planting, worked out from the wariga for the next three months.",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.dewasa-mentas.summary",
+  "source": "Good for general work and business; what is started tends to come through.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.dewasa-mentas.when",
+  "source": "Thursday on the 5th day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.dewasa-ngelayang.summary",
+  "source": "Good for planting, building a house and making boats (jukung).",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.dewasa-ngelayang.when",
+  "source": "Sunday 1st or 8th, Tuesday 7th, Wednesday 2nd, Thursday 4th, Friday 6th or Saturday 5th day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.dina-mandi.summary",
+  "source": "Good for purification rites and for blessing protective objects.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.dina-mandi.when",
+  "source": "Thursday 2nd, Friday 14th or Saturday 3rd day of the waxing moon, and Tuesday on a full moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.for-weddings-cremations-tooth-filing-a",
+  "source": "For weddings, cremations, tooth filing, a new house's first ceremony or anything large, families ask a priest (pedanda or pemangku) or a wariga expert, who also weighs the birthdays (otonan) of the people involved. Use this page to see the options, then confirm the day with them.",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.next",
+  "source": "Next good days",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.next-for",
+  "source": "Next good days for {purpose}",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.pati-paten.summary",
+  "source": "Considered unlucky for new undertakings.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.pati-paten.when",
+  "source": "Friday on the 10th day of the waxing or waning moon, and Friday on a new moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.prangewa.summary",
+  "source": "Not good for meetings: disagreements are likely.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.prangewa.when",
+  "source": "Tuesday on the 1st day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.building",
+  "source": "Building",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.business",
+  "source": "Business",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.ceremony",
+  "source": "Ceremonies",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.learning",
+  "source": "Learning and teaching",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.meeting",
+  "source": "Meetings and appointments",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.planting",
+  "source": "Planting",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.spiritual",
+  "source": "Meditation and purification",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.temple",
+  "source": "Shrines and temples",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.purpose.travel",
+  "source": "Travel",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.sarik-agung.summary",
+  "source": "Not good for starting construction.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.sarik-agung.when",
+  "source": "Wednesday in wuku Kulantir, Dungulan, Merakih or Bala",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.sedana-yoga.summary",
+  "source": "Good for opening a business, trading and anything meant to bring in income.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.sedana-yoga.when",
+  "source": "Sunday 8th, Monday 3rd, Tuesday 7th, Wednesday 2nd or 3rd, Thursday 4th or 5th, Friday 1st or 6th, Saturday 5th day of the waxing or waning moon; Sunday, Thursday or Saturday on a full or new moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.siwa-sampurna.summary",
+  "source": "Good for beginning a ceremony or a series of rites.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.siwa-sampurna.when",
+  "source": "Thursday on the 4th, 5th or 10th day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.subacara.summary",
+  "source": "Good for any ceremony, for making plans and rules, appointing people to a role and starting lessons.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.subacara.when",
+  "source": "Sunday 3rd or full moon, Monday 3rd, Tuesday 2nd, 7th or 8th, Wednesday 2nd or 3rd, Thursday 5th, Friday 1st to 3rd, Saturday 4th or 5th day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.the-good-days",
+  "source": "The good days",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.these-are-the-general-dewasa-from",
+  "source": "These are the general dewasa from the wariga, calculated from the pawukon and the lunar days of the published Saka calendar. Printed Balinese calendars list many more, and a day can be good for one thing and bad for another.",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.title",
+  "source": "Dewasa ayu: good days in the Balinese calendar",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.title-purpose",
+  "source": "Good days for {purpose} in Bali (dewasa ayu)",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.today",
+  "source": "Today",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "dewasa.tutur-mandi.summary",
+  "source": "Good for teaching, giving advice and beginning spiritual study.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.tutur-mandi.when",
+  "source": "Thursday in wuku Ukir, Julungwangi, Pujut, Medangkungan or Matal, and Sunday in wuku Ugu",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.upadana-amerta.summary",
+  "source": "Good for business and new ventures.",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.upadana-amerta.when",
+  "source": "Sunday on the 1st, 6th or 10th day of the waxing moon",
+  "context": "data"
+ },
+ {
+  "key": "dewasa.what-for",
+  "source": "What for",
+  "context": "pages/events/dewasa-ayu.astro"
+ },
+ {
+  "key": "event.add-to-google-calendar",
+  "source": "Add to Google Calendar",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.also-on-this-day",
+  "source": "Also on this day",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.download-ics",
+  "source": "Download .ics",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.events",
+  "source": "Events",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.official-website",
+  "source": "Official website ↗",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.public-holiday",
+  "source": "{name} (public holiday)",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.see-the-month",
+  "source": "See the month",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "event.tours-around-this-event",
+  "source": "Tours around this event",
+  "context": "pages/events/[slug].astro"
+ },
+ {
+  "key": "events.about-each-holy-day",
+  "source": "About each holy day",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.about-the-balinese-calendar",
+  "source": "About the Balinese calendar",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.add-to-your-calendar",
+  "source": "Add to your calendar",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.bali-runs-on-two-calendars-at",
+  "source": "Bali runs on two calendars at once. The <strong>pawukon</strong> is a 210-day cycle of 30 weeks (<em>wuku</em>) with several overlapping weeks, such as the 5-day market week (Umanis, Paing, Pon, Wage, Kliwon). Galungan, Kuningan, Saraswati and the Tumpek days follow the pawukon, so they return every 210 days. The lunar <strong>Saka</strong> calendar sets Nyepi, Siwaratri and the full and new moon temple days.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.balinese-holy-days",
+  "source": "Balinese holy days",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.collective-leave",
+  "source": "Collective leave",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.coming-up",
+  "source": "Coming up this month",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.empty",
+  "source": "Nothing listed for the rest of this month.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.empty-events",
+  "source": "No festivals or events listed for the rest of this month yet.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.events-and-the-balinese-calendar",
+  "source": "Events and the Balinese calendar",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.every-evening",
+  "source": "Every evening",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.everything",
+  "source": "Everything",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.festivals-ahead",
+  "source": "Festivals ahead",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.festivals-events",
+  "source": "Festivals & events",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.full-moon",
+  "source": "Full moon",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.go-with-a-tour",
+  "source": "Go with a tour →",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.holiday-leave-note",
+  "source": "Many offices close; shops and tourism run as usual.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.holiday-national-note",
+  "source": "Banks and government offices are closed across Indonesia.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.holidays-missing",
+  "source": "Public holidays for this year are added once the government announces them (usually in September).",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.in-month",
+  "source": "In {month}",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.kind-holy",
+  "source": "Holy day",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.lunar-missing",
+  "source": "Full and new moon days for this month will be added once the Balinese calendar for the year is published.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.major-holy-day",
+  "source": "Major holy day",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.map",
+  "source": "Map ↗",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.month",
+  "source": "Month",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.new-moon",
+  "source": "New moon",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.next",
+  "source": "Next",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.next-big-days",
+  "source": "Next big days",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.next-month",
+  "source": "Next month",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.not-every-show-needs-a-festival",
+  "source": "Not every show needs a festival. These performances run all year, except on Nyepi and some major holy days.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.observance",
+  "source": "Observance",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.page-description",
+  "source": "Festivals, ceremonies, Balinese holy days, full and new moons and public holidays in Bali in {month}.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.page-title",
+  "source": "Events in Bali: {month}",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.plan-your-trip-around-these-days",
+  "source": "Plan your trip around these days →",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.previous",
+  "source": "Previous",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.previous-month",
+  "source": "Previous month",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.public-holiday",
+  "source": "Public holiday",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.purnama-full-moon",
+  "source": "○ Purnama (full moon)",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.show",
+  "source": "Show",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.small-text-day-of-the-5",
+  "source": "Small text: day of the 5-day market week",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.temple-ceremonies",
+  "source": "Temple ceremonies",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.temple-ceremonies-welcome-respectful-visitors-in",
+  "source": "Temple ceremonies welcome respectful visitors in a sarong and sash; on major holy days some roads close for processions.",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.temple-ceremony",
+  "source": "Temple ceremony",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.temple-ceremony-odalan",
+  "source": "Temple ceremony (odalan)",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.tilem-new-moon",
+  "source": "● Tilem (new moon)",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.today",
+  "source": "Today",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.what-each-holy-day-means",
+  "source": "What each holy day means →",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "events.wuku",
+  "source": "Wuku",
+  "context": "pages/events/index.astro"
+ },
+ {
+  "key": "faq.answers-are-being-added",
+  "source": "Answers are being added.",
+  "context": "pages/faq.astro"
+ },
+ {
+  "key": "faq.plan-your-trip",
+  "source": "Plan your trip",
+  "context": "pages/faq.astro"
+ },
+ {
+  "key": "faq.practical-answers-for-visiting-bali-arriving",
+  "source": "Practical answers for visiting Bali: arriving, getting around, money, culture and booking.",
+  "context": "pages/faq.astro"
+ },
+ {
+  "key": "footer.all-destinations",
+  "source": "All destinations",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.all-tours",
+  "source": "All tours",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.bali-day",
+  "source": "Bali Day",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.balinese-holy-days",
+  "source": "Balinese holy days",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.calendar",
+  "source": "Calendar",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.calendar-and-planning",
+  "source": "Calendar and planning",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.destinations",
+  "source": "Destinations",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.events-this-month",
+  "source": "Events this month",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.full-moon-days",
+  "source": "Full moon days",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.good-days-dewasa-ayu",
+  "source": "Good days (dewasa ayu)",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.holy-days-are-calculated-from-the",
+  "source": "Holy days are calculated from the pawukon cycle; moon and holiday dates follow the published Balinese calendar and government decree.",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.search",
+  "source": "Search",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.subscribe-to-the-bali-calendar",
+  "source": "Subscribe to the Bali calendar",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.temple-ceremonies",
+  "source": "Temple ceremonies",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.things-to-do",
+  "source": "Things to do",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.today-in-bali",
+  "source": "Today in Bali",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.tours-ceremonies-and-places-worth-the",
+  "source": "Tours, ceremonies and places worth the detour, planned around the island's own calendar.",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.trip-planner",
+  "source": "Trip planner",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "header.all-destinations",
+  "source": "All destinations →",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.bali-by-region",
+  "source": "Bali by region",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.bali-day",
+  "source": "Bali Day",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.beyond-bali",
+  "source": "Beyond Bali",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.destinations",
+  "source": "Destinations",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.events",
+  "source": "Events",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.main",
+  "source": "Main",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.menu",
+  "source": "Menu",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.plan-your-trip",
+  "source": "Plan your trip",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.search",
+  "source": "Search",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.search-bali-day",
+  "source": "Search Bali Day",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.search-tours-places",
+  "source": "Search tours & places",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.things-to-do",
+  "source": "Things to do",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.today",
+  "source": "Today",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "holiday.ascension-day",
+  "source": "Ascension Day",
+  "context": "data"
+ },
+ {
+  "key": "holiday.chinese-new-year",
+  "source": "Chinese New Year",
+  "context": "data"
+ },
+ {
+  "key": "holiday.chinese-new-year-collective-leave",
+  "source": "Chinese New Year (collective leave)",
+  "context": "data"
+ },
+ {
+  "key": "holiday.christmas-collective-leave",
+  "source": "Christmas (collective leave)",
+  "context": "data"
+ },
+ {
+  "key": "holiday.christmas-day",
+  "source": "Christmas Day",
+  "context": "data"
+ },
+ {
+  "key": "holiday.easter-sunday",
+  "source": "Easter Sunday",
+  "context": "data"
+ },
+ {
+  "key": "holiday.eid-al-adha",
+  "source": "Eid al-Adha",
+  "context": "data"
+ },
+ {
+  "key": "holiday.eid-al-adha-collective-leave",
+  "source": "Eid al-Adha (collective leave)",
+  "context": "data"
+ },
+ {
+  "key": "holiday.eid-al-fitr",
+  "source": "Eid al-Fitr",
+  "context": "data"
+ },
+ {
+  "key": "holiday.eid-al-fitr-collective-leave",
+  "source": "Eid al-Fitr (collective leave)",
+  "context": "data"
+ },
+ {
+  "key": "holiday.good-friday",
+  "source": "Good Friday",
+  "context": "data"
+ },
+ {
+  "key": "holiday.good-friday-collective-leave",
+  "source": "Good Friday (collective leave)",
+  "context": "data"
+ },
+ {
+  "key": "holiday.independence-day",
+  "source": "Independence Day",
+  "context": "data"
+ },
+ {
+  "key": "holiday.islamic-new-year",
+  "source": "Islamic New Year",
+  "context": "data"
+ },
+ {
+  "key": "holiday.isra-mi-raj",
+  "source": "Isra Mi'raj",
+  "context": "data"
+ },
+ {
+  "key": "holiday.labour-day",
+  "source": "Labour Day",
+  "context": "data"
+ },
+ {
+  "key": "holiday.new-year-s-day",
+  "source": "New Year's Day",
+  "context": "data"
+ },
+ {
+  "key": "holiday.nyepi-balinese-new-year",
+  "source": "Nyepi, Balinese New Year",
+  "context": "data"
+ },
+ {
+  "key": "holiday.pancasila-day",
+  "source": "Pancasila Day",
+  "context": "data"
+ },
+ {
+  "key": "holiday.prophet-muhammad-s-birthday",
+  "source": "Prophet Muhammad's Birthday",
+  "context": "data"
+ },
+ {
+  "key": "holiday.vesak",
+  "source": "Vesak",
+  "context": "data"
+ },
+ {
+  "key": "holiday.vesak-collective-leave",
+  "source": "Vesak (collective leave)",
+  "context": "data"
+ },
+ {
+  "key": "holy.anggar-kasih.cycle",
+  "source": "Every 35 days, on Anggara Kliwon",
+  "context": "data"
+ },
+ {
+  "key": "holy.anggar-kasih.details.0",
+  "source": "Anggar Kasih (Tuesday Kliwon) is a day to calm the mind and make offerings at the family temple; a number of temples celebrate their odalan on it.",
+  "context": "data"
+ },
+ {
+  "key": "holy.anggar-kasih.summary",
+  "source": "Anggara Kliwon: a day for offerings and self-reflection; many temples hold their anniversary (odalan).",
+  "context": "data"
+ },
+ {
+  "key": "holy.banyu-pinaruh.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.banyu-pinaruh.details.0",
+  "source": "Banyu Pinaruh opens the new pawukon cycle on Redite Paing Sinta. Before dawn families go to the beach, a river or a holy spring to bathe and pray, then share a simple meal of yellow rice and jamu.",
+  "context": "data"
+ },
+ {
+  "key": "holy.banyu-pinaruh.summary",
+  "source": "The morning after Saraswati, Balinese bathe in the sea or at springs to purify themselves.",
+  "context": "data"
+ },
+ {
+  "key": "holy.banyu-pinaruh.tips.0",
+  "source": "Beaches such as Sanur, Kuta and Pantai Klotok near Klungkung are busy with families early in the morning.",
+  "context": "data"
+ },
+ {
+  "key": "holy.buda-kliwon.cycle",
+  "source": "Every 35 days, on Buda Kliwon",
+  "context": "data"
+ },
+ {
+  "key": "holy.buda-kliwon.details.0",
+  "source": "Wednesday Kliwon is considered auspicious. Galungan and Pagerwesi both fall on a Buda Kliwon.",
+  "context": "data"
+ },
+ {
+  "key": "holy.buda-kliwon.summary",
+  "source": "Buda Kliwon: offerings at family temples; a favoured day for temple anniversaries.",
+  "context": "data"
+ },
+ {
+  "key": "holy.galungan.cycle",
+  "source": "Every 210 days, on Buda Kliwon Dungulan",
+  "context": "data"
+ },
+ {
+  "key": "holy.galungan.details.0",
+  "source": "Galungan celebrates the victory of dharma (good) over adharma (evil). The ancestors are believed to return to their family homes, and stay for ten days until Kuningan.",
+  "context": "data"
+ },
+ {
+  "key": "holy.galungan.details.1",
+  "source": "Families pray at the house temple, the village temples and often their ancestral village, dressed in white and gold. Schools and government offices in Bali close, and many Balinese staff take the days around Galungan off.",
+  "context": "data"
+ },
+ {
+  "key": "holy.galungan.summary",
+  "source": "The victory of dharma over adharma; ancestral spirits return home. Families pray at temples in white and festive dress. A public holiday in Bali.",
+  "context": "data"
+ },
+ {
+  "key": "holy.galungan.tips.0",
+  "source": "Visitors are welcome to watch; wear a sarong and sash if you enter a temple.",
+  "context": "data"
+ },
+ {
+  "key": "holy.galungan.tips.1",
+  "source": "Roads are busy in the morning as families travel to their home villages; plan day trips for the afternoon.",
+  "context": "data"
+ },
+ {
+  "key": "holy.galungan.tips.2",
+  "source": "Some local warungs and family-run businesses close for several days.",
+  "context": "data"
+ },
+ {
+  "key": "holy.kajeng-kliwon.cycle",
+  "source": "Every 15 days, when Kajeng and Kliwon coincide",
+  "context": "data"
+ },
+ {
+  "key": "holy.kajeng-kliwon.details.0",
+  "source": "When the third day of the 3-day week (Kajeng) meets the fifth day of the 5-day week (Kliwon), segehan offerings for the bhuta kala, the unseen lower forces, are placed at house gates and crossroads.",
+  "context": "data"
+ },
+ {
+  "key": "holy.kajeng-kliwon.details.1",
+  "source": "It is also known as a night when black magic is strong, so many Balinese stay home after dark.",
+  "context": "data"
+ },
+ {
+  "key": "holy.kajeng-kliwon.summary",
+  "source": "Every 15 days: small offerings at gates and crossroads to keep negative forces at bay.",
+  "context": "data"
+ },
+ {
+  "key": "holy.kuningan.cycle",
+  "source": "Every 210 days, ten days after Galungan",
+  "context": "data"
+ },
+ {
+  "key": "holy.kuningan.details.0",
+  "source": "Kuningan closes the Galungan period. Offerings of yellow rice (kuning means yellow) and hanging decorations such as tamiang and endongan are made, and prayers are finished before midday, when the ancestors depart.",
+  "context": "data"
+ },
+ {
+  "key": "holy.kuningan.summary",
+  "source": "Ten days after Galungan the ancestors return to heaven. Yellow rice offerings; ceremonies end by midday. A public holiday in Bali.",
+  "context": "data"
+ },
+ {
+  "key": "holy.kuningan.tips.0",
+  "source": "Go to temple ceremonies in the morning; by early afternoon they are over.",
+  "context": "data"
+ },
+ {
+  "key": "holy.ngembak-geni.cycle",
+  "source": "Yearly, the day after Nyepi",
+  "context": "data"
+ },
+ {
+  "key": "holy.ngembak-geni.details.0",
+  "source": "Ngembak Geni (“relighting the fire”) ends the silence of Nyepi. People visit relatives and friends to ask forgiveness. In Sesetan, Denpasar, young people hold the Omed-Omedan, the famous “kissing ritual”.",
+  "context": "data"
+ },
+ {
+  "key": "holy.ngembak-geni.summary",
+  "source": "The day after Nyepi: families and friends visit each other to forgive and start the new year fresh.",
+  "context": "data"
+ },
+ {
+  "key": "holy.ngembak-geni.tips.0",
+  "source": "Traffic, shops and the airport return to normal from 6 am; expect busy roads.",
+  "context": "data"
+ },
+ {
+  "key": "holy.pagerwesi.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.pagerwesi.details.0",
+  "source": "Pagerwesi means “iron fence”: a day to strengthen the mind against harmful influences, dedicated to Sang Hyang Pramesti Guru. It falls four days after Saraswati.",
+  "context": "data"
+ },
+ {
+  "key": "holy.pagerwesi.details.1",
+  "source": "In Buleleng (north Bali) it is celebrated almost like Galungan, with penjor and family feasts; elsewhere it is a quieter temple day.",
+  "context": "data"
+ },
+ {
+  "key": "holy.pagerwesi.summary",
+  "source": "Day of spiritual strength; temple ceremonies across Bali, especially in the north (Buleleng).",
+  "context": "data"
+ },
+ {
+  "key": "holy.pagerwesi.tips.0",
+  "source": "Expect temple processions and some road closures in Singaraja and the north.",
+  "context": "data"
+ },
+ {
+  "key": "holy.penampahan-galungan.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.penampahan-galungan.details.0",
+  "source": "Penampahan means slaughter. Early in the morning families prepare lawar and babi guling for the feast, and by evening tall curved bamboo penjor line every road on the island.",
+  "context": "data"
+ },
+ {
+  "key": "holy.penampahan-galungan.summary",
+  "source": "Eve of Galungan: pigs are slaughtered for the feast and tall penjor poles go up along every road.",
+  "context": "data"
+ },
+ {
+  "key": "holy.penampahan-galungan.tips.0",
+  "source": "One of the most photogenic days to drive through villages: the penjor are freshly up.",
+  "context": "data"
+ },
+ {
+  "key": "holy.penampahan-kuningan.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.penampahan-kuningan.summary",
+  "source": "Preparations for Kuningan.",
+  "context": "data"
+ },
+ {
+  "key": "holy.penyekeban.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.penyekeban.details.0",
+  "source": "Three days before Galungan, bananas and fruit are covered (nyekeb) so they ripen in time for offerings. The next day, Penyajaan, is for making jaja rice cakes.",
+  "context": "data"
+ },
+ {
+  "key": "holy.penyekeban.summary",
+  "source": "Galungan preparations begin; bananas are ripened for offerings.",
+  "context": "data"
+ },
+ {
+  "key": "holy.purnama.cycle",
+  "source": "Every full moon, as set by the Balinese Saka calendar",
+  "context": "data"
+ },
+ {
+  "key": "holy.purnama.details.0",
+  "source": "On Purnama, the full moon, Balinese pray at their family and village temples to receive blessings. Many temples hold their odalan (anniversary) on a full moon, so it is a good day to see a ceremony.",
+  "context": "data"
+ },
+ {
+  "key": "holy.purnama.details.1",
+  "source": "The Balinese date follows the Saka calendar and can differ by a day from the astronomical full moon.",
+  "context": "data"
+ },
+ {
+  "key": "holy.purnama.summary",
+  "source": "Full moon: a day of prayer and temple offerings; many temples hold their anniversary.",
+  "context": "data"
+ },
+ {
+  "key": "holy.purnama.tips.0",
+  "source": "Ask your host which temples nearby are celebrating; visitors in temple dress are usually welcome.",
+  "context": "data"
+ },
+ {
+  "key": "holy.sabuh-mas.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.sabuh-mas.details.0",
+  "source": "On Sabuh Mas shops, markets and households make offerings for gold, money and valuables, giving thanks for prosperity.",
+  "context": "data"
+ },
+ {
+  "key": "holy.sabuh-mas.summary",
+  "source": "Offerings for wealth, jewellery and valuables.",
+  "context": "data"
+ },
+ {
+  "key": "holy.saraswati.cycle",
+  "source": "Every 210 days, on the last day of the cycle",
+  "context": "data"
+ },
+ {
+  "key": "holy.saraswati.details.0",
+  "source": "Saraswati honours the goddess of knowledge, learning and the arts. Lontar manuscripts and books receive offerings and by custom are not read that day.",
+  "context": "data"
+ },
+ {
+  "key": "holy.saraswati.details.1",
+  "source": "Students go to school and to temples in their traditional dress in the morning; the next day is Banyu Pinaruh.",
+  "context": "data"
+ },
+ {
+  "key": "holy.saraswati.summary",
+  "source": "Day of the goddess of knowledge: books and schools receive offerings; students pray at temples in the morning.",
+  "context": "data"
+ },
+ {
+  "key": "holy.saraswati.tips.0",
+  "source": "Temples near schools and universities are especially lively in the morning.",
+  "context": "data"
+ },
+ {
+  "key": "holy.siwaratri.cycle",
+  "source": "Yearly, the night before Tilem Kepitu",
+  "context": "data"
+ },
+ {
+  "key": "holy.siwaratri.details.0",
+  "source": "Siwaratri is the night of Lord Shiva, the darkest night of the year. Devotees fast and keep vigil (mekemit) through the night at temples, reflecting on their actions over the past year.",
+  "context": "data"
+ },
+ {
+  "key": "holy.siwaratri.summary",
+  "source": "Night of Shiva: devotees stay awake all night in prayer and fasting at temples.",
+  "context": "data"
+ },
+ {
+  "key": "holy.siwaratri.tips.0",
+  "source": "Temples are busy through the night; visitors should keep quiet and dress respectfully.",
+  "context": "data"
+ },
+ {
+  "key": "holy.soma-ribek.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.soma-ribek.details.0",
+  "source": "Soma Ribek honours Dewi Sri, the goddess of rice. Offerings are placed at the rice barn and kitchen, and by custom no rice is pounded or sold that day.",
+  "context": "data"
+ },
+ {
+  "key": "holy.soma-ribek.summary",
+  "source": "Day of thanks for rice and food; rice is left untouched in the granary.",
+  "context": "data"
+ },
+ {
+  "key": "holy.sugihan-bali.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.sugihan-bali.details.0",
+  "source": "The day after Sugihan Jawa, Sugihan Bali is for cleansing oneself, often with holy water from a priest.",
+  "context": "data"
+ },
+ {
+  "key": "holy.sugihan-bali.summary",
+  "source": "Personal purification ahead of Galungan.",
+  "context": "data"
+ },
+ {
+  "key": "holy.sugihan-jawa.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.sugihan-jawa.details.0",
+  "source": "Sugihan Jawa cleanses the outer world, the temples and shrines, six days before Galungan.",
+  "context": "data"
+ },
+ {
+  "key": "holy.sugihan-jawa.summary",
+  "source": "Purification of temples and family shrines ahead of Galungan.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tilem.cycle",
+  "source": "Every new moon, as set by the Balinese Saka calendar",
+  "context": "data"
+ },
+ {
+  "key": "holy.tilem.details.0",
+  "source": "Tilem, the dark moon, is a day for cleansing and prayer. Tilem Kesanga, the new moon before Nyepi, is the most important: it is the day of the Melasti and Pengerupukan rituals and the Ogoh-Ogoh parades.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tilem.details.1",
+  "source": "The Balinese date follows the Saka calendar and can differ by a day from the astronomical new moon.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tilem.summary",
+  "source": "New moon: a day of purification and prayer at temples.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-kandang.cycle",
+  "source": "Every 210 days; one of six Tumpek days, which fall every 35 days on Saniscara Kliwon",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-kandang.details.0",
+  "source": "Also called Tumpek Uye. Cows, pigs, chickens and pets receive offerings and are dressed with palm-leaf ornaments in thanks for their service.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-kandang.summary",
+  "source": "Blessing of animals and livestock; cows and pigs are decorated with offerings.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-krulut.cycle",
+  "source": "Every 210 days; one of six Tumpek days, which fall every 35 days on Saniscara Kliwon",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-krulut.details.0",
+  "source": "Gamelan orchestras and dance costumes are blessed. Krulut is linked with lulut, affection, and the day is sometimes called Balinese Valentine’s Day.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-krulut.summary",
+  "source": "Blessing of gamelan and musical instruments; a day dedicated to art and love.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-landep.cycle",
+  "source": "Every 210 days; one of six Tumpek days, which fall every 35 days on Saniscara Kliwon",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-landep.details.0",
+  "source": "Landep means sharp. Krises and metal tools are blessed, and in modern Bali so are cars, motorbikes and computers: you will see vehicles wearing palm-leaf decorations all day.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-landep.summary",
+  "source": "Blessing of metal objects: krises, tools, and today cars and motorbikes decorated with offerings.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-wariga.cycle",
+  "source": "Every 210 days; one of six Tumpek days, which fall every 35 days on Saniscara Kliwon",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-wariga.details.0",
+  "source": "Also called Tumpek Bubuh or Tumpek Pengatag. Fruit trees and plants receive offerings and a rice porridge (bubuh), with a prayer that they bear fruit in time for Galungan, 25 days later.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-wariga.summary",
+  "source": "Blessing of trees and plants, 25 days before Galungan, asking for a good harvest.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-wayang.cycle",
+  "source": "Every 210 days; one of six Tumpek days, which fall every 35 days on Saniscara Kliwon",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-wayang.details.0",
+  "source": "Shadow puppets and the performing arts are blessed. Wuku Wayang is considered a vulnerable week, so children born in it receive a purification (sapuh leger) with a special wayang performance.",
+  "context": "data"
+ },
+ {
+  "key": "holy.tumpek-wayang.summary",
+  "source": "Blessing of wayang shadow puppets and performing arts; purification ceremonies for children born in the wuku Wayang.",
+  "context": "data"
+ },
+ {
+  "key": "holy.umanis-galungan.cycle",
+  "source": "Every 210 days (pawukon cycle)",
+  "context": "data"
+ },
+ {
+  "key": "holy.umanis-galungan.details.0",
+  "source": "Umanis Galungan is for visiting relatives and enjoying a day out. Children in some villages perform the ngelawang, taking a barong from house to house.",
+  "context": "data"
+ },
+ {
+  "key": "holy.umanis-galungan.summary",
+  "source": "The day after Galungan: family visits and outings; beaches and attractions are busy with locals.",
+  "context": "data"
+ },
+ {
+  "key": "holy.umanis-galungan.tips.0",
+  "source": "Popular spots such as waterfalls, beaches and Bedugul are crowded; go early.",
+  "context": "data"
+ },
+ {
+  "key": "holyday.all-balinese-holy-days",
+  "source": "All Balinese holy days →",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.balinese-calendar",
+  "source": "Balinese calendar",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.events",
+  "source": "Events",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.for-visitors",
+  "source": "For visitors",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.in-bali",
+  "source": "{name} in Bali",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.kind-major",
+  "source": "Balinese holy day",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.kind-minor",
+  "source": "Balinese observance",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.next-dates",
+  "source": "Next dates",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "holyday.page-title",
+  "source": "{name}: Balinese calendar",
+  "context": "pages/events/balinese-calendar/[slug].astro"
+ },
+ {
+  "key": "home.add-holy-days-to-your-calendar",
+  "source": "Add holy days to your calendar",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.all-destinations",
+  "source": "All destinations",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.all-tours",
+  "source": "All tours",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.bali-day",
+  "source": "Bali Day",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.bali-day-by-day",
+  "source": "Bali, day by day.",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.bali-runs-a-210-day-ceremonial",
+  "source": "Bali runs a 210-day ceremonial cycle alongside the lunar Saka year. That is why Galungan moves every year, why a temple near you may be decorated on a Tuesday, and why the whole island goes silent for Nyepi.",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.choose-by-what-you-love",
+  "source": "Choose by what you love",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.coming-up",
+  "source": "Coming up",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.days-between-each-kajeng-kliwon-offering",
+  "source": "days between each Kajeng Kliwon offering day",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.days-in-the-pawukon-cycle-then",
+  "source": "days in the pawukon cycle, then Galungan returns",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.full-calendar",
+  "source": "Full calendar",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.how-the-calendar-works",
+  "source": "How the calendar works",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.kind-holy",
+  "source": "Holy day",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.plan-your-trip-around-the-calendar",
+  "source": "Plan your trip around the calendar",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.the-island-keeps-its-own-time",
+  "source": "The island keeps its own time",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.today-in-bali",
+  "source": "Today in Bali",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.tours-ceremonies-and-places-worth-the",
+  "source": "Tours, ceremonies and places worth the detour in Bali, planned around the island's own calendar: Galungan, full moons, festivals and today's Balinese day.",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.tours-temple-days-and-places-worth",
+  "source": "Tours, temple days and places worth the detour, planned around the island's own calendar.",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.what-s-happening-today",
+  "source": "What's happening today",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.where-to-go",
+  "source": "Where to go",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "home.worth-getting-up-early-for",
+  "source": "Worth getting up early for",
+  "context": "pages/index.astro"
+ },
+ {
+  "key": "lang.label",
+  "source": "Language",
+  "context": "components/LanguageSwitch.astro"
+ },
+ {
+  "key": "nav.best-time-to-visit.label",
+  "source": "Best time to visit",
+  "context": "data"
+ },
+ {
+  "key": "nav.budget-guide.label",
+  "source": "Budget guide",
+  "context": "data"
+ },
+ {
+  "key": "nav.getting-around.label",
+  "source": "Getting around",
+  "context": "data"
+ },
+ {
+  "key": "nav.travel-tips.label",
+  "source": "Travel tips",
+  "context": "data"
+ },
+ {
+  "key": "notfound.destinations",
+  "source": "Destinations",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notfound.it-may-have-moved-when-bali",
+  "source": "It may have moved when Bali Day was rebuilt. Search for it, or start from one of these.",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notfound.page-not-found",
+  "source": "Page not found",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notfound.search",
+  "source": "Search",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notfound.search-tours-and-places",
+  "source": "Search tours and places",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notfound.that-page-wandered-off",
+  "source": "That page wandered off.",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notfound.things-to-do",
+  "source": "Things to do",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notfound.this-month-s-calendar",
+  "source": "This month's calendar",
+  "context": "pages/404.astro"
+ },
+ {
+  "key": "notice-banner.details",
+  "source": "Details",
+  "context": "components/NoticeBanner.astro"
+ },
+ {
+  "key": "outing.amed-snorkel.summary",
+  "source": "Coral gardens straight off the black-sand beach, with the Japanese wreck nearby.",
+  "context": "data"
+ },
+ {
+  "key": "outing.amed-snorkel.title",
+  "source": "Snorkelling at Amed and Jemeluk",
+  "context": "data"
+ },
+ {
+  "key": "outing.ayung-rafting.summary",
+  "source": "Grade II to III rapids through a jungle gorge with carvings in the rock walls.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ayung-rafting.title",
+  "source": "Rafting on the Ayung river",
+  "context": "data"
+ },
+ {
+  "key": "outing.batubulan-barong.summary",
+  "source": "The morning Barong and Keris dance, the struggle between good and evil, in a village stage south of Ubud.",
+  "context": "data"
+ },
+ {
+  "key": "outing.batubulan-barong.tip",
+  "source": "Performances start around 9:30 am.",
+  "context": "data"
+ },
+ {
+  "key": "outing.batubulan-barong.title",
+  "source": "Barong dance at Batubulan",
+  "context": "data"
+ },
+ {
+  "key": "outing.batukaru.summary",
+  "source": "A mossy forest temple on the slopes of Batukaru, one of the six great temples of Bali.",
+  "context": "data"
+ },
+ {
+  "key": "outing.batukaru.title",
+  "source": "Pura Luhur Batukaru",
+  "context": "data"
+ },
+ {
+  "key": "outing.batur-springs.summary",
+  "source": "Volcanic hot-spring pools on the shore of Lake Batur.",
+  "context": "data"
+ },
+ {
+  "key": "outing.batur-springs.title",
+  "source": "Batur hot springs",
+  "context": "data"
+ },
+ {
+  "key": "outing.batur-sunrise.summary",
+  "source": "Two hours up an active volcano in the dark to watch the sun rise over Lake Batur and Mount Abang.",
+  "context": "data"
+ },
+ {
+  "key": "outing.batur-sunrise.tip",
+  "source": "Pickups are around 2 to 3 am. Bring a warm layer and good shoes.",
+  "context": "data"
+ },
+ {
+  "key": "outing.batur-sunrise.title",
+  "source": "Mount Batur sunrise trek",
+  "context": "data"
+ },
+ {
+  "key": "outing.besakih.summary",
+  "source": "The largest temple complex in Bali, climbing the slopes of Mount Agung.",
+  "context": "data"
+ },
+ {
+  "key": "outing.besakih.tip",
+  "source": "Use the official guides at the visitor centre; ignore touts on the road.",
+  "context": "data"
+ },
+ {
+  "key": "outing.besakih.title",
+  "source": "Besakih, the mother temple",
+  "context": "data"
+ },
+ {
+  "key": "outing.bukit-beaches.summary",
+  "source": "Melasti, Padang Padang and Bingin: white sand below limestone cliffs.",
+  "context": "data"
+ },
+ {
+  "key": "outing.bukit-beaches.tip",
+  "source": "Check the tide; some coves disappear at high water.",
+  "context": "data"
+ },
+ {
+  "key": "outing.bukit-beaches.title",
+  "source": "Bukit beaches",
+  "context": "data"
+ },
+ {
+  "key": "outing.campuhan.summary",
+  "source": "An easy ridge path between two rivers, best at first light.",
+  "context": "data"
+ },
+ {
+  "key": "outing.campuhan.tip",
+  "source": "Start by 6 am; there is no shade later.",
+  "context": "data"
+ },
+ {
+  "key": "outing.campuhan.title",
+  "source": "Campuhan Ridge walk",
+  "context": "data"
+ },
+ {
+  "key": "outing.canggu-sunset.summary",
+  "source": "Surfers, beanbags and the west-coast sunset.",
+  "context": "data"
+ },
+ {
+  "key": "outing.canggu-sunset.title",
+  "source": "Sunset at Echo Beach or Batu Bolong",
+  "context": "data"
+ },
+ {
+  "key": "outing.denpasar.summary",
+  "source": "Badung market, the flower stalls of Kumbasari and the Bali Museum beside Puputan square.",
+  "context": "data"
+ },
+ {
+  "key": "outing.denpasar.title",
+  "source": "Denpasar markets and Bali Museum",
+  "context": "data"
+ },
+ {
+  "key": "outing.east-coast.summary",
+  "source": "The royal water palace of Karangasem and a white-sand cove near Candidasa.",
+  "context": "data"
+ },
+ {
+  "key": "outing.east-coast.title",
+  "source": "Taman Ujung and Virgin Beach",
+  "context": "data"
+ },
+ {
+  "key": "outing.goa-gajah.summary",
+  "source": "An 11th-century meditation cave with a carved demon mouth, bathing pools and a jungle stream below.",
+  "context": "data"
+ },
+ {
+  "key": "outing.goa-gajah.title",
+  "source": "Goa Gajah, the Elephant Cave",
+  "context": "data"
+ },
+ {
+  "key": "outing.goa-lawah.summary",
+  "source": "The bat-cave temple by the sea, then the painted ceilings of the old Klungkung court of justice.",
+  "context": "data"
+ },
+ {
+  "key": "outing.goa-lawah.title",
+  "source": "Goa Lawah and Kerta Gosa",
+  "context": "data"
+ },
+ {
+  "key": "outing.jatiluwih.summary",
+  "source": "The UNESCO-listed subak terraces under Mount Batukaru, far larger and calmer than Tegallalang.",
+  "context": "data"
+ },
+ {
+  "key": "outing.jatiluwih.title",
+  "source": "Jatiluwih rice terraces",
+  "context": "data"
+ },
+ {
+  "key": "outing.jimbaran-seafood.summary",
+  "source": "Grilled fish at tables on the sand as the planes come in over the bay.",
+  "context": "data"
+ },
+ {
+  "key": "outing.jimbaran-seafood.title",
+  "source": "Seafood on Jimbaran beach",
+  "context": "data"
+ },
+ {
+  "key": "outing.kehen.summary",
+  "source": "A terraced state temple in Bangli with a great banyan and Chinese porcelain set into its walls.",
+  "context": "data"
+ },
+ {
+  "key": "outing.kehen.title",
+  "source": "Pura Kehen",
+  "context": "data"
+ },
+ {
+  "key": "outing.lempuyang.summary",
+  "source": "The split gate framing Mount Agung, then the water palace of Tirta Gangga on the way back.",
+  "context": "data"
+ },
+ {
+  "key": "outing.lempuyang.tip",
+  "source": "Queues for the gate photo can run to hours; leave before dawn.",
+  "context": "data"
+ },
+ {
+  "key": "outing.lempuyang.title",
+  "source": "Lempuyang and Tirta Gangga",
+  "context": "data"
+ },
+ {
+  "key": "outing.lovina-dolphins.summary",
+  "source": "An outrigger at dawn to see the dolphin pods off the north coast.",
+  "context": "data"
+ },
+ {
+  "key": "outing.lovina-dolphins.title",
+  "source": "Dolphins at Lovina",
+  "context": "data"
+ },
+ {
+  "key": "outing.menjangan.summary",
+  "source": "Wall reefs in West Bali National Park, some of the clearest water in Bali.",
+  "context": "data"
+ },
+ {
+  "key": "outing.menjangan.title",
+  "source": "Menjangan island snorkelling",
+  "context": "data"
+ },
+ {
+  "key": "outing.monkey-forest.summary",
+  "source": "Long-tailed macaques among three temples and giant banyan trees in the middle of Ubud.",
+  "context": "data"
+ },
+ {
+  "key": "outing.monkey-forest.tip",
+  "source": "Leave food and loose sunglasses in the car.",
+  "context": "data"
+ },
+ {
+  "key": "outing.monkey-forest.title",
+  "source": "Sacred Monkey Forest",
+  "context": "data"
+ },
+ {
+  "key": "outing.munduk-trek.summary",
+  "source": "Ridge views over Buyan and Tamblingan, then a trail through clove and coffee gardens to the falls.",
+  "context": "data"
+ },
+ {
+  "key": "outing.munduk-trek.title",
+  "source": "Twin lakes and Munduk waterfalls",
+  "context": "data"
+ },
+ {
+  "key": "outing.nusa-penida.summary",
+  "source": "Fast boat from Sanur to Kelingking cliff, Broken Beach and Crystal Bay.",
+  "context": "data"
+ },
+ {
+  "key": "outing.nusa-penida.tip",
+  "source": "Roads on Penida are rough and the boat can be cancelled in high swell. A long day.",
+  "context": "data"
+ },
+ {
+  "key": "outing.nusa-penida.title",
+  "source": "Nusa Penida day trip",
+  "context": "data"
+ },
+ {
+  "key": "outing.penglipuran.summary",
+  "source": "A traditional Bangli village of matching gates and bamboo forest, laid out along one stepped street.",
+  "context": "data"
+ },
+ {
+  "key": "outing.penglipuran.tip",
+  "source": "Busy with domestic visitors on holidays; go early.",
+  "context": "data"
+ },
+ {
+  "key": "outing.penglipuran.title",
+  "source": "Penglipuran village",
+  "context": "data"
+ },
+ {
+  "key": "outing.sanur-morning.summary",
+  "source": "The paved promenade along the reef-sheltered beach, with jukung boats pulled up on the sand.",
+  "context": "data"
+ },
+ {
+  "key": "outing.sanur-morning.title",
+  "source": "Sanur beachfront at sunrise",
+  "context": "data"
+ },
+ {
+  "key": "outing.sekumpul.summary",
+  "source": "A cluster of tall falls in a green amphitheatre, reached by steep steps.",
+  "context": "data"
+ },
+ {
+  "key": "outing.sekumpul.tip",
+  "source": "Go with a local guide; in the wet season check conditions first.",
+  "context": "data"
+ },
+ {
+  "key": "outing.sekumpul.title",
+  "source": "Sekumpul waterfalls",
+  "context": "data"
+ },
+ {
+  "key": "outing.sidemen.summary",
+  "source": "Terraces, songket weavers and views of Agung in a quiet valley that still farms the old way.",
+  "context": "data"
+ },
+ {
+  "key": "outing.sidemen.title",
+  "source": "Sidemen valley",
+  "context": "data"
+ },
+ {
+  "key": "outing.surf-lesson.summary",
+  "source": "Beginner lessons on the sandy beach breaks of Kuta, Legian and Seminyak.",
+  "context": "data"
+ },
+ {
+  "key": "outing.surf-lesson.title",
+  "source": "Surf lesson",
+  "context": "data"
+ },
+ {
+  "key": "outing.taman-ayun.summary",
+  "source": "The moated royal temple of Mengwi with its tiers of meru towers.",
+  "context": "data"
+ },
+ {
+  "key": "outing.taman-ayun.title",
+  "source": "Taman Ayun",
+  "context": "data"
+ },
+ {
+  "key": "outing.tanah-lot.summary",
+  "source": "The sea temple on its rock in the surf, silhouetted at sunset.",
+  "context": "data"
+ },
+ {
+  "key": "outing.tanah-lot.tip",
+  "source": "Crowded at sunset; the cliff path to the north gives the classic view.",
+  "context": "data"
+ },
+ {
+  "key": "outing.tanah-lot.title",
+  "source": "Tanah Lot at sunset",
+  "context": "data"
+ },
+ {
+  "key": "outing.tegallalang.summary",
+  "source": "Walk down into the terraces north of Ubud before the tour buses arrive.",
+  "context": "data"
+ },
+ {
+  "key": "outing.tegallalang.tip",
+  "source": "Go before 9 am; small donations are asked at several paths.",
+  "context": "data"
+ },
+ {
+  "key": "outing.tegallalang.title",
+  "source": "Tegallalang rice terraces",
+  "context": "data"
+ },
+ {
+  "key": "outing.tirta-empul.summary",
+  "source": "The spring temple at Tampaksiring where Balinese come to purify themselves under the fountains.",
+  "context": "data"
+ },
+ {
+  "key": "outing.tirta-empul.tip",
+  "source": "Sarong and sash are lent at the gate. To bathe, ask about the order of the spouts and bring a change of clothes.",
+  "context": "data"
+ },
+ {
+  "key": "outing.tirta-empul.title",
+  "source": "Tirta Empul holy spring",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-art.summary",
+  "source": "Woodcarvers of Mas, silversmiths of Celuk and the painters of Ubud and Penestanan.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-art.title",
+  "source": "Ubud art and craft villages",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-cooking.summary",
+  "source": "Market visit, then a morning cooking the spice pastes and dishes of a Balinese family kitchen.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-cooking.title",
+  "source": "Balinese cooking class",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-jungle-swing.summary",
+  "source": "Swings, zip lines and spring-fed pools in the valleys around Ubud.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-jungle-swing.title",
+  "source": "Jungle swing and natural pools",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-spa.summary",
+  "source": "A traditional Balinese massage or boreh scrub after a morning out.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-spa.title",
+  "source": "Balinese massage and spa",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-yoga.summary",
+  "source": "A gentle class at first light with the rice fields waking up around you.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ubud-yoga.title",
+  "source": "Sunrise yoga in the rice fields",
+  "context": "data"
+ },
+ {
+  "key": "outing.ulun-danu-batur.summary",
+  "source": "The temple of the lake goddess on the crater rim, which governs water for the subak below.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ulun-danu-batur.title",
+  "source": "Pura Ulun Danu Batur",
+  "context": "data"
+ },
+ {
+  "key": "outing.ulun-danu-beratan.summary",
+  "source": "The lake temple at Bedugul, its shrines seeming to float on Lake Beratan in the morning mist.",
+  "context": "data"
+ },
+ {
+  "key": "outing.ulun-danu-beratan.title",
+  "source": "Ulun Danu Beratan",
+  "context": "data"
+ },
+ {
+  "key": "outing.uluwatu-kecak.summary",
+  "source": "The cliff temple at the end of the island, then the Kecak fire dance as the sun goes down.",
+  "context": "data"
+ },
+ {
+  "key": "outing.uluwatu-kecak.tip",
+  "source": "Arrive 45 minutes early for a sunset-side seat. Keep sunglasses away from the monkeys.",
+  "context": "data"
+ },
+ {
+  "key": "outing.uluwatu-kecak.title",
+  "source": "Uluwatu temple and the Kecak dance",
+  "context": "data"
+ },
+ {
+  "key": "page-head.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "components/PageHead.astro"
+ },
+ {
+  "key": "plan.a-guided-tour-that-includes-it",
+  "source": "A guided tour that includes it",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.add-the-plan-to-your-calendar",
+  "source": "Add the plan to your calendar",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.arrive",
+  "source": "Arrive",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.arrive.summary",
+  "source": "Get to {base} and keep the first evening easy.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.arrive.title",
+  "source": "Arrive and settle in",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.balinese-calendar-for-this-day",
+  "source": "Balinese calendar for this day",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.base.amed",
+  "source": "Amed or Candidasa (east)",
+  "context": "data"
+ },
+ {
+  "key": "plan.base.lovina",
+  "source": "Lovina (north)",
+  "context": "data"
+ },
+ {
+  "key": "plan.base.munduk",
+  "source": "Munduk or Bedugul",
+  "context": "data"
+ },
+ {
+  "key": "plan.base.nusa-dua",
+  "source": "Nusa Dua",
+  "context": "data"
+ },
+ {
+  "key": "plan.base.sanur",
+  "source": "Sanur",
+  "context": "data"
+ },
+ {
+  "key": "plan.base.seminyak",
+  "source": "Seminyak, Canggu or Kuta",
+  "context": "data"
+ },
+ {
+  "key": "plan.base.ubud",
+  "source": "Ubud",
+  "context": "data"
+ },
+ {
+  "key": "plan.base.uluwatu",
+  "source": "Uluwatu or Jimbaran",
+  "context": "data"
+ },
+ {
+  "key": "plan.copy-link-to-this-plan",
+  "source": "Copy link to this plan",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.evening.ubud.summary",
+  "source": "Legong, Barong or Ramayana in the palace courtyard, 7:30 pm.",
+  "context": "data"
+ },
+ {
+  "key": "plan.evening.ubud.title",
+  "source": "Balinese dance at Ubud Palace",
+  "context": "data"
+ },
+ {
+  "key": "plan.free.summary",
+  "source": "Pool, beach or a walk around your neighbourhood.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.free.title",
+  "source": "Free day",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.full-days",
+  "source": "Full days",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.h1",
+  "source": "Plan your days around the Balinese calendar",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.h1-plan",
+  "source": "Your Bali plan",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.hl.nyepi",
+  "source": "Nyepi, the Day of Silence",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.hl.odalan",
+  "source": "{ceremony} at {temple}",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.hl.odalan-closed",
+  "source": "{ceremony} at {temple} (closed to tourists)",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.hl.ogoh-ogoh",
+  "source": "Ogoh-ogoh parades (eve of Nyepi)",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.hl.purnama",
+  "source": "Purnama (full moon)",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.how-this-plan-is-made",
+  "source": "How this plan is made",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.i-like",
+  "source": "I like",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.interest.adventure",
+  "source": "Adventure",
+  "context": "data"
+ },
+ {
+  "key": "plan.interest.beaches",
+  "source": "Beaches and the sea",
+  "context": "data"
+ },
+ {
+  "key": "plan.interest.culture",
+  "source": "Culture and temples",
+  "context": "data"
+ },
+ {
+  "key": "plan.interest.food",
+  "source": "Food and cooking",
+  "context": "data"
+ },
+ {
+  "key": "plan.interest.nature",
+  "source": "Nature and rice terraces",
+  "context": "data"
+ },
+ {
+  "key": "plan.interest.wellness",
+  "source": "Wellness and yoga",
+  "context": "data"
+ },
+ {
+  "key": "plan.it-is-a-starting-point-not",
+  "source": "It is a starting point, not a booking. Opening times, ceremonies and boat schedules can change; check locally, and ask your driver or hotel about anything that falls on a holy day.",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.last.summary",
+  "source": "Keep it near your base. Allow at least 1 hour to the airport from the south and 1.5 to 2 hours from Ubud, more in the late afternoon.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.last.title",
+  "source": "Last morning",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.leave",
+  "source": "Leave",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.lede",
+  "source": "Tell us your dates, where you are staying and what you like. The plan works around Nyepi, Galungan, temple ceremonies, full moons and holidays, and keeps the driving sensible.",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.make",
+  "source": "Make my plan",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.note.galungan",
+  "source": "Galungan: Balinese spend the day at family and village temples. Some drivers, shops and restaurants take the day off; book ahead.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.note.holiday",
+  "source": "{name} (public holiday): expect domestic crowds at Bedugul, Kintamani and Tanah Lot.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.note.kuningan",
+  "source": "Kuningan: rites finish by midday, so see temples in the morning.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.note.leave",
+  "source": "{name} (collective leave): expect domestic crowds at Bedugul, Kintamani and Tanah Lot.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.note.ngembak-geni",
+  "source": "Ngembak Geni: families visit each other. In Sesetan, Denpasar, young people hold the Omed-omedan kissing festival in the afternoon.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.note.nyepi-eve",
+  "source": "Stock up today: shops and warungs close tomorrow, and hotels ask guests to stay inside.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.note.temple-closed",
+  "source": "{temple} is closed to tourists for its ceremony until {until}.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.nyepi.summary",
+  "source": "From 6 am to 6 am the next day nobody goes out, works or lights fires; the airport is closed. Hotels serve guests inside. Enjoy a day off and a sky full of stars.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.nyepi.title",
+  "source": "Nyepi: a day of silence",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.ogoh.summary",
+  "source": "On the eve of Nyepi every banjar carries its giant demon effigy through the streets at dusk, then burns it. Watch near your base; roads close.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.ogoh.title",
+  "source": "Ogoh-ogoh parades",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.on-the-calendar-while-you-re",
+  "source": "On the calendar while you're here",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.pace",
+  "source": "Pace",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.plan-your-days-in-bali-around",
+  "source": "Plan your days in Bali around Nyepi, Galungan, temple ceremonies, full moons and holidays: a day-by-day plan from your dates, base and interests.",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.print",
+  "source": "Print",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.region.batur",
+  "source": "Kintamani",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.bedugul",
+  "source": "Bedugul and Munduk",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.bukit",
+  "source": "Bukit peninsula",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.east",
+  "source": "East Bali",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.klungkung",
+  "source": "Klungkung and Bangli",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.north",
+  "source": "North Bali",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.penida",
+  "source": "Nusa Penida",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.sanur",
+  "source": "Sanur and Denpasar",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.south",
+  "source": "Seminyak and Canggu",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.ubud",
+  "source": "Ubud",
+  "context": "data"
+ },
+ {
+  "key": "plan.region.west",
+  "source": "Tabanan",
+  "context": "data"
+ },
+ {
+  "key": "plan.relaxed",
+  "source": "Relaxed",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.slot.afternoon",
+  "source": "Afternoon",
+  "context": "data"
+ },
+ {
+  "key": "plan.slot.evening",
+  "source": "Evening",
+  "context": "data"
+ },
+ {
+  "key": "plan.slot.fullday",
+  "source": "All day",
+  "context": "data"
+ },
+ {
+  "key": "plan.slot.morning",
+  "source": "Morning",
+  "context": "data"
+ },
+ {
+  "key": "plan.slot.sunrise",
+  "source": "Before dawn",
+  "context": "data"
+ },
+ {
+  "key": "plan.slot.sunset",
+  "source": "Sunset",
+  "context": "data"
+ },
+ {
+  "key": "plan.staying-in",
+  "source": "Staying in",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.temple-ceremonies-and-moon-days-are",
+  "source": "Temple ceremonies and moon days are published up to the end of 2027, so later days show only the pawukon holy days.",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.title",
+  "source": "Bali trip planner that knows the Balinese calendar",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.title-with",
+  "source": "Your Bali plan: {intro}",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.update",
+  "source": "Update the plan",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.warn.galungan",
+  "source": "Galungan falls during your trip: the best time to see Balinese life, but book drivers and tours early.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.warn.nyepi",
+  "source": "Nyepi falls during your trip: the whole island, including the airport, shuts down for 24 hours from 6 am. Plan to spend it at your hotel.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.warn.nyepi-flight",
+  "source": "Your arrival or departure falls on Nyepi, when Bali airport is closed for 24 hours. Change the flight.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.ceremony",
+  "source": "{ceremony} {when}: offerings, gamelan and processions. Dress respectfully.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.ceremony-outer",
+  "source": "{ceremony} {when}: offerings, gamelan and processions. Dress respectfully; visitors stay in the outer courtyard.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.day-of",
+  "source": "day {day} of about {of}",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.galungan",
+  "source": "Galungan time: tall penjor arch over the street outside every house.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.odalan-name",
+  "source": "Temple ceremony (odalan)",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.purnama",
+  "source": "Full moon: Balinese come to pray and purify. Go early and give worshippers space.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.tilem",
+  "source": "New moon: Balinese come to pray and purify. Go early and give worshippers space.",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "plan.why.today",
+  "source": "today",
+  "context": "lib/planner.ts"
+ },
+ {
+  "key": "regular.kecak-uluwatu.area",
+  "source": "Uluwatu, south Bali",
+  "context": "data"
+ },
+ {
+  "key": "regular.kecak-uluwatu.summary",
+  "source": "A choir of some 70 men chants “cak” in rhythm while dancers act out the Ramayana, ending with Hanuman in a ring of fire, as the sun sets over the Indian Ocean.",
+  "context": "data"
+ },
+ {
+  "key": "regular.kecak-uluwatu.tip",
+  "source": "The show ticket does not include temple entry, which is paid at the gate. Arrive 45 minutes early for a sunset-side seat; the 6 pm show is the sunset one.",
+  "context": "data"
+ },
+ {
+  "key": "regular.kecak-uluwatu.title",
+  "source": "Kecak & Fire Dance at Uluwatu Temple",
+  "context": "data"
+ },
+ {
+  "key": "regular.kecak-uluwatu.when",
+  "source": "Daily, 6 pm and 7 pm (about an hour)",
+  "context": "data"
+ },
+ {
+  "key": "regular.kecak-uluwatu.where",
+  "source": "Clifftop amphitheatre, Uluwatu Temple",
+  "context": "data"
+ },
+ {
+  "key": "regular.ubud-palace-dance.area",
+  "source": "Ubud",
+  "context": "data"
+ },
+ {
+  "key": "regular.ubud-palace-dance.summary",
+  "source": "Classical dances such as Legong, Barong and Ramayana by different village troupes on different nights, with a full gamelan orchestra, in the royal palace courtyard.",
+  "context": "data"
+ },
+ {
+  "key": "regular.ubud-palace-dance.tip",
+  "source": "Tickets are sold at the palace gate in the late afternoon. The programme changes nightly, so check the board at the entrance.",
+  "context": "data"
+ },
+ {
+  "key": "regular.ubud-palace-dance.title",
+  "source": "Balinese dance at Ubud Palace",
+  "context": "data"
+ },
+ {
+  "key": "regular.ubud-palace-dance.when",
+  "source": "Nightly, 7:30 pm (75–90 minutes)",
+  "context": "data"
+ },
+ {
+  "key": "regular.ubud-palace-dance.where",
+  "source": "Courtyard of Puri Saren Agung (Ubud Palace)",
+  "context": "data"
+ },
+ {
+  "key": "related-tours.all-tours",
+  "source": "All tours",
+  "context": "components/RelatedTours.astro"
+ },
+ {
+  "key": "related.title",
+  "source": "Tours to experience it",
+  "context": "components/RelatedTours.astro"
+ },
+ {
+  "key": "search.events",
+  "source": "Events",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.none",
+  "source": "Nothing found for “{q}”. Try a place name or an activity.",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.one-result",
+  "source": "1 result for “{q}”",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.places",
+  "source": "Places",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.results",
+  "source": "{n} results for “{q}”",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.search",
+  "source": "Search",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.search-bali-day",
+  "source": "Search Bali Day",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.search-tours-places-and-events",
+  "source": "Search tours, places and events",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.search-tours-places-and-events-on",
+  "source": "Search tours, places and events on Bali Day.",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "site.skip",
+  "source": "Skip to content",
+  "context": "layouts/Base.astro"
+ },
+ {
+  "key": "site.tagline",
+  "source": "Tours, ceremonies and the Balinese calendar",
+  "context": "layouts/Base.astro"
+ },
+ {
+  "key": "temple.crumb",
+  "source": "Temple ceremonies",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.crumb-events",
+  "source": "Events",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.days-continue",
+  "source": "Ceremonies usually continue for about {n} days from the peak day.",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.kind.kahyangan-jagat",
+  "source": "Kahyangan Jagat",
+  "context": "data"
+ },
+ {
+  "key": "temple.kind.other",
+  "source": "Temple",
+  "context": "data"
+ },
+ {
+  "key": "temple.kind.royal",
+  "source": "Royal temple",
+  "context": "data"
+ },
+ {
+  "key": "temple.kind.sad-kahyangan",
+  "source": "Sad Kahyangan",
+  "context": "data"
+ },
+ {
+  "key": "temple.kind.sea",
+  "source": "Sea temple",
+  "context": "data"
+ },
+ {
+  "key": "temple.kind.village",
+  "source": "Village temple",
+  "context": "data"
+ },
+ {
+  "key": "temple.kind.water",
+  "source": "Lake temple",
+  "context": "data"
+ },
+ {
+  "key": "temple.know-this-temple-corrections-from-the",
+  "source": "Know this temple? Corrections from the temple community are welcome.",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.map",
+  "source": "Map ↗",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.page-description-next",
+  "source": "Next {ceremony}: {date}.",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.page-title",
+  "source": "{temple}: {ceremony} dates",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.rule",
+  "source": "Rule:",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.rule.pawukon",
+  "source": "{day}, every 210 days",
+  "context": "lib/odalan.ts"
+ },
+ {
+  "key": "temple.rule.saka",
+  "source": "{moon} of sasih {sasih}, once a year",
+  "context": "lib/odalan.ts"
+ },
+ {
+  "key": "temple.sources",
+  "source": "Sources",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.tbc",
+  "source": "to be published",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.this-date-comes-from-a-single",
+  "source": "This date comes from a single source. Please check locally before you travel.",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.visiting",
+  "source": "Visiting",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.visitors.closed",
+  "source": "Closed to tourists during the ceremony",
+  "context": "data"
+ },
+ {
+  "key": "temple.visitors.outer",
+  "source": "Visitors may watch from the outer courtyard",
+  "context": "data"
+ },
+ {
+  "key": "temple.visitors.welcome",
+  "source": "Visitors welcome in temple dress",
+  "context": "data"
+ },
+ {
+  "key": "temple.wear-a-sarong-and-sash-keep",
+  "source": "Wear a sarong and sash, keep to the side of the worshippers, and never step over offerings.",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temples.date-not-yet-published",
+  "source": "Date not yet published",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.dates-follow-each-temple-s-rule",
+  "source": "Dates follow each temple's rule on the Balinese calendar. Big ceremonies can be moved or extended by the temple community, so check locally before you travel.",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.every-temple-in-bali-celebrates-its",
+  "source": "Every temple in Bali celebrates its anniversary, the odalan, on a fixed day of the Balinese calendar. These are the next ceremonies at the temples visitors know best, sorted by date.",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.temple-ceremonies",
+  "source": "Temple ceremonies",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.temple-ceremonies-in-bali-odalan-dates",
+  "source": "Temple ceremonies in Bali: odalan dates",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.visiting-a-temple-ceremony",
+  "source": "Visiting a temple ceremony",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.wear-a-sarong-and-sash-keep",
+  "source": "Wear a sarong and sash, keep your shoulders covered, and stay behind the worshippers. Do not stand higher than the priest, step over offerings or use a flash. Women who are menstruating are asked not to enter temples. Ceremonies often run late into the night, and the peak day can bring road closures and heavy traffic.",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.when-bali-s-great-temples-hold",
+  "source": "When Bali's great temples hold their odalan: Uluwatu, Tanah Lot, Besakih, Lempuyang, Ulun Danu Beratan and more, with the next dates and what visitors should know.",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "today.3-day-week",
+  "source": "3-day week",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.a-quiet-day-on-the-calendar",
+  "source": "A quiet day on the calendar.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.about-this-page",
+  "source": "About this page",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.add",
+  "source": "(add",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.advice.crowds",
+  "source": "Expect crowds and slow traffic near {temples}. Visitors in temple dress can watch respectfully.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.holiday",
+  "source": "{name} is a public holiday: banks and government offices are closed.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.holy-default",
+  "source": "temples are busy and some roads close for processions; allow extra time.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.kajeng-kliwon",
+  "source": "Kajeng Kliwon: you will see small offerings at gates and crossroads; please step around them.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.nyepi",
+  "source": "Nyepi: from 6 am until 6 am tomorrow the whole island is silent. No traffic, no lights, no going out; the airport is closed. Stay in your hotel or villa.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.nyepi-soon",
+  "source": "Nyepi is in {days} days, {when}: the island and the airport close for 24 hours from 6 am. Plan flights and supplies around it.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.nyepi-tomorrow",
+  "source": "Nyepi is tomorrow, {when}: the island and the airport close for 24 hours from 6 am. Plan flights and supplies around it.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.purnama",
+  "source": "Full moon: temples across Bali hold prayers, so it is a good day to see a ceremony.",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.advice.temple-closed",
+  "source": "{temple} is closed to tourists for the ceremony (day {day} of about {of}).",
+  "context": "lib/today.ts"
+ },
+ {
+  "key": "today.all-temple-ceremonies",
+  "source": "All temple ceremonies",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.avoid",
+  "source": "Avoid:",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.balinese-calendar",
+  "source": "Balinese calendar",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.balinese-day",
+  "source": "Balinese day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.ceremonies",
+  "source": "Ceremonies",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.collective-leave",
+  "source": "Collective leave",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.coming-to-bali-a-href-plan",
+  "source": "Coming to Bali? <a href=\"/plan/\">Plan your days around the calendar</a>.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.day",
+  "source": "Day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.description",
+  "source": "What is happening in Bali today: the Balinese day, holy days, temple ceremonies, closures and practical advice.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.description-date",
+  "source": "What is happening in Bali on {date}: the Balinese day, holy days, temple ceremonies, closures and practical advice.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.developers-the-same-data-is-available",
+  "source": "Developers: the same data is available as",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.events",
+  "source": "Events",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.every-evening",
+  "source": "Every evening",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.good-days-for-locals",
+  "source": "Good days for locals",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.good-for",
+  "source": "Good for:",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.holy-day",
+  "source": "Holy day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.json",
+  "source": "JSON",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.kajeng-kliwon",
+  "source": "Kajeng Kliwon today",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.level-important",
+  "source": "Important",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.level-info",
+  "source": "Good to know",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.level-urgent",
+  "source": "Urgent",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.live-notices",
+  "source": "Live notices",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.next-day",
+  "source": "Next day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.next-days",
+  "source": "Next days",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.next-good-days-for-ceremonies-building",
+  "source": "Next good days for ceremonies, building, business and planting",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.no-major-holy-day-or-listed",
+  "source": "No major holy day or listed temple ceremony. Village temples may still hold their own odalan; look for penjor and offerings.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.no-performances-nyepi",
+  "source": "No performances: Nyepi.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.not-calculated-yet-for-this-date",
+  "source": "Not calculated yet for this date: the lunar days are published one year at a time.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.not-published",
+  "source": "Not yet published",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.observance",
+  "source": "Observance",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.ordinary-day",
+  "source": "Ordinary day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.phase-purnama",
+  "source": "Purnama (full moon)",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.phase-tilem",
+  "source": "Tilem (new moon)",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.phase-waning",
+  "source": "waning moon (pangelong)",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.phase-waxing",
+  "source": "waxing moon (penanggal)",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.previous-day",
+  "source": "Previous day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.public-holiday",
+  "source": "Public holiday",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.saka-month",
+  "source": "Saka month",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.sun",
+  "source": "Sun",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.sunrise-and-sunset-central-bali-approx",
+  "source": "Sunrise and sunset, central Bali (approx.)",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.the-balinese-day-holy-days-temple",
+  "source": "The Balinese day, holy days, temple ceremonies and moon phases are calculated from the pawukon and the published Saka calendar. Live notices (road closures, processions, temple closures) are added by Bali Day editors with a named source and disappear when they end.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.title",
+  "source": "Today in Bali",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.title-date",
+  "source": "Bali on {date}",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.today",
+  "source": "Today",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.triwara-day",
+  "source": "Day of the triwara",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.what-s-on",
+  "source": "What's on",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "tour.at-a-glance",
+  "source": "At a glance",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.crumb",
+  "source": "Things to do",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.duration",
+  "source": "Duration",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.from",
+  "source": "From",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.highlights",
+  "source": "Highlights",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.pick-up",
+  "source": "Pick-up",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.planning-your-date",
+  "source": "Planning your date?",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.see-the-calendar",
+  "source": "See the calendar",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.type",
+  "source": "Type",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.where",
+  "source": "Where",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tour.you-might-also-like",
+  "source": "You might also like",
+  "context": "pages/tours/[slug].astro"
+ },
+ {
+  "key": "tours.all",
+  "source": "All",
+  "context": "pages/tours/index.astro"
+ },
+ {
+  "key": "tours.categories",
+  "source": "Categories",
+  "context": "pages/tours/index.astro"
+ },
+ {
+  "key": "tours.crumb",
+  "source": "Things to do",
+  "context": "pages/tours/index.astro"
+ },
+ {
+  "key": "tours.next",
+  "source": "Next",
+  "context": "pages/tours/index.astro"
+ },
+ {
+  "key": "tours.nothing-here-yet",
+  "source": "Nothing here yet.",
+  "context": "pages/tours/index.astro"
+ },
+ {
+  "key": "tours.pages",
+  "source": "Pages",
+  "context": "pages/tours/index.astro"
+ },
+ {
+  "key": "tours.previous",
+  "source": "Previous",
+  "context": "pages/tours/index.astro"
+ },
+ {
+  "key": "tours.title",
+  "source": "Things to do in Bali",
+  "context": "pages/tours/index.astro"
+ }
+]

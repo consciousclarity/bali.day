@@ -35,7 +35,7 @@ const highlights: { date: string; title: string; href: string; kind: string }[] 
 for (let i = 0; i < 400; i++) {
   const [y, m, d] = parts(new Date(Date.UTC(ty, tm - 1, td + i)))
   for (const h of holyDays(y, m, d)) {
-    if (h.major && !SKIP.has(h.slug) && h.slug !== 'tilem') highlights.push({ date: ymd(y, m, d), title: h.name, href: `/events/balinese-calendar/${h.slug}/`, kind: 'Holy day' })
+    if (h.major && !SKIP.has(h.slug) && h.slug !== 'tilem') highlights.push({ date: ymd(y, m, d), title: h.name, href: `/events/balinese-calendar/${h.slug}/`, kind: tr('events.kind-holy', "Holy day") })
   }
 }
 const nextBig = highlights
@@ -47,7 +47,7 @@ const nextBig = highlights
 const ahead = upcomingEvents.docs.filter((e) => baliDate(e.startDate) > `${monthKey}-31`).slice(0, 6)
 const range = (e: CmsEvent) => {
   const a = baliDate(e.startDate), b = e.endDate ? baliDate(e.endDate) : a
-  const f = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+  const f = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(), { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
   if (a === b) return f(a, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
   return a.slice(0, 7) === b.slice(0, 7) ? `${f(a, { day: 'numeric' })}–${f(b, { day: 'numeric', month: 'short', year: 'numeric' })}` : `${f(a, { day: 'numeric', month: 'short' })} – ${f(b, { day: 'numeric', month: 'short', year: 'numeric' })}`
 }
@@ -67,14 +67,14 @@ const inMonth = (key: string) => key.startsWith(monthKey)
 const isCurrent = year === ty && month === tm
 const agenda = all.filter((d) => inMonth(d.date) && (d.events.length || d.holy.length || d.holiday || d.temples.length) && (!isCurrent || d.date >= todayKey))
 
-const label = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first)
+const label = new Intl.DateTimeFormat(intlLocale(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first)
 const shift = (delta: number) => {
   const d = new Date(Date.UTC(year, month - 1 + delta, 1))
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`
 }
 const href = (m: string, s = show) => `?${new URLSearchParams({ month: m, ...(s !== 'all' ? { show: s } : {}) })}`
-const dayLabel = (key: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${key}T00:00:00Z`))
-const shortLabel = (key: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${key}T00:00:00Z`))
+const dayLabel = (key: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${key}T00:00:00Z`))
+const shortLabel = (key: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${key}T00:00:00Z`))
 const wukuOf = (key: string) => { const [y, m, d] = key.split('-').map(Number); return pawukon(y, m, d) }
 const typeLabel: Record<string, string> = { ceremony: 'Ceremony', festival: 'Festival', performance: 'Performance', market: 'Market', holiday: 'Holiday', other: 'Event' }
 const holyHref = (slug: string) => `/events/balinese-calendar/${slug}/`
@@ -82,23 +82,25 @@ const isMoon = (slug: string) => slug === 'purnama' || slug === 'tilem'
 const countdown = (iso: string) => { const n = daysUntil(iso); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days` }
 const lunarMissing = !lunarKnown(`${monthKey}-15`) && monthKey > '2026-12'
 const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
+import { t as tr, intlLocale } from '../../lib/i18n'
+import { holidayName } from '../../lib/holidays'
 ---
-<Base title={`Events in Bali — ${label}`} description={`Festivals, ceremonies, Balinese holy days, full and new moons and public holidays in Bali in ${label}.`}>
+<Base title={tr('events.page-title', "Events in Bali: {month}", { month: label })} description={tr('events.page-description', "Festivals, ceremonies, Balinese holy days, full and new moons and public holidays in Bali in {month}.", { month: label })}>
   <header class="head">
     <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/events/balinese-calendar/">Events and the Balinese calendar</a></nav>
+      <nav class="crumbs" aria-label={tr('events.breadcrumb', "Breadcrumb")}><a href="/events/balinese-calendar/">{tr('events.events-and-the-balinese-calendar', "Events and the Balinese calendar")}</a></nav>
       <h1>{label}</h1>
     </div>
-    <nav class="months" aria-label="Month">
-      <a class="pill" href={href(shift(-1))} rel="prev" aria-label="Previous month">← <span>Previous</span></a>
-      {!isCurrent && <a class="pill" href={href(`${ty}-${String(tm).padStart(2, '0')}`)}>Today</a>}
-      <a class="pill" href={href(shift(1))} rel="next" aria-label="Next month"><span>Next</span> →</a>
+    <nav class="months" aria-label={tr('events.month', "Month")}>
+      <a class="pill" href={href(shift(-1))} rel="prev" aria-label={tr('events.previous-month', "Previous month")}>← <span>{tr('events.previous', "Previous")}</span></a>
+      {!isCurrent && <a class="pill" href={href(`${ty}-${String(tm).padStart(2, '0')}`)}>{tr('events.today', "Today")}</a>}
+      <a class="pill" href={href(shift(1))} rel="next" aria-label={tr('events.next-month', "Next month")}><span>{tr('events.next', "Next")}</span> →</a>
     </nav>
   </header>
 
   {isCurrent && nextBig.length > 0 && (
     <section class="next-big" aria-labelledby="next-big-h">
-      <h2 id="next-big-h" class="sr-only">Next big days</h2>
+      <h2 id="next-big-h" class="sr-only">{tr('events.next-big-days', "Next big days")}</h2>
       <ul>
         {nextBig.map((h) => (
           <li>
@@ -114,15 +116,15 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
   )}
 
   <div class="bar">
-    <nav class="filters" aria-label="Show">
-      <a class="pill" href={href(monthKey, 'all')} aria-current={show === 'all' ? 'page' : undefined}>Everything</a>
-      <a class="pill" href={href(monthKey, 'events')} aria-current={show === 'events' ? 'page' : undefined}>Festivals & events</a>
-      <a class="pill" href={href(monthKey, 'holy')} aria-current={show === 'holy' ? 'page' : undefined}>Balinese holy days</a>
+    <nav class="filters" aria-label={tr('events.show', "Show")}>
+      <a class="pill" href={href(monthKey, 'all')} aria-current={show === 'all' ? 'page' : undefined}>{tr('events.everything', "Everything")}</a>
+      <a class="pill" href={href(monthKey, 'events')} aria-current={show === 'events' ? 'page' : undefined}>{tr('events.festivals-events', "Festivals & events")}</a>
+      <a class="pill" href={href(monthKey, 'holy')} aria-current={show === 'holy' ? 'page' : undefined}>{tr('events.balinese-holy-days', "Balinese holy days")}</a>
     </nav>
     <div class="links">
-      <a href="/temples/">Temple ceremonies</a>
-      <a href="/events/balinese-calendar/">About each holy day</a>
-      <a href="/events/bali.ics" type="text/calendar">Add to your calendar</a>
+      <a href="/temples/">{tr('events.temple-ceremonies', "Temple ceremonies")}</a>
+      <a href="/events/balinese-calendar/">{tr('events.about-each-holy-day', "About each holy day")}</a>
+      <a href="/events/bali.ics" type="text/calendar">{tr('events.add-to-your-calendar', "Add to your calendar")}</a>
     </div>
   </div>
 
@@ -131,7 +133,7 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
       <caption class="sr-only">{label}, one row per wuku (Balinese week)</caption>
       <thead>
         <tr>
-          <th scope="col" class="wk">Wuku</th>
+          <th scope="col" class="wk">{tr('events.wuku', "Wuku")}</th>
           {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => (
             <th scope="col"><abbr title={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][i]}>{d}</abbr></th>
           ))}
@@ -153,7 +155,7 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
                     <span class="num">{n}{moon && <span class="moon" title={moon.name}>{moon.slug === 'purnama' ? '○' : '●'}</span>}</span>
                     <span class="pasar" title={`${p.saptawara} ${p.pancawara}`}>{p.pancawara}</span>
                     <ul>
-                      {day.holiday && <li class="hol">{day.holiday.name}</li>}
+                      {day.holiday && <li class="hol">{holidayName(day.holiday)}</li>}
                       {day.holy.map((h) => <li class:list={['holy', { minor: !h.major }]}><a href={holyHref(h.slug)}>{h.name}</a></li>)}
                       {day.temples.slice(0, 2).map((t) => <li class="tmp"><a href={`/temples/${t.slug}/`}>{t.odalan.ceremony && t.odalan.ceremony !== 'Odalan' ? t.odalan.ceremony : `Odalan ${t.name.replace(/^Pura (Luhur )?/, '')}`}</a></li>)}
                       {day.temples.length > 2 && <li class="more">+{day.temples.length - 2} temple ceremonies</li>}
@@ -170,22 +172,22 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
     </table>
   </div>
   <p class="legend" aria-hidden="true">
-    <span><i class="k major"></i>Major holy day</span>
-    <span><i class="k red"></i>Public holiday</span>
-    <span><i class="k tmp"></i>Temple ceremony (odalan)</span>
-    <span>○ Purnama (full moon)</span>
-    <span>● Tilem (new moon)</span>
-    <span>Small text: day of the 5-day market week</span>
+    <span><i class="k major"></i>{tr('events.major-holy-day', "Major holy day")}</span>
+    <span><i class="k red"></i>{tr('events.public-holiday', "Public holiday")}</span>
+    <span><i class="k tmp"></i>{tr('events.temple-ceremony-odalan', "Temple ceremony (odalan)")}</span>
+    <span>{tr('events.purnama-full-moon', "○ Purnama (full moon)")}</span>
+    <span>{tr('events.tilem-new-moon', "● Tilem (new moon)")}</span>
+    <span>{tr('events.small-text-day-of-the-5', "Small text: day of the 5-day market week")}</span>
   </p>
   {(lunarMissing || holidaysMissing) && (
     <p class="note">
-      {lunarMissing && 'Full and new moon days for this month will be added once the Balinese calendar for the year is published. '}
-      {holidaysMissing && 'Public holidays for this year are added once the government announces them (usually in September).'}
+      {lunarMissing && tr('events.lunar-missing', "Full and new moon days for this month will be added once the Balinese calendar for the year is published.") + ' '}
+      {holidaysMissing && tr('events.holidays-missing', "Public holidays for this year are added once the government announces them (usually in September).")}
     </p>
   )}
 
   <section class="agenda" aria-labelledby="agenda-h">
-    <h2 id="agenda-h">{isCurrent ? 'Coming up this month' : `In ${label}`}</h2>
+    <h2 id="agenda-h">{isCurrent ? tr('events.coming-up', "Coming up this month") : tr('events.in-month', "In {month}", { month: label })}</h2>
     {agenda.length ? (
       <ol>
         {agenda.map((day) => {
@@ -205,14 +207,14 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
                 ))}
                 {day.holiday && (
                   <li class="item hol">
-                    <span class="tag">{day.holiday.type === 'national' ? 'Public holiday' : 'Collective leave'}</span>
-                    <strong>{day.holiday.name}</strong>
-                    <p>{day.holiday.type === 'national' ? 'Banks and government offices are closed across Indonesia.' : 'Many offices close; shops and tourism run as usual.'}</p>
+                    <span class="tag">{day.holiday.type === 'national' ? tr('events.public-holiday', "Public holiday") : tr('events.collective-leave', "Collective leave")}</span>
+                    <strong>{holidayName(day.holiday)}</strong>
+                    <p>{day.holiday.type === 'national' ? tr('events.holiday-national-note', "Banks and government offices are closed across Indonesia.") : tr('events.holiday-leave-note', "Many offices close; shops and tourism run as usual.")}</p>
                   </li>
                 )}
                 {day.temples.map((t) => (
                   <li class="item tmp">
-                    <span class="tag">Temple ceremony</span>
+                    <span class="tag">{tr('events.temple-ceremony', "Temple ceremony")}</span>
                     <a href={`/temples/${t.slug}/`}>{t.odalan.ceremony && t.odalan.ceremony !== 'Odalan' ? `${t.odalan.ceremony} at ${t.name}` : `Odalan at ${t.name}`}</a>
                     {t.village && <span class="meta"> · {t.village}</span>}
                     {t.visitorNote && <p>{t.visitorNote}</p>}
@@ -220,7 +222,7 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
                 ))}
                 {day.holy.map((h) => (
                   <li class:list={['item', 'holy', { minor: !h.major, moonday: isMoon(h.slug) }]}>
-                    <span class="tag">{h.major ? 'Holy day' : isMoon(h.slug) ? (h.slug === 'purnama' ? 'Full moon' : 'New moon') : 'Observance'}</span>
+                    <span class="tag">{h.major ? tr('events.kind-holy', "Holy day") : isMoon(h.slug) ? (h.slug === 'purnama' ? tr('events.full-moon', "Full moon") : tr('events.new-moon', "New moon")) : tr('events.observance', "Observance")}</span>
                     <a href={holyHref(h.slug)}>{h.name}</a>
                     <p>{h.summary}</p>
                   </li>
@@ -231,13 +233,13 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
         })}
       </ol>
     ) : (
-      <p class="empty">{show === 'events' ? 'No festivals or events listed for the rest of this month yet.' : 'Nothing listed for the rest of this month.'}</p>
+      <p class="empty">{show === 'events' ? tr('events.empty-events', "No festivals or events listed for the rest of this month yet.") : tr('events.empty', "Nothing listed for the rest of this month.")}</p>
     )}
   </section>
 
   {show !== 'holy' && ahead.length > 0 && (
     <section class="ahead" aria-labelledby="ahead-h">
-      <h2 id="ahead-h">Festivals ahead</h2>
+      <h2 id="ahead-h">{tr('events.festivals-ahead', "Festivals ahead")}</h2>
       <ul>
         {ahead.map((e) => (
           <li>
@@ -252,8 +254,8 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
 
   {show !== 'holy' && (
     <section class="regular" aria-labelledby="regular-h">
-      <h2 id="regular-h">Every evening</h2>
-      <p class="intro">Not every show needs a festival. These performances run all year, except on Nyepi and some major holy days.</p>
+      <h2 id="regular-h">{tr('events.every-evening', "Every evening")}</h2>
+      <p class="intro">{tr('events.not-every-show-needs-a-festival', "Not every show needs a festival. These performances run all year, except on Nyepi and some major holy days.")}</p>
       <ul>
         {REGULAR.map((r) => (
           <li>
@@ -262,8 +264,8 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
             <p>{r.summary}</p>
             <p class="tip">{r.tip}</p>
             <p class="go">
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.mapsQuery)}`} rel="noopener" target="_blank">Map ↗</a>
-              {r.tours[0] && <a href={`/tours/${r.tours[0]}/`}>Go with a tour →</a>}
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.mapsQuery)}`} rel="noopener" target="_blank">{tr('events.map', "Map ↗")}</a>
+              {r.tours[0] && <a href={`/tours/${r.tours[0]}/`}>{tr('events.go-with-a-tour', "Go with a tour →")}</a>}
             </p>
           </li>
         ))}
@@ -272,16 +274,11 @@ const holidaysMissing = `${monthKey}-01` > HOLIDAYS_UNTIL
   )}
 
   <aside class="about">
-    <h2>About the Balinese calendar</h2>
-    <p>
-      Bali runs on two calendars at once. The <strong>pawukon</strong> is a 210-day cycle of 30 weeks (<em>wuku</em>) with
-      several overlapping weeks, such as the 5-day market week (Umanis, Paing, Pon, Wage, Kliwon). Galungan, Kuningan,
-      Saraswati and the Tumpek days follow the pawukon, so they return every 210 days. The lunar
-      <strong>Saka</strong> calendar sets Nyepi, Siwaratri and the full and new moon temple days.
-    </p>
-    <p><a href="/events/balinese-calendar/">What each holy day means →</a></p>
-    <p><a href="/plan/">Plan your trip around these days →</a></p>
-    <p class="meta">Temple ceremonies welcome respectful visitors in a sarong and sash; on major holy days some roads close for processions.</p>
+    <h2>{tr('events.about-the-balinese-calendar', "About the Balinese calendar")}</h2>
+    <p><Fragment set:html={tr('events.bali-runs-on-two-calendars-at', "Bali runs on two calendars at once. The <strong>pawukon</strong> is a 210-day cycle of 30 weeks (<em>wuku</em>) with several overlapping weeks, such as the 5-day market week (Umanis, Paing, Pon, Wage, Kliwon). Galungan, Kuningan, Saraswati and the Tumpek days follow the pawukon, so they return every 210 days. The lunar <strong>Saka</strong> calendar sets Nyepi, Siwaratri and the full and new moon temple days.")} /></p>
+    <p><a href="/events/balinese-calendar/">{tr('events.what-each-holy-day-means', "What each holy day means →")}</a></p>
+    <p><a href="/plan/">{tr('events.plan-your-trip-around-these-days', "Plan your trip around these days →")}</a></p>
+    <p class="meta">{tr('events.temple-ceremonies-welcome-respectful-visitors-in', "Temple ceremonies welcome respectful visitors in a sarong and sash; on major holy days some roads close for processions.")}</p>
   </aside>
 </Base>
 

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isLoggedIn, publishedOrLoggedIn } from '../access'
 import { geoField, legacyField, seoField, slugField, statusField } from '../fields'
+import { translationField } from '../fields'
 
 /**
  * Dated happenings: ceremonies, festivals, markets, performances.
@@ -16,6 +17,7 @@ export const Events: CollectionConfig = {
     { name: 'title', type: 'text', required: true, localized: true },
     slugField(),
     statusField,
+    translationField,
     {
       name: 'type',
       type: 'select',
