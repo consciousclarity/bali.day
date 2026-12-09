@@ -1,7 +1,5 @@
-# Umami analytics for bali.day (stats.bali.day). Database: "umami" on shared-postgres.
-# db-init creates the role and database once (idempotent); umami restarts until they exist.
-name: umami
-
+# Umami analytics for bali.day (stats.bali.day), Hostinger Docker project "umami".
+# db-init runs deploy/umami-db-init.sh once (idempotent); umami restarts until the database exists.
 services:
   db-init:
     image: postgres:16-alpine
@@ -10,16 +8,10 @@ services:
     environment:
       PGHOST: shared-postgres
       PGUSER: postgres
-      PGDATABASE: postgres
       PGPASSWORD: ${PG_SUPERUSER_PASSWORD}
-    command:
-      - sh
-      - -c
-      - >-
-        psql -tAc "SELECT 1 FROM pg_roles WHERE rolname = 'umami_app'" | grep -q 1 || psql -c "CREATE ROLE umami_app LOGIN";
-        psql -c "ALTER ROLE umami_app WITH LOGIN PASSWORD '${UMAMI_DB_PASSWORD}'" &&
-        (psql -tAc "SELECT 1 FROM pg_database WHERE datname = 'umami'" | grep -q 1 || psql -c "CREATE DATABASE umami OWNER umami_app") &&
-        echo "db-init: role and database ready"
+      UMAMI_DB_PASSWORD: ${UMAMI_DB_PASSWORD}
+      INIT_URL: https://raw.githubusercontent.com/consciousclarity/bali.day/main/deploy/umami-db-init.sh
+    command: ["sh", "-c", "wget -qO /tmp/init.sh \"$$INIT_URL\" && sh /tmp/init.sh"]
 
   umami:
     image: ghcr.io/umami-software/umami:latest
