@@ -1,0 +1,19 @@
+# One-off, read-only look at the host web server (Caddy) before adding stats.bali.day.
+services:
+  probe:
+    image: alpine:3.20
+    restart: "no"
+    network_mode: host
+    pid: host
+    volumes:
+      - /etc/caddy:/host-caddy:ro
+    command:
+      - sh
+      - -c
+      - >-
+        echo "== files"; ls -la /host-caddy;
+        echo "== site addresses"; grep -nE '^[^#[:space:]][^{]*[{][[:space:]]*$$' /host-caddy/Caddyfile;
+        echo "== imports"; grep -nE '^[[:space:]]*import' /host-caddy/Caddyfile;
+        echo "== caddy process"; ps -eo pid,user,args | grep -i '[c]addy run' ;
+        echo "== admin api"; wget -q -S -O /dev/null http://127.0.0.1:2019/config/ 2>&1 | head -1;
+        echo "== done"
