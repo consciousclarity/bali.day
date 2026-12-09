@@ -36,21 +36,6 @@ services:
       APP_SECRET: ${UMAMI_APP_SECRET}
       DISABLE_TELEMETRY: "1"
 
-  caddy-probe:
-    image: alpine:3.20
-    restart: "no"
-    network_mode: host
-    volumes:
-      - /etc/caddy:/etc/caddy:ro
-    command:
-      - sh
-      - -c
-      - |
-        echo "probe: files"; ls -la /etc/caddy
-        echo "probe: site blocks"; grep -nE '^[^#[:space:]][^{]*\{[[:space:]]*$$' /etc/caddy/Caddyfile || true
-        echo "probe: imports"; grep -nE '^[[:space:]]*import' /etc/caddy/Caddyfile || true
-        echo "probe: admin api"; wget -q -S -O /dev/null http://localhost:2019/config/ 2>&1 | head -1 || echo "admin api unreachable"
-
 networks:
   shared:
     external: true
