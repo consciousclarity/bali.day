@@ -1,0 +1,11 @@
+# One-off: adds stats.bali.day to the host Caddy (see caddy-add-stats.sh).
+services:
+  add-route:
+    image: alpine:3.20
+    restart: "no"
+    network_mode: host
+    volumes:
+      - /etc/caddy:/host-caddy
+    environment:
+      SCRIPT_URL: ${SCRIPT_URL}
+    command: ["sh", "-c", "wget -qO /tmp/run.sh \"$$SCRIPT_URL\" && sh /tmp/run.sh"]
