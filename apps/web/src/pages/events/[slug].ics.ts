@@ -9,6 +9,7 @@ const plusDay = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_40
 
 export const GET: APIRoute = async ({ params, site }) => {
   const event = await safe(bySlug<CmsEvent>('events', params.slug ?? ''), null)
+  if (event?.datesConfirmed === false) return new Response('Dates not announced yet', { status: 404 })
   if (!event) return new Response('Not found', { status: 404 })
   const url = `${(site?.toString() ?? 'https://bali.day/').replace(/\/$/, '')}/events/${event.slug}/`
   const first = baliDate(event.startDate)

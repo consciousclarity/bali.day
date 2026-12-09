@@ -138,7 +138,7 @@ export async function baliDay(iso: string): Promise<BaliDay> {
     holy,
     holiday,
     ceremonies,
-    events: events.docs,
+    events: events.docs.filter((e) => e.datesConfirmed !== false),
     regular: isNyepi ? [] : REGULAR,
     notices: activeNotices,
     advice,

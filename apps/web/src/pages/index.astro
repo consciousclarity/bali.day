@@ -16,7 +16,7 @@ const now = new Date(Date.UTC(ty, tm - 1, td) - 8 * 3600_000).toISOString()
 let [tours, regions, events, heroDest, nav] = await Promise.all([
   safe(list<Tour>('tours', { 'where[featured][equals]': true, limit: 8, sort: 'title', depth: 1 }), emptyList<Tour>()),
   safe(list<Destination>('destinations', { 'where[parent][exists]': false, limit: 12, sort: 'title', depth: 1 }), emptyList<Destination>()),
-  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': now, limit: 6, sort: 'startDate' }), emptyList<CmsEvent>()),
+  safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': now, 'where[datesConfirmed][not_equals]': false, limit: 6, sort: 'startDate' }), emptyList<CmsEvent>()),
   safe(list<Destination>('destinations', { 'where[slug][equals]': 'bangli', limit: 1, depth: 1 }), emptyList<Destination>()),
   getNav(),
 ])

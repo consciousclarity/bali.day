@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import type { Payload } from 'payload'
 import { importTranslations } from './i18n/import'
 import { syncStrings, translate } from './i18n/tasks'
+import { seedEvents2027 } from './seed/events-2027'
 
 /**
  * One-off maintenance tasks, run on CMS start when CMS_TASKS lists them (comma-separated).
@@ -11,6 +12,8 @@ import { syncStrings, translate } from './i18n/tasks'
 const tasks: Record<string, (payload: Payload) => Promise<void>> = {
   /** Interface texts from the website code into the CMS (see i18n/tasks.ts). */
   'sync-strings': syncStrings,
+  /** Yearly festivals with only the usual month known (see seed/events-2027.ts). */
+  'seed-events-2027': seedEvents2027,
   /** Machine-translate what has no translation yet (DeepL). */
   translate,
   /** Load checked translation files (Claude, MiniMax, Gemini, people) into the CMS. */

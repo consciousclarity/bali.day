@@ -53,6 +53,8 @@ export type CmsEvent = {
   startDate: string
   endDate?: string
   allDay?: boolean
+  /** false while only the usual month is known. */
+  datesConfirmed?: boolean | null
   balinese?: { wuku?: string; sasih?: string }
   venue?: string
   excerpt?: string

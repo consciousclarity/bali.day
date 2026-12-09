@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import { holyDays, lunarKnown, pawukon } from '../../lib/balinese'
-import { baliDate, baliToday, calendarRange, daysUntil, ymd, type DayItems } from '../../lib/calendar'
+import { baliDate, baliToday, calendarRange, daysUntil, ymd, type DayItems, isTentative, expectedLabel } from '../../lib/calendar'
 import { emptyList, list, safe, type CmsEvent } from '../../lib/cms'
 import { formatTime } from '../../lib/format'
 import { HOLIDAYS_UNTIL } from '../../lib/holidays'
@@ -25,11 +25,15 @@ const parts = (d: Date): [number, number, number] => [d.getUTCFullYear(), d.getU
 
 // Next big days: major Balinese holy days and festivals from the CMS, from today on.
 const SKIP = new Set(['penampahan-galungan', 'umanis-galungan', 'ngembak-geni'])
-const [days, upcomingEvents] = await Promise.all([
+const monthFrom = new Date(first.getTime() - 8 * 3600_000).toISOString()
+const monthTo = new Date(last.getTime() + 86_400_000 - 8 * 3600_000).toISOString()
+const [days, upcomingEvents, expected] = await Promise.all([
   calendarRange(parts(gridStart), parts(gridEnd)),
   safe(list<CmsEvent>('events', { 'where[startDate][greater_than_equal]': new Date(Date.UTC(ty, tm - 1, td) - 8 * 3600_000).toISOString(), sort: 'startDate', limit: 30 }), emptyList<CmsEvent>()),
+  safe(list<CmsEvent>('events', { 'where[datesConfirmed][equals]': false, 'where[startDate][less_than]': monthTo, 'where[endDate][greater_than_equal]': monthFrom, sort: 'startDate', limit: 30 }), emptyList<CmsEvent>()),
 ])
 const highlights: { date: string; title: string; href: string; kind: string }[] = upcomingEvents.docs
+  .filter((e) => !isTentative(e))
   .filter((e) => e.type === 'festival' || e.type === 'holiday' || e.type === 'ceremony')
   .map((e) => ({ date: baliDate(e.startDate), title: e.title.replace(/\s+\d{4}$/, ''), href: `/events/${e.slug}/`, kind: e.type === 'holiday' ? 'Holiday' : 'Festival' }))
 for (let i = 0; i < 400; i++) {
@@ -44,7 +48,7 @@ const nextBig = highlights
   .slice(0, 4)
 
 // Festivals beyond the month on screen, so a quiet month still shows what is coming.
-const ahead = upcomingEvents.docs.filter((e) => baliDate(e.startDate) > `${monthKey}-31`).slice(0, 6)
+const ahead = upcomingEvents.docs.filter((e) => baliDate(e.startDate) > `${monthKey}-31` && !expected.docs.some((x) => x.id === e.id)).slice(0, 6)
 const range = (e: CmsEvent) => {
   const a = baliDate(e.startDate), b = e.endDate ? baliDate(e.endDate) : a
   const f = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(), { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
@@ -237,6 +241,22 @@ import { holidayName } from '../../lib/holidays'
     )}
   </section>
 
+  {show !== 'holy' && expected.docs.length > 0 && (
+    <section class="ahead" aria-labelledby="expected-h">
+      <h2 id="expected-h">{tr('events.expected-this-month', "Usually this month")}</h2>
+      <p class="note">{tr('events.expected-note', "These festivals come back every year, but the organisers have not announced the exact days yet.")}</p>
+      <ul>
+        {expected.docs.map((e) => (
+          <li>
+            <span class="tag">{typeLabel[e.type ?? 'other'] ?? 'Event'}</span>
+            <a href={`/events/${e.slug}/`}>{e.title}</a>
+            <span class="meta">{expectedLabel(e)}{e.venue && ` · ${e.venue}`}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {show !== 'holy' && ahead.length > 0 && (
     <section class="ahead" aria-labelledby="ahead-h">
       <h2 id="ahead-h">{tr('events.festivals-ahead', "Festivals ahead")}</h2>
@@ -245,7 +265,7 @@ import { holidayName } from '../../lib/holidays'
           <li>
             <span class="tag">{typeLabel[e.type ?? 'other'] ?? 'Event'}</span>
             <a href={`/events/${e.slug}/`}>{e.title}</a>
-            <span class="meta">{range(e)}{e.venue && ` · ${e.venue}`}</span>
+            <span class="meta">{isTentative(e) ? expectedLabel(e) : range(e)}{e.venue && ` · ${e.venue}`}</span>
           </li>
         ))}
       </ul>
@@ -348,6 +368,7 @@ import { holidayName } from '../../lib/holidays'
   .ahead li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
   .ahead li a { font-weight: 700; }
   .ahead .meta { color: var(--muted); font-size: .92rem; }
+  .ahead .note { color: var(--muted); margin: -1rem 0 1rem; }
   .regular .intro { color: var(--muted); max-width: 46rem; }
   .regular ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
   .regular li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }

@@ -1,4 +1,5 @@
 ---
+import { isTentative, expectedMonths } from '../lib/calendar'
 import TourCard from '../components/TourCard.astro'
 import Base from '../layouts/Base.astro'
 import { emptyList, list, safe, type CmsEvent, type Destination, type Tour } from '../lib/cms'
@@ -39,7 +40,7 @@ import { t } from '../lib/i18n'
   )}
   {events.docs.length > 0 && (
     <section><h2>{t('search.events', "Events")}</h2>
-      <ul class="places">{events.docs.map((e) => <li><a href={`/events/${e.slug}/`}>{e.title}</a> <span class="meta">{formatDate(e.startDate)}</span></li>)}</ul>
+      <ul class="places">{events.docs.map((e) => <li><a href={`/events/${e.slug}/`}>{e.title}</a> <span class="meta">{isTentative(e) ? expectedMonths(e) : formatDate(e.startDate)}</span></li>)}</ul>
     </section>
   )}
   {tours.docs.length > 0 && (

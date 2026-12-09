@@ -4,6 +4,7 @@ import * as migration_20261202_131046_image_sizes_webp from './20261202_131046_i
 import * as migration_20261208_061024_temples from './20261208_061024_temples';
 import * as migration_20261208_063759_notices from './20261208_063759_notices';
 import * as migration_20261208_124050_i18n from './20261208_124050_i18n';
+import * as migration_20261209_030222_events_dates_confirmed from './20261209_030222_events_dates_confirmed';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261208_124050_i18n.up,
     down: migration_20261208_124050_i18n.down,
-    name: '20261208_124050_i18n'
+    name: '20261208_124050_i18n',
+  },
+  {
+    up: migration_20261209_030222_events_dates_confirmed.up,
+    down: migration_20261209_030222_events_dates_confirmed.down,
+    name: '20261209_030222_events_dates_confirmed'
   },
 ];

@@ -168,8 +168,24 @@ const LUNAR_DAYS: HolyDay[] = [
     tips: ['Traffic, shops and the airport return to normal from 6 am; expect busy roads.'] },
 ]
 
+/** Village traditions set by the Balinese calendar: each belongs to one village or temple. */
+const TRADITIONS: HolyDay[] = [
+  { slug: 'omed-omedan', name: 'Omed-Omedan', major: false, cycle: 'Yearly, on Ngembak Geni, the day after Nyepi',
+    summary: 'In Banjar Kaja, Sesetan (Denpasar), unmarried young men and women pull each other into an embrace while the crowd throws water.',
+    details: ['Omed-Omedan (“pull-pull”) is a ritual of the youth of Banjar Kaja in Sesetan, south Denpasar, held on Ngembak Geni, the day after Nyepi. Two groups of unmarried young people face each other; one from each side is carried forward and the pair embrace, often kiss, until the elders douse them with water.'],
+    tips: ['It takes place in the afternoon on the main road through Sesetan, which is closed and very crowded; arrive early.', 'Expect to get wet.'] },
+  { slug: 'mekotek', name: 'Mekotek', major: false, cycle: 'Every 210 days, on Kuningan',
+    summary: 'In Munggu (Mengwi, Badung), men clash long wooden poles into tall pyramids and climb them, a re-enactment of an old victory and a prayer for safety.',
+    details: ['On Kuningan the men of Desa Munggu, dressed in temple clothes, carry long poles of pulet wood through the village. Groups lean the poles together into towering pyramids, and a brave man climbs to the top while the crowd pushes the groups against each other.', 'The tradition is linked to the troops of the Mengwi kingdom returning from battle, and to a wish to keep the village safe from misfortune.'],
+    tips: ['It starts around midday after prayers at the village temple; watch from a safe distance as the pole pyramids can topple.'] },
+  { slug: 'ngerebong', name: 'Ngerebong', major: false, cycle: 'Every 210 days, on Redite Pon Medangsia, eight days after Kuningan',
+    summary: 'At Pura Petilan in Kesiman (Denpasar), men in trance turn kris daggers against their own chests in a ceremony to keep harmony between people and the unseen world.',
+    details: ['Ngerebong is held at Pura Petilan (Pura Pengerebongan) in Kesiman, east Denpasar, on the Sunday eight days after Kuningan. Sacred barong and rangda masks are carried around the temple, gamelan plays, and many men fall into trance and press kris daggers against their chests without being hurt.', 'It is one of the strongest trance ceremonies on the island and draws people from all over Denpasar.'],
+    tips: ['Wear temple dress and stand back from the people in trance; the procession around the temple is the best place to watch.'] },
+]
+
 /** Holy day names stay Balinese; the explanations come back in the page's language. */
-export const ALL_HOLY_DAYS: HolyDay[] = [...DAYS, KAJENG_KLIWON, PURNAMA, TILEM, ...LUNAR_DAYS].map((h) =>
+export const ALL_HOLY_DAYS: HolyDay[] = [...DAYS, KAJENG_KLIWON, PURNAMA, TILEM, ...LUNAR_DAYS, ...TRADITIONS].map((h) =>
   localizedItem(`holy.${h.slug}`, h, ['summary', 'cycle', 'details', 'tips']))
 export const holyDayBySlug = (slug: string) => ALL_HOLY_DAYS.find((h) => h.slug === slug)
 
@@ -181,6 +197,8 @@ const PAWUKON: Record<number, string> = {
   [d(12, 5)]: 'penampahan-kuningan', [d(12, 6)]: 'kuningan', [d(17, 6)]: 'tumpek-krulut', [d(22, 6)]: 'tumpek-kandang',
   [d(27, 6)]: 'tumpek-wayang', [d(30, 6)]: 'saraswati',
 }
+/** Village traditions on pawukon days: Mekotek on Kuningan, Ngerebong on Redite Pon Medangsia. */
+const PAWUKON_TRADITIONS: Record<number, string> = { [d(12, 6)]: 'mekotek', [d(14, 0)]: 'ngerebong' }
 
 const key = (y: number, m: number, day: number) => `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 
@@ -194,6 +212,8 @@ export function holyDays(year: number, month: number, date: number): HolyDay[] {
   const out: HolyDay[] = []
   if (PAWUKON[p.day]) out.push(bySlug[PAWUKON[p.day]])
   if (LUNAR_HOLY[iso]) out.push(bySlug[LUNAR_HOLY[iso]])
+  if (PAWUKON_TRADITIONS[p.day]) out.push(bySlug[PAWUKON_TRADITIONS[p.day]])
+  if (LUNAR_HOLY[iso] === 'ngembak-geni') out.push(bySlug['omed-omedan'])
   const moon = MOON_DAYS[iso]
   if (moon) {
     const base = bySlug[moon.kind]

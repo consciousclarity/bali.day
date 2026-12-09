@@ -391,6 +391,10 @@ export interface Event {
   endDate?: string | null;
   allDay?: boolean | null;
   /**
+   * Untick while only the usual month is known. The site then shows "expected in <month>" and keeps the event off day calendars and .ics files.
+   */
+  datesConfirmed?: boolean | null;
+  /**
    * Balinese calendar reference (optional).
    */
   balinese?: {
@@ -971,6 +975,7 @@ export interface EventsSelect<T extends boolean = true> {
   startDate?: T;
   endDate?: T;
   allDay?: T;
+  datesConfirmed?: T;
   balinese?:
     | T
     | {

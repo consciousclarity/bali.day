@@ -33,6 +33,12 @@ export const Events: CollectionConfig = {
     },
     { name: 'allDay', type: 'checkbox', defaultValue: true },
     {
+      name: 'datesConfirmed',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'Untick while only the usual month is known. The site then shows "expected in <month>" and keeps the event off day calendars and .ics files.' },
+    },
+    {
       name: 'balinese',
       type: 'group',
       admin: { description: 'Balinese calendar reference (optional).' },
