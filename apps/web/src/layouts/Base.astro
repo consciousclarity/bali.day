@@ -25,6 +25,9 @@ const canonical = new URL(localePath(Astro.url.pathname, lang), Astro.site)
 const robotsNoindex = noindex || !REVIEWED[lang]
 const alternates = noindex ? [] : LOCALES.filter((l) => REVIEWED[l])
 const fullTitle = title === 'Bali Day' ? `Bali Day · ${t('site.tagline', 'Tours, ceremonies and the Balinese calendar')}` : `${title} · Bali Day`
+// Umami (stats.bali.day): cookieless, no personal data. Off until the website ID is set on the server.
+const umamiId = process.env.UMAMI_WEBSITE_ID
+
 ---
 <!doctype html>
 <html lang={lang}>
@@ -50,6 +53,7 @@ const fullTitle = title === 'Bali Day' ? `Bali Day · ${t('site.tagline', 'Tours
     <meta property="og:site_name" content="Bali Day" />
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {umamiId && <script is:inline defer src="https://stats.bali.day/script.js" data-website-id={umamiId} data-domains="bali.day" data-do-not-track="true"></script>}
   </head>
   <body>
     <a class="skip" href="#main">{t('site.skip', 'Skip to content')}</a>

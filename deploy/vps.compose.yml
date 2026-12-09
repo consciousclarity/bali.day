@@ -49,6 +49,7 @@ services:
       CMS_URL: http://cms:3001
       PUBLIC_CMS_URL: ${PAYLOAD_PUBLIC_SERVER_URL:-https://cms.bali.day}
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://bali.day}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     ports: ["127.0.0.1:4400:4321"]
     depends_on:
       cms: { condition: service_healthy }

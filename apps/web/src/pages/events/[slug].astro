@@ -64,7 +64,7 @@ import { t } from '../../lib/i18n'
   </p>
   )}
   <div class="actions">
-    {event.externalUrl && <a class="btn" href={event.externalUrl} rel="noopener" target="_blank">{t('event.official-website', "Official website ↗")}</a>}
+    {event.externalUrl && <a class="btn" href={event.externalUrl} rel="noopener" target="_blank" data-umami-event="event-official-site" data-umami-event-event={event.slug}>{t('event.official-website', "Official website ↗")}</a>}
     {!tentative && <a class="pill" href={google} rel="noopener" target="_blank">{t('event.add-to-google-calendar', "Add to Google Calendar")}</a>}
     {!tentative && <a class="pill" href={`/events/${event.slug}.ics`} type="text/calendar">{t('event.download-ics', "Download .ics")}</a>}
     <a class="pill" href={`/events/?month=${startKey.slice(0, 7)}`}>{t('event.see-the-month', "See the month")}</a>

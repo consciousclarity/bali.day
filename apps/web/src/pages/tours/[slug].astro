@@ -67,7 +67,7 @@ import { t, intlLocale } from '../../lib/i18n'
           {cats.length > 0 && <><dt>{t('tour.type', "Type")}</dt><dd>{cats.map((c, i) => <>{i > 0 && ', '}<a href={`/tours/?category=${c.slug}`}>{c.title}</a></>)}</dd></>}
         </dl>
         {tour.booking?.url && (
-          <a class="btn book" href={tour.booking.url} rel="sponsored noopener" target="_blank">
+          <a class="btn book" href={tour.booking.url} rel="sponsored noopener" target="_blank" data-umami-event="tour-booking-click" data-umami-event-tour={tour.slug}>
             Check availability{tour.booking.provider ? ` on ${providerName[tour.booking.provider] ?? tour.booking.provider}` : ''}
           </a>
         )}

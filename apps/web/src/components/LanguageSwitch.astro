@@ -13,7 +13,7 @@ const href = (l: (typeof LOCALES)[number]) => (l === 'en' ? new URL(path, Astro.
 ---
 <nav class:list={['langs', { compact }]} aria-label={t('lang.label', 'Language')}>
   {LOCALES.map((l) => (
-    <a href={href(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LOCALE_LABEL[l]}>
+    <a href={href(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LOCALE_LABEL[l]} data-umami-event="language-switch" data-umami-event-to={l}>
       {compact ? LOCALE_SHORT[l] : LOCALE_LABEL[l]}
     </a>
   ))}
