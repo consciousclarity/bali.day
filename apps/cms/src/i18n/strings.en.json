@@ -780,11 +780,6 @@
   "context": "components/SiteFooter.astro"
  },
  {
-  "key": "footer.subscribe-to-the-bali-calendar",
-  "source": "Subscribe to the Bali calendar",
-  "context": "components/SiteFooter.astro"
- },
- {
   "key": "footer.temple-ceremonies",
   "source": "Temple ceremonies",
   "context": "components/SiteFooter.astro"
@@ -830,6 +825,11 @@
   "context": "components/SiteHeader.astro"
  },
  {
+  "key": "header.by-kind-of-day",
+  "source": "By kind of day",
+  "context": "components/SiteHeader.astro"
+ },
+ {
   "key": "header.destinations",
   "source": "Destinations",
   "context": "components/SiteHeader.astro"
@@ -840,6 +840,16 @@
   "context": "components/SiteHeader.astro"
  },
  {
+  "key": "header.good-days",
+  "source": "Good days",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.good-days-desc",
+  "source": "Dewasa ayu, as the locals read it",
+  "context": "components/SiteHeader.astro"
+ },
+ {
   "key": "header.main",
   "source": "Main",
   "context": "components/SiteHeader.astro"
@@ -847,6 +857,11 @@
  {
   "key": "header.menu",
   "source": "Menu",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.plan-by-the-calendar",
+  "source": "Plan by the calendar",
   "context": "components/SiteHeader.astro"
  },
  {
@@ -870,6 +885,16 @@
   "context": "components/SiteHeader.astro"
  },
  {
+  "key": "header.temple-ceremonies",
+  "source": "Temple ceremonies",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.temple-ceremonies-desc",
+  "source": "When each temple celebrates odalan",
+  "context": "components/SiteHeader.astro"
+ },
+ {
   "key": "header.things-to-do",
   "source": "Things to do",
   "context": "components/SiteHeader.astro"
@@ -877,6 +902,31 @@
  {
   "key": "header.today",
   "source": "Today",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.today-desc",
+  "source": "Holy days, ceremonies and performances",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.today-in-bali",
+  "source": "Today in Bali",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.trip-planner",
+  "source": "Trip planner",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.trip-planner-desc",
+  "source": "Day trips fitted to your dates",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.where-people-start",
+  "source": "Where people start",
   "context": "components/SiteHeader.astro"
  },
  {
@@ -1608,6 +1658,11 @@
   "key": "lang.label",
   "source": "Language",
   "context": "components/LanguageSwitch.astro"
+ },
+ {
+  "key": "nav.all-things-to-do",
+  "source": "All things to do",
+  "context": "lib/nav.ts"
  },
  {
   "key": "nav.best-time-to-visit.label",
@@ -2680,18 +2735,13 @@
   "context": "pages/search.astro"
  },
  {
-  "key": "search.one-result",
-  "source": "1 result for “{q}”",
-  "context": "pages/search.astro"
- },
- {
   "key": "search.places",
   "source": "Places",
   "context": "pages/search.astro"
  },
  {
-  "key": "search.results",
-  "source": "{n} results for “{q}”",
+  "key": "search.results-for",
+  "source": "Results for “{q}”",
   "context": "pages/search.astro"
  },
  {
@@ -2712,6 +2762,11 @@
  {
   "key": "search.search-tours-places-and-events-on",
   "source": "Search tours, places and events on Bali Day.",
+  "context": "pages/search.astro"
+ },
+ {
+  "key": "search.things-to-do",
+  "source": "Things to do",
   "context": "pages/search.astro"
  },
  {

@@ -24,9 +24,9 @@ import { t } from '../../lib/i18n'
   <PageHead crumbs={category ? [{ href: '/tours/', label: t('tours.crumb', "Things to do") }] : []} title={title} lede={lede} />
 
   <nav class="filters" aria-label={t('tours.categories', "Categories")}>
-    <a class="pill" href="/tours/" aria-current={!category ? 'page' : undefined}>{t('tours.all', "All")} <span class="num">{nav.thingsToDo.all.count}</span></a>
+    <a class="pill" href="/tours/" aria-current={!category ? 'page' : undefined}>{t('tours.all', "All")}</a>
     {nav.thingsToDo.categories.map((c) => (
-      <a class="pill" href={c.href} aria-current={c === category ? 'page' : undefined}>{c.label} <span class="num">{c.count}</span></a>
+      <a class="pill" href={c.href} aria-current={c === category ? 'page' : undefined}>{c.label}</a>
     ))}
   </nav>
 
@@ -34,7 +34,7 @@ import { t } from '../../lib/i18n'
   {tours.totalPages > 1 && (
     <nav class="pager" aria-label={t('tours.pages', "Pages")}>
       {page > 1 ? <a class="pill" href={pageLink(page - 1)} rel="prev">{t('tours.previous', "Previous")}</a> : <span />}
-      <span class="num">Page {page} of {tours.totalPages}</span>
+      <span />
       {page < tours.totalPages ? <a class="pill" href={pageLink(page + 1)} rel="next">{t('tours.next', "Next")}</a> : <span />}
     </nav>
   )}

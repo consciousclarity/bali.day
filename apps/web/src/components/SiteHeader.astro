@@ -29,19 +29,34 @@ import { t } from '../lib/i18n'
             {t('header.things-to-do', "Things to do")} <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div id="panel-todo" class="panel panel-todo" hidden>
-            <ul class="cat-list">
-              {nav.thingsToDo.categories.map((c) => (
-                <li>
-                  <a href={c.href}>
-                    <span class="label">{c.label}</span>
-                    {c.description && <span class="desc">{c.description}</span>}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <a class="panel-all" href={nav.thingsToDo.all.href}>
-              {nav.thingsToDo.all.label}{nav.thingsToDo.all.count ? ` (${nav.thingsToDo.all.count})` : ''} →
-            </a>
+            <div class="mega">
+              <section class="mega-main" aria-labelledby="todo-h">
+                <h2 id="todo-h" class="panel-heading">{t('header.by-kind-of-day', "By kind of day")}</h2>
+                <ul class="cat-list">
+                  {nav.thingsToDo.categories.map((c) => (
+                    <li>
+                      <a href={c.href}>
+                        {c.image ? <img src={c.image} alt="" width="64" height="64" loading="lazy" decoding="async" /> : <span class="ph" aria-hidden="true"></span>}
+                        <span class="txt">
+                          <span class="label">{c.label}</span>
+                          {c.description && <span class="desc">{c.description}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a class="panel-all" href={nav.thingsToDo.all.href}>{nav.thingsToDo.all.label} →</a>
+              </section>
+              <div class="mega-side"><section aria-labelledby="todo-cal">
+                <h2 id="todo-cal" class="panel-heading">{t('header.plan-by-the-calendar', "Plan by the calendar")}</h2>
+                <ul class="side-list">
+                  <li><a href="/today/"><span class="label">{t('header.today-in-bali', "Today in Bali")}</span><span class="desc">{t('header.today-desc', "Holy days, ceremonies and performances")}</span></a></li>
+                  <li><a href="/plan/"><span class="label">{t('header.trip-planner', "Trip planner")}</span><span class="desc">{t('header.trip-planner-desc', "Day trips fitted to your dates")}</span></a></li>
+                  <li><a href="/temples/"><span class="label">{t('header.temple-ceremonies', "Temple ceremonies")}</span><span class="desc">{t('header.temple-ceremonies-desc', "When each temple celebrates odalan")}</span></a></li>
+                  <li><a href="/events/dewasa-ayu/"><span class="label">{t('header.good-days', "Good days")}</span><span class="desc">{t('header.good-days-desc', "Dewasa ayu, as the locals read it")}</span></a></li>
+                </ul>
+              </section></div>
+            </div>
           </div>
         </li>
 
@@ -55,8 +70,8 @@ import { t } from '../lib/i18n'
             {t('header.destinations', "Destinations")} <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div id="panel-dest" class="panel panel-dest" hidden>
-            <div class="dest-cols">
-              <section aria-labelledby="dest-bali">
+            <div class="mega">
+              <section class="mega-main" aria-labelledby="dest-bali">
                 <h2 id="dest-bali" class="panel-heading">{t('header.bali-by-region', "Bali by region")}</h2>
                 <ul class="regions">
                   {nav.destinations.bali.map((g) => (
@@ -68,24 +83,36 @@ import { t } from '../lib/i18n'
                     </li>
                   ))}
                 </ul>
+                <a class="panel-all" href="/destinations/">{t('header.all-destinations', "All destinations →")}</a>
               </section>
-              {nav.destinations.beyond.length > 0 && (
-                <section aria-labelledby="dest-beyond" class="beyond">
-                  <h2 id="dest-beyond" class="panel-heading">{t('header.beyond-bali', "Beyond Bali")}</h2>
-                  <ul class="regions">
-                    {nav.destinations.beyond.map((g) => (
-                      <li>
-                        <a class="region" href={g.href}>{g.label}</a>
-                        {g.children.length > 0 && (
-                          <ul class="towns">{g.children.map((t) => <li><a href={t.href}>{t.label}</a></li>)}</ul>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+              <div class="mega-side">
+                {nav.destinations.popular.length > 0 && (
+                  <section aria-labelledby="dest-popular">
+                    <h2 id="dest-popular" class="panel-heading">{t('header.where-people-start', "Where people start")}</h2>
+                    <ul class="pop-list">
+                      {nav.destinations.popular.map((d) => (
+                        <li><a href={d.href}>{d.image ? <img src={d.image} alt="" width="48" height="48" loading="lazy" decoding="async" /> : <span class="ph" aria-hidden="true"></span>}<span class="label">{d.label}</span></a></li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {nav.destinations.beyond.length > 0 && (
+                  <section aria-labelledby="dest-beyond" class="beyond">
+                    <h2 id="dest-beyond" class="panel-heading">{t('header.beyond-bali', "Beyond Bali")}</h2>
+                    <ul class="beyond-list">
+                      {nav.destinations.beyond.map((g) => (
+                        <li>
+                          <a class="region" href={g.href}>{g.label}</a>
+                          {g.children.length > 0 && (
+                            <p class="inline-towns">{g.children.map((t, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={t.href}>{t.label}</a></>)}</p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
             </div>
-            <a class="panel-all" href="/destinations/">{t('header.all-destinations', "All destinations →")}</a>
           </div>
         </li>
 
@@ -210,18 +237,34 @@ import { t } from '../lib/i18n'
   .site-header .panel-heading { font: 600 var(--step--1)/1.2 var(--sans); color: var(--muted); margin: 0 0 .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
   .site-header .panel-all { display: inline-block; margin-top: 1rem; padding: .6rem 0; font-weight: 600; color: var(--ink) !important; text-decoration: underline !important; text-decoration-color: var(--accent) !important; }
 
-  .site-header .cat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-  .site-header .cat-list a { display: block; padding: .6rem .5rem; border-radius: var(--radius); }
-  .site-header .cat-list a:hover { background: var(--sand); text-decoration: none; }
-  .site-header .cat-list .label { display: block; font-weight: 600; }
-  .site-header .cat-list .desc { display: block; font-size: .85rem; color: var(--muted); margin-top: .15rem; }
+  .site-header .mega { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 0 2rem; }
+  .site-header .mega-side { border-left: 1px solid var(--line); padding-left: 2rem; display: grid; align-content: start; gap: 1.5rem; }
 
-  .site-header .dest-cols { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
-  .site-header .regions { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
-  .site-header .beyond .regions { grid-template-columns: 1fr; }
+  .site-header .cat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-header .cat-list a { display: flex; gap: .9rem; align-items: center; padding: .5rem; margin: 0 -.5rem; border-radius: var(--radius); }
+  .site-header .cat-list a:hover { background: var(--sand); text-decoration: none; }
+  .site-header .cat-list img, .site-header .cat-list .ph { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius); background: var(--sand); }
+  .site-header .txt { min-width: 0; }
+  .site-header .label { display: block; font-weight: 600; }
+  .site-header .desc { display: block; font-size: .85rem; line-height: 1.4; color: var(--muted); margin-top: .15rem; }
+
+  .site-header .side-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+  .site-header .side-list a { display: block; padding: .45rem 0; }
+  .site-header .side-list a:hover .label { color: var(--accent-strong); text-decoration: underline; text-decoration-color: var(--accent); }
+
+  .site-header .regions { list-style: none; margin: 0; padding: 0; columns: 4 9.5rem; column-gap: 1.5rem; }
+  .site-header .regions > li { break-inside: avoid; margin-bottom: 1.1rem; }
   .site-header .region { display: inline-block; font-weight: 700; padding: .2rem 0; }
-  .site-header .towns { list-style: none; margin: .2rem 0 0; padding: 0; }
-  .site-header .towns a { display: inline-block; padding: .22rem 0; font-size: .92rem; color: var(--muted); }
+  .site-header .towns { list-style: none; margin: .1rem 0 0; padding: 0; }
+  .site-header .towns a { display: inline-block; padding: .18rem 0; font-size: .92rem; color: var(--muted); }
+
+  .site-header .pop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .site-header .pop-list a { display: flex; align-items: center; gap: .75rem; padding: .25rem; margin: 0 -.25rem; border-radius: var(--radius); font-weight: 600; }
+  .site-header .pop-list a:hover { background: var(--sand); text-decoration: none; }
+  .site-header .pop-list img, .site-header .pop-list .ph { flex: none; width: 48px; height: 48px; object-fit: cover; border-radius: var(--radius); background: var(--sand); }
+  .site-header .beyond-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .site-header .inline-towns { margin: .1rem 0 0; font-size: .88rem; line-height: 1.6; color: var(--muted); }
+  .site-header .inline-towns a { color: var(--muted); }
 
   .site-header .plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
   .site-header .plan-list a { display: block; padding: .6rem .5rem; font-weight: 600; }
@@ -264,11 +307,13 @@ import { t } from '../lib/i18n'
     .site-header .top-item { width: 100%; justify-content: space-between; min-height: 56px; padding: 0 .25rem; border-radius: 0; font-size: 1.05rem; }
     .site-header .top-item:hover, .site-header .top-item[aria-expanded='true'] { background: none; }
     .site-header .panel { position: static; background: transparent; box-shadow: none; border: 0; border-radius: 0; padding: 0 .25rem 1rem; max-height: none; overflow: visible; }
-    .site-header .dest-cols { grid-template-columns: 1fr; }
-    .site-header .regions { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
-    .site-header .beyond .regions { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+    .site-header .mega { grid-template-columns: 1fr; gap: 1.5rem; }
+    .site-header .mega-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+    .site-header .regions { columns: 2 9rem; }
     .site-header .cat-list { grid-template-columns: 1fr; }
-    .site-header .cat-list a, .site-header .plan-list a, .site-header .towns a, .site-header .region { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+    .site-header .cat-list img, .site-header .cat-list .ph { width: 48px; height: 48px; }
+    .site-header .plan-list a, .site-header .towns a, .site-header .region, .site-header .side-list a, .site-header .inline-towns a { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+    .site-header .inline-towns a { display: inline-flex; }
   }
 </style>
 

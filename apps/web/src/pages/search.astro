@@ -29,7 +29,7 @@ import { t } from '../lib/i18n'
   </form>
 
   {active && (
-    <p class="meta" aria-live="polite">{total ? (total === 1 ? t('search.one-result', "1 result for “{q}”", { q }) : t('search.results', "{n} results for “{q}”", { n: total, q })) : t('search.none', "Nothing found for “{q}”. Try a place name or an activity.", { q })}</p>
+    <p class="meta" aria-live="polite">{total ? t('search.results-for', "Results for “{q}”", { q }) : t('search.none', "Nothing found for “{q}”. Try a place name or an activity.", { q })}</p>
   )}
 
   {places.docs.length > 0 && (
@@ -43,7 +43,7 @@ import { t } from '../lib/i18n'
     </section>
   )}
   {tours.docs.length > 0 && (
-    <section><h2>Things to do{tours.totalDocs > tours.docs.length && ` (first ${tours.docs.length} of ${tours.totalDocs})`}</h2>
+    <section><h2>{t('search.things-to-do', "Things to do")}</h2>
       <ul class="grid">{tours.docs.map((tour) => <TourCard tour={tour} excerpt={false} />)}</ul>
     </section>
   )}
