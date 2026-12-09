@@ -1,4 +1,4 @@
-# Umami analytics for bali.day (stats.bali.day), Hostinger Docker project "umami".
+# Umami analytics for bali.day (stats.bali.day), Hostinger Docker project "bali-day-stats".
 # db-init runs deploy/umami-db-init.sh once (idempotent); umami restarts until the database exists.
 services:
   db-init:
@@ -10,11 +10,11 @@ services:
       PGUSER: postgres
       PGPASSWORD: ${PG_SUPERUSER_PASSWORD}
       UMAMI_DB_PASSWORD: ${UMAMI_DB_PASSWORD}
-      INIT_URL: https://raw.githubusercontent.com/consciousclarity/bali.day/main/deploy/umami-db-init.sh
+      INIT_URL: https://raw.githubusercontent.com/consciousclarity/bali.day/e9884a8892efe31415c3b0f70ffca0d1a1cec398/deploy/umami-db-init.sh
     command: ["sh", "-c", "wget -qO /tmp/init.sh \"$$INIT_URL\" && sh /tmp/init.sh"]
 
   umami:
-    image: ghcr.io/umami-software/umami:latest
+    image: docker.umami.is/umami-software/umami:latest
     restart: unless-stopped
     networks: [shared]
     ports: ["127.0.0.1:4410:3000"]

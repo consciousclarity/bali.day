@@ -54,7 +54,8 @@ Production applies pending migrations automatically on start.
   Images build on the server from this public repo (`GIT_REF`, default `main`); redeploying the project rebuilds.
 - Postgres: database `bali_day`, user `bali_day_app` on `shared-postgres` (`/home/deploy/shared`).
 - Secrets (`DATABASE_URI`, `PAYLOAD_SECRET`) live only in the project's environment on the server.
-- Host Caddy: `cms.bali.day` → `127.0.0.1:4401`; at launch `bali.day` → `127.0.0.1:4400`.
+- Host Caddy: `cms.bali.day` → `127.0.0.1:4401`; `bali.day` → `127.0.0.1:4400`; `stats.bali.day` → `127.0.0.1:4410` (Umami, Docker project `bali-day-stats`, site file `/etc/caddy/sites/stats.bali.day.caddy`).
+- Analytics: set `UMAMI_WEBSITE_ID` in the bali-day project environment to switch the tracker on.
 - `WP_IMPORT=true` imports locations, tours, featured images and old-URL redirects from wp.bali.day on start
   (idempotent, everything as draft). Set it back to `false` afterwards.
 
