@@ -37,7 +37,7 @@ for (const f of files(src).filter((p) => !p.endsWith('lib/i18n.ts'))) {
 
 // Data texts register themselves when their modules load.
 const { REGISTRY } = await import(join(src, 'lib/i18n.ts'))
-for (const mod of ['balinese', 'dewasa', 'odalan', 'planner', 'regular', 'holidays', 'nav']) await import(join(src, `lib/${mod}.ts`))
+for (const mod of ['balinese', 'dewasa', 'odalan', 'planner', 'regular', 'holidays', 'nav', 'closures', 'prayer']) await import(join(src, `lib/${mod}.ts`))
 for (const [key, source] of REGISTRY as Map<string, string>) add(key, source, 'data')
 
 const list = [...out].sort(([a], [b]) => a.localeCompare(b)).map(([key, v]) => ({ key, source: v.source, context: v.context }))

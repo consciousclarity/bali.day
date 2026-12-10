@@ -1,0 +1,144 @@
+/**
+ * Today's conditions in Bali from official Indonesian sources, cached on the server:
+ * - Weather forecasts: BMKG open data (api.bmkg.go.id/publik/prakiraan-cuaca), by village code.
+ * - Weather warnings: BMKG nowcast feed (bmkg.go.id/alerts/nowcast), items for Bali only.
+ * - Earthquakes felt in Bali: BMKG (data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json).
+ * - Volcano alert levels for Agung and Batur: MAGMA Indonesia (PVMBG), magma.esdm.go.id.
+ * Every fetch has a short timeout and the page simply leaves a part out when a source is down.
+ */
+
+import { currentLocale } from './i18n'
+
+const TIMEOUT = 6000
+
+async function get(url: string, as: 'json' | 'text'): Promise<any | null> {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT), headers: { 'user-agent': 'bali.day (+https://bali.day)' } })
+    if (!res.ok) return null
+    return as === 'json' ? await res.json() : await res.text()
+  } catch {
+    return null
+  }
+}
+
+const cache = new Map<string, { at: number; value: unknown }>()
+async function cached<T>(key: string, ttlMs: number, load: () => Promise<T | null>): Promise<T | null> {
+  const hit = cache.get(key)
+  if (hit && Date.now() - hit.at < ttlMs) return hit.value as T | null
+  const value = await load()
+  // Keep the last good value when a source fails.
+  if (value === null && hit) return hit.value as T | null
+  cache.set(key, { at: Date.now(), value })
+  return value
+}
+
+/* ---------- Weather ---------- */
+
+export const WEATHER_PLACES = [
+  { name: 'Denpasar', code: '51.71.01.1006' },
+  { name: 'Kuta', code: '51.03.01.1002' },
+  { name: 'Canggu', code: '51.03.06.2005' },
+  { name: 'Uluwatu', code: '51.03.05.2001' },
+  { name: 'Ubud', code: '51.04.05.1005' },
+  { name: 'Kintamani', code: '51.06.04.2029' },
+  { name: 'Amed', code: '51.07.05.2003' },
+  { name: 'Lovina', code: '51.08.06.2001' },
+  { name: 'Nusa Penida', code: '51.05.01.2010' },
+] as const
+
+export type Forecast = { place: string; desc: string; descId: string; icon: string; temp: number; tMin: number; tMax: number; rain: number; at: string }
+
+/** The forecast slot closest to now, and the day's temperature range and rain (mm). */
+export async function weather(now = new Date()): Promise<Forecast[]> {
+  const out = await Promise.all(WEATHER_PLACES.map((p) => cached<Forecast>(`wx:${p.code}`, 30 * 60_000, async () => {
+    const d = await get(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${p.code}`, 'json')
+    const slots: any[] = d?.data?.[0]?.cuaca?.flat?.() ?? []
+    if (!slots.length) return null
+    const nowMs = now.getTime()
+    const ms = (s: any) => Date.parse(`${s.utc_datetime.replace(' ', 'T')}Z`)
+    const current = slots.reduce((a, b) => (Math.abs(ms(b) - nowMs) < Math.abs(ms(a) - nowMs) ? b : a))
+    const day = current.local_datetime.slice(0, 10)
+    const sameDay = slots.filter((s) => s.local_datetime.startsWith(day))
+    return {
+      place: p.name,
+      desc: current.weather_desc_en,
+      descId: current.weather_desc,
+      icon: current.image,
+      temp: current.t,
+      tMin: Math.min(...sameDay.map((s) => s.t)),
+      tMax: Math.max(...sameDay.map((s) => s.t)),
+      rain: Math.round(sameDay.reduce((n, s) => n + (Number(s.tp) || 0), 0) * 10) / 10,
+      at: current.local_datetime,
+    }
+  })))
+  return out.filter((f): f is Forecast => f !== null)
+}
+
+/* ---------- Warnings ---------- */
+
+export type Warning = { title: string; text: string; url: string; published: string }
+
+export async function warnings(now = new Date()): Promise<Warning[]> {
+  return (await cached('warnings', 10 * 60_000, async () => {
+    const xml: string | null = await get('https://www.bmkg.go.id/alerts/nowcast/id', 'text')
+    if (!xml) return null
+    const tag = (s: string, n: string) => (s.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1] ?? '').trim()
+    return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
+      .map((m) => ({ title: tag(m[1], 'title'), text: tag(m[1], 'description').replace(/\s+/g, ' '), url: tag(m[1], 'link'), published: tag(m[1], 'pubDate') }))
+      .filter((w) => /\bBali\b/.test(w.title))
+  }) ?? []).filter((w) => !w.published || now.getTime() - Date.parse(w.published) < 12 * 3_600_000)
+}
+
+/* ---------- Earthquakes ---------- */
+
+export type Quake = { when: string; magnitude: string; depth: string; area: string; felt: string; shakemap?: string }
+const BALI_PLACES = /\b(Bali|Denpasar|Badung|Gianyar|Tabanan|Bangli|Klungkung|Karangasem|Buleleng|Jembrana|Kuta|Singaraja|Negara|Amlapura|Nusa Penida)\b/i
+
+/** Earthquakes BMKG reports as felt in Bali in the last seven days. */
+export async function feltQuakes(now = new Date()): Promise<Quake[]> {
+  return (await cached('quakes', 10 * 60_000, async () => {
+    const d = await get('https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json', 'json')
+    const list: any[] = d?.Infogempa?.gempa ?? null
+    if (!list) return null
+    return list
+      .filter((g) => BALI_PLACES.test(g.Dirasakan ?? ''))
+      .map((g) => ({ when: g.DateTime, magnitude: g.Magnitude, depth: g.Kedalaman, area: g.Wilayah, felt: g.Dirasakan }))
+  }) ?? []).filter((q) => now.getTime() - Date.parse(q.when) < 7 * 86_400_000)
+}
+
+/** BMKG describes the epicentre in Indonesian ("Pusat gempa berada di laut 89 km timur laut Bangkalan"); English for other pages. */
+const ARAH: [RegExp, string][] = [[/timur laut/g, 'northeast'], [/barat laut/g, 'northwest'], [/tenggara/g, 'southeast'], [/barat daya/g, 'southwest'], [/utara/g, 'north'], [/selatan/g, 'south'], [/timur/g, 'east'], [/barat/g, 'west']]
+export function quakeArea(area: string): string {
+  if (currentLocale() === 'id') return area
+  let s = area.replace(/^Pusat gempa berada di laut\s*/i, 'Epicentre at sea, ').replace(/^Pusat gempa berada di darat\s*/i, 'Epicentre on land, ')
+  for (const [re, en] of ARAH) s = s.replace(re, en)
+  return s.replace(/\b(northeast|northwest|southeast|southwest|north|south|east|west) /, '$1 of ')
+}
+
+/* ---------- Volcanoes ---------- */
+
+export type Volcano = { name: 'Agung' | 'Batur'; level: 1 | 2 | 3 | 4 }
+export const LEVEL_NAME = { 1: 'Normal', 2: 'Waspada', 3: 'Siaga', 4: 'Awas' } as const
+
+/** Current PVMBG alert level for Bali's two active volcanoes, read from MAGMA's level page. */
+export async function volcanoes(): Promise<Volcano[]> {
+  return (await cached('volcanoes', 60 * 60_000, async () => {
+    const html: string | null = await get('https://magma.esdm.go.id/v1/gunung-api/tingkat-aktivitas', 'text')
+    if (!html) return null
+    const heads = [...html.matchAll(/Level (IV|III|II|I) \((Awas|Siaga|Waspada|Normal)\)/g)].map((m) => ({ at: m.index ?? 0, level: ({ I: 1, II: 2, III: 3, IV: 4 } as const)[m[1] as 'I' | 'II' | 'III' | 'IV'] }))
+    if (!heads.length) return null
+    const out: Volcano[] = []
+    for (const name of ['Agung', 'Batur'] as const) {
+      const at = html.search(new RegExp(`${name}\\s*-\\s*Bali`))
+      const h = heads.filter((x) => x.at < at).at(-1)
+      if (at > 0 && h) out.push({ name, level: h.level })
+    }
+    return out.length ? out : null
+  })) ?? []
+}
+
+export type Conditions = { weather: Forecast[]; warnings: Warning[]; quakes: Quake[]; volcanoes: Volcano[] }
+export async function conditions(): Promise<Conditions> {
+  const [w, a, q, v] = await Promise.all([weather(), warnings(), feltQuakes(), volcanoes()])
+  return { weather: w, warnings: a, quakes: q, volcanoes: v }
+}

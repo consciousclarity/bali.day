@@ -53,7 +53,7 @@ const umamiId = process.env.UMAMI_WEBSITE_ID
     <meta property="og:site_name" content="Bali Day" />
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-    {umamiId && <script is:inline defer src="https://stats.bali.day/script.js" data-website-id={umamiId} data-domains="bali.day" data-do-not-track="true"></script>}
+    {umamiId && <script is:inline defer src="https://stats.bali.day/script.js" data-website-id={umamiId} data-domains="bali.day" data-do-not-track="true" data-exclude-search="true"></script>}
   </head>
   <body>
     <a class="skip" href="#main">{t('site.skip', 'Skip to content')}</a>

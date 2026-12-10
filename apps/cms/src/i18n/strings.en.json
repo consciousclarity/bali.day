@@ -85,6 +85,566 @@
   "context": "pages/events/balinese-calendar/index.astro"
  },
  {
+  "key": "closures.about",
+  "source": "Where these dates come from",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.about-hindu",
+  "source": "Hindu holidays: the Ministry of Religious Affairs circular of 18 September 2026, as listed in Bank Indonesia’s 2027 holiday calendar. Bali’s governor usually confirms each year which of these days government offices and schools close.",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.about-islam",
+  "source": "Islamic dates follow the Ministry of Religious Affairs. Ramadan, Idul Fitri and Idul Adha are fixed by the government’s sighting meeting (sidang isbat) shortly before, so they can move by a day.",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.about-national",
+  "source": "National holidays and collective leave days: the joint decree of the ministers of religion, manpower and administrative reform for 2027 (SKB 1205/3/2 of 2026). On collective leave days government offices close and many companies give the day off; check with your bank.",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.all",
+  "source": "All",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.calendar-link",
+  "source": "Balinese holy days",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.closed",
+  "source": "Closed:",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.description",
+  "source": "Every holiday in Bali for Hindus, Muslims, Christians, Buddhists and the Chinese community, with what closes and what to expect: Galungan, Nyepi, Ramadan, Lebaran, Christmas and more.",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.faith-filter",
+  "source": "Faith",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.faith.all",
+  "source": "Everyone",
+  "context": "data"
+ },
+ {
+  "key": "closures.faith.buddhist",
+  "source": "Buddhist",
+  "context": "data"
+ },
+ {
+  "key": "closures.faith.christian",
+  "source": "Christian",
+  "context": "data"
+ },
+ {
+  "key": "closures.faith.confucian",
+  "source": "Chinese and Confucian",
+  "context": "data"
+ },
+ {
+  "key": "closures.faith.hindu",
+  "source": "Hindu",
+  "context": "data"
+ },
+ {
+  "key": "closures.faith.islam",
+  "source": "Muslim",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ascension.changes",
+  "source": "Most businesses work as usual.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ascension.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ascension.title",
+  "source": "Ascension Day",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.chinese-new-year.changes",
+  "source": "Celebrations and lion dances (barongsai) at Chinese temples (klenteng), such as in Kuta, Denpasar and Singaraja.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.chinese-new-year.closed",
+  "source": "Banks and government offices. Many Chinese-owned shops close for a few days.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.chinese-new-year.title",
+  "source": "Chinese New Year (Imlek)",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.christmas.changes",
+  "source": "Churches hold services on the evening of the 24th and the morning of the 25th; hotels and the south of the island are at their busiest of the year.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.christmas.closed",
+  "source": "Banks and government offices; on the collective-leave day before, many offices close too.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.christmas.title",
+  "source": "Christmas",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.deepavali.changes",
+  "source": "Celebrated mainly by Bali’s Indian community.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.deepavali.closed",
+  "source": "Government offices may give Hindu staff the day off. Most of Bali works as usual.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.deepavali.title",
+  "source": "Deepavali",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.easter.changes",
+  "source": "Services at churches, including the Balinese Christian communities of Blimbingsari (Jembrana) and Tuka (Dalung).",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.easter.closed",
+  "source": "Falls on a Sunday.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.easter.title",
+  "source": "Easter",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.galungan.changes",
+  "source": "Families pray at home, village and family temples from early morning; expect processions and slow traffic near temples. Denpasar is unusually quiet.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.galungan.closed",
+  "source": "Government offices, schools and most banks in Bali. Many Balinese-owned shops, warungs and market stalls. Tourist businesses mostly stay open.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.galungan.title",
+  "source": "Galungan",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.good-friday.changes",
+  "source": "Services at churches. Most businesses work as usual.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.good-friday.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.good-friday.title",
+  "source": "Good Friday",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.idul-adha.changes",
+  "source": "Eid prayers in the morning, then animals are sacrificed at mosques and the meat is shared with neighbours.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.idul-adha.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.idul-adha.title",
+  "source": "Idul Adha",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.idul-fitri.changes",
+  "source": "Before and after the holiday the Gilimanuk–Ketapang ferry, the airport and the road from Gilimanuk are extremely busy (mudik). Prices for transport and some food go up. Mosques and fields fill for the Eid prayer early on the first morning.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.idul-fitri.closed",
+  "source": "Banks and government offices. Many Muslim-owned shops, warungs, laundries and workshops close for up to a week as staff go home to Java and Lombok.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.idul-fitri.title",
+  "source": "Idul Fitri (Lebaran)",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.independence.changes",
+  "source": "Flag ceremonies in the morning, then village games and parades in the afternoon; red-and-white decorations go up all August.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.independence.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.independence.title",
+  "source": "Independence Day",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.islamic-new-year.changes",
+  "source": "Prayers and processions at some mosques. Most businesses work as usual.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.islamic-new-year.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.islamic-new-year.title",
+  "source": "Islamic New Year (1 Muharram)",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.isra-miraj.changes",
+  "source": "Gatherings and talks at mosques. Most businesses work as usual.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.isra-miraj.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.isra-miraj.title",
+  "source": "Isra Mi’raj",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.kuningan.changes",
+  "source": "Ceremonies finish by midday, so mornings are busy at temples and quiet on the roads.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.kuningan.closed",
+  "source": "Government offices and schools in Bali, and many Balinese-owned shops and some banks in Denpasar.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.kuningan.title",
+  "source": "Kuningan",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.labour.changes",
+  "source": "Most shops and tourism work as usual.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.labour.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.labour.title",
+  "source": "Labour Day",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.maulid.changes",
+  "source": "Celebrations at mosques, especially in old Muslim villages such as Pegayaman in Buleleng.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.maulid.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.maulid.title",
+  "source": "Maulid Nabi",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.new-year.changes",
+  "source": "Heavy traffic in the south on New Year’s Eve, fireworks at midnight, a slow morning after.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.new-year.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.new-year.title",
+  "source": "New Year",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ngembak-geni.changes",
+  "source": "The day after Nyepi: families visit each other and life restarts slowly. The Omed-Omedan ritual takes place in Sesetan, Denpasar.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ngembak-geni.closed",
+  "source": "Optional holiday for Hindus: most government offices and schools in Bali close. Banks stay open.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ngembak-geni.title",
+  "source": "Ngembak Geni",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.nyepi.changes",
+  "source": "Everyone in Bali stays indoors, with no lights, noise or travel; the pecalang (village guards) patrol the streets. Hotels look after guests inside. Mobile data has been switched off in some years. Buy food, water, medicine and fuel the day before.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.nyepi.closed",
+  "source": "Everything, for 24 hours from 6 am: the airport, ports, roads, shops, restaurants and beaches. Only hospitals and emergency services work.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.nyepi.title",
+  "source": "Nyepi, the Day of Silence",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.pagerwesi.changes",
+  "source": "Celebrated especially in Buleleng (north Bali), where it is almost as big as Galungan, with penjor and family visits.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.pagerwesi.closed",
+  "source": "Optional holiday for Hindus: most government offices and schools in Bali close. Banks stay open.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.pagerwesi.title",
+  "source": "Pagerwesi",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.pancasila.changes",
+  "source": "Most shops and tourism work as usual.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.pancasila.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.pancasila.title",
+  "source": "Pancasila Day",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.penampahan-kuningan.changes",
+  "source": "Preparations for Kuningan: offerings and cooking. Markets are busy in the morning.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.penampahan-kuningan.closed",
+  "source": "Optional holiday for Hindus: most government offices and schools in Bali close. Banks stay open.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.penampahan-kuningan.title",
+  "source": "Penampahan Kuningan",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.penampahan.changes",
+  "source": "The day before Galungan: families slaughter pigs, cook and put up penjor. Markets are crowded in the morning and roads out of Denpasar fill up as people go home to their villages.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.penampahan.closed",
+  "source": "Government offices and schools in Bali. Many Balinese-owned shops close early.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.penampahan.title",
+  "source": "Penampahan Galungan",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ramadan.changes",
+  "source": "Muslims fast from imsak (before dawn) to maghrib (sunset). Mosques are busy at night with tarawih prayers, and stalls selling food for breaking the fast (takjil) appear around mosques in the late afternoon. Please don’t eat or drink in front of fasting colleagues.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ramadan.closed",
+  "source": "Nothing closes for the month. Some Muslim-owned warungs open only around sunset or put up curtains during the day.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.ramadan.title",
+  "source": "Ramadan",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.saraswati.changes",
+  "source": "The day of knowledge: books and lontar manuscripts receive offerings and are not read. Students pray at school and temples.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.saraswati.closed",
+  "source": "Optional holiday for Hindus: most government offices close. Schools hold their own ceremonies in the morning.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.saraswati.title",
+  "source": "Saraswati",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.siwaratri.changes",
+  "source": "Hindus fast and keep a night-long vigil at temples, so temples are busy after dark.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.siwaratri.closed",
+  "source": "Optional holiday for Hindus: most government offices and schools in Bali close. Banks stay open.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.siwaratri.title",
+  "source": "Siwaratri",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.tawur.changes",
+  "source": "Purification ceremonies at crossroads in the afternoon, then ogoh-ogoh parades after dark. Many roads close in the evening; supermarkets are crowded with Nyepi shoppers.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.tawur.closed",
+  "source": "Optional holiday for Hindus: most government offices and schools in Bali close. Many shops close early in the evening.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.tawur.title",
+  "source": "Tawur Agung Kesanga",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.umanis.changes",
+  "source": "A day for visiting family; popular beaches and parks are busy with local families.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.umanis.closed",
+  "source": "Government offices and schools in Bali. Traditional markets are still quiet.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.umanis.title",
+  "source": "Umanis Galungan",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.vesak.changes",
+  "source": "Ceremonies at Buddhist temples (vihara), such as Brahmavihara-Arama in Banjar, Buleleng.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.vesak.closed",
+  "source": "Banks and government offices.",
+  "context": "data"
+ },
+ {
+  "key": "closures.guide.vesak.title",
+  "source": "Vesak (Waisak)",
+  "context": "data"
+ },
+ {
+  "key": "closures.h1",
+  "source": "Holidays and closures",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.lede",
+  "source": "Bali lives by several calendars at once. Here is every day ahead when banks, offices, schools or shops close, for all the island’s faiths, with what changes on the street.",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.prayer-link",
+  "source": "Prayer times in Bali",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.ramadan-estimate",
+  "source": "Expected dates from the Ministry of Religious Affairs calendar. The start is confirmed by the government’s sighting meeting (sidang isbat) the evening before; Muhammadiyah celebrates Idul Fitri a day earlier.",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.status.collective",
+  "source": "Collective leave",
+  "context": "data"
+ },
+ {
+  "key": "closures.status.hindu",
+  "source": "Hindu holiday in Bali",
+  "context": "data"
+ },
+ {
+  "key": "closures.status.national",
+  "source": "National holiday",
+  "context": "data"
+ },
+ {
+  "key": "closures.status.period",
+  "source": "Month of fasting",
+  "context": "data"
+ },
+ {
+  "key": "closures.title",
+  "source": "Holidays in Bali: what closes and what changes",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.title-faith",
+  "source": "{faith} holidays in Bali: what closes and what changes",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.until",
+  "source": "Dates published up to {date}.",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "closures.what-changes",
+  "source": "What changes:",
+  "context": "pages/living/holidays.astro"
+ },
+ {
   "key": "destination.all-tours",
   "source": "All tours",
   "context": "pages/destinations/[slug].astro"
@@ -867,6 +1427,11 @@
  {
   "key": "header.good-days-desc",
   "source": "Dewasa ayu, as the locals read it",
+  "context": "components/SiteHeader.astro"
+ },
+ {
+  "key": "header.living",
+  "source": "Living in Bali",
   "context": "components/SiteHeader.astro"
  },
  {
@@ -1755,6 +2320,81 @@
   "context": "components/LanguageSwitch.astro"
  },
  {
+  "key": "living.description",
+  "source": "Practical calendars for everyone living in Bali: holidays and closures for every faith, prayer times, otonan and weton, and today's conditions.",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.dewasa",
+  "source": "Good days",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.dewasa-desc",
+  "source": "Dewasa ayu for ceremonies, building, business and planting.",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.holidays",
+  "source": "Holidays and closures",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.holidays-desc",
+  "source": "What closes and what changes on every holiday, for all faiths.",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.lede",
+  "source": "The practical side of the island’s calendars, for everyone who lives here: Balinese Hindus, Muslims, Christians, Buddhists and the Chinese community, and newcomers learning how it all fits together.",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.otonan",
+  "source": "Otonan and weton",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.otonan-desc",
+  "source": "Your Balinese birthday every 210 days, and your Javanese weton.",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.prayer",
+  "source": "Prayer times",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.prayer-desc",
+  "source": "Today in Denpasar, with every regency and the month ahead.",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.temples",
+  "source": "Temple ceremonies",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.temples-desc",
+  "source": "When each temple holds its odalan.",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.title",
+  "source": "Living in Bali",
+  "context": "pages/living/holidays.astro"
+ },
+ {
+  "key": "living.today",
+  "source": "Today in Bali",
+  "context": "pages/living/index.astro"
+ },
+ {
+  "key": "living.today-desc",
+  "source": "The Balinese day, ceremonies, closures, weather, volcano levels and earthquakes felt in Bali.",
+  "context": "pages/living/index.astro"
+ },
+ {
   "key": "nav.all-things-to-do",
   "source": "All things to do",
   "context": "lib/nav.ts"
@@ -1823,6 +2463,96 @@
   "key": "notice-banner.details",
   "source": "Details",
   "context": "components/NoticeBanner.astro"
+ },
+ {
+  "key": "otonan.about",
+  "source": "About otonan and weton",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.about-otonan",
+  "source": "On an otonan the family makes offerings at home and a priest or elder blesses the person, asking for health and protection. The first otonan, at 210 days, is a bigger ceremony, and in many families the baby’s hair is cut for the first time. Many Balinese keep their otonan all their lives.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.about-weton",
+  "source": "The weton combines the seven-day week with the five-day market week (Legi, Pahing, Pon, Wage, Kliwon), the same cycle the Balinese call Umanis, Paing, Pon, Wage and Kliwon. Its values (neptu) are added up for matching couples and choosing dates.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.balinese",
+  "source": "Balinese otonan",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.born",
+  "source": "Date of birth",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.description",
+  "source": "Find your otonan, the Balinese birthday that comes round every 210 days, and your Javanese weton, from your date of birth, with the next dates.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.find",
+  "source": "Find the otonan",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.first",
+  "source": "The first otonan, the important ceremony when a baby is 210 days old, falls on {date}.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.good-days",
+  "source": "Good days in the Balinese calendar",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.h1",
+  "source": "Otonan and weton",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.invalid",
+  "source": "Please enter a date of birth between 1900 and today.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.javanese",
+  "source": "Javanese weton",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.lede",
+  "source": "Balinese families celebrate a child’s birthday not once a year but every 210 days, when the day of birth comes round again in the pawukon calendar: the otonan. Javanese families keep the weton, the weekday and market day of birth, which repeats every 35 days. Enter a date of birth to find both.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.next-otonan",
+  "source": "Next otonan",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.next-weton",
+  "source": "Next weton",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.private",
+  "source": "Your date of birth is only used to work out these dates. It is not saved and does not appear in the page address.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.title",
+  "source": "Otonan and weton calculator: your Balinese and Javanese birthday",
+  "context": "pages/living/otonan.astro"
  },
  {
   "key": "outing.amed-snorkel.summary",
@@ -2750,6 +3480,116 @@
   "context": "lib/planner.ts"
  },
  {
+  "key": "prayer.about",
+  "source": "How these times are calculated",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.about-local",
+  "source": "Your local mosque may call the adhan a few minutes later. Times are in WITA (UTC+8).",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.about-method",
+  "source": "With the method of Indonesia’s Ministry of Religious Affairs (Kemenag): subuh when the sun is 20° below the horizon, isya at 18°, ashar by the Shafi’i shadow rule, plus Kemenag’s safety margin of two minutes. Imsak is ten minutes before subuh. For each regency we checked the results against Kemenag’s own schedule: they match within a minute.",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.date",
+  "source": "Date",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.description",
+  "source": "Today's Muslim prayer times for {town}, Bali (imsak, subuh, dzuhur, ashar, maghrib, isya) and the month ahead, calculated with the Ministry of Religious Affairs method.",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.h1",
+  "source": "Prayer times in Bali",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.holidays-link",
+  "source": "Islamic holidays in Bali",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.month-ahead",
+  "source": "The month ahead in {town}",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.name.ashar",
+  "source": "Ashar",
+  "context": "data"
+ },
+ {
+  "key": "prayer.name.dhuha",
+  "source": "Dhuha",
+  "context": "data"
+ },
+ {
+  "key": "prayer.name.dzuhur",
+  "source": "Dzuhur",
+  "context": "data"
+ },
+ {
+  "key": "prayer.name.imsak",
+  "source": "Imsak",
+  "context": "data"
+ },
+ {
+  "key": "prayer.name.isya",
+  "source": "Isya",
+  "context": "data"
+ },
+ {
+  "key": "prayer.name.maghrib",
+  "source": "Maghrib",
+  "context": "data"
+ },
+ {
+  "key": "prayer.name.subuh",
+  "source": "Subuh",
+  "context": "data"
+ },
+ {
+  "key": "prayer.name.terbit",
+  "source": "Sunrise",
+  "context": "data"
+ },
+ {
+  "key": "prayer.ramadan-ahead",
+  "source": "Ramadan {year} H is expected to begin on {date}. The government confirms it at the sighting meeting (sidang isbat) the evening before.",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.ramadan-today",
+  "source": "Ramadan: today’s fast runs from imsak at {imsak} to maghrib at {maghrib}.",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.show",
+  "source": "Show",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.title",
+  "source": "Prayer times in {town}, Bali",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
+  "key": "prayer.town",
+  "source": "Town",
+  "context": "pages/living/prayer-times.astro"
+ },
+ {
   "key": "regular.kecak-uluwatu.area",
   "source": "Uluwatu, south Bali",
   "context": "data"
@@ -3105,6 +3945,11 @@
   "context": "lib/today.ts"
  },
  {
+  "key": "today.all-holidays",
+  "source": "All holidays and closures",
+  "context": "pages/today/index.astro"
+ },
+ {
   "key": "today.all-temple-ceremonies",
   "source": "All temple ceremonies",
   "context": "pages/today/index.astro"
@@ -3122,6 +3967,11 @@
  {
   "key": "today.balinese-day",
   "source": "Balinese day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.bmkg-warning",
+  "source": "BMKG weather warning",
   "context": "pages/today/index.astro"
  },
  {
@@ -3145,8 +3995,23 @@
   "context": "pages/today/index.astro"
  },
  {
+  "key": "today.cond-src",
+  "source": "Weather, warnings and earthquakes: BMKG, Indonesia’s meteorology agency. Updated every half hour.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.conditions",
+  "source": "Conditions now",
+  "context": "pages/today/index.astro"
+ },
+ {
   "key": "today.day",
   "source": "Day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.depth",
+  "source": "depth",
   "context": "pages/today/index.astro"
  },
  {
@@ -3175,6 +4040,11 @@
   "context": "pages/today/index.astro"
  },
  {
+  "key": "today.felt",
+  "source": "Felt (MMI):",
+  "context": "pages/today/index.astro"
+ },
+ {
   "key": "today.good-days-for-locals",
   "source": "Good days for locals",
   "context": "pages/today/index.astro"
@@ -3182,6 +4052,11 @@
  {
   "key": "today.good-for",
   "source": "Good for:",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.holiday-closures",
+  "source": "Holiday: what closes",
   "context": "pages/today/index.astro"
  },
  {
@@ -3245,6 +4120,11 @@
   "context": "pages/today/index.astro"
  },
  {
+  "key": "today.no-quakes",
+  "source": "None reported by BMKG.",
+  "context": "pages/today/index.astro"
+ },
+ {
   "key": "today.not-calculated-yet-for-this-date",
   "source": "Not calculated yet for this date: the lunar days are published one year at a time.",
   "context": "pages/today/index.astro"
@@ -3285,6 +4165,21 @@
   "context": "pages/today/index.astro"
  },
  {
+  "key": "today.power",
+  "source": "Power cuts",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.power-text",
+  "source": "PLN, the state electricity company, announces planned cuts by area in the PLN Mobile app and on its UID Bali social media. To report an outage, call PLN on 123.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.prayer-line",
+  "source": "Prayer times, Denpasar: subuh {subuh}, dzuhur {dzuhur}, maghrib {maghrib}",
+  "context": "pages/today/index.astro"
+ },
+ {
   "key": "today.previous-day",
   "source": "Previous day",
   "context": "pages/today/index.astro"
@@ -3292,6 +4187,21 @@
  {
   "key": "today.public-holiday",
   "source": "Public holiday",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.quakes",
+  "source": "Earthquakes felt in Bali this week",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.rain-mm",
+  "source": "{mm} mm rain today",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.ramadan-fast",
+  "source": "Ramadan fast: imsak {imsak}, maghrib {maghrib}",
   "context": "pages/today/index.astro"
  },
  {
@@ -3332,6 +4242,26 @@
  {
   "key": "today.triwara-day",
   "source": "Day of the triwara",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.volcano-check",
+  "source": "follow the official exclusion zone",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.volcano-normal",
+  "source": "Level I means normal activity; climbing Batur is allowed.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.volcano-src",
+  "source": "Source: PVMBG via",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.volcanoes",
+  "source": "Volcano alert levels",
   "context": "pages/today/index.astro"
  },
  {

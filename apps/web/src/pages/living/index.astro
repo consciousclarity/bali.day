@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro'
+import { occasions, FAITH_LABEL } from '../../lib/closures'
+import { prayerTimes } from '../../lib/prayer'
+import { hijri, hijriLabel } from '../../lib/hijri'
+import { baliTodayKey } from '../../lib/today'
+import { t, intlLocale } from '../../lib/i18n'
+
+const today = baliTodayKey()
+const next = occasions(today).slice(0, 3)
+const pt = prayerTimes(today)
+const fmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+---
+<Base title={t('living.title', "Living in Bali")} description={t('living.description', "Practical calendars for everyone living in Bali: holidays and closures for every faith, prayer times, otonan and weton, and today's conditions.")}>
+  <h1>{t('living.title', "Living in Bali")}</h1>
+  <p class="lede">{t('living.lede', "The practical side of the island’s calendars, for everyone who lives here: Balinese Hindus, Muslims, Christians, Buddhists and the Chinese community, and newcomers learning how it all fits together.")}</p>
+
+  <div class="grid">
+    <a class="card" href="/living/holidays/">
+      <h2>{t('living.holidays', "Holidays and closures")}</h2>
+      <p>{t('living.holidays-desc', "What closes and what changes on every holiday, for all faiths.")}</p>
+      {next.length > 0 && <ul>{next.map((o) => <li><span class="tag">{FAITH_LABEL[o.faith]}</span> {o.title} · {fmt(o.start)}</li>)}</ul>}
+    </a>
+    <a class="card" href="/living/prayer-times/">
+      <h2>{t('living.prayer', "Prayer times")}</h2>
+      <p>{t('living.prayer-desc', "Today in Denpasar, with every regency and the month ahead.")} {hijriLabel(hijri(today))}</p>
+      <p class="times num">Subuh {pt.subuh} · Dzuhur {pt.dzuhur} · Ashar {pt.ashar} · Maghrib {pt.maghrib} · Isya {pt.isya}</p>
+    </a>
+    <a class="card" href="/living/otonan/">
+      <h2>{t('living.otonan', "Otonan and weton")}</h2>
+      <p>{t('living.otonan-desc', "Your Balinese birthday every 210 days, and your Javanese weton.")}</p>
+    </a>
+    <a class="card" href="/today/">
+      <h2>{t('living.today', "Today in Bali")}</h2>
+      <p>{t('living.today-desc', "The Balinese day, ceremonies, closures, weather, volcano levels and earthquakes felt in Bali.")}</p>
+    </a>
+    <a class="card" href="/events/dewasa-ayu/">
+      <h2>{t('living.dewasa', "Good days")}</h2>
+      <p>{t('living.dewasa-desc', "Dewasa ayu for ceremonies, building, business and planting.")}</p>
+    </a>
+    <a class="card" href="/temples/">
+      <h2>{t('living.temples', "Temple ceremonies")}</h2>
+      <p>{t('living.temples-desc', "When each temple holds its odalan.")}</p>
+    </a>
+  </div>
+</Base>
+
+<style>
+  .lede { max-width: 46rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--s-5); margin-top: var(--s-6); }
+  .card { display: block; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s-5); color: var(--ink); text-decoration: none; }
+  .card:hover { border-color: var(--ink); background: var(--sand); }
+  .card h2 { font-size: var(--step-2); margin: 0 0 var(--s-2); }
+  .card p { margin: 0 0 var(--s-2); color: var(--ink-2); }
+  .card ul { list-style: none; margin: var(--s-3) 0 0; padding: 0; font-size: var(--step--1); }
+  .card li { padding: 3px 0; }
+  .tag { font: 600 var(--step--2) / 1.3 var(--sans); color: var(--accent-strong); }
+  .times { font-size: var(--step--1); }
+</style>

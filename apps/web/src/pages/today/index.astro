@@ -4,6 +4,10 @@ import { formatTime } from '../../lib/format'
 import { KIND_LABEL } from '../../lib/odalan'
 import { PURPOSE_LABEL } from '../../lib/dewasa'
 import { addDays, baliDay, baliTodayKey, ceremonyName } from '../../lib/today'
+import { conditions, LEVEL_NAME, quakeArea } from '../../lib/conditions'
+import { occasionOn, FAITH_LABEL } from '../../lib/closures'
+import { prayerTimes } from '../../lib/prayer'
+import { hijri, hijriLabel, inRamadan } from '../../lib/hijri'
 
 // /today/  ·  /today/?date=2027-01-13
 const todayKey = baliTodayKey()
@@ -12,6 +16,11 @@ const date = param && /^\d{4}-\d{2}-\d{2}$/.test(param) && !Number.isNaN(Date.pa
 const isToday = date === todayKey
 const day = await baliDay(date)
 const week = await Promise.all([1, 2, 3, 4, 5, 6].map((i) => baliDay(addDays(date, i))))
+const cond = isToday ? await conditions() : null
+const occasion = occasionOn(date)
+const prayer = prayerTimes(date)
+const ramadan = inRamadan(date)
+const quakeTime = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Makassar' }).format(new Date(iso))
 
 const long = new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 const short = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
@@ -54,6 +63,78 @@ import { holidayName } from '../../lib/holidays'
     <div><span class="k">{t('today.sun', "Sun")}</span><strong class="num">{day.sun.sunrise} · {day.sun.sunset}</strong><span>{t('today.sunrise-and-sunset-central-bali-approx', "Sunrise and sunset, central Bali (approx.)")}</span></div>
     <div><span class="k">{t('today.3-day-week', "3-day week")}</span><strong>{p.triwara}</strong><span>{p.triwara === 'Kajeng' && p.pancawara === 'Kliwon' ? t('today.kajeng-kliwon', "Kajeng Kliwon today") : t('today.triwara-day', "Day of the triwara")}</span></div>
   </section>
+
+  <p class="also">
+    <span>{hijriLabel(hijri(date))}</span>
+    <a href="/living/prayer-times/">{ramadan ? t('today.ramadan-fast', "Ramadan fast: imsak {imsak}, maghrib {maghrib}", { imsak: prayer.imsak, maghrib: prayer.maghrib }) : t('today.prayer-line', "Prayer times, Denpasar: subuh {subuh}, dzuhur {dzuhur}, maghrib {maghrib}", { subuh: prayer.subuh, dzuhur: prayer.dzuhur, maghrib: prayer.maghrib })}</a>
+  </p>
+
+  {occasion && (
+    <section class="block" aria-labelledby="occ-h">
+      <h2 id="occ-h">{t('today.holiday-closures', "Holiday: what closes")}</h2>
+      <div class="occ">
+        <span class="tag">{FAITH_LABEL[occasion.faith]}</span>
+        <strong>{occasion.href ? <a href={occasion.href}>{occasion.title}</a> : occasion.title}</strong>
+        <p><b>{t('closures.closed', "Closed:")}</b> {occasion.closed}</p>
+        <p><b>{t('closures.what-changes', "What changes:")}</b> {occasion.changes}</p>
+        <p class="more"><a href="/living/holidays/">{t('today.all-holidays', "All holidays and closures")}</a></p>
+      </div>
+    </section>
+  )}
+
+  {cond && (cond.weather.length > 0 || cond.volcanoes.length > 0 || cond.warnings.length > 0 || cond.quakes.length > 0) && (
+    <section class="block" aria-labelledby="cond-h">
+      <h2 id="cond-h">{t('today.conditions', "Conditions now")}</h2>
+      {cond.warnings.length > 0 && (
+        <ul class="notices">
+          {cond.warnings.map((w) => (
+            <li class="notice urgent">
+              <span class="tag">{t('today.bmkg-warning', "BMKG weather warning")}</span>
+              <strong>{w.title}</strong>
+              <p lang="id">{w.text}</p>
+              <p class="src"><a href={w.url} rel="noopener">BMKG</a></p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {cond.weather.length > 0 && (
+        <ul class="wx">
+          {cond.weather.map((w) => (
+            <li>
+              <span class="place">{w.place}</span>
+              <span class="desc">{w.desc}</span>
+              <span class="num">{w.temp}° <span class="range">({w.tMin}–{w.tMax}°)</span></span>
+              {w.rain > 0 && <span class="rain num">{t('today.rain-mm', "{mm} mm rain today", { mm: w.rain })}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="cond-cols">
+        {cond.volcanoes.length > 0 && (
+          <div>
+            <h3>{t('today.volcanoes', "Volcano alert levels")}</h3>
+            <ul class="plain">
+              {cond.volcanoes.map((v) => <li><strong>{v.name}</strong>: Level {['I', 'II', 'III', 'IV'][v.level - 1]} ({LEVEL_NAME[v.level]}){v.level === 1 ? '' : ' · ' + t('today.volcano-check', "follow the official exclusion zone")}</li>)}
+            </ul>
+            <p class="src">{t('today.volcano-src', "Source: PVMBG via")} <a href="https://magma.esdm.go.id/v1/gunung-api/tingkat-aktivitas" rel="noopener">MAGMA Indonesia</a>. {t('today.volcano-normal', "Level I means normal activity; climbing Batur is allowed.")}</p>
+          </div>
+        )}
+        <div>
+          <h3>{t('today.quakes', "Earthquakes felt in Bali this week")}</h3>
+          {cond.quakes.length > 0 ? (
+            <ul class="plain">
+              {cond.quakes.map((q) => <li><strong class="num">M {q.magnitude}</strong> · {quakeTime(q.when)} · {quakeArea(q.area)}<br /><span class="src">{t('today.felt', "Felt (MMI):")} {q.felt} · {t('today.depth', "depth")} {q.depth}</span></li>)}
+            </ul>
+          ) : <p class="meta">{t('today.no-quakes', "None reported by BMKG.")}</p>}
+        </div>
+        <div>
+          <h3>{t('today.power', "Power cuts")}</h3>
+          <p class="meta">{t('today.power-text', "PLN, the state electricity company, announces planned cuts by area in the PLN Mobile app and on its UID Bali social media. To report an outage, call PLN on 123.")}</p>
+        </div>
+      </div>
+      <p class="src">{t('today.cond-src', "Weather, warnings and earthquakes: BMKG, Indonesia’s meteorology agency. Updated every half hour.")}</p>
+    </section>
+  )}
 
   {day.notices.length > 0 && (
     <section class="block" aria-labelledby="live-h">
@@ -179,6 +260,18 @@ import { holidayName } from '../../lib/holidays'
   .facts strong { font: 600 var(--step-2) / 1.2 var(--serif); }
   .facts span:last-child { font-size: var(--step--1); color: var(--muted); }
   .block { margin-top: var(--s-7); }
+  .also { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-3) 0 0; font-size: var(--step--1); color: var(--ink-2); }
+  .occ { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s-4) var(--s-5); max-width: 48rem; }
+  .occ strong { font: 600 var(--step-2) / 1.3 var(--serif); display: block; margin: var(--s-1) 0 var(--s-2); }
+  .occ p { margin: var(--s-2) 0 0; }
+  .wx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0; border-left: 1px solid var(--line); }
+  .wx li { display: grid; gap: 1px; padding: var(--s-3); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .wx .place { font-weight: 700; }
+  .wx .desc, .wx .range, .wx .rain { font-size: var(--step--1); color: var(--ink-2); }
+  .cond-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); margin-top: var(--s-5); }
+  .cond-cols h3 { font-size: var(--step-1); margin: 0 0 var(--s-2); }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding: var(--s-1) 0; }
   .block h2 { font-size: var(--step-3); border-top: 1px solid var(--ink); padding-top: var(--s-4); }
   .notices, .advice, .items, .week { list-style: none; margin: 0; padding: 0; }
   .notice { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s-4) var(--s-5); margin-bottom: var(--s-3); }
@@ -217,6 +310,7 @@ import { holidayName } from '../../lib/holidays'
     .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
     .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .cols { grid-template-columns: 1fr; gap: 0; }
+    .cond-cols { grid-template-columns: 1fr; gap: var(--s-4); }
     .week { grid-template-columns: 1fr 1fr; }
   }
 </style>

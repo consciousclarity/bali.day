@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import { PRAYER_LABEL, PRAYER_ORDER, PRAYER_TOWNS, prayerTimes, prayerTown } from '../../lib/prayer'
+import { hijri, hijriLabel, inRamadan, RAMADAN } from '../../lib/hijri'
+import { addDays, baliTodayKey } from '../../lib/today'
+import { t, intlLocale } from '../../lib/i18n'
+
+// /living/prayer-times/  ·  ?town=buleleng
+const town = prayerTown(Astro.url.searchParams.get('town'))
+const today = baliTodayKey()
+const now = prayerTimes(today, town)
+const days = Array.from({ length: 30 }, (_, i) => addDays(today, i))
+const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(), { ...o, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+const LABEL = PRAYER_LABEL
+const ramadan = inRamadan(today)
+const ramadanAhead = !ramadan && RAMADAN.start > today
+---
+<Base title={t('prayer.title', "Prayer times in {town}, Bali", { town: town.name })}
+  description={t('prayer.description', "Today's Muslim prayer times for {town}, Bali (imsak, subuh, dzuhur, ashar, maghrib, isya) and the month ahead, calculated with the Ministry of Religious Affairs method.", { town: town.name })}>
+  <nav class="crumbs" aria-label={t('prayer.breadcrumb', "Breadcrumb")}><a href="/living/">{t('living.title', "Living in Bali")}</a></nav>
+  <h1>{t('prayer.h1', "Prayer times in Bali")}</h1>
+  <p class="lede">{fmt(today, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {hijriLabel(hijri(today))}</p>
+
+  <form class="town" method="get" action="/living/prayer-times/">
+    <label for="town">{t('prayer.town', "Town")}</label>
+    <select id="town" name="town">
+      {PRAYER_TOWNS.map((p) => <option value={p.slug} selected={p.slug === town.slug}>{p.name}</option>)}
+    </select>
+    <button class="btn" type="submit">{t('prayer.show', "Show")}</button>
+  </form>
+
+  {ramadan && <p class="ramadan">{t('prayer.ramadan-today', "Ramadan: today’s fast runs from imsak at {imsak} to maghrib at {maghrib}.", { imsak: now.imsak, maghrib: now.maghrib })}</p>}
+  {ramadanAhead && <p class="ramadan soon">{t('prayer.ramadan-ahead', "Ramadan {year} H is expected to begin on {date}. The government confirms it at the sighting meeting (sidang isbat) the evening before.", { year: RAMADAN.hijriYear, date: fmt(RAMADAN.start, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p>}
+
+  <ul class="today">
+    {PRAYER_ORDER.map((k) => <li class={k}><span class="k">{LABEL[k]}</span><strong class="num">{now[k]}</strong></li>)}
+  </ul>
+
+  <h2>{t('prayer.month-ahead', "The month ahead in {town}", { town: town.name })}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">{t('prayer.date', "Date")}</th>{PRAYER_ORDER.map((k) => <th scope="col">{LABEL[k]}</th>)}</tr></thead>
+      <tbody>
+        {days.map((d) => {
+          const p = prayerTimes(d, town)
+          return <tr class={d === today ? 'is-today' : ''}><th scope="row">{fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}</th>{PRAYER_ORDER.map((k) => <td class="num">{p[k]}</td>)}</tr>
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="about">
+    <h2>{t('prayer.about', "How these times are calculated")}</h2>
+    <p>{t('prayer.about-method', "With the method of Indonesia’s Ministry of Religious Affairs (Kemenag): subuh when the sun is 20° below the horizon, isya at 18°, ashar by the Shafi’i shadow rule, plus Kemenag’s safety margin of two minutes. Imsak is ten minutes before subuh. For each regency we checked the results against Kemenag’s own schedule: they match within a minute.")}</p>
+    <p>{t('prayer.about-local', "Your local mosque may call the adhan a few minutes later. Times are in WITA (UTC+8).")}</p>
+    <p class="meta"><a href="/living/holidays/?faith=islam">{t('prayer.holidays-link', "Islamic holidays in Bali")}</a></p>
+  </aside>
+</Base>
+
+<style>
+  .town { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: var(--s-5) 0; }
+  .town select { font: inherit; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); min-height: 44px; }
+  .ramadan { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: var(--s-3) var(--s-4); max-width: 46rem; }
+  .ramadan.soon { background: var(--sand); border-left-color: var(--line-strong); }
+  .today { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .today li { display: grid; gap: 2px; padding: var(--s-4) var(--s-3); }
+  .today li + li { border-left: 1px solid var(--line); }
+  .today .k { font-size: var(--step--2); font-weight: 600; color: var(--accent-strong); }
+  .today strong { font: 600 var(--step-2) / 1.2 var(--serif); }
+  .today .imsak strong, .today .terbit strong, .today .dhuha strong { color: var(--ink-2); font-size: var(--step-1); }
+  h2 { font-size: var(--step-3); border-top: 1px solid var(--ink); padding-top: var(--s-4); margin-top: var(--s-7); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th { font-weight: 600; color: var(--accent-strong); }
+  tbody th { font-weight: 600; }
+  tr.is-today { background: var(--sand); }
+  .about { margin-top: var(--s-8); background: var(--sand); border-radius: var(--radius); padding: var(--s-5) var(--s-6); max-width: 48rem; }
+  .about h2 { font-size: var(--step-2); border: 0; padding: 0; margin-top: 0; }
+  @media (max-width: 56rem) { .today { grid-template-columns: repeat(4, 1fr); } .today li:nth-child(5) { border-left: 0; } .today li:nth-child(n + 5) { border-top: 1px solid var(--line); } }
+</style>

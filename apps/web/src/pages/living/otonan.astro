@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro'
+import { otonan } from '../../lib/otonan'
+import { baliTodayKey } from '../../lib/today'
+import { t, intlLocale } from '../../lib/i18n'
+
+// The date of birth is sent by POST, so it never appears in URLs, server logs or analytics.
+const today = baliTodayKey()
+const q = Astro.request.method === 'POST' ? String((await Astro.request.formData()).get('born') ?? '') : ''
+const valid = /^\d{4}-\d{2}-\d{2}$/.test(q) && !Number.isNaN(Date.parse(q)) && q >= '1900-01-01' && q <= today
+const r = valid ? otonan(q, today) : null
+const fmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+---
+<Base title={t('otonan.title', "Otonan and weton calculator: your Balinese and Javanese birthday")}
+  description={t('otonan.description', "Find your otonan, the Balinese birthday that comes round every 210 days, and your Javanese weton, from your date of birth, with the next dates.")}
+>
+  <nav class="crumbs" aria-label={t('otonan.breadcrumb', "Breadcrumb")}><a href="/living/">{t('living.title', "Living in Bali")}</a></nav>
+  <h1>{t('otonan.h1', "Otonan and weton")}</h1>
+  <p class="lede">{t('otonan.lede', "Balinese families celebrate a child’s birthday not once a year but every 210 days, when the day of birth comes round again in the pawukon calendar: the otonan. Javanese families keep the weton, the weekday and market day of birth, which repeats every 35 days. Enter a date of birth to find both.")}</p>
+
+  <form class="born" method="post" action="/living/otonan/">
+    <label for="born">{t('otonan.born', "Date of birth")}</label>
+    <input id="born" name="born" type="date" value={valid ? q : ''} min="1900-01-01" max={today} required />
+    <button class="btn" type="submit">{t('otonan.find', "Find the otonan")}</button>
+  </form>
+  {q && !valid && <p class="err">{t('otonan.invalid', "Please enter a date of birth between 1900 and today.")}</p>}
+
+  {r && (
+    <section class="result" aria-live="polite">
+      <div class="cards">
+        <div>
+          <span class="k">{t('otonan.balinese', "Balinese otonan")}</span>
+          <strong>{r.pawukon.saptawara} {r.pawukon.pancawara}</strong>
+          <span>wuku {r.pawukon.wuku} · urip {r.urip}</span>
+        </div>
+        <div>
+          <span class="k">{t('otonan.javanese', "Javanese weton")}</span>
+          <strong>{r.javanese.day} {r.javanese.pasaran}</strong>
+          <span>neptu {r.urip}</span>
+        </div>
+      </div>
+
+      {r.firstOtonan && <p class="first">{t('otonan.first', "The first otonan, the important ceremony when a baby is 210 days old, falls on {date}.", { date: fmt(r.firstOtonan) })}</p>}
+
+      <div class="cols">
+        <div>
+          <h2>{t('otonan.next-otonan', "Next otonan")}</h2>
+          <ul>{r.nextOtonan.map((d) => <li><a href={`/today/?date=${d}`}>{fmt(d)}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>{t('otonan.next-weton', "Next weton")}</h2>
+          <ul>{r.nextWeton.map((d) => <li>{fmt(d)}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <aside class="about">
+    <h2>{t('otonan.about', "About otonan and weton")}</h2>
+    <p>{t('otonan.about-otonan', "On an otonan the family makes offerings at home and a priest or elder blesses the person, asking for health and protection. The first otonan, at 210 days, is a bigger ceremony, and in many families the baby’s hair is cut for the first time. Many Balinese keep their otonan all their lives.")}</p>
+    <p>{t('otonan.about-weton', "The weton combines the seven-day week with the five-day market week (Legi, Pahing, Pon, Wage, Kliwon), the same cycle the Balinese call Umanis, Paing, Pon, Wage and Kliwon. Its values (neptu) are added up for matching couples and choosing dates.")}</p>
+    <p class="meta">{t('otonan.private', "Your date of birth is only used to work out these dates. It is not saved and does not appear in the page address.")} <a href="/events/dewasa-ayu/">{t('otonan.good-days', "Good days in the Balinese calendar")}</a></p>
+  </aside>
+</Base>
+
+<style>
+  .lede { max-width: 46rem; }
+  .born { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: var(--s-5) 0; }
+  .born input { font: inherit; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: var(--radius); min-height: 44px; }
+  .err { color: #b42318; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); margin-top: var(--s-5); }
+  .cards div { display: grid; gap: 2px; padding: var(--s-4) var(--s-4) var(--s-4) 0; }
+  .cards div + div { border-left: 1px solid var(--line); padding-left: var(--s-4); }
+  .cards .k { font-size: var(--step--2); font-weight: 600; color: var(--accent-strong); }
+  .cards strong { font: 600 var(--step-3) / 1.2 var(--serif); }
+  .cards span:last-child { color: var(--muted); }
+  .first { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: var(--s-3) var(--s-4); max-width: 46rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7); }
+  .cols h2 { font-size: var(--step-2); border-top: 1px solid var(--ink); padding-top: var(--s-3); margin-top: var(--s-6); }
+  .cols ul { list-style: none; margin: 0; padding: 0; }
+  .cols li { padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+  .about { margin-top: var(--s-8); background: var(--sand); border-radius: var(--radius); padding: var(--s-5) var(--s-6); max-width: 48rem; }
+  .about h2 { font-size: var(--step-2); }
+  @media (max-width: 40rem) { .cards, .cols { grid-template-columns: 1fr; gap: 0; } .cards div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+</style>
