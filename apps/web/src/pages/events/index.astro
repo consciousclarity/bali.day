@@ -148,7 +148,7 @@ import { holidayName } from '../../lib/holidays'
           const w = wukuOf(week[0].date)
           return (
             <tr>
-              <th scope="row" class="wk"><span>{w.wuku}</span><small>{w.wukuNumber}/30</small></th>
+              <th scope="row" class="wk"><span>{w.wuku}</span></th>
               {week.map((day) => {
                 const p = wukuOf(day.date)
                 const n = Number(day.date.slice(8))
@@ -323,7 +323,6 @@ import { holidayName } from '../../lib/holidays'
   .cal abbr { text-decoration: none; }
   .cal .wk { width: 7.75rem; background: var(--sand); overflow-wrap: anywhere; }
   .cal tbody .wk { text-transform: none; letter-spacing: 0; font: 600 .9rem/1.2 var(--sans); color: var(--leaf); vertical-align: top; border-bottom: 1px solid var(--line); }
-  .cal tbody .wk small { display: block; color: var(--muted); font-weight: 400; font-size: .75rem; margin-top: .2rem; }
   .day { vertical-align: top; height: 6.5rem; padding: .4rem .45rem; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .day.out { background: #faf7f2; color: #a7a59e; }
   .day.out a { color: inherit; }

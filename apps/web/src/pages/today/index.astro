@@ -58,7 +58,7 @@ import { holidayName } from '../../lib/holidays'
   </header>
 
   <section class="facts" aria-label={t('today.balinese-calendar', "Balinese calendar")}>
-    <div><span class="k">{t('today.balinese-day', "Balinese day")}</span><strong>{p.saptawara} {p.pancawara}</strong><span>wuku {p.wuku} ({p.wukuNumber} of 30)</span></div>
+    <div><span class="k">{t('today.balinese-day', "Balinese day")}</span><strong>{p.saptawara} {p.pancawara}</strong><span>wuku {p.wuku}</span></div>
     <div><span class="k">{t('today.saka-month', "Saka month")}</span><strong>{s ? `Sasih ${s.sasih}` : t('today.not-published', "Not yet published")}</strong><span>{[lunarText || phaseText, nextMoon].filter(Boolean).join(' · ')}</span></div>
     <div><span class="k">{t('today.sun', "Sun")}</span><strong class="num">{day.sun.sunrise} · {day.sun.sunset}</strong><span>{t('today.sunrise-and-sunset-central-bali-approx', "Sunrise and sunset, central Bali (approx.)")}</span></div>
     <div><span class="k">{t('today.3-day-week', "3-day week")}</span><strong>{p.triwara}</strong><span>{p.triwara === 'Kajeng' && p.pancawara === 'Kliwon' ? t('today.kajeng-kliwon', "Kajeng Kliwon today") : t('today.triwara-day', "Day of the triwara")}</span></div>
