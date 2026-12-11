@@ -1,1 +1,92 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "nyepi-2027",
+  "hash": "437ba29a02",
+  "fields": {
+   "title": "Nyepi（ニャピ）：バリ島の沈黙の日 2027",
+   "excerpt": "Saka（サカ）新年の 1949 年。三月 8 日（月）の午前 6 時から翌朝 6 時まで、バリ島全体が止まります。車の通行も照明も飛行機の運航も止まり、観光客を含め全員が室内で過ごします。ホテルは宿泊客のために営業を続けます。"
+  }
+ },
+ {
+  "id": 2,
+  "slug": "ogoh-ogoh-2027",
+  "hash": "72b93a647e",
+  "fields": {
+   "title": "Ogoh-Ogoh（オゴ・オゴ）パレード（Nyepi 前夜）2027",
+   "excerpt": "Nyepi（ニャピ）の前の晩、バリ島各地の村では、gamelan（ガメラン）の響きとたいまつを手に、巨大な ogoh-ogoh（オゴ・オゴ）の鬼の人形を道に担いで通り、その後焼き捨てます。多くの地域では午後遅くから道路が封鎖されます。"
+  }
+ },
+ {
+  "id": 3,
+  "slug": "balispirit-festival-2027",
+  "hash": "72a245410c",
+  "fields": {
+   "title": "BaliSpirit Festival 2027",
+   "excerpt": "ウブド（Ubud）で開催されるヨガ、ダンス、ヒーリング、ワールドミュージック。四月 22 日（木）はコミュニティデーとなり、オープニングパーティが無料で開かれます。金曜日から日曜日が本番の開催日です。"
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ubud-writers-readers-festival-2027",
+  "hash": "5d6376b6d4",
+  "fields": {
+   "title": "Ubud Writers & Readers Festival 2027",
+   "excerpt": "東南アジアを代表する文学祭の 1 つ。インドネシアや世界各地の作家によるトーク、朗読、ワークショップ、書籍発売、音楽の 5 日間が、ウブド（Ubud）の各会場で行われます。"
+  }
+ },
+ {
+  "id": 5,
+  "slug": "semarapura-festival-2027",
+  "hash": "e985843ec2",
+  "fields": {
+   "title": "Semarapura フェスティバル 2027",
+   "excerpt": "クランプン県（Klungkung Regency）の古都セマラプラ（Semarapura）で開催される祭り。Kerta Gosa（ケルトガサ）を中心に、舞台演出、パレード、地元の工芸が催されます。"
+  }
+ },
+ {
+  "id": 6,
+  "slug": "ubud-food-festival-2027",
+  "hash": "4480ba1ac8",
+  "fields": {
+   "title": "Ubud Food Festival 2027",
+   "excerpt": "インドネシアを代表するフードフェスティバル。インドネシアの料理マーケット、料理の実演、食材についてのトーク、そしてウブド（Ubud）のレストランでの特別なディナー。主な会場への入場は無料ですが、ディナーとツアーにはチケットが必要です。"
+  }
+ },
+ {
+  "id": 7,
+  "slug": "perang-pandan-tenganan-2027",
+  "hash": "cbad122235",
+  "fields": {
+   "title": "Perang Pandan（メカレ・カレ）in Tenganan 2027",
+   "excerpt": "バリ島のアガ族が暮らす村テンガナン（Tenganan）では、若い男たちが棘のあるパンダンの葉束とラタンの盾で組み合い、Indra 神への供物として捧げます。日付は村固有の暦に従い、通常は六月の Tenganan Pegringsingan 文化祭の期間に行われます。"
+  }
+ },
+ {
+  "id": 8,
+  "slug": "bali-arts-festival-2027",
+  "hash": "fc2e884f81",
+  "fields": {
+   "title": "バリ芸術祭 2027（Pesta Kesenian Bali）",
+   "excerpt": "バリ島最大の文化イベント。1979年から毎年開かれ、各県のダンス、gamelan（ガメラン）、演劇、工芸が集まります。デンパサー（Denpasar）の大パレードで幕を開きます。入場無料です。"
+  }
+ },
+ {
+  "id": 9,
+  "slug": "bali-kite-festival-2027",
+  "hash": "ef1b9f816b",
+  "fields": {
+   "title": "Bali Kite Festival 2027",
+   "excerpt": "風の強い乾季、banjar（バンジャル）のチームが、巨大な伝統の凧を飛ばします。中には数十人がかりで揚げ上げるものもあり、サヌール（Sanur）の砂浜の上を飛び交います。最も有名なのは Rare Angon 祭りで、正確な日程は風次第です。"
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ubud-village-jazz-festival-2027",
+  "hash": "bd4f1b97d4",
+  "fields": {
+   "title": "Ubud Village Jazz Festival 2027",
+   "excerpt": "ウブド（Ubud）の川沿いで2晩開かれるジャズフェスティバル。インドネシアと海外のミュージシャンが出演し、2013年から地元のミュージシャンが運営しています。"
+  }
+ }
+]
