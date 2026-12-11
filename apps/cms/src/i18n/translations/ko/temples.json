@@ -83,5 +83,71 @@
   "fields": {
    "excerpt": "Lake Batur(바투르 호수)와 여신 Dewi Danu(데위 다누)를 위한 큰 사원으로, 1926년 분화 이후 분화구 가장자리에 다시 지어졌습니다. Ngusaba Kedasa가 해마다의 가장 큰 축일입니다."
   }
+ },
+ {
+  "id": 11,
+  "slug": "goa-lawah",
+  "hash": "852668f061",
+  "fields": {
+   "excerpt": "클룽궁(Klungkung) 동쪽 해안도로에 있는 박쥐 동굴 사원(pura)으로, 위대한 방향 사원 중 하나입니다. 우루와투(Uluwatu)와 같은 odalan(오달란) 날짜를 함께 지킵니다."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "kehen",
+  "hash": "9724219768",
+  "fields": {
+   "excerpt": "옛 방글리(Bangli) 왕국의 계단식 국영 사원으로, 9세기 비문에도 등장합니다. odalan(오달란)일은 Pagerwesi(파게르웨시)입니다."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "goa-gajah",
+  "hash": "13d12f2ef2",
+  "fields": {
+   "excerpt": "우붓(Ubud) 동쪽의 코끼리 동굴로, 악마의 입 모양 입구와 고대의 목욕탕을 갖춘 11세기 명상 동굴입니다."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "penataran-ped",
+  "hash": "164a005ae4",
+  "fields": {
+   "visitorNote": "발리 전역에서 온 참배객들이 odalan(오달란) 행사에 Nusa Penida(누사페니다)로 건너갑니다. 사누르(Sanur)에서는 쿠삼바(Kusamba)까지 배가 붐빕니다.",
+   "excerpt": "Pura Dalem Ped(푸라 달렘 페드)라고도 불리는 누사페니다(Nusa Penida)의 대사원으로, 라투 게데 마스 마찰링(Ratu Gede Mas Macaling)과 연결되어 있으며 안전을 기하는 참배객들이 찾습니다."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "pulaki",
+  "hash": "1d8a9f7b95",
+  "fields": {
+   "visitorNote": "pujawali(푸자와리) 행례 중에는 와나랄라바(Wanaralaba) 의식이 과일과 꽃을 사원 원숭이들에게 나눠 줍니다.",
+   "excerpt": "페무테란(Pemuteran) 근처 북서쪽 해안의 절벽 위에 있는 사원으로, 당장야우 니라타(Dang Hyang Nirartha)와 연결되어 있으며 많은 원숭이가 살고 있습니다."
+  }
+ },
+ {
+  "id": 16,
+  "slug": "andakasa",
+  "hash": "99b8858e6c",
+  "fields": {
+   "excerpt": "파당바이(Padangbai) 캔디다사(Candidasa) 사이 해안 위에 있는 언덕 위의 Kahyangan Jagat(카아양안 자갸트) 사원으로, 남동쪽의 수호신입니다."
+  }
+ },
+ {
+  "id": 17,
+  "slug": "silawana-hyang-sari",
+  "hash": "be6d1ec8c2",
+  "fields": {
+   "excerpt": "불레렁(Buleleng)의 오래된 Kahyangan Jagat(카아양안 자갸트) 사원으로, 당장야우 그니자야(Danghyang Gnijaya)의 은둔처였다고 전하며 제단들이 원형으로 배치되어 있습니다."
+  }
+ },
+ {
+  "id": 18,
+  "slug": "pucak-tedung",
+  "hash": "63e72c634b",
+  "fields": {
+   "excerpt": "타반안(Tabanan) 고지대의 안개 자욱한 언덕 위 성역으로, 주요 축제일이 Tumpek Krulut(튀멩 크룰루트)입니다."
+  }
  }
 ]
