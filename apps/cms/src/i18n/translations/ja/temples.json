@@ -83,5 +83,71 @@
   "fields": {
    "excerpt": "Lake Batur（バトゥル湖）の大寺院で、女神Dewi Danu（デヴィ・ダヌ）を祀ります。1926年の噴火後、火口縁に再建されました。Ngusaba Kedasa（ヌグサバ・ケダサ）が年最大の祭日です。"
   }
+ },
+ {
+  "id": 11,
+  "slug": "goa-lawah",
+  "hash": "852668f061",
+  "fields": {
+   "excerpt": "Klungkung（クnungン）の東、沿岸道路沿いにある洞窟寺院で、方角を守る大寺院の一つに数えられます。odalan（オダラン）の日はUluwatu（ウルウアトゥ）と同じです。"
+  }
+ },
+ {
+  "id": 12,
+  "slug": "kehen",
+  "hash": "9724219768",
+  "fields": {
+   "excerpt": "かつてのBangli（バリ）王国の階段状の国寺で、9世紀の碑文にも記されています。odalan（オダラン）はPagerwesi（パゲルウェシ）の日です。"
+  }
+ },
+ {
+  "id": 13,
+  "slug": "goa-gajah",
+  "hash": "13d12f2ef2",
+  "fields": {
+   "excerpt": "Ubud（ウブド）の東にある象の洞窟で、11世紀の禅定洞窟です。悪魔の口のような入口と古い水浴場が特徴です。"
+  }
+ },
+ {
+  "id": 14,
+  "slug": "penataran-ped",
+  "hash": "164a005ae4",
+  "fields": {
+   "visitorNote": "Bali（バリ）各地からの参拝者がodalan（オダラン）のためにNusa Penida（ヌサペニダ）へ渡ります。Sanur（サヌール）とKusamba（クサンバ）からの船は大変混雑します。",
+   "excerpt": "Pura Dalem Ped（プラ・ダレム・ペド）としても知られる、Nusa Penida（ヌサペニダ）の大寺院です。Ratu Gede Mas Macaling（ラトゥ・ゲデ・マス・マカリング）と結びつき、禍から守ってくれるよう参拝者が訪れます。"
+  }
+ },
+ {
+  "id": 15,
+  "slug": "pulaki",
+  "hash": "1d8a9f7b95",
+  "fields": {
+   "visitorNote": "pujawali（プジャワリ）の期間には、Wanaralaba（ワナララバ）の儀式で寺院のサルに果物と花が与えられます。",
+   "excerpt": "Pemuteran（ペムテラン）近くの北西海岸、崖の上に建つ寺院で、Dang Hyang Nirartha（ダン・ヒヤン・ニラルタ）と縁が深いです。大きなサルの一団が住みついています。"
+  }
+ },
+ {
+  "id": 16,
+  "slug": "andakasa",
+  "hash": "99b8858e6c",
+  "fields": {
+   "excerpt": "Padangbai（パダンバイ）とCandidasa（カンディダサ）の間の海岸を見下ろす丘の上に立つKahyangan Jagat（カヒャンガン・ジャット）で、東南方向を守護します。"
+  }
+ },
+ {
+  "id": 17,
+  "slug": "silawana-hyang-sari",
+  "hash": "be6d1ec8c2",
+  "fields": {
+   "excerpt": "Buleleng（ブレレン）にある古いKahyangan Jagat（カヒャンガン・ジャット）で、Danghyang Gnijaya（ダン・ヒヤン・グニジャヤ）の修行場だったと伝えられます。円形に配置された祠が点在します。"
+  }
+ },
+ {
+  "id": 18,
+  "slug": "pucak-tedung",
+  "hash": "63e72c634b",
+  "fields": {
+   "excerpt": "Tabanan（タブナン）高地の、霧のかかった丘の上にある聖域で、主な祭日はTumpek Krulut（トゥンペクルルット）です。"
+  }
  }
 ]
