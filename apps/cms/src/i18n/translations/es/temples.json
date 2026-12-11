@@ -1,1 +1,87 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "Los visitantes que no llevan vestimenta de templo se quedan por debajo del templo; las bendiciones con agua sagrada se dan en el manantial de su base.",
+   "excerpt": "El templo del mar sobre una roca frente a la costa de Tabanan, ligado al sacerdote Dang Hyang Nirartha. Su odalan cae cuatro días después de Kuningan."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "Los senderos de la cornisa permanecen abiertos, pero algunas partes del templo se cierran a los visitantes durante la ceremonia; el espectáculo de Kecak puede cancelarse.",
+   "excerpt": "Uno de los Sad Kahyangan, en un acantilado de la punta suroeste de la península de Bukit. Los templos que lo acompañan, incluido Pura Dalem Selonding, comparten el mismo odalan."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "El templo real del reino de Mengwi, construido en 1634 y rodeado de un foso; forma parte del paisaje de subak incluido en la lista de la UNESCO."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "El templo del lago de Dewi Danu en el lago Beratan, construido por el reino de Mengwi. Tras el día principal, las ceremonias nganyarin continúan durante tres días."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "El templo, incluida la famosa puerta de Pura Penataran Agung, cierra a los turistas durante unos cinco días en torno al pujawali.",
+   "excerpt": "Los templos del monte Lempuyang, uno de los Sad Kahyangan y guardián del este. El pujawali cae el día después de Galungan."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "El templo del bosque en las laderas del monte Batukaru, dedicado a Mahadewa y guardián del oeste. Su odalan es el día después de Galungan."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "El templo junto a la playa entre Seminyak y Canggu, ligado a Dang Hyang Nirartha. En el día principal todo Kerobokan viene a rezar."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Miles de fieles llegan en Kuningan; espera tráfico intenso hacia Serangan.",
+   "excerpt": "El templo de la isla de Serangan cuyo gran odalan coincide con Kuningan, atraendo fieles de todo el sur de Bali durante varios días."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "El templo madre celebra muchos odalan a lo largo del año; Bhatara Turun Kabeh es el más grande, dura unos once días y atrae a multitudes enormes.",
+   "excerpt": "El templo madre de Bali en las faldas del monte Agung. Durante Bhatara Turun Kabeh se cree que todos los dioses descienden a la vez."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "El gran templo del lago Batur y de la diosa Dewi Danu, reconstruido en el borde de la caldera después de la erupción de 1926. Ngusaba Kedasa es su pico anual."
+  }
+ }
+]
