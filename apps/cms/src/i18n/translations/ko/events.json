@@ -1,1 +1,92 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "nyepi-2027",
+  "hash": "437ba29a02",
+  "fields": {
+   "title": "Nyepi(니예피): 발리의 정적의 날 2027",
+   "excerpt": "Saka(사카) 신년 1949년. March 8일(월요일) 오전 6시부터 다음 날 오전 6시까지 발리 전역이 멈춥니다. 교통도, 조명도, 항공편도 없고, 방문객을 포함한 모든 사람이 집 안에 머무릅니다. 호텔은 투숙객을 위해 영업을 계속합니다."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "ogoh-ogoh-2027",
+  "hash": "72b93a647e",
+  "fields": {
+   "title": "Ogoh-Ogoh(오고오고) 행렬 (Nyepi 전날) 2027",
+   "excerpt": "Nyepi(니예피) 전날 저녁, 발리 전역의 마을에서는 gamelan(가멜란) 반주와 횃불을 곁들여 거대한 ogoh-ogoh(오고오고) 귀신 형상을 거리로 데려와 행렬을 만들고, 이어 태웁니다. 많은 지역에서는 오후 늦게부터 도로가 통제됩니다."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "balispirit-festival-2027",
+  "hash": "72a245410c",
+  "fields": {
+   "title": "BaliSpirit Festival 2027",
+   "excerpt": "우붓(Ubud)에서 열리는 요가, 춤, 치유, 월드뮤직 축제입니다. April 22일(목요일)은 무료 오프닝 파티가 열리는 커뮤니티 데이이며, 금요일부터 일요일까지가 축제 전체 일정입니다."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ubud-writers-readers-festival-2027",
+  "hash": "5d6376b6d4",
+  "fields": {
+   "title": "Ubud Writers & Readers Festival 2027",
+   "excerpt": "동남아시아를 대표하는 문학 축제 1곳입니다: 5일간 인도네시아와 전 세계의 작가들이 우붓(Ubud) 여러 장소에서 강연, 낭독, 워크숍, 책 출간 행사, 음악 공연을 진행합니다."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "semarapura-festival-2027",
+  "hash": "e985843ec2",
+  "fields": {
+   "title": "Semarapura Festival 2027",
+   "excerpt": "옛 왕도 Semarapura(세마라푸라)에서 열리는 클룽쿤(Klungkung) 레건시의 축제입니다. Kerta Gosa(케르타 고사) 주변에서 공연, 행렬, 지역 공예품이 펼쳐집니다."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "ubud-food-festival-2027",
+  "hash": "4480ba1ac8",
+  "fields": {
+   "title": "Ubud Food Festival 2027",
+   "excerpt": "인도네시아를 대표하는 음식 축제입니다. 인도네시아 요리 시장, 요리 시연, 음식에 대한 토론, 우붓(Ubud) 식당에서의 특별 저녁 식사가 열립니다. 주요 행사장 입장은 무료이며, 저녁 식사와 투어는 티켓이 필요합니다."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "perang-pandan-tenganan-2027",
+  "hash": "cbad122235",
+  "fields": {
+   "title": "Tenganan(텐가난)의 Perang Pandan (Mekare-kare) 2027",
+   "excerpt": "Bali Aga(발리 아가) 마을 Tenganan(텐가난)에서는 젊은 남자들이 가시 많은 pandan 잎 다발과 등나무 방패를 맞대어 결투를 벌입니다. 이는 신 Indra(인드라)에게 바치는 제물입니다. 날짜는 마을 자체의 달력에 따르며 보통 June에, Tenganan Pegringsingan(텐가난 페그링깅안) 문화 축제 중에 열립니다."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "bali-arts-festival-2027",
+  "hash": "fc2e884f81",
+  "fields": {
+   "title": "Bali Arts Festival(발리 예술 축제) 2027 (Pesta Kesenian Bali)",
+   "excerpt": "1979년부터 매년 열리는 발리 최대의 문화 행사입니다. 한 달 동안 각 레건시에서 나온 춤, gamelan(가멜란), 연극, 공예품을 전시되고, 덴파사(Denpasar)의 대형 행렬로 막을 올립니다. 관람은 무료입니다."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "bali-kite-festival-2027",
+  "hash": "ef1b9f816b",
+  "fields": {
+   "title": "Bali Kite Festival 2027",
+   "excerpt": "바람이 부는 건기에는 banjar(반자) 팀들이 거대한 전통 연을 날립니다. 일부 연은 띄우기만 해도 수십 명이 필요합니다. 장소는 사누르(Sanur) 해변이며, Rare Angon(라레 앙곤) 축제가 가장 잘 알려져 있습니다. 정확한 날짜는 바람의 상태에 따라 달라집니다."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ubud-village-jazz-festival-2027",
+  "hash": "bd4f1b97d4",
+  "fields": {
+   "title": "Ubud Village Jazz Festival 2027",
+   "excerpt": "우붓(Ubud) 강변에서 펼쳐지는 2박간의 재즈 축제입니다. 인도네시아와 해외 음악가들이 무대에 오르며, 2013년부터 지역 음악가들이 운영해 왔습니다."
+  }
+ }
+]
