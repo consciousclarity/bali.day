@@ -34,5 +34,104 @@
    "title": "Ubud Writers & Readers Festival 2027",
    "excerpt": "One of Southeast Asia's leading literary festivals: five days of talks, readings, workshops, book launches and music with writers from Indonesia and around the world, across venues in Ubud."
   }
+ },
+ {
+  "id": 5,
+  "slug": "semarapura-festival-2027",
+  "hash": "e985843ec2",
+  "fields": {
+   "title": "Semarapura Festival 2027",
+   "excerpt": "Klungkung’s regency festival in the old royal capital of Semarapura, with performances, parades and local crafts around the Kerta Gosa."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "ubud-food-festival-2027",
+  "hash": "4480ba1ac8",
+  "fields": {
+   "title": "Ubud Food Festival 2027",
+   "excerpt": "Indonesia’s leading food festival: a market of Indonesian dishes, cooking demonstrations, food talks and special dinners in Ubud restaurants. Entry to the main site is free; dinners and tours need tickets."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "perang-pandan-tenganan-2027",
+  "hash": "cbad122235",
+  "fields": {
+   "title": "Perang Pandan (Mekare-kare) in Tenganan 2027",
+   "excerpt": "In the Bali Aga village of Tenganan, young men duel with bundles of thorny pandan leaves and rattan shields, an offering to the god Indra. The date follows the village’s own calendar; it usually falls in June, during the Tenganan Pegringsingan culture festival."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "bali-arts-festival-2027",
+  "hash": "fc2e884f81",
+  "fields": {
+   "title": "Bali Arts Festival 2027 (Pesta Kesenian Bali)",
+   "excerpt": "Bali’s largest cultural event, held every year since 1979: a month of dance, gamelan, drama and craft from every regency, opening with a big parade in Denpasar. Free to attend."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "bali-kite-festival-2027",
+  "hash": "ef1b9f816b",
+  "fields": {
+   "title": "Bali Kite Festival 2027",
+   "excerpt": "In the windy dry season, banjar teams fly giant traditional kites, some needing dozens of people to launch, over the beaches of Sanur. The Rare Angon festival is the best known; exact days depend on the wind."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ubud-village-jazz-festival-2027",
+  "hash": "bd4f1b97d4",
+  "fields": {
+   "title": "Ubud Village Jazz Festival 2027",
+   "excerpt": "Two evenings of jazz by the river in Ubud, with Indonesian and international musicians, run by local musicians since 2013."
+  }
+ },
+ {
+  "id": 11,
+  "slug": "buleleng-festival-2027",
+  "hash": "87b25e4918",
+  "fields": {
+   "title": "Buleleng Festival 2027",
+   "excerpt": "North Bali’s regency festival in Singaraja: several days of performances, culinary stalls and exhibitions from the villages of Buleleng."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "makepung-festival-2027",
+  "hash": "df0a5f3685",
+  "fields": {
+   "title": "Makepung buffalo races 2027",
+   "excerpt": "In Jembrana, west Bali, pairs of decorated water buffalo pull small chariots in races along dirt tracks between the rice fields. The festival is in August; local races run through the second half of the year."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "jembrana-cultural-parade-2027",
+  "hash": "85fc326209",
+  "fields": {
+   "title": "Jembrana Cultural Parade 2027",
+   "excerpt": "A parade of west Bali’s arts through Negara, including the jegog bamboo orchestras that are special to Jembrana."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "tanah-lot-art-food-festival-2027",
+  "hash": "1128ec6a99",
+  "fields": {
+   "title": "Tanah Lot Art & Food Festival 2027",
+   "excerpt": "Performances and food stalls in the grounds of Tanah Lot, with the sea temple as the backdrop at sunset."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "sanur-village-festival-2027",
+  "hash": "919abe296a",
+  "fields": {
+   "title": "Sanur Village Festival 2027",
+   "excerpt": "Sanur’s community festival on the beach: dance and music, local food, a fun run, water sports and environmental events, organised by the village since 2006."
+  }
  }
 ]
