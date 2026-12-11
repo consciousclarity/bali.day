@@ -7,7 +7,9 @@
    "title": "Tur seharian Bali utara",
    "excerpt": "Siap untuk hari penuh petualangan di Bali utara? Kami akan mengajak Anda ke beberapa tempat terindah dan paling ikonik di pulau ini. Pertama, kita mengunjungi Pura Ulun Danu yang menawan, pura yang seolah mengapung di tengah Danau Beratan. Pura ini, yang melambangkan Gunung Maha…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Siap untuk hari penuh petualangan di Bali utara? Kami akan mengajak Anda ke beberapa tempat terindah dan paling ikonik di pulau ini. Pertama, kita mengunjungi Pura Ulun Danu yang menawan, pura yang seolah mengapung di tengah Danau Beratan. Pura ini, yang melambangkan Gunung Maha Meru, yang dikenal sebagai tempat tinggal para dewa, menawarkan kesempatan foto yang unik dan memukau. Selanjutnya, kami menuju Air Terjun Git Git, yang paling tinggi di Bali, untuk menikmati pemandangan yang memukau dan berenang sejuk di bawah air terjunnya. Kami juga akan membawa Anda ke Jatiluwih, sawah terasering terbesar di Bali, tempat Anda dapat menikmati panorama dan mempelajari praktik pertanian tradisional. Di akhir tur, kami akan mengantar Anda kembali ke hotel dalam keadaan segar, dengan banyak kenangan dan foto untuk dibagikan kepada teman dan keluarga Anda.</s>"
+  ]
  },
  {
   "id": 7,
@@ -17,7 +19,10 @@
    "title": "Tur Jalan Kaki Matahari Terbit dan Desa di Bali",
    "excerpt": "Awali hari dengan jalan santai saat matahari terbit melewati desa-desa dan pedesaan Bali. Jalan kaki berpemandu ini menyusuri jalan setapak yang tenang, melewati pekarangan keluarga, sawah, dan pura setempat. Pemandu Anda berbagi cerita tentang kehidupan sehari-hari di desa. Diakhiri dengan sarapan di rumah warga."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Awali hari dengan jalan santai saat matahari terbit melewati desa-desa</s><s i=\"1\"> dan pedesaan Bali. Jalan kaki berpemandu ini menyusuri jalan setapak yang tenang, melewati pekarangan keluarga, sawah, dan pura setempat. Pemandu Anda berbagi cerita tentang kehidupan sehari-hari di desa. Diakhiri dengan sarapan di rumah warga.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Pemandu, sarapan, tiket masuk, transfer hotel (area Ubud).</s>"
+  ]
  },
  {
   "id": 8,
@@ -27,7 +32,33 @@
    "title": "Tur Jalan Kaki Tegallalang",
    "excerpt": "7:00 Penjemputan di hotel (maks. 1 jam dari Tegallalang)"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Itinerary</s>",
+   "<s i=\"0\">7:00 Penjemputan di hotel (maks. 1 jam dari Tegallalang)</s>",
+   "<s i=\"0\">8:00 AM: Bertemu di pusat Tegallalang dan pengenalan singkat tentang tur jalan kaki.</s>",
+   "<s i=\"0\">8:30 AM: Mulai tur jalan kaki menyusuri sawah terasering Tegallalang yang indah. Perjalanan ini akan membawa kami melewati desa-desa tradisional Bali dan menawarkan pemandangan yang memukau dari alam sekitarnya.</s>",
+   "<s i=\"0\">10:00 AM: Berhenti beristirahat di warung setempat (kedai tradisional Indonesia) untuk camilan dan mempelajari makanan tradisional Bali.</s>",
+   "<s i=\"0\">11:00 AM: Lanjutkan perjalanan menyusuri sawah terasering dan kunjungi pura tradisional Bali. Pelajari pentingnya pura dalam budaya Bali serta makna berbagai persembahan dan upacara.</s>",
+   "<s i=\"0\">12:30 PM: Berhenti untuk makan siang di restoran setempat. Nikmati hidangan tradisional Bali dan panorama indah di sekelilingnya.</s>",
+   "<s i=\"0\">1:30 PM: Lanjutkan perjalanan dan kunjungi perkebunan kopi tradisional Bali. Pelajari berbagai jenis kopi yang dibudidayakan di Bali serta proses pembuatan kopi Bali tradisional.</s>",
+   "<s i=\"0\">3:00 PM: Kembali ke titik awal.</s>",
+   "<s i=\"0\">Catatan: Rute jalan kaki dapat disesuaikan dengan kondisi cuaca dan tingkat kebugaran kelompok.</s>",
+   "<s i=\"0\">Tur ini akan memberi Anda pengalaman yang otentik dan unik tentang budaya dan gaya hidup Bali. Anda akan melihat sawah terasering yang indah, desa dan pura tradisional, serta mencicipi makanan setempat dan kopi Bali tradisional.</s>",
+   "<s i=\"0\">Apa saja yang termasuk dalam paket ini?</s>",
+   "<s i=\"0\">Penjemputan dan pengantaran hotel yang nyaman</s>",
+   "<s i=\"0\">Pengalaman jalan kaki berpemandu</s>",
+   "<s i=\"0\">Botol air mineral gratis</s>",
+   "<s i=\"0\">Tur privat dengan kendaraan nyaman dan berpendingin udara</s>",
+   "<s i=\"0\">Sopir dan pemandu berpengalaman</s>",
+   "<s i=\"0\">Tiket masuk sawah terasering Tegallalang</s>",
+   "<s i=\"0\">Tidak termasuk</s>",
+   "<s i=\"0\">Makan siang</s>",
+   "<s i=\"0\">Suvenir &amp; tip</s>",
+   "<s i=\"0\">Informasi tambahan</s>",
+   "<s i=\"0\">Setelah pemesanan, Anda akan segera menerima konfirmasi reservasi. Perlu dicatat bahwa petualangan ini tidak dapat diakses oleh orang yang memakai kursi roda dan tidak disarankan bagi orang dengan masalah punggung sebelumnya atau bagi perempuan hamil. Selain itu, orang dengan kondisi medis serius, seperti gangguan jantung, sebaiknya tidak ikut serta.</s>",
+   "<s i=\"0\">Cocok untuk sebagian besar wisatawan dan diwajibkan berpakaian kasual rapi. Usia minimum untuk ikut serta adalah lima tahun dan usia maksimum enam puluh tahun. Itinerary fleksibel dan dapat disusun sesuai permintaan Anda. Pilihan vegetarian tersedia atas permintaan saat pemesanan.</s>",
+   "<s i=\"0\">Pengalaman ini bergantung pada cuaca, dan jika cuaca buruk, tanggal alternatif atau pengembalian dana penuh akan ditawarkan. Ini adalah tur privat, dan hanya kelompok Anda yang akan ikut serta.</s>"
+  ]
  },
  {
   "id": 9,
@@ -37,7 +68,11 @@
    "title": "Bali Zoo",
    "excerpt": "Kebun binatang Bali benar-benar tempat yang istimewa dan memikat bagi pengunjung dari segala usia. Sebagai taman zoologi pertama dan satu-satunya di Bali, tempat ini memiliki koleksi lebih dari 500 satwa langka dan eksotis dari seluruh dunia. Taman ini terletak…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Kebun binatang Bali benar-benar tempat yang istimewa dan memikat bagi pengunjung dari segala usia. Sebagai taman zoologi pertama dan satu-satunya di Bali, tempat ini memiliki koleksi lebih dari 500 satwa langka dan eksotis dari seluruh dunia. Taman ini terletak di lingkungan tropis yang rimbun, yang menjadi latar belakang sempurna untuk mengamati dan mempelajari perilaku makhluk yang menarik ini.</s>",
+   "<s i=\"0\">Salah satu hal yang menjadi sorotan utama taman ini adalah kesempatan untuk mengikuti berbagai kegiatan petualangan bersama hewan. Kegiatan ini dirancang agar pengunjung memahami hewan dan habitatnya secara lebih mendalam, serta memberikan pengalaman unik dan menyenangkan yang biasanya tidak tersedia di tempat lain di Indonesia. Contoh kegiatan tersebut antara lain tur berpemandu di taman, berinteraksi langsung dengan hewan, serta melihat langsung fasilitas perawatan hewan di balik layar.</s>",
+   "<s i=\"0\">Baik Anda pencinta alam, pencinta hewan, atau sekadar mencari hari yang menyenangkan sekaligus mendidik, Kebun Binatang Bali sudah pasti memuaskan dan menginspirasi. Dengan koleksi hewan yang beragam, lingkungan yang indah, dan kegiatan yang menarik, tempat ini layak untuk dilewatkan.</s>"
+  ]
  },
  {
   "id": 10,
@@ -47,7 +82,10 @@
    "title": "Kelas Ukir Kayu",
    "excerpt": "Ukir sendiri suvenir Bali Anda dengan bimbingan seorang maestro ukir di Desa Mas. Pilih motif tradisional (Garuda, Barong, motif bunga) atau buat desain sendiri. Pelajari peralatan dan teknik yang diwariskan turun-temurun."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ukir sendiri suvenir Bali Anda</s><s i=\"1\"> dengan bimbingan seorang maestro ukir di Desa Mas. Pilih motif tradisional (Garuda, Barong, motif bunga) atau buat desain sendiri. Pelajari peralatan dan teknik yang diwariskan turun-temurun.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Lokakarya 3 jam, bahan, peralatan, hasil karyaan Anda, camilan.</s>"
+  ]
  },
  {
   "id": 11,
@@ -57,7 +95,13 @@
    "title": "Tur Petualangan ATV Berpemandu",
    "excerpt": "Bersiaplah untuk petualangan tak terlupakan menjelajahi alam Bali yang indah dengan tur petualangan ATV berpemandu. Rasakan serunya mengendarai ATV sambil menemukan permata alam yang tersembunyi, dengan pemandu berpengalaman yang memimpin jalan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Bersiaplah untuk petualangan tak terlupakan menjelajahi alam Bali yang indah dengan Tur Petualangan ATV (All-Terrain Vehicle) Quad Biking berpemandu. Rasakan serunya mengendarai ATV sambil menemukan permata alam yang tersembunyi, dengan pemandu berpengalaman yang memimpin jalan.</s>",
+   "<s i=\"0\">Tantang diri Anda di jalur ATV quad bike terpanjang di Bali dengan melewati tanjakan, kemiringan curam, dan medan yang bergelombang. Tur ini cocok untuk Anda yang menyukai petualangan dan ingin mendorong diri sampai batas kemampuan.</s>",
+   "<s i=\"0\">Nikmati keindahan alam dengan cara yang unik, saat Anda mengendarai melintasi hutan yang rimbun, menyusuri pegunungan yang bergelombang, dan menyeberangi gurun yang indah. Anda tidak hanya mendapat sensasi adrenalin, tetapi juga mempelajari flora dan fauna setempat serta situs sejarah atau budaya yang Anda temui.</s>",
+   "<s i=\"0\">Sebelum tur dimulai, Anda akan menerima penjelasan keselamatan yang lengkap serta pelatihan cara mengendarai ATV. Tur akan disesuaikan dengan tingkat kemampuan Anda, baik Anda pemula maupun yang sudah berpengalaman.</s>",
+   "<s i=\"0\">Jadi, kumpulkan teman dan keluarga Anda dan bersiaplah untuk petualangan seumur hidup. Jangan lewatkan kesempatan ini untuk membuat kenangan yang bertahan lama. Bergabunglah dengan Tur Petualangan ATV Quad Biking berpemandu hari ini!</s>"
+  ]
  },
  {
   "id": 18,
@@ -67,7 +111,10 @@
    "title": "Kelas windsurfing hari Kamis di Uluwatu",
    "excerpt": "Belajar windsurfing di pantai selancar terbaik Bali. Setiap Kamis, instruktur ahli kami mengajarkan dasar-dasar windsurfing di perairan Uluwatu yang terlindung. Semua peralatan disediakan. Kelompok kecil menjamin perhatian yang personal."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Belajar windsurfing di pantai selancar terbaik Bali</s><s i=\"1\">. Setiap Kamis, instruktur ahli kami mengajarkan dasar-dasar windsurfing di perairan Uluwatu yang terlindung. Semua peralatan disediakan. Kelompok kecil menjamin perhatian yang personal.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Pelajaran 2 jam, peralatan, instruktur, camilan.</s>"
+  ]
  },
  {
   "id": 20,
@@ -77,7 +124,10 @@
    "title": "Senin – Parasailing",
    "excerpt": "Setiap Senin, melayanglah di atas laut di Tanjung Benoa. Paket spesial hari Senin menawarkan parasailing dengan harga khusus, lebih sepi, dan waktu tunggu lebih singkat. Cocok untuk wisatawan yang mencari aktivitas berkesan di tengah perjalanan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Setiap Senin, melayanglah di atas laut</s><s i=\"1\"> di Tanjung Benoa. Paket spesial hari Senin menawarkan parasailing dengan harga khusus, lebih sepi, dan waktu tunggu lebih singkat. Cocok untuk wisatawan yang mencari aktivitas berkesan di tengah perjalanan.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Penerbangan parasailing, peralatan, instruktur, asuransi.</s>"
+  ]
  },
  {
   "id": 22,
@@ -87,7 +137,10 @@
    "title": "Tur ATV Mingguan",
    "excerpt": "Petualangan ATV berpemandu setiap minggu melewati hutan dan sawah di dekat Ubud. Setiap Sabtu dan Rabu. Semua peralatan dan perlengkapan keselamatan disediakan. Tersedia ATV tunggal dan tandem. Tidak perlu SIM."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Petualangan ATV berpemandu setiap minggu</s><s i=\"1\"> melewati hutan dan sawah di dekat Ubud. Setiap Sabtu dan Rabu. Semua peralatan dan perlengkapan keselamatan disediakan. Tersedia ATV tunggal dan tandem. Tidak perlu SIM.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Sewa ATV, perlengkapan keselamatan, pemandu, fasilitas mandi, makan siang.</s>"
+  ]
  },
  {
   "id": 23,
@@ -97,7 +150,13 @@
    "title": "Tur Arung Jeram dan ATV Bali",
    "excerpt": "Selamat datang di Tur Arung Jeram dan ATV Bali kami, paket dua aktivitas seru yang dirancang untuk pemula yang mencari petualangan tak terlupakan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang di Tur Arung Jeram dan ATV Bali kami, paket dua aktivitas seru yang dirancang untuk pemula yang mencari petualangan tak terlupakan.</s>",
+   "<s i=\"0\">Kami akan memulai dengan petualangan arung jeram air putih yang menegangkan di Sungai Ayung, dengan rapid kelas 2 dan 3. Keselamatan adalah prioritas kami, dan penjelasan lengkap akan mempersiapkan Anda untuk pengalaman ini. Pemandu kami yang terlatih akan memimpin perjalanan menegangkan selama 2 jam menyusuri Sungai Ayung.</s>",
+   "<s i=\"0\">Setelah itu, kami akan menyajikan kepada Anda makan siang bufet yang menggugah selera dengan berbagai hidangan Indonesia yang lezat. Setelah memuaskan lidah, kami akan mendampingi Anda ke penyedia ATV untuk bagian petualangan berikutnya. Naiklah ATV bike dan jelajahi pemandangan Bali yang menawan dengan bimbingan ahli ATV profesional. Taklukkan jalur yang jarang dilalui selama 2 jam, menciptakan kenangan yang bertahan seumur hidup.</s>",
+   "<s i=\"0\">Saat tur berakhir, komitmen kami terhadap keselamatan Anda tetap kuat. Sopir Tur Bali profesional kami akan memastikan perjalanan pulang Anda ke hotel berjalan dengan lancar. Bepergian dengan nyaman di mobil privat dengan pendingin udara terbaik dan kebersihan yang sempurna.</s>",
+   "<s i=\"0\">Tur Arung Jeram dan ATV Bali ini adalah paket petualangan kombinasi terbaik untuk liburan Anda. Celupkan diri Anda dalam sensasi kedua aktivitas ini dan bersiaplah untuk hari yang luar biasa. Serahkan semua persiapan kepada kami, dan ciptakan kenangan tak terlupakan yang Anda simpan seumur hidup.</s>"
+  ]
  },
  {
   "id": 25,
