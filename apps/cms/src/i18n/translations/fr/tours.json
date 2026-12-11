@@ -1200,5 +1200,135 @@
    "<s i=\"0\">Libérez votre créativité</s><s i=\"1\"> avec une journée entière consacrée aux arts balinais. Atelier de batik le matin dans un studio traditionnel, cours de peinture l’après-midi dans une galerie au bord de la rivière, et séance de poterie au coucher du soleil. Repartez avec tout ce que vous avez fabriqué.</s>",
    "<s i=\"0\">Comprend :</s><s i=\"1\"> 3 ateliers, tout le matériel, le déjeuner, les transferts.</s>"
   ]
+ },
+ {
+  "id": 87,
+  "slug": "tuesday-north-bali-adventure-waterfalls-temples-hot-springs",
+  "hash": "e8398a2ac0",
+  "fields": {
+   "title": "Le mardi, aventure dans le nord de Bali : cascades, temples et sources chaudes",
+   "excerpt": "Évadez-vous du sud pour une journée et explorez les paysages luxuriants du nord de Bali. Visitez la spectaculaire cascade de Sekumpul, le temple d’Ulun Danu Beratan au bord du lac, et baignez-vous dans les sources chaudes de Banjar. Une journée entière de merveilles naturelles avec peu de monde."
+  },
+  "body": [
+   "<s i=\"0\">Évadez-vous du sud pour une journée</s><s i=\"1\"> et explorez les paysages luxuriants du nord de Bali. Visitez la spectaculaire cascade de Sekumpul, le temple d’Ulun Danu Beratan au bord du lac, et baignez-vous dans les sources chaudes de Banjar. Une journée entière de merveilles naturelles avec peu de monde.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> Voiture privée, guide, tous les frais d’entrée, déjeuner, sources chaudes.</s>"
+  ]
+ },
+ {
+  "id": 88,
+  "slug": "wednesday-east-bali-gates-of-heaven-tirta-gangga-virgin-beach",
+  "hash": "72357856ec",
+  "fields": {
+   "title": "L’est de Bali le mercredi : Gates of Heaven, Tirta Gangga et Virgin Beach",
+   "excerpt": "L’escapade la plus photogénique de Bali : visitez le temple de Lempuyang (Gates of Heaven), le palais aquatique de Tirta Gangga, et terminez à Virgin Beach pour nager et savourer du poisson grillé frais. Le mercredi est le jour le plus calme sur ces sites populaires."
+  },
+  "body": [
+   "<s i=\"0\">L’escapade la plus photogénique de Bali</s><s i=\"1\"> : visitez le temple de Lempuyang (Gates of Heaven), le palais aquatique de Tirta Gangga, et terminez à Virgin Beach pour nager et savourer du poisson grillé frais. Le mercredi est le jour le plus calme sur ces sites populaires.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> Voiture privée, guide, tous les frais d’entrée, déjeuner.</s>"
+  ]
+ },
+ {
+  "id": 89,
+  "slug": "weekend-gateway-2-night-escape-to-nusa-lembongan",
+  "hash": "d77d52ca39",
+  "fields": {
+   "title": "Évasion du week-end : échappée de 2 nuits à Nusa Lembongan",
+   "excerpt": "Quittez le continent pour un week-end sur l’île décontractée de Nusa Lembongan. Prenez le bateau rapide vendredi matin, passez deux jours à faire de la plongée avec tuba et du kayak, et à découvrir l’île en scooter. Retour dimanche après-midi. Comprend l’hébergement en bungalows de charme en front de mer."
+  },
+  "body": [
+   "<s i=\"0\">Quittez le continent</s><s i=\"1\"> pour un week-end sur l’île décontractée de Nusa Lembongan. Prenez le bateau rapide vendredi matin, passez deux jours à faire de la plongée avec tuba et du kayak, et à découvrir l’île en scooter. Retour dimanche après-midi. Comprend l’hébergement en bungalows de charme en front de mer.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> Bateau rapide retour, 2 nuits d’hébergement, équipement de plongée avec tuba, petits-déjeuners.</s>"
+  ]
+ },
+ {
+  "id": 90,
+  "slug": "4-day-central-south-bali-cultural-tour",
+  "hash": "895128e4cf",
+  "fields": {
+   "title": "Tour culturel de Bali central et sud en 4 jours",
+   "excerpt": "Découvrez le cœur spirituel de Bali en quatre jours parfaitement rythmés. Jour 1 : temples d’Ubud, rizières en terrasses et forêt des singes. Jour 2 : lever du soleil au mont Batur ou temps libre, puis coucher de soleil à Uluwatu et danse Kecak. Jour 3 : Tanah Lot, Canggu et Seminyak. Jour 4 : spa le matin et départ."
+  },
+  "body": [
+   "<s i=\"0\">Découvrez le cœur spirituel de Bali</s><s i=\"1\"> en quatre jours parfaitement rythmés. Jour 1 : temples d’Ubud, rizières en terrasses et forêt des singes. Jour 2 : lever du soleil au mont Batur ou temps libre, puis coucher de soleil à Uluwatu et danse Kecak. Jour 3 : Tanah Lot, Canggu et Seminyak. Jour 4 : spa le matin et départ.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> 3 nuits d’hébergement, voiture privée, guide, petits-déjeuners, 2 déjeuners.</s>"
+  ]
+ },
+ {
+  "id": 91,
+  "slug": "6-day-bali-nusa-penida-adventure",
+  "hash": "27cde53bc1",
+  "fields": {
+   "title": "Aventure à Bali et Nusa Penida en 6 jours",
+   "excerpt": "Six jours de temps forts à Bali, plus une échappée insulaire. Les jours 1-3 : Ubud, Uluwatu et Tanah Lot. Le jour 4 est une excursion d’une journée complète à Nusa Penida. Le jour 5 explore Seminyak et Canggu. Le jour 6 est l’adieu, avec un soin spa."
+  },
+  "body": [
+   "<s i=\"0\">Six jours de temps forts à Bali</s><s i=\"1\">, plus une échappée insulaire. Les jours 1-3 : Ubud, Uluwatu et Tanah Lot. Le jour 4 est une excursion d’une journée complète à Nusa Penida. Le jour 5 explore Seminyak et Canggu. Le jour 6 est l’adieu, avec un soin spa.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> 5 nuits, voiture privée, ferry vers Nusa Penida, guide, petits-déjeuners.</s>"
+  ]
+ },
+ {
+  "id": 92,
+  "slug": "8-day-bali-explorer-from-volcanoes-to-virgin-beaches",
+  "hash": "1268b5fe63",
+  "fields": {
+   "title": "Explorateur de Bali en 8 jours : des volcans aux plages vierges",
+   "excerpt": "L’expérience balinaise complète en huit jours. Comprend Ubud, le volcan de Kintamani, les temples de l’est de Bali, l’île de Nusa Penida, Uluwatu, Seminyak et Canggu. Des séances de yoga et un cours de cuisine s’inscrivent dans l’itinéraire pour l’enrichir."
+  },
+  "body": [
+   "<s i=\"0\">L’expérience balinaise complète</s><s i=\"1\"> en huit jours. Comprend Ubud, le volcan de Kintamani, les temples de l’est de Bali, l’île de Nusa Penida, Uluwatu, Seminyak et Canggu. Des séances de yoga et un cours de cuisine s’inscrivent dans l’itinéraire pour l’enrichir.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> 7 nuits, chauffeur-guide privé, ferries, 8 petits-déjeuners, 4 déjeuners, yoga, cours de cuisine.</s>"
+  ]
+ },
+ {
+  "id": 93,
+  "slug": "9-day-bali-deep-immersion-culture-nature-island-life",
+  "hash": "259c400b12",
+  "fields": {
+   "title": "Immersion profonde à Bali en 9 jours : culture, nature et vie insulaire",
+   "excerpt": "Pour les voyageurs qui veulent vraiment connaître Bali. Neuf jours entre la scène artistique d’Ubud, les cascades du nord de Bali, les temples de l’est de Bali, la côte sauvage de Nusa Penida et la culture balnéaire du sud de Bali. Comprend une nuit chez l’habitant dans un village traditionnel, un atelier de fabrication d’argent et du yoga quotidien."
+  },
+  "body": [
+   "<s i=\"0\">Pour les voyageurs qui veulent vraiment connaître Bali.</s><s i=\"1\"> Neuf jours entre la scène artistique d’Ubud, les cascades du nord de Bali, les temples de l’est de Bali, la côte sauvage de Nusa Penida et la culture balnéaire du sud de Bali. Comprend une nuit chez l’habitant dans un village traditionnel, un atelier de fabrication d’argent et du yoga quotidien.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> 8 nuits d’hébergement mixte (hôtels + chez l’habitant), guide privé, tous les repas du jour de village, ateliers, yoga.</s>"
+  ]
+ },
+ {
+  "id": 96,
+  "slug": "11-day-bali-beyond-extended-island-adventure",
+  "hash": "cc19dfbd5a",
+  "fields": {
+   "title": "Bali et au-delà en 11 jours : aventure insulaire prolongée",
+   "excerpt": "Le voyage ultime à Bali pour ceux qui ont du temps. Onze jours couvrant tous les recoins de Bali, plus une extension de 3 jours vers les îles Gili ou Lombok. Comprend la culture d’Ubud, la nature du nord de Bali, les temples de l’est de Bali, les plages du sud de Bali, la côte sauvage de Nusa Penida, plus du temps sur l’île. Cette tournée…"
+  },
+  "body": [
+   "<s i=\"0\">Le voyage ultime à Bali pour ceux qui ont du temps</s><s i=\"1\">. Onze jours couvrant tous les recoins de Bali, plus une extension de 3 jours vers les îles Gili ou Lombok. Comprend la culture d’Ubud, la nature du nord de Bali, les temples de l’est de Bali, les plages du sud de Bali, la côte sauvage de Nusa Penida, plus du temps sur l’île. Cette tournée comprend 3 expériences culinaires uniques, une bénédiction balinaise et du yoga ou de la méditation quotidiens.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> 10 nuits d’hébergement (mixte d’hôtels de charme et de bungalows en front de mer), chauffeur-guide privé, billets de ferry, la plupart des repas, yoga quotidien, cérémonie de bénédiction, transferts aéroportuaires, assurance voyage.</s>"
+  ]
+ },
+ {
+  "id": 97,
+  "slug": "bali-art-architecture-tour-temples-galleries-design",
+  "hash": "a43162e0c3",
+  "fields": {
+   "title": "Tour art et architecture à Bali : temples, galeries et design",
+   "excerpt": "L’âme artistique de Bali prend vie au cours de cette sélection des plus belles architectures et œuvres de l’île. Visitez le temple d’Ulun Danu Beratan (le temple emblématique au bord du lac), le temple royal de Taman Ayun et le Bali Museum à Denpasar. À Ubud, explorez les galeries contemporaines, le Neka Art Museum,…"
+  },
+  "body": [
+   "<s i=\"0\">L’âme artistique de Bali</s><s i=\"1\"> prend vie au cours de cette sélection des plus belles architectures et œuvres de l’île. Visitez </s><s i=\"2\">Ulun Danu Beratan</s><s i=\"3\"> (le temple emblématique au bord du lac), le </s><s i=\"4\">Taman Ayun</s><s i=\"5\">, temple royal, et le </s><s i=\"6\">Bali Museum</s><s i=\"7\"> à Denpasar. À Ubud, explorez les galeries contemporaines, le Neka Art Museum et le Blanco Renaissance Museum. Le circuit se termine au </s><s i=\"8\">palais aquatique de Tirta Gangga</s><s i=\"9\">, chef-d’œuvre de l’architecture de l’eau balinaise.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> Voiture privée, guide anglophone, tous les frais d’entrée, déjeuner dans un restaurant de caractère.</s>"
+  ]
+ },
+ {
+  "id": 98,
+  "slug": "bali-nature-tour-waterfalls-rice-terraces-wildlife",
+  "hash": "bbcbb355e8",
+  "fields": {
+   "title": "Tour nature à Bali : cascades, rizières en terrasses et faune",
+   "excerpt": "Plongez dans la beauté naturelle de Bali au cours d’une journée à travers les paysages les plus spectaculaires de l’île. Commencez aux rizières en terrasses de Tegalalang, traversez le système d’irrigation subak reconnu par l’UNESCO. Poursuivez jusqu’à la cascade de Tegenungan pour une baignade rafraîchissante. Visitez la forêt sacrée des singes…"
+  },
+  "body": [
+   "<s i=\"0\">Plongez dans la beauté naturelle de Bali</s><s i=\"1\"> au cours d’une journée à travers les paysages les plus spectaculaires de l’île. Commencez aux </s><s i=\"2\">rizières en terrasses de Tegalalang</s><s i=\"3\">, traversez le système d’irrigation subak reconnu par l’UNESCO. Poursuivez jusqu’à la </s><s i=\"4\">cascade de Tegenungan</s><s i=\"5\"> pour une baignade rafraîchissante. Visitez la </s><s i=\"6\">forêt sacrée des singes</s><s i=\"7\"> à Ubud (avec les conseils d’un guide professionnel pour interagir en sécurité). L’après-midi à la </s><s i=\"8\">Bali Bird Park</s><s i=\"9\">, qui abrite plus de 1 000 oiseaux de 250 espèces. Terminez à la </s><s i=\"10\">crête de Campuhan</s><s i=\"11\"> pour les vues au coucher du soleil sur la vallée.</s>",
+   "<s i=\"0\">Comprend :</s><s i=\"1\"> Voiture privée, guide nature, tous les frais d’entrée, déjeuner, eau en bouteille.</s>"
+  ]
  }
 ]
