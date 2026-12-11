@@ -26,6 +26,15 @@
   /* Type */
   --serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   --sans: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+}
+/* Cyrillic and CJK: our web fonts are Latin only, so these languages get good system fonts. */
+:lang(ru) { --serif: 'Fraunces Variable', 'PT Serif', 'Times New Roman', Georgia, serif; --sans: 'Figtree Variable', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif; }
+:lang(zh-Hans) { --serif: 'Fraunces Variable', 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'SimSun', serif; --sans: 'Figtree Variable', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; }
+:lang(ja) { --serif: 'Fraunces Variable', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif; --sans: 'Figtree Variable', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Noto Sans JP', 'Meiryo', system-ui, sans-serif; }
+:lang(ko) { --serif: 'Fraunces Variable', 'AppleMyungjo', 'Noto Serif CJK KR', 'Noto Serif KR', 'Batang', serif; --sans: 'Figtree Variable', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif; word-break: keep-all; }
+:lang(zh-Hans), :lang(ja), :lang(ko) { line-break: strict; }
+:lang(zh-Hans) :is(h1, h2, h3), :lang(ja) :is(h1, h2, h3), :lang(ko) :is(h1, h2, h3) { letter-spacing: 0; }
+:root {
   --step--2: 0.8125rem;
   --step--1: 0.9rem;
   --step-0: 1.0625rem;

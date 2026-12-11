@@ -2,18 +2,18 @@ import type { Payload } from 'payload'
 import { COLLECTIONS, entryOf, SPEC, type Entry } from './entries'
 import { applyLexicalUnits } from './lexical'
 import { files } from './translations'
+import { isTarget, TARGETS } from './locales'
 
-type Locale = 'id' | 'fr'
 const log = (p: Payload, m: string) => p.logger.info(`[i18n import] ${m}`)
 
 /**
  * Load translation files (translations/<locale>/*.json, made by any translator and checked with
  * tools/i18n-check.mts) into the CMS as machine translations. Never overwrites anything a person
  * marked as reviewed; skips entries whose English changed since they were translated.
- * Languages from IMPORT_LOCALES (default "id,fr").
+ * Languages from IMPORT_LOCALES (default: every language that has files).
  */
 export async function importTranslations(payload: Payload): Promise<void> {
-  const locales = (process.env.IMPORT_LOCALES || 'id,fr').split(',').map((s) => s.trim()).filter((s): s is Locale => s === 'id' || s === 'fr')
+  const locales = (process.env.IMPORT_LOCALES || TARGETS.join(',')).split(',').map((s) => s.trim()).filter(isTarget)
   for (const locale of locales) {
     const set = files[locale]
     // Interface texts

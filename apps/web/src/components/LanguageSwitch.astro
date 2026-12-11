@@ -1,19 +1,21 @@
 ---
 /**
  * Links to this page in the other languages. English links are absolute (to the root site), so
- * the middleware does not prefix them; /id/ and /fr/ links are left alone by it.
+ * the middleware does not prefix them; prefixed links are left alone by it. Only the languages
+ * offered (LISTED) are shown, plus the current one when previewing another.
  */
-import { currentLocale, LOCALE_LABEL, LOCALE_SHORT, LOCALES, localePath, t } from '../lib/i18n'
+import { currentLocale, HREFLANG, LISTED, LOCALE_LABEL, LOCALE_SHORT, LOCALES, localePath, t } from '../lib/i18n'
 
 type Props = { compact?: boolean }
 const { compact = false } = Astro.props
 const lang = currentLocale()
 const path = Astro.url.pathname + Astro.url.search
+const shown = LOCALES.filter((l) => LISTED.has(l) || l === lang)
 const href = (l: (typeof LOCALES)[number]) => (l === 'en' ? new URL(path, Astro.site ?? Astro.url).toString() : localePath(path, l))
 ---
 <nav class:list={['langs', { compact }]} aria-label={t('lang.label', 'Language')}>
-  {LOCALES.map((l) => (
-    <a href={href(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LOCALE_LABEL[l]} data-umami-event="language-switch" data-umami-event-to={l}>
+  {shown.length > 1 && shown.map((l) => (
+    <a href={href(l)} hreflang={HREFLANG[l]} lang={HREFLANG[l]} aria-current={l === lang ? 'true' : undefined} title={LOCALE_LABEL[l]} data-umami-event="language-switch" data-umami-event-to={l}>
       {compact ? LOCALE_SHORT[l] : LOCALE_LABEL[l]}
     </a>
   ))}

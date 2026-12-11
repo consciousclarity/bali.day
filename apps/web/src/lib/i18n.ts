@@ -1,6 +1,6 @@
 /**
  * Languages. English is the source and lives at the root (/tours/); Indonesian and French live
- * under /id/ and /fr/. The middleware sets the language for each request; pages call t() for
+ * under their own prefix (/id/, /fr/, /zh/ …). The middleware sets the language for each request; pages call t() for
  * interface text and the CMS client asks for the same language automatically.
  *
  * Interface text: t('key', 'English') in code. `npm run i18n:extract` collects every key into the
@@ -8,18 +8,32 @@
  */
 import { AsyncLocalStorage } from 'node:async_hooks'
 
-export const LOCALES = ['en', 'id', 'fr'] as const
+export const LOCALES = ['en', 'id', 'fr', 'zh', 'ko', 'ja', 'de', 'ru', 'es'] as const
 export type Locale = (typeof LOCALES)[number]
 export const DEFAULT_LOCALE: Locale = 'en'
-export const LOCALE_LABEL: Record<Locale, string> = { en: 'English', id: 'Bahasa Indonesia', fr: 'Français' }
-export const LOCALE_SHORT: Record<Locale, string> = { en: 'EN', id: 'ID', fr: 'FR' }
-const INTL: Record<Locale, string> = { en: 'en-GB', id: 'id-ID', fr: 'fr-FR' }
+export const LOCALE_LABEL: Record<Locale, string> = {
+  en: 'English', id: 'Bahasa Indonesia', fr: 'Français', zh: '中文', ko: '한국어', ja: '日本語', de: 'Deutsch', ru: 'Русский', es: 'Español',
+}
+export const LOCALE_SHORT: Record<Locale, string> = { en: 'EN', id: 'ID', fr: 'FR', zh: '中文', ko: '한국어', ja: '日本語', de: 'DE', ru: 'RU', es: 'ES' }
+const INTL: Record<Locale, string> = { en: 'en-GB', id: 'id-ID', fr: 'fr-FR', zh: 'zh-CN', ko: 'ko-KR', ja: 'ja-JP', de: 'de-DE', ru: 'ru-RU', es: 'es-ES' }
+/** hreflang / lang attribute values (Chinese is Simplified). */
+export const HREFLANG: Record<Locale, string> = { en: 'en', id: 'id', fr: 'fr', zh: 'zh-Hans', ko: 'ko', ja: 'ja', de: 'de', ru: 'ru', es: 'es' }
+export const OG_LOCALE: Record<Locale, string> = { en: 'en_GB', id: 'id_ID', fr: 'fr_FR', zh: 'zh_CN', ko: 'ko_KR', ja: 'ja_JP', de: 'de_DE', ru: 'ru_RU', es: 'es_ES' }
+
+/**
+ * Languages offered in the language menu: LISTED_LOCALES on the server (default "en,id").
+ * The others still work under their prefix (/zh/…) for previewing, but are not linked anywhere,
+ * and old WordPress links in those languages keep going to the English page.
+ */
+export const LISTED: ReadonlySet<Locale> = new Set(
+  ['en', ...(process.env.LISTED_LOCALES || 'en,id').split(',').map((s) => s.trim())].filter((s): s is Locale => (LOCALES as readonly string[]).includes(s)),
+)
 
 /**
  * Languages whose interface text has been reviewed by a person. Until then every page in that
  * language is noindex and gets no hreflang, so search engines only see reviewed translations.
  */
-export const REVIEWED: Record<Locale, boolean> = { en: true, id: false, fr: false }
+export const REVIEWED: Record<Locale, boolean> = { en: true, id: false, fr: false, zh: false, ko: false, ja: false, de: false, ru: false, es: false }
 
 type Store = { lang: Locale; strings: Map<string, string> }
 const als = new AsyncLocalStorage<Store>()
@@ -37,9 +51,10 @@ export function t(key: string, en: string, vars?: Record<string, string | number
   return vars ? text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : text
 }
 
+const PREFIX = new RegExp(`^/(${LOCALES.filter((l) => l !== 'en').join('|')})(/.*|$)`)
 /** /id/tours/x/ -> { lang: 'id', path: '/tours/x/' }. */
 export function splitLocale(pathname: string): { lang: Locale; path: string } {
-  const m = pathname.match(/^\/(id|fr)(\/.*|$)/)
+  const m = pathname.match(PREFIX)
   return m ? { lang: m[1] as Locale, path: m[2] || '/' } : { lang: 'en', path: pathname }
 }
 /** A site path in a given language (default: the current one). */

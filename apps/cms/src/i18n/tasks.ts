@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 import { check, deeplConfigured, lexicalText, remainingChars, translateLexical, translateTexts, usage, type Target } from './deepl'
+import { isTarget } from './locales'
 import strings from './strings.en.json'
 
 type Source = { key: string; source: string; context?: string }
@@ -48,7 +49,7 @@ const HAS_STATUS = new Set(['temples', 'destinations', 'events', 'tours'])
  */
 export async function translate(payload: Payload): Promise<void> {
   if (!deeplConfigured()) return log(payload, 'DEEPL_API_KEY is not set; nothing translated')
-  const targets = (process.env.TRANSLATE_LOCALES || 'id').split(',').map((s) => s.trim()).filter((s): s is Target => s === 'id' || s === 'fr')
+  const targets = (process.env.TRANSLATE_LOCALES || 'id').split(',').map((s) => s.trim()).filter(isTarget)
   const budget = Math.min(Number(process.env.TRANSLATE_MAX_CHARS || 450_000), await remainingChars())
   log(payload, `languages ${targets.join(', ')}, budget ${budget} characters`)
   const room = (n: number) => usage.chars + n <= budget

@@ -1,9 +1,9 @@
 import { defineMiddleware } from 'astro:middleware'
 import { redirects } from './lib/cms'
-import { loadStrings, localePath, runWithLocale, splitLocale, type Locale } from './lib/i18n'
+import { LISTED, LOCALES, loadStrings, localePath, runWithLocale, splitLocale, type Locale } from './lib/i18n'
 
-/** Old WordPress (TranslatePress) language prefixes. */
-const LANG_PREFIX = /^\/(en|de|es|nl|it|ru|ja|zh|ko)(\/|$)/
+/** Old WordPress (TranslatePress) language prefixes we don't serve (the others are real languages now). */
+const LANG_PREFIX = /^\/(en|nl|it)(\/|$)/
 
 /** TranslatePress translated the first path segment of two sections (es, de, it, id; fr kept English). */
 const TRANSLATED_SECTION: [RegExp, string][] = [
@@ -30,7 +30,7 @@ const SECTIONS: Record<string, string> = {
 }
 
 /** Internal links and form targets in a localized page get the language prefix (files and assets excluded). */
-const INTERNAL = /(\s(?:href|action)=")\/(?!\/|id\/|fr\/|en\/|_astro\/|_image|api\/)([^"]*)"/g
+const INTERNAL = new RegExp(`(\\s(?:href|action)=")/(?!/|${LOCALES.map((l) => `${l}/`).join('|')}|_astro/|_image|api/)([^"]*)"`, 'g')
 const isFile = (p: string) => /\.[a-z0-9]{2,5}(?:[?#]|$)/i.test(p)
 
 async function localizeResponse(res: Response, lang: Locale): Promise<Response> {
@@ -54,15 +54,17 @@ async function localizeResponse(res: Response, lang: Locale): Promise<Response> 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { lang, path: unprefixed } = splitLocale(context.url.pathname)
   const path = unprefixed.replace(/\/?$/, '/')
+  // Old links in a language that isn't offered yet keep going to the English page.
+  const to = LISTED.has(lang) ? lang : 'en'
   const map = await redirects()
   const match = map.get(path)
   // Ignore redirects that point back at the same path (would loop).
   if (match && match.to.replace(/\/?$/, '/') !== path) {
     if (match.code === '410') return new Response('Gone', { status: 410 })
-    return context.redirect(match.to.startsWith('/') ? localePath(match.to, lang) : match.to, Number(match.code) as 301 | 302)
+    return context.redirect(match.to.startsWith('/') ? localePath(match.to, to) : match.to, Number(match.code) as 301 | 302)
   }
 
-  // /en/, /de/reiseziele/x/ … (languages we don't serve) -> the English page.
+  // /en/, /it/… (languages we don't serve) -> the English page.
   // Also catches /reiseziele/x/ left over from an earlier redirect that kept the translated slug.
   if (LANG_PREFIX.test(path)) {
     const rest = untranslate(path.replace(LANG_PREFIX, '/'))
@@ -71,7 +73,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
   const english = untranslate(path)
   const section = map.get(english)?.to ?? SECTIONS[english] ?? (english.startsWith('/organized-tours/') ? '/tours/' : undefined)
-  if (english !== path || (section && section !== path)) return context.redirect(localePath(section ?? english, lang), 301)
+  if (english !== path || (section && section !== path)) return context.redirect(localePath(section ?? english, to), 301)
 
   const strings = await loadStrings(lang)
   return runWithLocale(lang, strings, async () => {

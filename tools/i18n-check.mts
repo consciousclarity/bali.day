@@ -7,9 +7,13 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { GLOSSARY } from '../apps/cms/src/i18n/deepl.ts'
 import { unitText } from '../apps/cms/src/i18n/lexical.ts'
+import { isTarget, TARGETS } from '../apps/cms/src/i18n/locales.ts'
 
 const [lang, ...only] = process.argv.slice(2)
-if (lang !== 'id' && lang !== 'fr') { console.error('usage: i18n-check.mts id|fr [collection...]'); process.exit(2) }
+if (!lang || !isTarget(lang)) { console.error(`usage: i18n-check.mts ${TARGETS.join('|')} [collection...]`); process.exit(2) }
+// Chinese, Japanese and Korean need far fewer characters than English.
+const CJK = lang === 'zh' || lang === 'ja' || lang === 'ko'
+const [minRatio, maxRatio] = CJK ? [0.12, 1.2] : [0.35, 2.5]
 const dir = join(import.meta.dirname, '../apps/cms/src/i18n/translations')
 const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
 const ENGLISH = /\b(the|and|with|from|which|their|you|your|this|that|is|are|of)\b/gi
@@ -32,8 +36,10 @@ function compare(where: string, en: string, tr: string | undefined, rich = false
   const nums = (s: string) => (s.match(/\d+/g) ?? []).sort().join()
   if (nums(a) !== nums(b)) warn(where, `numbers ${nums(a)} -> ${nums(b)}`)
   if (a.length > 30 && a.trim() === b.trim()) warn(where, 'identical to English')
-  if (lang === 'id' && (b.match(ENGLISH) ?? []).length >= 3) warn(where, 'looks partly English')
-  if (b.length > a.length * 2.5 + 20 || b.length < a.length * 0.35) warn(where, `length ${a.length} -> ${b.length}`)
+  if ((b.match(ENGLISH) ?? []).length >= 3) warn(where, 'looks partly English')
+  if (CJK && a.length > 40 && !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(b)) err(where, 'no Chinese, Japanese or Korean characters')
+  if (lang === 'ru' && a.length > 40 && !/[\u0400-\u04ff]/.test(b)) err(where, 'no Cyrillic characters')
+  if (b.length > a.length * maxRatio + 20 || b.length < a.length * minRatio) warn(where, `length ${a.length} -> ${b.length}`)
 }
 
 const files = ['strings', 'temples', 'categories', 'events', 'tours', 'destinations'].filter((f) => !only.length || only.includes(f))

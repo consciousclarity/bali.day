@@ -5,7 +5,11 @@
 
 import { applyLexicalUnits, lexicalUnits, unitText } from './lexical'
 
-export type Target = 'id' | 'fr'
+import type { Target } from './locales'
+export type { Target }
+/** DeepL's codes where they differ from ours. */
+const DEEPL_CODE: Partial<Record<Target, string>> = { zh: 'ZH-HANS' }
+const deeplCode = (t: Target) => DEEPL_CODE[t] ?? t.toUpperCase()
 
 /** Balinese and brand terms that must stay exactly as they are in every language. */
 export const GLOSSARY = [
@@ -88,7 +92,7 @@ export async function translateTexts(texts: string[], target: Target): Promise<s
     const res = await deepl<{ translations: { text: string }[] }>('/v2/translate', {
       method: 'POST',
       body: JSON.stringify({
-        text: batch.map((b) => protect(b.t)), source_lang: 'EN', target_lang: target.toUpperCase(), glossary_id: gid,
+        text: batch.map((b) => protect(b.t)), source_lang: 'EN', target_lang: deeplCode(target), glossary_id: gid,
         tag_handling: 'xml', ignore_tags: ['ph'], preserve_formatting: true,
       }),
     })
@@ -110,7 +114,7 @@ export async function translateLexical(doc: unknown, target: Target): Promise<un
     const part = units.slice(i, i + 40).map((u) => u.replace(/\{(\w+)\}/g, '<ph>$1</ph>'))
     const r = await deepl<{ translations: { text: string }[] }>('/v2/translate', {
       method: 'POST',
-      body: JSON.stringify({ text: part, source_lang: 'EN', target_lang: target.toUpperCase(), glossary_id: gid, tag_handling: 'xml', ignore_tags: ['ph'], preserve_formatting: true }),
+      body: JSON.stringify({ text: part, source_lang: 'EN', target_lang: deeplCode(target), glossary_id: gid, tag_handling: 'xml', ignore_tags: ['ph'], preserve_formatting: true }),
     })
     usage.chars += part.reduce((n, t) => n + unitText(t).length, 0)
     res.push(...r.translations.map((t) => t.text.replace(/<ph>(\w+)<\/ph>/g, '{$1}')))

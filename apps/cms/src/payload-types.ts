@@ -107,10 +107,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale:
-    ('false' | 'none' | 'null') | false | null | ('en' | 'id' | 'de' | 'fr') | ('en' | 'id' | 'de' | 'fr')[];
+    | ('false' | 'none' | 'null')
+    | false
+    | null
+    | ('en' | 'id' | 'de' | 'fr' | 'zh' | 'ko' | 'ja' | 'ru' | 'es')
+    | ('en' | 'id' | 'de' | 'fr' | 'zh' | 'ko' | 'ja' | 'ru' | 'es')[];
   globals: {};
   globalsSelect: {};
-  locale: 'en' | 'id' | 'de' | 'fr';
+  locale: 'en' | 'id' | 'de' | 'fr' | 'zh' | 'ko' | 'ja' | 'ru' | 'es';
   widgets: {
     collections: CollectionsWidget;
   };
