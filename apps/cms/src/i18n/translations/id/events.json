@@ -124,5 +124,14 @@
    "title": "Tanah Lot Art & Food Festival 2027",
    "excerpt": "Pertunjukan dan stan makanan di area Tanah Lot, dengan pura laut sebagai latar saat matahari terbenam."
   }
+ },
+ {
+  "id": 15,
+  "slug": "sanur-village-festival-2027",
+  "hash": "919abe296a",
+  "fields": {
+   "title": "Sanur Village Festival 2027",
+   "excerpt": "Festival komunitas Sanur di pantai: tarian dan musik, makanan lokal, lari sambil tertawa, olahraga air, dan acara lingkungan, dikelola oleh desa sejak 2006."
+  }
  }
 ]
