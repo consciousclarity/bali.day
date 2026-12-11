@@ -594,7 +594,7 @@
    "excerpt": "Selami jantung lanskap Bali timur yang masih alami, tempat tradisi bertemu alam. Tur privat ini memadukan pengalaman budaya dan keindahan alam, membawa Anda ke permata-permata yang kurang dikenal yang menampilkan kekayaan warisan dan pemandangan memukau pulau ini."
   },
   "body": [
-   "<s i=\"0\">Selami jantung lanskap Bali timur yang masih alami, tempat tradisi bertemu alam. Tur privat ini memadukan pengalaman budaya dan keindahan alam, membawa Anda ke permata-permata yang kurang dikenal yang menampilkan kekayaan warisan dan vividly picturesque.</s>",
+   "<s i=\"0\">Selami jantung lanskap Bali timur yang masih alami, tempat tradisi bertemu alam. Tur privat ini memadukan pengalaman budaya dan keindahan alam, membawa Anda ke permata-permata yang kurang dikenal yang menampilkan kekayaan warisan dan panorama yang memukau.</s>",
    "<s i=\"0\">Ringkasan sorotan:</s>",
    "<s i=\"0\">Taklukkan perpaduan arsitektur unik gaya Belanda dan Arab di Taman Ujung Water Palace.</s>",
    "<s i=\"0\">Rasakan seni tradisional membuat garam di Desa Candidasa dan berinteraksi dengan pengrajin setempat.</s>",
@@ -1313,7 +1313,10 @@
    "title": "Tur Seni & Arsitektur Bali: Pura, Galeri & Desain",
    "excerpt": "Jiwa seni Bali menjadi hidup dalam tur pilihan ke arsitektur dan karya seni paling memukau di pulau ini. Kunjungi Pura Ulun Danu Beratan (pura tepi danau yang ikonik), Pura Taman Ayun, dan Museum Bali di Denpasar. Di Ubud, jelajahi galeri kontemporer, Museum Seni Neka,…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Jiwa seni Bali</s><s i=\"1\"> menjadi hidup dalam tur pilihan ke arsitektur dan karya seni paling memukau di pulau ini. Kunjungi </s><s i=\"2\">Pura Ulun Danu Beratan</s><s i=\"3\"> (pura tepi danau yang ikonik), </s><s i=\"4\">Pura Taman Ayun</s><s i=\"5\">, dan </s><s i=\"6\">Museum Bali</s><s i=\"7\"> di Denpasar. Di Ubud, jelajahi galeri kontemporer, Museum Seni Neka, dan Museum Seni Blanco Renaissance. Tur berakhir di </s><s i=\"8\">Taman Air Tirta Gangga</s><s i=\"9\">, mahakarya arsitektur air Bali.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, pemandu berbahasa Inggris, semua tiket masuk, makan siang di restoran bersejarah.</s>"
+  ]
  },
  {
   "id": 98,
@@ -1323,7 +1326,10 @@
    "title": "Tur Alam Bali: Air Terjun, Sawah Terasering & Satwa Liar",
    "excerpt": "Selami keindahan alam Bali dalam perjalanan seharian melalui lanskap paling spektakuler di pulau ini. Mulai di Sawah Terasering Tegallalang, berjalan menyusuri sistem irigasi subak yang diakui UNESCO. Lanjut ke Air Terjun Tegenungan untuk berenang yang menyegarkan. Kunjungi Monkey…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selami keindahan alam Bali</s><s i=\"1\"> dalam perjalanan seharian melalui lanskap paling spektakuler di pulau ini. Mulai di </s><s i=\"2\">Sawah Terasering Tegallalang</s><s i=\"3\">, berjalan menyusuri sistem irigasi subak yang diakui UNESCO. Lanjut ke </s><s i=\"4\">Air Terjun Tegenungan</s><s i=\"5\"> untuk berenang yang menyegarkan. Kunjungi </s><s i=\"6\">Monkey Forest Suci</s><s i=\"7\"> di Ubud (dengan tips dari pemandu profesional untuk berinteraksi dengan aman). Sore di </s><s i=\"8\">Bali Bird Park</s><s i=\"9\">, rumah bagi lebih dari 1.000 burung dari 250 spesies. Akhiri di </s><s i=\"10\">Jalan Setapak Bukit Campuhan</s><s i=\"11\"> untuk pememandangan matahari terbenam di atas lembah.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, pemandu alam, semua tiket masuk, makan siang, air mineral dalam botol.</s>"
+  ]
  },
  {
   "id": 99,
@@ -1385,7 +1391,10 @@
    "title": "Liburan Romantis di Bali: Senja, Makan Malam & Spa untuk Pasangan",
    "excerpt": "Dirancang untuk berdua. Mulai dengan perawatan spa pasangan dengan bahan-bahan organik khas Bali. Sore mengunjungi vila privat dengan infinity pool menghadap hutan. Matahari terbenam di Pura Uluwatu dengan tempat duduk khusus untuk tari Kecak. Makan malam di atas pasir di Teluk Jimbaran dengan meja privat, lilin, dan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Dirancang untuk berdua</s><s i=\"1\">. Mulai dengan perawatan spa pasangan dengan bahan-bahan organik khas Bali. Sore mengunjungi vila privat dengan infinity pool menghadap hutan. Matahari terbenam di </s><s i=\"2\">Pura Uluwatu</s><s i=\"3\"> dengan tempat duduk khusus untuk tari Kecak. Makan malam di atas pasir di </s><s i=\"4\">Teluk Jimbaran</s><s i=\"5\"> dengan meja privat, lilin, dan pramusaji pribadi. Kembali ke hotel Anda dengan kelopak mawar di kasur dan sebotol wine dingin, semuanya sudah disiapkan sebelumnya.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Spa pasangan (90 menit), tempat duduk privat Kecak, makan malam seafood, wine, dekorasi kamar, transfer privat.</s>"
+  ]
  },
  {
   "id": 104,
@@ -1395,7 +1404,10 @@
    "title": "Bali Hemat: Petualangan Terjangkau & Permata Tersembunyi",
    "excerpt": "Nikmati Bali tanpa menguras kantong. Tur hemat ini mencakup hal-hal penting dengan transportasi lokal dan makan di warung. Kunjungi Pura Tanah Lot (melihat dari area gratis), belanja murah di Pasar Ubud, berenang di air terjun tersembunyi tanpa tiket masuk, menyusuri…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Nikmati Bali tanpa menguras kantong</s><s i=\"1\">. Tur hemat ini mencakup hal-hal penting dengan transportasi lokal dan makan di warung (rumah makan keluarga). Kunjungi </s><s i=\"2\">Pura Tanah Lot</s><s i=\"3\"> (melihat dari area gratis), jelajahi </s><s i=\"4\">Pasar Ubud</s><s i=\"5\"> untuk belanja murah, berenang di </s><s i=\"6\">air terjun tersembunyi</s><s i=\"7\"> tanpa tiket masuk, susuri </s><s i=\"8\">Bukit Campuhan</s><s i=\"9\">, dan nikmati </s><s i=\"10\">Nasi Campur</s><s i=\"11\"> terbaik di kota dengan harga di bawah $3. Pemandu Anda berbagi tips untuk makan, berbelanja, dan bepergian seperti warga lokal selama sisa masa tinggal Anda.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Pemandu lokal, transportasi bersama (minibus), 2 kali makan, semua biaya masuk, buku tips.</s>"
+  ]
  },
  {
   "id": 105,
@@ -1405,7 +1417,10 @@
    "title": "Bali Mewah: Pengalaman VIP, Santap Mewah & Akses Eksklusif",
    "excerpt": "Bali dalam versi paling eksklusif. Bepergian dengan Mercedes bersopir. Kunjungi pura sebelum dibuka untuk umum. Upacara pemberkatan khusus bersama pemangku. Makan siang di resor bintang 5 dengan koki berpengalaman di restoran Michelin. Spa sore di suite vila privat. Pelayaran sampanye saat senja di…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Bali dalam versi paling eksklusif</s><s i=\"1\">. Bepergian dengan Mercedes bersopir. Kunjungi pura sebelum dibuka untuk umum. Audiensi pribadi dengan pemangku untuk upacara pemberkatan. Makan siang di resor bintang 5 dengan koki berpengalaman di restoran Michelin. Spa sore di suite vila privat. Pelayaran sampanye saat senja di catamaran privat. Makan malam di salah satu dari 50 Restoran terbaik di Asia (Locavore atau Room4Dessert). Inilah cara pelancong yang selektif menikmati Bali.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mercedes bersopir, kunjungan pura privat, upacara pemberkatan, makan eksklusif (2 kali makan), spa, pelayaran senja, konsultan pribadi.</s>"
+  ]
  },
  {
   "id": 106,
@@ -1415,7 +1430,10 @@
    "title": "Tur Grup Bali: Pengalaman Seru Bersama untuk Rombongan Kecil",
    "excerpt": "Bepergian bersama rombongan Anda: tur grup privat untuk 4–12 orang. Harga tur dihitung per grup (bukan per orang), sehingga ideal untuk keluarga, kelompok teman, dan acara kantor. Pilih dari: sorotan Ubud, petualangan Pulau Nusa Penida, alam Bali utara, atau itinerary khusus. Setiap tur…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Bepergian bersama rombongan Anda</s><s i=\"1\">: tur grup privat untuk 4–12 orang. Harga tur dihitung per grup (bukan per orang), sehingga ideal untuk keluarga, kelompok teman, dan acara kantor. Pilih dari: sorotan Ubud, petualangan Pulau Nusa Penida, alam Bali utara, atau itinerary khusus. Setiap tur sudah termasuk kendaraan privat berpendingin udara, pemandu berbahasa Inggris, dan jadwal yang fleksibel. Anak-anak di bawah 12 tahun mendapat tarif diskon.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Kendaraan privat (maksimal 12 kursi), pemandu, semua tiket masuk, makan siang, penjemputan hotel.</s>"
+  ]
  },
  {
   "id": 107,
@@ -1425,7 +1443,9 @@
    "title": "Arung Jeram Sungai Ayung",
    "excerpt": "Rasakan serunya arung jeram di Sungai Ayung, sungai terpanjang dan terindah di Bali. Petualangan ini membawa Anda melewati hutan hujan tropis yang lebat, ngarai yang menakjubkan, dan air terjun yang megah. Dipandu oleh pemandu arung jeram profesional yang terlatih, Anda akan mengarungi jeram kelas II dan III…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Rasakan serunya arung jeram di Sungai Ayung, sungai terpanjang dan terindah di Bali. Petualangan ini membawa Anda melewati hutan hujan tropis yang lebat, ngarai yang menakjubkan, dan air terjun yang megah. Dipandu oleh pemandu arung jeram profesional yang terlatih, Anda akan mengarungi jeram kelas II dan III yang aman sekaligus seru bagi pemula maupun bagi yang sudah berpengalaman. Sepanjang rute 10 kilometer, Anda akan mengagumi ukiran batu yang dipahat di dinding sungai. Tur ini mencakup seluruh perlengkapan keselamatan, shower air panas, handuk bersih, ruang ganti pakaian, dan makan siang bufet yang lezat dengan panorama lembah. Kombinasi sempurna antara keindahan alam dan petualangan luar ruangan di Ubud.</s>"
+  ]
  },
  {
   "id": 108,
@@ -1435,7 +1455,9 @@
    "title": "Tur Jalan Kaki Monkey Forest Ubud",
    "excerpt": "Selami keindahan spiritual dan alam Bali dengan Tur Jalan Kaki Monkey Forest Ubud. Jalan-jalan berpemandu ini menyusuri jalan setapak yang rindang di kawasan suci yang ikonik ini, rumah bagi lebih dari seribu kera ekor panjang yang jenaka. Pemandu lokal berpengalaman akan berbagi…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selami keindahan spiritual dan alam Bali dengan Tur Jalan Kaki Monkey Forest Ubud. Jalan-jalan berpemandu ini menyusuri jalan setapak yang rindang di kawasan suci yang ikonik ini, rumah bagi lebih dari seribu kera berekor panjang yang jenaka. Pemandu lokal berpengalaman akan berbagi wawasan menarik tentang perilaku kera, struktur sosialnya, dan makna spiritualnya dalam Hindu Bali. Sepanjang rute, Anda akan mengagumi tiga pura suci yang berasal dari abad ke-14, tersembunyi di bawah pohon beringin tua dan berlumut. Tur ini menyorot keselarasan antara alam, manusia, dan dunia spiritual. Termasuk tiket masuk kawasan suci, pemandu yang punya pengetahuan luas, dan air mineral yang menyegarkan. Ideal untuk keluarga dan pencinta alam.</s>"
+  ]
  },
  {
   "id": 109,
