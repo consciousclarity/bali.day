@@ -1,1 +1,92 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "nyepi-2027",
+  "hash": "437ba29a02",
+  "fields": {
+   "title": "Nyepi: día balinés de silencio 2027",
+   "excerpt": "Año nuevo Saka 1949. Desde las 6 de la mañana del lunes 8 de marzo hasta las 6 de la mañana del día siguiente, toda Bali se detiene: nada de tráfico, nada de luces, nada de vuelos, y todos, incluidos los visitantes, se quedan dentro. Los hoteles siguen abiertos para sus huéspedes."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "ogoh-ogoh-2027",
+  "hash": "72b93a647e",
+  "fields": {
+   "title": "Desfiles de Ogoh-Ogoh (víspera de Nyepi) 2027",
+   "excerpt": "La tarde previa a Nyepi, aldeas de toda Bali desfilan por las calles con gigantes figuras de demonios ogoh-ogoh, al son del gamelan y con antorchas, y luego las queman. En muchas zonas las carreteras se cierran desde media tarde."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "balispirit-festival-2027",
+  "hash": "72a245410c",
+  "fields": {
+   "title": "BaliSpirit Festival 2027",
+   "excerpt": "Yoga, danza, sanación y música del mundo en Ubud. El jueves 22 de abril es un día comunitario con una fiesta de apertura gratuita; de viernes a domingo son los días completos del festival."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ubud-writers-readers-festival-2027",
+  "hash": "5d6376b6d4",
+  "fields": {
+   "title": "Ubud Writers & Readers Festival 2027",
+   "excerpt": "Uno de los principales festivales literarios del southeast de Asia: cinco días de charlas, lecturas, talleres, lanzamientos de libros y música con escritores de Indonesia y de todo el mundo, en distintos espacios de Ubud."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "semarapura-festival-2027",
+  "hash": "e985843ec2",
+  "fields": {
+   "title": "Semarapura Festival 2027",
+   "excerpt": "El festival del regimiento de Klungkung en la antigua capital real de Semarapura, con actuaciones, desfiles y artesanía local alrededor del Kerta Gosa."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "ubud-food-festival-2027",
+  "hash": "4480ba1ac8",
+  "fields": {
+   "title": "Ubud Food Festival 2027",
+   "excerpt": "El principal festival gastronómico de Indonesia: un mercado de platos indonesios, demostraciones de cocina, charlas sobre comida y cenas especiales en restaurantes de Ubud. La entrada al recinto principal es gratuita; las cenas y las visitas requieren entrada."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "perang-pandan-tenganan-2027",
+  "hash": "cbad122235",
+  "fields": {
+   "title": "Perang Pandan (Mekare-kare) en Tenganan 2027",
+   "excerpt": "En la aldea bali aga de Tenganan, los jóvenes se baten con manojos de hojas espinosas de pandan y escudos de rattan, como ofrenda al dios Indra. La fecha sigue el calendario propio de la aldea; suele caer en junio, durante el festival cultural Tenganan Pegringsingan."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "bali-arts-festival-2027",
+  "hash": "fc2e884f81",
+  "fields": {
+   "title": "Bali Arts Festival 2027 (Pesta Kesenian Bali)",
+   "excerpt": "El mayor evento cultural de Bali, celebrado cada año desde 1979: un mes de danza, gamelan, teatro y artesanía de todos los regimientos, que abre con un gran desfile en Denpasar. La asistencia es gratuita."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "bali-kite-festival-2027",
+  "hash": "ef1b9f816b",
+  "fields": {
+   "title": "Bali Kite Festival 2027",
+   "excerpt": "En la temporada seca y ventosa, los equipos de banjar hacen volar cometas gigantes tradicionales, algunas de las cuales necesitan a docenas de personas para lanzarse, sobre las playas de Sanur. El festival Rare Angon es el más conocido; los días exactos dependen del viento."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ubud-village-jazz-festival-2027",
+  "hash": "bd4f1b97d4",
+  "fields": {
+   "title": "Ubud Village Jazz Festival 2027",
+   "excerpt": "Dos noches de jazz junto al río en Ubud, con músicos indonesios e internacionales, organizado por músicos locales desde 2013."
+  }
+ }
+]
