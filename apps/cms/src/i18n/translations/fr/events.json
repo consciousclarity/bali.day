@@ -1,5 +1,95 @@
 [
  {
+  "id": 1,
+  "slug": "nyepi-2027",
+  "hash": "437ba29a02",
+  "fields": {
+   "title": "Nyepi : le jour du silence balinais 2027",
+   "excerpt": "Nouvel An Saka 1949. À partir de 6 h le lundi 8 mars et jusqu’à 6 h le lendemain, tout Bali s’arrête : ni circulation, ni éclairage, ni vols, et tout le monde, visiteurs compris, reste à l’intérieur. Les hôtels restent ouverts pour leurs clients."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "ogoh-ogoh-2027",
+  "hash": "72b93a647e",
+  "fields": {
+   "title": "Défilés d’Ogoh-Ogoh (veille de Nyepi) 2027",
+   "excerpt": "Le soir précédant Nyepi, les villages de tout Bali font défiler dans les rues de gigantesques effigies de démons ogoh-ogoh, accompagnées de gamelan et de torches, puis les brûlent. Dans de nombreuses zones, les routes ferment dès la fin de l’après-midi."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "balispirit-festival-2027",
+  "hash": "72a245410c",
+  "fields": {
+   "title": "BaliSpirit Festival 2027",
+   "excerpt": "Yoga, danse, guérison et musique du monde à Ubud. Le jeudi 22 avril est une journée communautaire avec une soirée d’ouverture gratuite ; du vendredi au dimanche se déroulent les grandes journées du festival."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ubud-writers-readers-festival-2027",
+  "hash": "5d6376b6d4",
+  "fields": {
+   "title": "Ubud Writers & Readers Festival 2027",
+   "excerpt": "L’un des principaux festivals littéraires d’Asie du Sud-Est : cinq jours de conférences, de lectures, d’ateliers, de lancements de livres et de musique avec des écrivains d’Indonésie et du monde entier, dans différents lieux d’Ubud."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "semarapura-festival-2027",
+  "hash": "e985843ec2",
+  "fields": {
+   "title": "Semarapura Festival 2027",
+   "excerpt": "Le festival de la régence de Klungkung dans l’ancienne capitale royale de Semarapura, avec des spectacles, des défilés et de l’artisanat local autour du Kerta Gosa."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "ubud-food-festival-2027",
+  "hash": "4480ba1ac8",
+  "fields": {
+   "title": "Ubud Food Festival 2027",
+   "excerpt": "Le premier festival culinaire d’Indonésie : un marché de plats indonésiens, des démonstrations de cuisine, des discussions sur la gastronomie et des dîners spéciaux dans les restaurants d’Ubud. L’entrée du site principal est gratuite ; les dîners et les visites nécessitent des billets."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "perang-pandan-tenganan-2027",
+  "hash": "cbad122235",
+  "fields": {
+   "title": "Perang Pandan (Mekare-kare) à Tenganan 2027",
+   "excerpt": "Dans le village Bali Aga de Tenganan, les jeunes hommes s’affrontent avec des faisceaux de feuilles de pandan épineuses et des boucliers de rotin, en offrande au dieu Indra. La date suit le calendrier du village ; elle tombe généralement en juin, pendant le festival culturel de Tenganan Pegringsingan."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "bali-arts-festival-2027",
+  "hash": "fc2e884f81",
+  "fields": {
+   "title": "Bali Arts Festival 2027 (Pesta Kesenian Bali)",
+   "excerpt": "Le plus grand événement culturel de Bali, organisé chaque année depuis 1979 : un mois de danse, de gamelan, de théâtre et d’artisanat de chaque régence, avec un grand défilé d’ouverture à Denpasar. Entrée libre."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "bali-kite-festival-2027",
+  "hash": "ef1b9f816b",
+  "fields": {
+   "title": "Bali Kite Festival 2027",
+   "excerpt": "Pendant la saison sèche et venteuse, les équipes de banjar font voler des cerfs-volants traditionnels géants, dont certains ont besoin de dizaines de personnes pour être lancés, au-dessus des plages de Sanur. Le festival Rare Angon est le plus connu ; les jours exacts dépendent du vent."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ubud-village-jazz-festival-2027",
+  "hash": "bd4f1b97d4",
+  "fields": {
+   "title": "Ubud Village Jazz Festival 2027",
+   "excerpt": "Deux soirées de jazz au bord de la rivière à Ubud, avec des musiciens indonésiens et internationaux, organisées par des musiciens locaux depuis 2013."
+  }
+ },
+ {
   "id": 11,
   "slug": "buleleng-festival-2027",
   "hash": "87b25e4918",
