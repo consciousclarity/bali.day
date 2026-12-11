@@ -1,1 +1,87 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "사원 복장을 하지 않은 관람객은 사원 아래에 머무르며, 사원 아래 샘물에서 성수 축복을 받습니다.",
+   "excerpt": "타바난(Tabanan) 해안 앞 바위 위에 세워진 바다 사원으로, Dang Hyang Nirartha 님과 연관됩니다. 이 사원의 odalan은 Kuningan(쿠닝안) 4일 후에 열립니다."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "절벽 위 산책로는 개방되어 있으나, 의식 중에는 사원의 일부 구역이 관람객에게 닫히며 Kecak 공연은 취소될 수 있습니다.",
+   "excerpt": "Bukit(부키) 반도 남서쪽 끝 절벽 위에 자리한 Sad Kahyangan 1곳으로, Pura Dalem Selonding을 포함한 함께 있는 사원들과 같은 odalan을 공유합니다."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "Mengwi(멍위) 왕국의 왕실 사원으로, 1634년에 세워져 해자를 둘러싸고 있으며, 유네스코 세계유산으로 등록된 subak(수방) 경관의 일부입니다."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "Beratan(베라탄) 호수 위의 Dewi Danu(데위 다누) 호수 여신 사원으로, Mengwi(멍위) 왕국이 세웠습니다. 축일 다음 날부터 nganyarin 의식은 3일 동안 계속됩니다."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "Pura Penataran Agung(푸라 페나타란 아궁)의 유명한 문을 포함해 사원 전체가 pujawali 전후 약 5일 동안 관광객에게 닫힙니다.",
+   "excerpt": "Mount Lempuyang(렘푸양산)의 사원들입니다. Sad Kahyangan 1곳으로 동쪽의 수호신입니다. pujawali는 Galungan(갈룽안) 다음 날에 열립니다."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "Mount Batukaru(바투카루산) 비탈의 숲 사원으로, Mahadewa(마하데와)에게 바쳐졌으며 서쪽의 수호신입니다. 이 사원의 odalan은 Galungan(갈룽안) 다음 날입니다."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "Seminyak(세미야크)과 Canggu(창구) 사이 해안의 사원으로, Dang Hyang Nirartha 님과 연관됩니다. 축일에는 Kerobokan(케로보칸) 전 지역에서 기도하는 사람들이 찾아옵니다."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Kuningan(쿠닝안)에는 수천 명의 신도들이 찾아옵니다. Serangan(세라강)으로 가는 길이 매우 붐빌 것입니다.",
+   "excerpt": "Serangan(세라강)섬에 있는 사원으로, 큰 odalan이 Kuningan(쿠닝안)과 겹쳐 며 수일간 남부 바리 전역에서 온 신도들을 끌어모읍니다."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "어머니 사원은 한 해 내내 여러 번 odalan을 열며, Bhatara Turun Kabeh가 가장 큰 축제로 약 11일 동안 이어지고 인파가 엄청납니다.",
+   "excerpt": "Mount Agung(아궁산) 비탈에 있는 바리의 어머니 사원입니다. Bhatara Turun Kabeh 동안에는 모든 신들이 함께 내려오신다고 여겨집니다."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "Lake Batur(바투르 호수)와 여신 Dewi Danu(데위 다누)를 위한 큰 사원으로, 1926년 분화 이후 분화구 가장자리에 다시 지어졌습니다. Ngusaba Kedasa가 해마다의 가장 큰 축일입니다."
+  }
+ }
+]
