@@ -6,6 +6,7 @@ import * as migration_20261208_063759_notices from './20261208_063759_notices';
 import * as migration_20261208_124050_i18n from './20261208_124050_i18n';
 import * as migration_20261209_030222_events_dates_confirmed from './20261209_030222_events_dates_confirmed';
 import * as migration_20261211_014148_locales_more from './20261211_014148_locales_more';
+import * as migration_20261211_053352_pages_guides from './20261211_053352_pages_guides';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261211_014148_locales_more.up,
     down: migration_20261211_014148_locales_more.down,
-    name: '20261211_014148_locales_more'
+    name: '20261211_014148_locales_more',
+  },
+  {
+    up: migration_20261211_053352_pages_guides.up,
+    down: migration_20261211_053352_pages_guides.down,
+    name: '20261211_053352_pages_guides'
   },
 ];

@@ -4,6 +4,8 @@
  * - Weather warnings: BMKG nowcast feed (bmkg.go.id/alerts/nowcast), items for Bali only.
  * - Earthquakes felt in Bali: BMKG (data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json).
  * - Volcano alert levels for Agung and Batur: MAGMA Indonesia (PVMBG), magma.esdm.go.id.
+ * - Air quality and UV for Denpasar: model estimates (Copernicus CAMS) through Open-Meteo, since
+ *   no official station data is published as open data for Bali. Labelled as estimates on the page.
  * Every fetch has a short timeout and the page simply leaves a part out when a source is down.
  */
 
@@ -137,8 +139,34 @@ export async function volcanoes(): Promise<Volcano[]> {
   })) ?? []
 }
 
-export type Conditions = { weather: Forecast[]; warnings: Warning[]; quakes: Quake[]; volcanoes: Volcano[] }
+/* ---------- Air quality and UV ---------- */
+
+export type Air = { aqi: number; pm25: number; uvMax: number; at: string }
+export type AqiBand = 'good' | 'moderate' | 'sensitive' | 'unhealthy' | 'very-unhealthy' | 'hazardous'
+export type UvBand = 'low' | 'moderate' | 'high' | 'very-high' | 'extreme'
+
+/** US AQI bands (EPA). */
+export const aqiBand = (aqi: number): AqiBand =>
+  aqi <= 50 ? 'good' : aqi <= 100 ? 'moderate' : aqi <= 150 ? 'sensitive' : aqi <= 200 ? 'unhealthy' : aqi <= 300 ? 'very-unhealthy' : 'hazardous'
+/** WHO UV index bands. */
+export const uvBand = (uv: number): UvBand => (uv < 3 ? 'low' : uv < 6 ? 'moderate' : uv < 8 ? 'high' : uv < 11 ? 'very-high' : 'extreme')
+
+/** Denpasar: current US AQI and PM2.5, and today's maximum UV index. */
+export async function air(): Promise<Air | null> {
+  return cached<Air>('air:denpasar', 60 * 60_000, async () => {
+    const [aq, uv] = await Promise.all([
+      get('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-8.65&longitude=115.22&current=us_aqi,pm2_5&timezone=Asia%2FMakassar', 'json'),
+      get('https://api.open-meteo.com/v1/forecast?latitude=-8.65&longitude=115.22&daily=uv_index_max&timezone=Asia%2FMakassar&forecast_days=1', 'json'),
+    ])
+    const aqi = aq?.current?.us_aqi
+    const uvMax = uv?.daily?.uv_index_max?.[0]
+    if (typeof aqi !== 'number' || typeof uvMax !== 'number') return null
+    return { aqi: Math.round(aqi), pm25: Math.round((aq.current.pm2_5 ?? 0) * 10) / 10, uvMax: Math.round(uvMax), at: aq.current.time }
+  })
+}
+
+export type Conditions = { weather: Forecast[]; warnings: Warning[]; quakes: Quake[]; volcanoes: Volcano[]; air: Air | null }
 export async function conditions(): Promise<Conditions> {
-  const [w, a, q, v] = await Promise.all([weather(), warnings(), feltQuakes(), volcanoes()])
-  return { weather: w, warnings: a, quakes: q, volcanoes: v }
+  const [w, a, q, v, ai] = await Promise.all([weather(), warnings(), feltQuakes(), volcanoes(), air()])
+  return { weather: w, warnings: a, quakes: q, volcanoes: v, air: ai }
 }

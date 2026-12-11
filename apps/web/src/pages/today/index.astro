@@ -4,7 +4,7 @@ import { formatTime } from '../../lib/format'
 import { KIND_LABEL } from '../../lib/odalan'
 import { PURPOSE_LABEL } from '../../lib/dewasa'
 import { addDays, baliDay, baliTodayKey, ceremonyName } from '../../lib/today'
-import { conditions, LEVEL_NAME, quakeArea } from '../../lib/conditions'
+import { conditions, LEVEL_NAME, quakeArea, aqiBand, uvBand } from '../../lib/conditions'
 import { occasionOn, FAITH_LABEL } from '../../lib/closures'
 import { prayerTimes } from '../../lib/prayer'
 import { hijri, hijriLabel, inRamadan } from '../../lib/hijri'
@@ -29,6 +29,11 @@ const s = day.sasih
 const phaseText = s?.phase === 'purnama' ? t('today.phase-purnama', "Purnama (full moon)") : s?.phase === 'tilem' ? t('today.phase-tilem', "Tilem (new moon)") : s?.phase === 'waxing' ? t('today.phase-waxing', "waxing moon (penanggal)") : s?.phase === 'waning' ? t('today.phase-waning', "waning moon (pangelong)") : ''
 const lunarText = day.lunar && !day.lunar.purnama && !day.lunar.tilem ? `${day.lunar.phase === 'penanggal' ? 'Penanggal' : 'Pangelong'} ${day.lunar.days.join('/')}` : ''
 const nextMoon = s?.next ? `${s.next.kind === 'purnama' ? 'Purnama' : 'Tilem'} ${s.next.inDays === 1 ? 'tomorrow' : `in ${s.next.inDays} days`}` : ''
+const AQI_LABEL = {
+  good: t('today.aqi-good', "Good"), moderate: t('today.aqi-moderate', "Moderate"), sensitive: t('today.aqi-sensitive', "Unhealthy for sensitive groups"),
+  unhealthy: t('today.aqi-unhealthy', "Unhealthy"), 'very-unhealthy': t('today.aqi-very-unhealthy', "Very unhealthy"), hazardous: t('today.aqi-hazardous', "Hazardous"),
+}
+const UV_LABEL = { low: t('today.uv-low', "Low"), moderate: t('today.uv-moderate', "Moderate"), high: t('today.uv-high', "High"), 'very-high': t('today.uv-very-high', "Very high"), extreme: t('today.uv-extreme', "Extreme") }
 const levelLabel = { urgent: t('today.level-urgent', "Urgent"), important: t('today.level-important', "Important"), info: t('today.level-info', "Good to know") }
 const noticeKind = { road: 'Road', temple: 'Temple', traffic: 'Traffic', transport: 'Transport', nature: 'Weather', other: 'Notice' }
 const quiet = !day.holy.length && !day.ceremonies.length && !day.events.length && !day.holiday && !day.notices.length
@@ -127,6 +132,16 @@ import { holidayName } from '../../lib/holidays'
             </ul>
           ) : <p class="meta">{t('today.no-quakes', "None reported by BMKG.")}</p>}
         </div>
+        {cond.air && (
+          <div>
+            <h3>{t('today.air', "Air and sun in Denpasar")}</h3>
+            <ul class="plain">
+              <li><strong>{t('today.aqi', "Air quality")}</strong>: {AQI_LABEL[aqiBand(cond.air.aqi)]} <span class="num">(US AQI {cond.air.aqi}, PM2.5 {cond.air.pm25} µg/m³)</span></li>
+              <li><strong>{t('today.uv', "UV index today")}</strong>: {UV_LABEL[uvBand(cond.air.uvMax)]} <span class="num">({cond.air.uvMax})</span>{cond.air.uvMax >= 8 ? ' · ' + t('today.uv-advice', "shade around midday, sunscreen and a hat") : ''}</li>
+            </ul>
+            <p class="src">{t('today.air-src', "Model estimates (Copernicus CAMS via Open-Meteo), not station measurements.")}</p>
+          </div>
+        )}
         <div>
           <h3>{t('today.power', "Power cuts")}</h3>
           <p class="meta">{t('today.power-text', "PLN, the state electricity company, announces planned cuts by area in the PLN Mobile app and on its UID Bali social media. To report an outage, call PLN on 123.")}</p>

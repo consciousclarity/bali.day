@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { isLoggedIn, publishedOrLoggedIn } from '../access'
-import { seoField, slugField, statusField } from '../fields'
+import { seoField, slugField, statusField, translationField } from '../fields'
 
 /** "Things to do" categories: temples, waterfalls, snorkelling, cooking classes… */
 export const Categories: CollectionConfig = {
@@ -43,7 +43,31 @@ export const Pages: CollectionConfig = {
     { name: 'title', type: 'text', required: true, localized: true },
     slugField(),
     statusField,
+    translationField,
+    {
+      name: 'section',
+      type: 'select',
+      options: [{ label: 'Living in Bali guide (/living/…)', value: 'living' }],
+      index: true,
+      admin: { position: 'sidebar', description: 'Empty: the page lives at /<slug>/.' },
+    },
+    { name: 'order', type: 'number', defaultValue: 0, admin: { position: 'sidebar' } },
+    { name: 'excerpt', type: 'textarea', localized: true, admin: { description: 'One or two sentences for lists and search results.' } },
+    {
+      name: 'lastChecked',
+      type: 'date',
+      admin: { position: 'sidebar', date: { pickerAppearance: 'dayOnly' }, description: 'When the facts were last checked against the sources. Shown on the page.' },
+    },
     { name: 'body', type: 'richText', localized: true },
+    {
+      name: 'sources',
+      type: 'array',
+      admin: { description: 'Official sources the facts come from.' },
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'url', type: 'text' },
+      ],
+    },
     seoField,
   ],
 }

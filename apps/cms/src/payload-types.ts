@@ -656,6 +656,23 @@ export interface Page {
    */
   slug: string;
   status?: ('draft' | 'published' | 'archived') | null;
+  /**
+   * For Indonesian and French: switch to Reviewed once a person has checked this translation.
+   */
+  translation?: ('machine' | 'reviewed') | null;
+  /**
+   * Empty: the page lives at /<slug>/.
+   */
+  section?: 'living' | null;
+  order?: number | null;
+  /**
+   * One or two sentences for lists and search results.
+   */
+  excerpt?: string | null;
+  /**
+   * When the facts were last checked against the sources. Shown on the page.
+   */
+  lastChecked?: string | null;
   body?: {
     root: {
       type: string;
@@ -671,6 +688,16 @@ export interface Page {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Official sources the facts come from.
+   */
+  sources?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -1124,7 +1151,19 @@ export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   status?: T;
+  translation?: T;
+  section?: T;
+  order?: T;
+  excerpt?: T;
+  lastChecked?: T;
   body?: T;
+  sources?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
   seo?:
     | T
     | {
