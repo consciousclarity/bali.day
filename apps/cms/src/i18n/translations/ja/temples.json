@@ -1,1 +1,87 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "寺院の服装を着ていない参拝者は社殿まで登れず、麓の泉で神聖な水の祝福を受けます。",
+   "excerpt": "タバン沿岸沖の岩に建つ海寺で、僧侶Dang Hyang Nirarthaと縁が深いです。odalan（オダラン）はKuningan（クリンガン）の4日後にあたります。"
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "崖上の通路は開放されていますが、儀式の期間中は寺院の一部が閉鎖されます。Kecak（ケチャク）のショーは中止になる場合があります。",
+   "excerpt": "Bukit（ブキット）半島の南西端の崖にあるSad Kahyangan（サッド・カヒャンガン）の1つ。Pura Dalem Selonding（プラダレム・セロンディング）を含む姉妹寺院は、同じodalan（オダラン）を共有しています。"
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "Mengwi（メインウィ）王国の王寺で、1634年に建てられ、堀に囲まれています。UNESCO登録のsubak（サバク）景観の一部です。"
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "Beratan（ベラタン）湖の湖上寺院で、Dewi Danu（デヴィ・ダヌ）を祀り、Mengwi（メインウィ）王国が建てました。kulminasi（盛期）の後は、nganyarin（ニャンニャリン）の儀式が3日間続きます。"
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "寺院は、有名な門のあるPura Penataran Agung（プラ・ペナタラン・アグン）を含め、pujawali（プジャワリ）の前後約5日間、観光客には閉鎖されます。",
+   "excerpt": "Mount Lempuyang（レムピュアン山）の寺院群で、Sad Kahyangan（サッド・カヒャンガン）の1つであり、東方を守護します。pujawali（プジャワリ）はGalungan（ガルンガン）の翌日に行われます。"
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "Mount Batukaru（バトゥカルー山）の斜面にある森の寺院で、Mahadeva（マハデヴァ）に献納され、西方を守護します。odalan（オダラン）はGalungan（ガルンガン）の翌日に行われます。"
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "Seminyak（セミニャク）とCanggu（チャングー）の間にある海辺の寺院で、Dang Hyang Nirarthaと縁が深いです。kulminasi（盛期）の日はKerobokan（ケロボカン）全体が祈りに訪れます。"
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Kuningan（クリンガン）には数千の参拝者が訪れるため、Serangan（セラガン）への交通が大変混雑します。",
+   "excerpt": "Serangan（セラガン）島の寺院で、大きなodalan（オダラン）はKuningan（クリンガン）と重なり、南Bali（バリ）各地から参拝者が数日間にわたって集まります。"
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "母寺には年間を通して多くのodalan（オダラン）があり、Bhatara Turun Kabeh（バタラ・トゥルン・カベ）が最大で、約11日間続き、巨大な人波が訪れます。",
+   "excerpt": "Mount Agung（アグン山）の斜面にあるBali（バリ）の母寺です。Bhatara Turun Kabeh（バタラ・トゥルン・カベ）の期間中は、すべての神々が一緒に降下すると信じられています。"
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "Lake Batur（バトゥル湖）の大寺院で、女神Dewi Danu（デヴィ・ダヌ）を祀ります。1926年の噴火後、火口縁に再建されました。Ngusaba Kedasa（ヌグサバ・ケダサ）が年最大の祭日です。"
+  }
+ }
+]
