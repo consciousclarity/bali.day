@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "id": 11,
+  "slug": "buleleng-festival-2027",
+  "hash": "87b25e4918",
+  "fields": {
+   "title": "Buleleng Festival 2027",
+   "excerpt": "Le festival de la régence de Bali Nord à Singaraja : plusieurs jours de spectacles, de stands culinaires et d’expositions des villages de Buleleng."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "makepung-festival-2027",
+  "hash": "df0a5f3685",
+  "fields": {
+   "title": "Courses de buffles Makepung 2027",
+   "excerpt": "À Jembrana, dans l’ouest de Bali, des paires de buffles d’eau décorés tirent de petits chars dans des courses sur des pistes en terre entre les rizières. Le festival a lieu en août ; les courses locales se poursuivent pendant la seconde moitié de l’année."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "jembrana-cultural-parade-2027",
+  "hash": "85fc326209",
+  "fields": {
+   "title": "Jembrana Cultural Parade 2027",
+   "excerpt": "Un défilé des arts de l’ouest de Bali à travers Negara, avec les orchestres de bambou jegog propres à Jembrana."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "tanah-lot-art-food-festival-2027",
+  "hash": "1128ec6a99",
+  "fields": {
+   "title": "Tanah Lot Art & Food Festival 2027",
+   "excerpt": "Des spectacles et des stands de nourriture dans l’enceinte de Tanah Lot, avec le temple maritime en décor au coucher du soleil."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "sanur-village-festival-2027",
+  "hash": "919abe296a",
+  "fields": {
+   "title": "Sanur Village Festival 2027",
+   "excerpt": "Le festival communautaire de Sanur sur la plage : danse et musique, cuisine locale, une course à pied décontractée, sports nautiques et animations environnementales, organisé par le village depuis 2006."
+  }
+ }
+]
