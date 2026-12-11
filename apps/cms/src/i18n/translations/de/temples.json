@@ -1,1 +1,87 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "Besucher in nicht templarischer Kleidung bleiben unterhalb des Tempels; heilige Wasserweihen werden an der Quelle am Fuß des Tempels gespendet.",
+   "excerpt": "Der Seetempel auf einem Felsen vor der Küste von Tabanan, verbunden mit dem Priester Dang Hyang Nirartha. Sein Odalan fällt vier Tage nach Kuningan."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "Die Wege am Kliffrand bleiben offen, aber Teile des Tempels werden während der Zeremonie für Besucher gesperrt; die Kecak-Vorführung kann ausfallen.",
+   "excerpt": "Einer der Sad Kahyangan, auf einer Klippe an der südwestlichen Spitze der Bukit-Halbinsel. Ihre Begleittempel, darunter Pura Dalem Selonding, teilen dasselbe Odalan."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "Der Königstempel des Königreichs Mengwi, 1634 erbaut und von einem Graben umgeben; Teil der von der UNESCO gelisteten subak-Landschaft."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "Der Seetempel der Dewi Danu am Lake Beratan, erbaut vom Königreich Mengwi. Nach dem Spitzentag dauern die nganyarin-Zeremonien noch drei Tage."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "Der Tempel, einschließlich des berühmten Tores bei Pura Penataran Agung, schließt für Touristen rund um das pujawali etwa fünf Tage lang.",
+   "excerpt": "Die Tempel des Mount Lempuyang, einer der Sad Kahyangan und der Wächter des Ostens. Das pujawali fällt auf den Tag nach Galungan."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "Der Waldtempel an den Hängen des Mount Batukaru, Mahadewa geweiht und Wächter des Westens. Sein Odalan ist der Tag nach Galungan."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "Der Strandtempel zwischen Seminyak und Canggu, verbunden mit Dang Hyang Nirartha. Am Spitzentag kommt das ganze Kerobokan zum Beten."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Tausende Gläubige kommen an Kuningan; rechnen Sie mit starkem Verkehr nach Serangan.",
+   "excerpt": "Der Tempel auf der Insel Serangan, dessen großes Odalan mit Kuningan zusammenfällt und Gläubige aus ganz Süd-Bali über mehrere Tage anzieht."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "Der Muttertempel hat im Laufe des Jahres viele Odalan; Bhatara Turun Kabeh ist das größte, es dauert etwa elf Tage und zieht riesige Menschenmengen an.",
+   "excerpt": "Der Muttertempel von Bali an den Hängen des Mount Agung. Während Bhatara Turun Kabeh steigen, glaubt man, alle Götter gemeinsam herab."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "Der große Tempel am Lake Batur und die Göttin Dewi Danu, nach dem Ausbruch von 1926 am Rand des Kalderas neu erbaut. Ngusaba Kedasa ist sein jährlicher Höhepunkt."
+  }
+ }
+]
