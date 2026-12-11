@@ -83,5 +83,71 @@
   "fields": {
    "excerpt": "El gran templo del lago Batur y de la diosa Dewi Danu, reconstruido en el borde de la caldera después de la erupción de 1926. Ngusaba Kedasa es su pico anual."
   }
+ },
+ {
+  "id": 11,
+  "slug": "goa-lawah",
+  "hash": "852668f061",
+  "fields": {
+   "excerpt": "El templo de la cueva de murciélagos en la carretera de la costa al este de Klungkung, contado entre los grandes templos direccionales. Comparte su día de odalan con Uluwatu."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "kehen",
+  "hash": "9724219768",
+  "fields": {
+   "excerpt": "El templo estatal en terrazas del antiguo reino de Bangli, que aparece mencionado en inscripciones del siglo 9.º. Su odalan cae en Pagerwesi."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "goa-gajah",
+  "hash": "13d12f2ef2",
+  "fields": {
+   "excerpt": "La Cueva del Elefante al este de Ubud: una cueva de meditación del siglo 11 con una entrada en forma de boca de demonio y antiguas piscinas de baño."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "penataran-ped",
+  "hash": "164a005ae4",
+  "fields": {
+   "visitorNote": "Los peregrinos de toda Bali cruzan a Nusa Penida para el odalan; los barcos desde Sanur y Kusamba están muy concurridos.",
+   "excerpt": "También llamado Pura Dalem Ped: el gran templo de Nusa Penida, vinculado a Ratu Gede Mas Macaling y visitado por peregrinos que buscan protección."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "pulaki",
+  "hash": "1d8a9f7b95",
+  "fields": {
+   "visitorNote": "Durante el pujawali, el ritual Wanaralaba da frutas y flores a los monos del templo.",
+   "excerpt": "El templo en lo alto del acantilado en la costa noroeste, cerca de Pemuteran, vinculado a Dang Hyang Nirartha y hogar de una gran manada de monos."
+  }
+ },
+ {
+  "id": 16,
+  "slug": "andakasa",
+  "hash": "99b8858e6c",
+  "fields": {
+   "excerpt": "Un Kahyangan Jagat en lo alto de una colina sobre la costa entre Padangbai y Candidasa, guardián del sureste."
+  }
+ },
+ {
+  "id": 17,
+  "slug": "silawana-hyang-sari",
+  "hash": "be6d1ec8c2",
+  "fields": {
+   "excerpt": "Un antiguo Kahyangan Jagat en Buleleng, que según se dice fue el ermitaño de Danghyang Gnijaya, con santuarios dispuestos en círculo."
+  }
+ },
+ {
+  "id": 18,
+  "slug": "pucak-tedung",
+  "hash": "63e72c634b",
+  "fields": {
+   "excerpt": "Un santuario brumoso en lo alto de una colina en las tierras altas de Tabanan, cuyo festival principal cae en Tumpek Krulut."
+  }
  }
 ]
