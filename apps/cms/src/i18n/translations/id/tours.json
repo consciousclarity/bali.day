@@ -7,7 +7,9 @@
    "title": "Tur seharian Bali utara",
    "excerpt": "Siap untuk hari penuh petualangan di Bali utara? Kami akan mengajak Anda ke beberapa tempat terindah dan paling ikonik di pulau ini. Pertama, kita mengunjungi Pura Ulun Danu yang menawan, pura yang seolah mengapung di tengah Danau Beratan. Pura ini, yang melambangkan Gunung Maha…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Siap untuk hari penuh petualangan di Bali utara? Kami akan mengajak Anda ke beberapa tempat terindah dan paling ikonik di pulau ini. Pertama, kita mengunjungi Pura Ulun Danu yang menawan, pura yang seolah mengapung di tengah Danau Beratan. Pura ini, yang melambangkan Gunung Maha Meru, yang dikenal sebagai tempat tinggal para dewa, menawarkan kesempatan foto yang unik dan memukau. Selanjutnya, kami menuju Air Terjun Git Git, yang paling tinggi di Bali, untuk menikmati pemandangan yang memukau dan berenang sejuk di bawah air terjunnya. Kami juga akan membawa Anda ke Jatiluwih, sawah terasering terbesar di Bali, tempat Anda dapat menikmati panorama dan mempelajari praktik pertanian tradisional. Di akhir tur, kami akan mengantar Anda kembali ke hotel dalam keadaan segar, dengan banyak kenangan dan foto untuk dibagikan kepada teman dan keluarga Anda.</s>"
+  ]
  },
  {
   "id": 7,
@@ -17,7 +19,10 @@
    "title": "Tur Jalan Kaki Matahari Terbit dan Desa di Bali",
    "excerpt": "Awali hari dengan jalan santai saat matahari terbit melewati desa-desa dan pedesaan Bali. Jalan kaki berpemandu ini menyusuri jalan setapak yang tenang, melewati pekarangan keluarga, sawah, dan pura setempat. Pemandu Anda berbagi cerita tentang kehidupan sehari-hari di desa. Diakhiri dengan sarapan di rumah warga."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Awali hari dengan jalan santai saat matahari terbit melewati desa-desa</s><s i=\"1\"> dan pedesaan Bali. Jalan kaki berpemandu ini menyusuri jalan setapak yang tenang, melewati pekarangan keluarga, sawah, dan pura setempat. Pemandu Anda berbagi cerita tentang kehidupan sehari-hari di desa. Diakhiri dengan sarapan di rumah warga.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Pemandu, sarapan, tiket masuk, transfer hotel (area Ubud).</s>"
+  ]
  },
  {
   "id": 8,
@@ -27,7 +32,33 @@
    "title": "Tur Jalan Kaki Tegallalang",
    "excerpt": "7:00 Penjemputan di hotel (maks. 1 jam dari Tegallalang)"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Itinerary</s>",
+   "<s i=\"0\">7:00 Penjemputan di hotel (maks. 1 jam dari Tegallalang)</s>",
+   "<s i=\"0\">8:00 AM: Bertemu di pusat Tegallalang dan pengenalan singkat tentang tur jalan kaki.</s>",
+   "<s i=\"0\">8:30 AM: Mulai tur jalan kaki menyusuri sawah terasering Tegallalang yang indah. Perjalanan ini akan membawa kami melewati desa-desa tradisional Bali dan menawarkan pemandangan yang memukau dari alam sekitarnya.</s>",
+   "<s i=\"0\">10:00 AM: Berhenti beristirahat di warung setempat (kedai tradisional Indonesia) untuk camilan dan mempelajari makanan tradisional Bali.</s>",
+   "<s i=\"0\">11:00 AM: Lanjutkan perjalanan menyusuri sawah terasering dan kunjungi pura tradisional Bali. Pelajari pentingnya pura dalam budaya Bali serta makna berbagai persembahan dan upacara.</s>",
+   "<s i=\"0\">12:30 PM: Berhenti untuk makan siang di restoran setempat. Nikmati hidangan tradisional Bali dan panorama indah di sekelilingnya.</s>",
+   "<s i=\"0\">1:30 PM: Lanjutkan perjalanan dan kunjungi perkebunan kopi tradisional Bali. Pelajari berbagai jenis kopi yang dibudidayakan di Bali serta proses pembuatan kopi Bali tradisional.</s>",
+   "<s i=\"0\">3:00 PM: Kembali ke titik awal.</s>",
+   "<s i=\"0\">Catatan: Rute jalan kaki dapat disesuaikan dengan kondisi cuaca dan tingkat kebugaran kelompok.</s>",
+   "<s i=\"0\">Tur ini akan memberi Anda pengalaman yang otentik dan unik tentang budaya dan gaya hidup Bali. Anda akan melihat sawah terasering yang indah, desa dan pura tradisional, serta mencicipi makanan setempat dan kopi Bali tradisional.</s>",
+   "<s i=\"0\">Apa saja yang termasuk dalam paket ini?</s>",
+   "<s i=\"0\">Penjemputan dan pengantaran hotel yang nyaman</s>",
+   "<s i=\"0\">Pengalaman jalan kaki berpemandu</s>",
+   "<s i=\"0\">Botol air mineral gratis</s>",
+   "<s i=\"0\">Tur privat dengan kendaraan nyaman dan berpendingin udara</s>",
+   "<s i=\"0\">Sopir dan pemandu berpengalaman</s>",
+   "<s i=\"0\">Tiket masuk sawah terasering Tegallalang</s>",
+   "<s i=\"0\">Tidak termasuk</s>",
+   "<s i=\"0\">Makan siang</s>",
+   "<s i=\"0\">Suvenir &amp; tip</s>",
+   "<s i=\"0\">Informasi tambahan</s>",
+   "<s i=\"0\">Setelah pemesanan, Anda akan segera menerima konfirmasi reservasi. Perlu dicatat bahwa petualangan ini tidak dapat diakses oleh orang yang memakai kursi roda dan tidak disarankan bagi orang dengan masalah punggung sebelumnya atau bagi perempuan hamil. Selain itu, orang dengan kondisi medis serius, seperti gangguan jantung, sebaiknya tidak ikut serta.</s>",
+   "<s i=\"0\">Cocok untuk sebagian besar wisatawan dan diwajibkan berpakaian kasual rapi. Usia minimum untuk ikut serta adalah lima tahun dan usia maksimum enam puluh tahun. Itinerary fleksibel dan dapat disusun sesuai permintaan Anda. Pilihan vegetarian tersedia atas permintaan saat pemesanan.</s>",
+   "<s i=\"0\">Pengalaman ini bergantung pada cuaca, dan jika cuaca buruk, tanggal alternatif atau pengembalian dana penuh akan ditawarkan. Ini adalah tur privat, dan hanya kelompok Anda yang akan ikut serta.</s>"
+  ]
  },
  {
   "id": 9,
@@ -37,7 +68,11 @@
    "title": "Bali Zoo",
    "excerpt": "Kebun binatang Bali benar-benar tempat yang istimewa dan memikat bagi pengunjung dari segala usia. Sebagai taman zoologi pertama dan satu-satunya di Bali, tempat ini memiliki koleksi lebih dari 500 satwa langka dan eksotis dari seluruh dunia. Taman ini terletak…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Kebun binatang Bali benar-benar tempat yang istimewa dan memikat bagi pengunjung dari segala usia. Sebagai taman zoologi pertama dan satu-satunya di Bali, tempat ini memiliki koleksi lebih dari 500 satwa langka dan eksotis dari seluruh dunia. Taman ini terletak di lingkungan tropis yang rimbun, yang menjadi latar belakang sempurna untuk mengamati dan mempelajari perilaku makhluk yang menarik ini.</s>",
+   "<s i=\"0\">Salah satu hal yang menjadi sorotan utama taman ini adalah kesempatan untuk mengikuti berbagai kegiatan petualangan bersama hewan. Kegiatan ini dirancang agar pengunjung memahami hewan dan habitatnya secara lebih mendalam, serta memberikan pengalaman unik dan menyenangkan yang biasanya tidak tersedia di tempat lain di Indonesia. Contoh kegiatan tersebut antara lain tur berpemandu di taman, berinteraksi langsung dengan hewan, serta melihat langsung fasilitas perawatan hewan di balik layar.</s>",
+   "<s i=\"0\">Baik Anda pencinta alam, pencinta hewan, atau sekadar mencari hari yang menyenangkan sekaligus mendidik, Kebun Binatang Bali sudah pasti memuaskan dan menginspirasi. Dengan koleksi hewan yang beragam, lingkungan yang indah, dan kegiatan yang menarik, tempat ini layak untuk dilewatkan.</s>"
+  ]
  },
  {
   "id": 10,
@@ -47,7 +82,10 @@
    "title": "Kelas Ukir Kayu",
    "excerpt": "Ukir sendiri suvenir Bali Anda dengan bimbingan seorang maestro ukir di Desa Mas. Pilih motif tradisional (Garuda, Barong, motif bunga) atau buat desain sendiri. Pelajari peralatan dan teknik yang diwariskan turun-temurun."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ukir sendiri suvenir Bali Anda</s><s i=\"1\"> dengan bimbingan seorang maestro ukir di Desa Mas. Pilih motif tradisional (Garuda, Barong, motif bunga) atau buat desain sendiri. Pelajari peralatan dan teknik yang diwariskan turun-temurun.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Lokakarya 3 jam, bahan, peralatan, hasil karyaan Anda, camilan.</s>"
+  ]
  },
  {
   "id": 11,
@@ -57,7 +95,13 @@
    "title": "Tur Petualangan ATV Berpemandu",
    "excerpt": "Bersiaplah untuk petualangan tak terlupakan menjelajahi alam Bali yang indah dengan tur petualangan ATV berpemandu. Rasakan serunya mengendarai ATV sambil menemukan permata alam yang tersembunyi, dengan pemandu berpengalaman yang memimpin jalan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Bersiaplah untuk petualangan tak terlupakan menjelajahi alam Bali yang indah dengan Tur Petualangan ATV (All-Terrain Vehicle) Quad Biking berpemandu. Rasakan serunya mengendarai ATV sambil menemukan permata alam yang tersembunyi, dengan pemandu berpengalaman yang memimpin jalan.</s>",
+   "<s i=\"0\">Tantang diri Anda di jalur ATV quad bike terpanjang di Bali dengan melewati tanjakan, kemiringan curam, dan medan yang bergelombang. Tur ini cocok untuk Anda yang menyukai petualangan dan ingin mendorong diri sampai batas kemampuan.</s>",
+   "<s i=\"0\">Nikmati keindahan alam dengan cara yang unik, saat Anda mengendarai melintasi hutan yang rimbun, menyusuri pegunungan yang bergelombang, dan menyeberangi gurun yang indah. Anda tidak hanya mendapat sensasi adrenalin, tetapi juga mempelajari flora dan fauna setempat serta situs sejarah atau budaya yang Anda temui.</s>",
+   "<s i=\"0\">Sebelum tur dimulai, Anda akan menerima penjelasan keselamatan yang lengkap serta pelatihan cara mengendarai ATV. Tur akan disesuaikan dengan tingkat kemampuan Anda, baik Anda pemula maupun yang sudah berpengalaman.</s>",
+   "<s i=\"0\">Jadi, kumpulkan teman dan keluarga Anda dan bersiaplah untuk petualangan seumur hidup. Jangan lewatkan kesempatan ini untuk membuat kenangan yang bertahan lama. Bergabunglah dengan Tur Petualangan ATV Quad Biking berpemandu hari ini!</s>"
+  ]
  },
  {
   "id": 18,
@@ -67,7 +111,10 @@
    "title": "Kelas windsurfing hari Kamis di Uluwatu",
    "excerpt": "Belajar windsurfing di pantai selancar terbaik Bali. Setiap Kamis, instruktur ahli kami mengajarkan dasar-dasar windsurfing di perairan Uluwatu yang terlindung. Semua peralatan disediakan. Kelompok kecil menjamin perhatian yang personal."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Belajar windsurfing di pantai selancar terbaik Bali</s><s i=\"1\">. Setiap Kamis, instruktur ahli kami mengajarkan dasar-dasar windsurfing di perairan Uluwatu yang terlindung. Semua peralatan disediakan. Kelompok kecil menjamin perhatian yang personal.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Pelajaran 2 jam, peralatan, instruktur, camilan.</s>"
+  ]
  },
  {
   "id": 20,
@@ -77,7 +124,10 @@
    "title": "Senin – Parasailing",
    "excerpt": "Setiap Senin, melayanglah di atas laut di Tanjung Benoa. Paket spesial hari Senin menawarkan parasailing dengan harga khusus, lebih sepi, dan waktu tunggu lebih singkat. Cocok untuk wisatawan yang mencari aktivitas berkesan di tengah perjalanan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Setiap Senin, melayanglah di atas laut</s><s i=\"1\"> di Tanjung Benoa. Paket spesial hari Senin menawarkan parasailing dengan harga khusus, lebih sepi, dan waktu tunggu lebih singkat. Cocok untuk wisatawan yang mencari aktivitas berkesan di tengah perjalanan.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Penerbangan parasailing, peralatan, instruktur, asuransi.</s>"
+  ]
  },
  {
   "id": 22,
@@ -87,7 +137,10 @@
    "title": "Tur ATV Mingguan",
    "excerpt": "Petualangan ATV berpemandu setiap minggu melewati hutan dan sawah di dekat Ubud. Setiap Sabtu dan Rabu. Semua peralatan dan perlengkapan keselamatan disediakan. Tersedia ATV tunggal dan tandem. Tidak perlu SIM."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Petualangan ATV berpemandu setiap minggu</s><s i=\"1\"> melewati hutan dan sawah di dekat Ubud. Setiap Sabtu dan Rabu. Semua peralatan dan perlengkapan keselamatan disediakan. Tersedia ATV tunggal dan tandem. Tidak perlu SIM.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Sewa ATV, perlengkapan keselamatan, pemandu, fasilitas mandi, makan siang.</s>"
+  ]
  },
  {
   "id": 23,
@@ -97,7 +150,13 @@
    "title": "Tur Arung Jeram dan ATV Bali",
    "excerpt": "Selamat datang di Tur Arung Jeram dan ATV Bali kami, paket dua aktivitas seru yang dirancang untuk pemula yang mencari petualangan tak terlupakan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang di Tur Arung Jeram dan ATV Bali kami, paket dua aktivitas seru yang dirancang untuk pemula yang mencari petualangan tak terlupakan.</s>",
+   "<s i=\"0\">Kami akan memulai dengan petualangan arung jeram air putih yang menegangkan di Sungai Ayung, dengan rapid kelas 2 dan 3. Keselamatan adalah prioritas kami, dan penjelasan lengkap akan mempersiapkan Anda untuk pengalaman ini. Pemandu kami yang terlatih akan memimpin perjalanan menegangkan selama 2 jam menyusuri Sungai Ayung.</s>",
+   "<s i=\"0\">Setelah itu, kami akan menyajikan kepada Anda makan siang bufet yang menggugah selera dengan berbagai hidangan Indonesia yang lezat. Setelah memuaskan lidah, kami akan mendampingi Anda ke penyedia ATV untuk bagian petualangan berikutnya. Naiklah ATV bike dan jelajahi pemandangan Bali yang menawan dengan bimbingan ahli ATV profesional. Taklukkan jalur yang jarang dilalui selama 2 jam, menciptakan kenangan yang bertahan seumur hidup.</s>",
+   "<s i=\"0\">Saat tur berakhir, komitmen kami terhadap keselamatan Anda tetap kuat. Sopir Tur Bali profesional kami akan memastikan perjalanan pulang Anda ke hotel berjalan dengan lancar. Bepergian dengan nyaman di mobil privat dengan pendingin udara terbaik dan kebersihan yang sempurna.</s>",
+   "<s i=\"0\">Tur Arung Jeram dan ATV Bali ini adalah paket petualangan kombinasi terbaik untuk liburan Anda. Celupkan diri Anda dalam sensasi kedua aktivitas ini dan bersiaplah untuk hari yang luar biasa. Serahkan semua persiapan kepada kami, dan ciptakan kenangan tak terlupakan yang Anda simpan seumur hidup.</s>"
+  ]
  },
  {
   "id": 25,
@@ -107,7 +166,9 @@
    "title": "Tur Seni dan Budaya Ubud",
    "excerpt": "Kunjungi Pasar Seni Ubud, Puri Ubud, Sawah Terasering Tegallalang, dan Monkey Forest. Durasi: 8 jam."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Kunjungi Pasar Seni Ubud, Puri Ubud, Sawah Terasering Tegallalang, dan Monkey Forest. Durasi: 8 jam.</s>"
+  ]
  },
  {
   "id": 27,
@@ -117,7 +178,10 @@
    "title": "Bali paradise holiday – Menjelajah pantai, tenangnya senja.",
    "excerpt": "Hari santai menjelajahi pantai-pantai terbaik Bali dari matahari terbit hingga terbenam. Berenang pagi di perairan Sanur yang tenang, bersantai siang di beach club Seminyak, dan menikmati minuman saat matahari terbenam di bar tepi tebing di Uluwatu. Dirancang bagi yang ingin merasakan budaya pantai Bali dalam versi terbaiknya."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Hari santai menjelajahi pantai-pantai terbaik Bali</s><s i=\"1\"> dari matahari terbit hingga terbenam. Berenang pagi di perairan Sanur yang tenang, bersantai siang di beach club Seminyak, dan menikmati minuman saat matahari terbenam di bar tepi tebing di Uluwatu. Dirancang bagi yang ingin merasakan budaya pantai Bali dalam versi terbaiknya.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Sopir privat, tiket masuk beach club, koktail saat matahari terbenam.</s>"
+  ]
  },
  {
   "id": 28,
@@ -127,7 +191,10 @@
    "title": "Seni Ubud & Panorama Gunung Kintamani – bali paradise holiday",
    "excerpt": "Padukan warisan seni Ubud dengan pemandangan menakjubkan Gunung Batur dan Kintamani. Kunjungi sanggar lukis dan ukir tradisional di Ubud, lalu berkendara ke dataran tinggi Kintamani untuk makan siang dengan panorama gunung api. Perpaduan sempurna antara budaya dan alam dalam satu hari."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Padukan warisan seni Ubud dengan pemandangan menakjubkan Gunung Batur</s><s i=\"1\"> dan Kintamani. Kunjungi sanggar lukis dan ukir tradisional di Ubud, lalu berkendara ke dataran tinggi Kintamani untuk makan siang dengan panorama gunung api. Perpaduan sempurna antara budaya dan alam dalam satu hari.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, pemandu, makan siang dengan panorama gunung api, tiket masuk desa kerajinan.</s>"
+  ]
  },
  {
   "id": 29,
@@ -137,7 +204,29 @@
    "title": "Warisan Budaya Bali: Perjalanan Menembus Waktu",
    "excerpt": "Selamat datang, para penjelajah! Hari ini kita akan berkelana ke jantung Bali, menyingkap kekayaan budaya dan pemandangannya yang memukau. Sebagai pemandu berpengalaman, saya sudah berkali-kali menyaksikan keajaiban tempat-tempat ini. Hari ini saya akan berbagi bukan hanya sejarahnya, tetapi…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang, para penjelajah! Hari ini kita akan berkelana ke jantung Bali, menyingkap kekayaan budaya dan pemandangannya yang memukau. Sebagai pemandu berpengalaman, saya sudah berkali-kali menyaksikan keajaiban tempat-tempat ini. Hari ini saya akan berbagi bukan hanya sejarahnya, tetapi juga jiwa tempat-tuxtempat ini, menyampaikan wawasan yang hanya diketahui oleh warga lokal.</s>",
+   "<s i=\"0\">Rencana perjalanan:</s>",
+   "<s i=\"0\">8:00 pagi – Keberangkatan dari hotel</s>",
+   "<s i=\"0\">Hari kami dimulai dengan penjemputan yang tepat waktu dari tempat tinggal Anda. Selama perjalanan, saya akan memberikan ringkasan singkat tentang makna budaya Bali sebagai pengantar petualangan kita.</s>",
+   "<s i=\"0\">9:00 pagi – Pura Taman Ayun</s>",
+   "<s i=\"0\">Selama bertahun-tahun, saya belajar menghargai ketenangan pagi di Taman Ayun, tempat cahaya matahari yang lembut melukis pura dengan warna keemasan.</s>",
+   "<s i=\"0\">Jelajahi halaman megah Situs Warisan Dunia UNESCO ini. Kagumi deretan meru yang menjulang dan keagungan utama mandala. Rasakan energi spiritual yang telah terpelihara selama berabad-abad.</s>",
+   "<s i=\"0\">11:00 pagi – Pura Ulun Danu Beratan</s>",
+   "<s i=\"0\">Refleksi pura di permukaan tenang Danau Beratan adalah pemandangan yang membuat banyak orang tertegun. Di sinilah alam dan kerohanian bertemu dalam keselarasan sempurna.</s>",
+   "<s i=\"0\">Temukan makna pura yang didedikasikan bagi Dewi Danu, dewi air. Pelajari perannya dalam ritual Bali dan pentingnya air dalam tradisi pulau ini.</s>",
+   "<s i=\"0\">1:00 siang – Makan siang di Bali Subak</s>",
+   "<s i=\"0\">“Lawar Bali” (salat campur khas Bali) wajib dicoba. Perpaduan rasa ini menangkap esensi Bali dengan sempurna.</s>",
+   "<s i=\"0\">Nikmati hidangan lezat dengan panorama sawah terasering Jatiluwih. Pahami kecerdasan di balik sistem irigasi subak kuno yang telah menopang sawah terasering ini selama bergenerasi.</s>",
+   "<s i=\"0\">3:00 sore – Jelajah sawah terasering Jatiluwih</s>",
+   "<s i=\"0\">Angin berdengung pelan dan padi bergoyang berirama, mengisahkan para petani tekun yang telah menggarap lahan ini.</s>",
+   "<s i=\"0\">Jalan santai melintasi hamparan hijau, merasakan tanah sejuk di bawah kaki dan ketenangan alam di sekeliling Anda.</s>",
+   "<s i=\"0\">4:30 sore – Gerbang Handara</s>",
+   "<s i=\"0\">Gerbang Handara bukan sekadar tempat yang fotogenik; ia adalah gerbang menuju jiwa Bali. Hijau lebat kaldera Bedugul sebagai latar melambangkan kehidupan yang berdenyut di pulau ini.</s>",
+   "<s i=\"0\">Berpose untuk foto, nikmati pemandangannya, dan rasakan energi spiritual yang terpancar dari gerbang ikonik ini.</s>",
+   "<s i=\"0\">6:00 malam – Kembali ke hotel</s>",
+   "<s i=\"0\">Saat perjalanan kami berakhir, saya berharap kenangan dan cerita dari hari ini tetap menetap bersama Anda, mengingatkan Anda pada keindahan abadi dan warisan kaya Bali.</s>"
+  ]
  },
  {
   "id": 30,
@@ -147,7 +236,28 @@
    "title": "Pesona Pesisir Selatan Bali: Uluwatu, Tanah Lot, dan Jimbaran dalam Sehari",
    "excerpt": "Selamat datang, para petualang! Hari ini kita akan menyingkap keindahan pesisir selatan Bali yang memesona. Dari daya tarik spiritual pura-pura kuno hingga pantai-pantai bersih yang dibelai Samudra Hindia, perjalanan ini menjanjikan pengalaman yang memanjakan indra. Sebagai pemandu Anda, saya tak sabar berbagi kisah dan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang, para petualang! Hari ini kita akan menyingkap keindahan pesisir selatan Bali yang memesona. Dari daya tarik spiritual pura-pura kuno hingga pantai-pantai bersih yang dibelai Samudra Hindia, perjalanan ini menjanjikan pengalaman yang memanjakan indra. Sebagai pemandu Anda, saya tak sabar berbagi kisah dan wawasan yang hanya diketahui oleh warga lokal, sehingga pengalaman ini benar-benar tak terlupakan.</s>",
+   "<s i=\"0\">Rencana perjalanan:</s>",
+   "<s i=\"0\">8:00 pagi – Keberangkatan dari hotel</s>",
+   "<s i=\"0\">Hari penjelajahan kami dimulai dengan penjemputan yang tepat waktu dari tempat tinggal Anda. Sambil menuju destinasi pertama, saya ceritakan beberapa legenda menarik tentang pesisir Bali.</s>",
+   "<s i=\"0\">9:30 pagi – Pura Tanah Lot</s>",
+   "<s i=\"0\">Siluet pura terhadap matahari pagi menciptakan aura mistik, perkenalan sempurna dengan sisi spiritual Bali.</s>",
+   "<s i=\"0\">Jelajahi Tanah Lot yang ikonik, berdiri di atas formasi batu yang menghadap Samudra Hindia yang luas. Rasakan hembusan angin laut dan dengarkan gelombang yang menghantam batu, menjadi latar yang tenteram.</s>",
+   "<s i=\"0\">12:00 siang – Makan siang di Jalan Restoran Ternama</s>",
+   "<s i=\"0\">Sangat saya rekomendasikan untuk mencoba “Ayam Betutu” (ayam Bali pedas) di salah satu tempat makan lokal. Ini adalah ledakan rasa yang merangkum cita rasa khas Bali.</s>",
+   "<s i=\"0\">Nikmati makan siang yang santai (dengan biaya sendiri) di salah satu restoran ternama, sambil menikmati hidangan khas daerah ini.</s>",
+   "<s i=\"0\">2:00 sore – Pantai Suluban di Blue Point</s>",
+   "<s i=\"0\">Gua-gua tersembunyi di Pantai Suluban adalah gudang cerita. Warga lokal percaya gua-gua itu menyimpan rahasia kuno.</s>",
+   "<s i=\"0\">Jelajahi pasir putih yang masih asri, masuk ke gua-gua misterius, dan kagumi formasi batu yang unik. Biarkan irama gelombang yang menenangkan hati Anda.</s>",
+   "<s i=\"0\">4:30 sore – Pura Uluwatu &amp; Tari Kecak (Opsional)</s>",
+   "<s i=\"0\">Tarian Kecak di Uluwatu, dengan latar matahari terbenam, adalah pengalaman yang transenden. Nyanyian berirama dan pertunjukan api yang bergairah menceritakan kisah tentang kekayaan budaya Bali yang beraneka. Jika Anda memilih tambahan Kecak, bersiaplah terpesona oleh tarian api tradisional Bali di Pura Uluwatu yang megah, berdiri di tebing yang menghadap lautan.</s>",
+   "<s i=\"0\">7:00 malam – Makan malam seafood di Teluk Jimbaran (Opsional)</s>",
+   "<s i=\"0\">Udang panggang di Jimbaran adalah favorit warga lokal. Dipadukan dengan pemandangan teluk yang diterangi bulan, ini adalah pengalaman makan yang tak pernah ada duanya.</s>",
+   "<s i=\"0\">Nikmati jamuan seafood yang melimpah dengan kaki terbenam di pasir, sambil mendengarkan riak ombak yang pelan.</s>",
+   "<s i=\"0\">9:00 malam – Perjalanan kembali</s>",
+   "<s i=\"0\">Bagi yang mengikuti tur privat, kami akan memastikan pengantaran yang nyaman ke hotel Anda. Peserta tur kelompok dapat merencanakan perjalanan kembali dari Jimbaran, dengan kenangan hari yang menyenangkan.</s>"
+  ]
  },
  {
   "id": 31,
@@ -157,7 +267,21 @@
    "title": "Petualangan Jip 4WD Matahari Terbit Gunung Batur: Hari Penuh Sensasi dan Keindahan",
    "excerpt": "Halo, para petualang! Perjalanan hari ini menjanjikan perpaduan seru antara keindahan alam dan aksi yang memacu adrenalin. Kita akan menaklukkan Gunung Batur dengan gaya, menaiki jip 4WD, dan menyaksikan salah satu matahari terbit paling menakjubkan di Bali. Dari lanskap vulkanik hingga pura suci dan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Halo, para petualang! Perjalanan hari ini menjanjikan perpaduan seru antara keindahan alam dan aksi yang memacu adrenalin. Kita akan menaklukkan Gunung Batur dengan gaya, menaiki jip 4WD, dan menyaksikan salah satu matahari terbit paling menakjubkan di Bali. Dari lanskap vulkanik hingga pura suci dan ayunan hutan yang mendramatis, tur ini adalah rangkaian pengalaman yang penuh sensasi.</s>",
+   "<s i=\"0\">Rencana perjalanan:</s>",
+   "<s i=\"0\">2:00 pagi – Keberangkatan dari hotel</s><s i=\"1\"> Hari Anda dimulai dengan penjemputan yang nyaman dari hotel. Naiklah ke jip 4WD kami yang nyaman, dan sepanjang perjalanan menuju Gunung Batur, saya akan berbagi beberapa fakta menarik tentang gunung api aktif ini.</s>",
+   "<s i=\"0\">4:00 pagi – Matahari terbit Gunung Batur</s><s i=\"1\"> Tiba di Gunung Batur dan carilah tempat sempurna untuk menyaksikan matahari terbit. Ketika sinar pertama matahari menerangi langit, Anda akan memahami mengapa ini dianggap sebagai salah satu matahari terbit terindah di Bali. Sambil menikmati pemandangannya, nikmati sarapan ringan untuk memberi tenaga pada sisa petualangan Anda.</s>",
+   "<s i=\"0\">6:00 pagi – Batur Black Lava</s><s i=\"1\"> Selanjutnya, kami melangkah ke Batur Black Lava, lanskap sureal di sisi barat gunung api. Tanah yang menghitam, dibentuk oleh aliran lava kuno, menawarkan kontras tajam dengan hijau subur Bali.</s>",
+   "<s i=\"0\">8:00 pagi – Pura Prapen</s><s i=\"1\"> Dalam perjalanan pulang, kami akan berhenti di Pura Prapen. Pura ini memiliki tempat khusus di hati Keluarga Pande dan merupakan bukti dari warisan spiritual Bali yang kaya.</s>",
+   "<s i=\"0\">10:00 pagi – Ayunan hutan di Ubud</s><s i=\"1\"> Perhentian terakhir kami adalah pengalaman ayunan hutan yang seru di Ubud. Rasakan sensasi melayang di atas sawah terasering ikonik dan hutan tropis Ubud. Ini kesempatan sempurna untuk mengambil foto-foto yang layak diposting di Instagram.</s>",
+   "<s i=\"0\">12:00 siang – Kembali ke hotel</s><s i=\"1\"> Seiring perjalanan pulang ke hotel, cermati kembali petualangan hari ini. Dari cahaya matahari terbit di Gunung Batur hingga sensasi ayunan hutan, hari ini menjadi hari yang tak terlupakan.</s>",
+   "<s i=\"0\">Ringkasan sorotan:</s>",
+   "<s i=\"0\">Saksikan matahari terbit yang memukau dari titik pandang Gunung Batur.</s>",
+   "<s i=\"0\">Jelajahi lanskap Batur Black Lava yang unik.</s>",
+   "<s i=\"0\">Kunjungi Pura Prapen yang dihormati, tempat penting bagi Keluarga Pande.</s>",
+   "<s i=\"0\">Rasakan sensasi ayunan hutan di Ubud, melayang di atas sawah terasering dan hutan yang rimbun.</s>"
+  ]
  },
  {
   "id": 32,
@@ -167,7 +291,17 @@
    "title": "Petualangan Seru Bali: Arung Jeram, Ayunan Hutan, dan Sawah Terasering",
    "excerpt": "Halo, para penjelajah pemberani! Hari ini kita akan memulai petualangan seru yang memadukan adrenalin, pemandangan indah, dan pengalaman budaya. Dari derasnya jeram Sungai Ayung hingga tenangnya Sawah Terasering Tegallalang, tur ini menampilkan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Halo, para penjelajah pemberani! Hari ini kita akan memulai petualangan seru yang memadukan adrenalin, pemandangan indah, dan pengalaman budaya. Dari derasnya jeram Sungai Ayung hingga tenangnya Sawah Terasering Tegallalang, tur ini menampilkan berbagai keanekaragaman Bali. Dengan pemandu berpengalaman di samping Anda, tenang saja, Anda akan mendapat pengalaman yang aman dan seru.</s>",
+   "<s i=\"0\">8:00 pagi – Keberangkatan dari hotel</s><s i=\"1\">Hari petualangan Anda dimulai dengan penjemputan yang tepat waktu dari tempat tinggal Anda. Saat menuju destinasi pertama, nikmati panorama alam Bali yang memukau.</s>",
+   "<s i=\"0\">9:00 pagi – Arung jeram Sungai Ayung</s><s i=\"1\">Siapkan perlengkapan dan bersiap menaklukkan jeram Sungai Ayung. Selama 2,5 jam, navigate melalui liku-liku sungai, dikelilingi lanskap hutan yang rimbun. Baik Anda pendayung berpengalaman maupun pemula, sensasi jeram ini tidak pernah ada duanya.</s>",
+   "<s i=\"0\">11:30 pagi – Makan siang buffet lokal</s><s i=\"1\">Setelah Anda lapar, sekarang waktunya menikmati buffet lokal yang melimpah. Nikmati cita rasa Bali sambil mengulang petualangan pagi bersama pelancong lain.</s>",
+   "<s i=\"0\">1:00 siang – Ayunan hutan Kumulilir</s><s i=\"1\">Selanjutnya, kami menuju Kumulilir, rumah bagi ayunan hutan Bali yang terkenal. Ikat pengaman dan melayang tinggi di atas lembah yang subur. Rasakan angin di rambut Anda dan sensasi di jantung saat berayun di atas pohon. Jangan lupa mengabadikan momen ini; ini pengalaman yang layak dikenang!</s>",
+   "<s i=\"0\">3:00 sore – Sawah terasering Tegallalang</s><s i=\"1\">Perhentian terakhir kami adalah sawah terasering Tegallalang yang memikat. Jelajahi terasering yang bertingkat, kagumi pola-pola yang rumit dan keselarasan antara manusia dan alam. Luangkan waktu untuk merenung, tarik napas udara segar, dan larut dalam ketenangan lanskap ikonik ini.</s>",
+   "<s i=\"0\">5:00 sore – Kembali ke hotel</s><s i=\"1\">Sambil perjalanan pulang, ingat kembali sorotan hari ini dan bersiap untuk petualangan berikutnya.</s>",
+   "<s i=\"0\">•</s>",
+   "<s i=\"0\">Terima kasih telah bergabung bersama kami dalam perjalanan penuh aksi yang menyusuri keajaiban alam dan budaya Bali. Dari sensasi mengarung jeram hingga ketenangan sawah terasering, kami berharap hari ini meninggalkan jejak yang tak terlupakan di hati Anda. Semoga kita dapat berpetualang bersama banyak lagi. Selamat perjalanan dan sampai jumpa lagi (sampai bertemu lagi)!</s>"
+  ]
  },
  {
   "id": 33,
@@ -177,7 +311,20 @@
    "title": "Petualangan Bali Sesuai Keinginan: Hari Anda, Cara Anda",
    "excerpt": "Selamat datang, para wisatawan! Hari ini kami memberi Anda kesempatan istimewa untuk merancang petualangan Bali Anda sendiri. Entah Anda tertarik pada suasana spiritual pura kuno, nuansa seni Ubud, atau keajaiban alam kami, tur ini sepenuhnya tentang pilihan Anda. Dengan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang, para wisatawan! Hari ini kami memberi Anda kesempatan istimewa untuk merancang petualangan Bali Anda sendiri. Entah Anda tertarik pada suasana spiritual pura kuno, nuansa seni Ubud, atau keajaiban alam kami, tur ini sepenuhnya tentang pilihan Anda. Dengan pemandu lokal kami yang berpengalaman dan transportasi yang nyaman, Anda siap menjelajah seharian sesuai keinginan Anda.</s>",
+   "<s i=\"0\">Mulai – Penjemputan yang disesuaikan</s><s i=\"1\">Hari Anda dimulai dengan penjemputan pada waktu pilihan Anda. Saat kami berangkat, bicarakan preferensi Anda dengan pemandu kami, dan kami akan menyusun rencana perjalanan yang sempurna untuk Anda.</s>",
+   "<s i=\"0\">Jelajah Ubud (Opsional)</s><s i=\"1\">Menyelami jauh jantung seni Bali. Berkeliling di galeri seni, saksikan para pengrajin bekerja, dan mungkin ambil satu dua souvenir. Budaya Ubud yang hidup pasti memikat Anda.</s>",
+   "<s i=\"0\">Kompleks Pura Padangtegal (Opsional)</s><s i=\"1\">Rasakan esensi spiritual Bali di Padangtegal. Kompleks pura Hindu ini, dengan ukiran yang rumit dan suasana yang tenang, memberi sekilas gambaran tentang kekayaan keagamaan Bali.</s>",
+   "<s i=\"0\">Pura Lempuyang (Opsional)</s><s i=\"1\">Dikenal sebagai ‘Gerbang ke Surga’, Pura Lempuyang menawarkan panorama dan perjalanan spiritual. Gapura kembar yang ikonik, dengan Gunung Agung sebagai latar belakang, sangat memukai para fotografer.</s>",
+   "<s i=\"0\">Monkey Forest Ubud (Opsional)</s><s i=\"1\">Datangi penghuni Monkey Forest yang menggemaskan. Di antara pura kuno dan hijau rimbun, monyet-monyet ini pasti membuat hati Anda meleleh (dan mungkin mengambil satu atau dua pisang!).</s>",
+   "<s i=\"0\">Gunung Batur (Opsional)</s><s i=\"1\">Bagi yang mencari sedikit petualangan, kunjungan ke megahnya Gunung Batur adalah hal yang wajib. Panorama dari puncak gunung api, terutama saat matahari terbit, benar-benar ajaib.</s>",
+   "<s i=\"0\">Olahraga air &amp; aktivitas pantai (Opsional)</s><s i=\"1\">Jika panggilan laut tak tertahankan, bergeraklah ke selatan untuk melakukan olahraga air. Baik jetski, parasailing, atau sekadar bersantai di pantai, perairan biru Bali menanti Anda.</s>",
+   "<s i=\"0\">Makan siang &amp; santai (Dengan tempo Anda sendiri)</s><s i=\"1\">Ambil istirahat kapan pun Anda mau. Pemandu kami dapat merekomendasikan tempat makan lokal untuk Anda nikmati hidangan khas Bali.</s>",
+   "<s i=\"0\">Selesai – Kembali ke hotel</s><s i=\"1\">Ketika hari mulai senja, kami akan mengantar Anda kembali ke tempat tinggal, sambil mengobrol tentang petualangan hari ini.</s>",
+   "<s i=\"0\">– Dapatkan tur yang sepenuhnya dipersonalisasi sesuai minat Anda.</s><s i=\"1\">– Bepergian dengan nyaman di mobil ber-AC, dengan kapasitas hingga 5 orang.</s><s i=\"2\">– Selamilah budaya, sejarah, dan keindahan alam Bali bersama pemandu berpengalaman kami.</s>",
+   "<s i=\"0\">Terima kasih telah memberi kami kesempatan menyusun hari eksplorasi khusus untuk Anda. Kami berharap perjalanan yang dipersonalisasi ini telah memberi Anda kenangan yang berharga dan ikatan yang lebih erat dengan pulau Bali. Sampai jumpa, selamat jalan!</s>"
+  ]
  },
  {
   "id": 34,
@@ -187,7 +334,22 @@
    "title": "Jelajah Privat Nusa Penida: Keajaiban Pulau Sesuai Keinginan Anda",
    "excerpt": "Selamat datang, para wisatawan! Hari ini kita menuju pulau Nusa Penida yang memikat. Dengan lanskap yang terjal, pantai yang masih asri, dan tempat-tempat suci, Nusa Penida adalah rahasia terbaik Bali. Dengan tur privat kami, Anda bebas menjelajahi permata pulau ini sesuai…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang, para wisatawan! Hari ini kita menuju pulau Nusa Penida yang memikat. Dengan lanskap yang terjal, pantai yang masih asri, dan tempat-tempat suci, Nusa Penida adalah rahasia terbaik Bali. Dengan tur privat kami, Anda bebas menjelajahi permata pulau ini sesuai ritme Anda sendiri, sehingga pengalamannya benar-benar dipersonalisasi.</s>",
+   "<s i=\"0\">Rencana perjalanan:</s>",
+   "<s i=\"0\">Mulai – Penjemputan yang disesuaikan</s><s i=\"1\"> Petualangan Nusa Penida Anda dimulai dengan penjemputan yang nyaman dari pelabuhan atau hotel. Saat kami berlayar menuju pulau, sampaikan preferensi Anda kepada sopir kami, dan kami akan memastikan hari Anda sesuai dengan harapan Anda.</s>",
+   "<s i=\"0\">Pantai Kelingking</s><s i=\"1\"> Perhentian pertama kami adalah Pantai Kelingking yang ikonik, sering disebut ‘Teluk T-Rex’ karena bentuk tebingnya yang unik. Perairan turquoise yang bertabrakan dengan tebing dramatis menjadikan pemandangannya tak akan pernah Anda lupakan.</s>",
+   "<s i=\"0\">Rumah Pohon (Pohon hunti)</s><s i=\"1\"> Selanjutnya, kami menuju rumah pohon yang terkenal, dengan panorama pulau dan lautan luas yang meluas. Tempat yang pas untuk merenung atau sekadar mengagumi keindahan alam.</s>",
+   "<s i=\"0\">Pura Goa Giri Putri</s><s i=\"1\"> Larutlah dalam ketenangan di Pura Goa Giri Putri. Tersembunyi di dalam gua, tempat suci ini adalah bukti dari warisan spiritual Bali yang kaya. Rasakan ketenangan yang membasahi Anda saat berdoa atau sekadar menikmati suasananya.</s>",
+   "<s i=\"0\">Makan siang &amp; santai (Dengan tempo Anda sendiri)</s><s i=\"1\"> Lapar setelah petualangan pagi? Sopir kami dapat merekomendasikan beberapa tempat makan lokal untuk Anda nikmati hidangan Bali yang otentik.</s>",
+   "<s i=\"0\">Jelajah yang disesuaikan</s><s i=\"1\"> Siang hari sepenuhnya milik Anda untuk dirancang. Entah Anda ingin menjelajahi pantai tersembunyi, mengunjungi desa-desa lokal, atau menemukan permata lain yang tersembunyi, sopir kami siap melayani Anda.</s>",
+   "<s i=\"0\">Tambahan opsional</s><s i=\"1\"> Perkuat pengalaman Nusa Penida Anda dengan beberapa tambahan opsional. Nikmati kopi Bali terbaik, atau nikmati pijat tradisional untuk menyegarkan indra Anda. (Catatan: ketersediaan tambahan dapat berbeda.)</s>",
+   "<s i=\"0\">Selesai – Perjalanan kembali</s><s i=\"1\"> Saat matahari mulai turun, kami akan kembali ke pelabuhan atau hotel Anda, memastikan Anda sudah nyaman beristirahat setelah seharian menjelajah.</s>",
+   "<s i=\"0\">Nikmati Nusa Penida dengan kemewahan dan kenyamanan sewa mobil privat.</s>",
+   "<s i=\"0\">Jelajahi tempat ikonik seperti Pantai Kelingking dan Pura Goa Giri Putri.</s>",
+   "<s i=\"0\">Nikmati fleksibilitas menyesuaikan hari Anda, sehingga petualangan pulau ini benar-benar dipersonalisasi.</s>",
+   "<s i=\"0\">Terima kasih telah memilih menjelajahi Nusa Penida bersama kami. Kami berharap perjalanan ini telah memberi Anda pemahaman yang lebih mendalam tentang beragamnya tawaran pulau ini. Semoga kita dapat berpetualang bersama banyak lagi di masa depan. Selamat perjalanan dan sampai jumpa lagi!</s>"
+  ]
  },
  {
   "id": 35,
@@ -197,7 +359,12 @@
    "title": "Tur Instagram Bali: Abadikan Tempat-Tempat Paling Ikonik di Pulau Ini",
    "excerpt": "Selamat datang, para penjelajah digital! Hari ini kita memulai perjalanan visual melalui tempat-tempat paling instagramable di Bali. Entah Anda fotografer, influencer, atau sekadar senang mengabadikan kenangan, tur ini menjanjikan banyak momen foto yang sempurna. Bersama…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang, para penjelajah digital! Hari ini kita memulai perjalanan visual melalui tempat-tempat paling instagramable di Bali. Entah Anda fotografer, influencer, atau sekadar senang mengabadikan kenangan, tur ini menjanjikan banyak momen foto yang sempurna. Bersama pemandu lokal ahli kami, Anda bukan hanya mendapat foto-foto pilihan, tetapi juga menyelami cerita dan tradisi yang membuat Bali begitu mempesona.</s>",
+   "<s i=\"0\">Ringkasan sorotan:</s>",
+   "<s i=\"0\">Larutlah di spot paling fotogenik di Bali, dan dapatkan kumpulan foto yang layak diposting di Instagram.</s><s i=\"1\">Selami lebih dalam budaya dan sejarah Bali dengan wawasan dari pemandu lokal kami.</s><s i=\"2\">Sesuaikan pengalaman Anda dengan tambahan opsional, sehingga hari ini sesuai dengan preferensi Anda.</s>",
+   "<s i=\"0\">Terima kasih telah bergabung bersama kami dalam perjalanan visual melintasi Bali. Kami berharap Anda bukan hanya berhasil mengabadikan foto yang memukau, tetapi juga membawa pulang pemahaman yang lebih mendalam tentang keanekaragaman budaya dan alam pulau kami. Sampai petualangan berikutnya, selamat jalan!</s>"
+  ]
  },
  {
   "id": 36,
@@ -207,7 +374,15 @@
    "title": "Petualangan Ubud: Monyet, Ayunan, dan Nikmatnya Kopi",
    "excerpt": "Selamat datang, para penjelajah! Hari ini kita menyelami jantung Ubud, pusat budaya Bali. Dari monyet yang jenaka hingga ayunan yang mendebarkan dan cita rasa unik kopi luwak, tur ini memadukan petualangan, budaya, dan keindahan alam. Dengan pemandu ahli kami…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selamat datang, para penjelajah! Hari ini kita menyelami jantung Ubud, pusat budaya Bali. Dari monyet yang jenaka hingga ayunan yang mendebarkan dan cita rasa unik kopi luwak, tur ini memadukan petualangan, budaya, dan keindahan alam. Dengan pemandu ahli kami yang memimpin, Anda akan menikmati pengalaman Bali yang tak terlupakan.</s>",
+   "<s i=\"0\">Ringkasan sorotan:</s>",
+   "<s i=\"0\">Bermain bersama kera ekor panjang Asia yang jinak di Monkey Forest Ubud yang suci.</s>",
+   "<s i=\"0\">Nikmati keseruan Bali Swing, lengkap dengan panorama yang memukau atas keindahan alam Ubud.</s>",
+   "<s i=\"0\">Menyelami dunia menarik kopi luwak, dari biji hingga diseduh.</s>",
+   "<s i=\"0\">Menjelajah Sawah Terasering Tegallalang yang ikonik, bukti nyata warisan pertanian Bali.</s>",
+   "<s i=\"0\">Terima kasih sudah mengizinkan kami memandu Anda menelusuri keelokan Ubud. Kami berharap perjalanan ini memperkaya pemahaman Anda tentang beragamnya tawaran Bali, dari satwa liar dan lanskapnya hingga praktik budaya uniknya. Sampai kita bertemu lagi, selamat jalan dan selamat bepergian!</s>"
+  ]
  },
  {
   "id": 37,
@@ -216,7 +391,22 @@
   "fields": {
    "title": "Pengamatan Burung di Bali: Dari Terasering Ubud hingga Pura Goa Lawah"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Durasi:</s><s i=\"1\"> 7-8 jam</s>",
+   "<s i=\"0\">Selamat datang, para pencinta burung! Bali, Pulau Dewa, tidak hanya dikenal karena pantai-pantainya yang bersih dan budayanya yang meriah, tetapi juga sebagai rumah bagi pencinta burung. Dengan lebih dari seratus spesies burung yang menghuni langit dan hutannya, tur ini menjanjikan hari yang menyenangkan: mengamati burung, memahami upaya konservasi, dan menyentuh sedikit sejarah Bali kuno.</s>",
+   "<s i=\"0\">Ringkasan sorotan:</s>",
+   "<s i=\"0\">Nikmati keelokan Sawah Terasering Ubud, surgawi bagi para kuntul.</s>",
+   "<s i=\"0\">Menyelami upaya konservasi di Fondasi Begawan.</s>",
+   "<s i=\"0\">Jelajahi Desa Petulu, habitat alami kuntul berbulu putih dan kuntul kolam Jawa.</s>",
+   "<s i=\"0\">Rasakan aura mistis Goa Lawah, pura gua kelelawar kuno di Bali.</s>",
+   "<s i=\"0\">Termasuk:</s>",
+   "<s i=\"0\">Pemandu pengamatan burung ahli.</s>",
+   "<s i=\"0\">Air mineral yang menyegarkan.</s>",
+   "<s i=\"0\">Semua tiket masuk.</s>",
+   "<s i=\"0\">Penjemputan dan pengantaran hotel yang nyaman.</s>",
+   "<s i=\"0\">Tambahan opsional: rekaman drone untuk mengabadikan keelokan dari atas dan fotografer profesional untuk mengabadikan momen pengamatan burung Anda.</s>",
+   "<s i=\"0\">Terima kasih telah memilih tur Pengamatan Burung di Bali. Kami berharap tur ini memberi Anda kenangan yang berkesan, pemahaman yang lebih mendalam tentang keajaiban burung Bali, serta cerita untuk dibagikan bersama para pencinta burung lainnya. Selamat menjelajahi! (Seru menjelajah!)</s>"
+  ]
  },
  {
   "id": 38,
@@ -225,7 +415,20 @@
   "fields": {
    "title": "Desa Penglipuran dan Sekitarnya: Menyelami Kehidupan Asli Bali"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Pengantar:</s><s i=\"1\"> Kembali ke masa lalu dan larut dalam keindahan Bali yang belum tersentuh. Tur seharian ini menjanjikan perjalanan ke jantung kehidupan desa Bali yang otentik, keajaiban alamnya, serta warisan budayanya yang kaya. Dengan pemandu privat di sisi Anda, Anda akan menemukan permata tersembunyi pulau ini dan tradisi yang bertahan melintasi waktu.</s>",
+   "<s i=\"0\">Ringkasan sorotan:</s>",
+   "<s i=\"0\">Menyelami kehidupan desa Bali yang otentik di Penglipuran dan Kintamani.</s>",
+   "<s i=\"0\">Kagumi keahlian dan ketelitian pengrajin Bali di Ubud.</s>",
+   "<s i=\"0\">Nikmati cita rasa kaya kopi Bali di kebun lokal.</s>",
+   "<s i=\"0\">Rasakan penyegaran spiritual di Tirta Empul dan kagumi keindahan yang hijau dari Sawah Terasering Tegallalang.</s>",
+   "<s i=\"0\">Nikmati ketenangan Air Terjun Tibumana dan hutan hujan di sekitarnya.</s>",
+   "<s i=\"0\">Termasuk:</s>",
+   "<s i=\"0\">Pemandu privat ahli dengan penjelasan yang dipersonalisasi.</s>",
+   "<s i=\"0\">Transportasi nyaman dengan penjemputan dan pengantaran hotel.</s>",
+   "<s i=\"0\">Perjalanan melalui waktu, alam, dan budaya, dengan kenangan yang bertahan seumur hidup.</s>",
+   "<s i=\"0\">Terima kasih telah memilih tur Desa Penglipuran dan Sekelitarnya. Kami berharap perjalanan ini memberi Anda pemahaman yang lebih mendalam tentang tradisi Bali, keajaiban alam, dan harta karun budayanya. Selamat berkelana! (Perjalanan menyenangkan!)</s>"
+  ]
  },
  {
   "id": 39,
@@ -398,7 +601,11 @@
    "title": "Petualangan Snorkeling Taman Nasional Bali Barat: Terumbu Karang & Penyu",
    "excerpt": "Jelajahi ekosistem laut paling asri di Bali dalam ekspedisi snorkeling seharian ke Taman Nasional Bali Barat. Berangkat pagi dari Bali selatan dan melewati desa-desa indah di pesisir barat menuju pelabuhan nelayan terpencil Labuhan Lalang. Naiki jukung privat dan berlayar di perairan yang tenang…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Jelajahi ekosistem laut paling asri di Bali</s><s i=\"1\"> dalam ekspedisi snorkeling seharian ke Taman Nasional Bali Barat. Berangkat pagi dari Bali selatan dan melewati desa-desa indah di pesisir barat menuju pelabuhan nelayan terpencil </s><s i=\"2\">Labuhan Lalang</s><s i=\"3\">. Naiki jukung privat dan berlayar di perairan yang tenang, menuju pulau </s><s i=\"4\">Menjangan</s><s i=\"5\"> (kawasan laut terlindungi yang terkenal dengan taman karang yang belum tersentuh).</s>",
+   "<s i=\"0\">Dengan kejernihan yang sering melampaui 30 meter, snorkeling di sini termasuk yang terbaik di Indonesia. Berenanglah di atas terumbu karang meja yang berwarna cerah, kawanan ikan tropis, hiu karang, dan, jika beruntung, penyu yang merumput di padang rumput laut. Pemandu Anda menunjukkan spesies dan memastikan keamanan. Setelah dua sesi snorkeling di lokasi yang berbeda, nikmati makan siang Indonesia yang segar di atas kapal saat kapal melayang pelan dekat garis pantai mangrove. Pada perjalanan pulang, berhenti di </s><s i=\"1\">Air Panas Banyuwedang</s><s i=\"2\"> untuk berendam tenang di kolam air panas alami yang tersembunyi di antara pohon palem.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, sewa kapal, perlengkapan snorkeling, makan siang, penjemputan dan pengantaran hotel (Bali selatan).</s>"
+  ]
  },
  {
   "id": 57,
@@ -408,7 +615,12 @@
    "title": "Tur Senja Uluwatu: Tari Kecak, Pura & Makan Malam Seafood di Jimbaran",
    "excerpt": "Malam penuh drama, budaya, dan santap malam di tepi laut menanti dalam tur matahari terbenam klasik Bali ini. Sopir menjemput Anda pada sore hari dan menuju Semenanjung Bukit, rumah bagi garis pantai paling dramatis di Bali. Perhentian pertama: Pura Uluwatu, yang bertengger di tebing curam 70 meter di atas…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Malam penuh drama, budaya, dan santap malam di tepi laut</s><s i=\"1\"> menanti dalam tur matahari terbenam klasik Bali ini. Sopir menjemput Anda pada sore hari dan menuju Semenanjung Bukit, rumah bagi garis pantai paling dramatis di Bali. Perhentian pertama: </s><s i=\"2\">Pura Uluwatu</s><s i=\"3\">, yang bertengger di tebing curam 70 meter di atas Samudra Hindia yang bergemuruh. Berjalanlah menyusuri jalur tebing melewati monyet yang lincah, sementara pemandu Anda menjelaskan legenda asal-usul pura pada abad ke-11.</s>",
+   "<s i=\"0\">Ketika matahari turun, carilah tempat duduk Anda di amfiteater terbuka di dalam halaman pura. </s><s i=\"1\">Tari Api Kecak</s><s i=\"2\"> dimulai, sebuah pertunjukan hipnotis oleh puluhan pria tanpa busana yang melantun dalam pola ritmis yang saling berpaduan, menghidupkan kembali epos Ramayana dengan latar matahari terbenam. Tanpa alat musik, tanpa dialog, hanya api, suara, dan gemuruh ombak di bawah.</s>",
+   "<s i=\"0\">Malam berakhir di </s><s i=\"1\">Teluk Jimbaran</s><s i=\"2\">, di mana meja-meja ditata langsung di pasir di bawah naungan bintang. Hidang barbecue seafood segar tersaji: ikan panggang, udang, cumi, dan kerang dengan sambal Bali, nasi kukus, serta campuran sayur. Cahaya lentera yang lembut dan ombak yang membasuh kaki Anda menjadikan jamuan ini sulit terlupakan.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, sopir berbahasa Inggris, tiket masuk pura, tiket Kecak, makan malam seafood, penjemputan dan pengantaran hotel.</s>"
+  ]
  },
  {
   "id": 58,
@@ -418,7 +630,11 @@
    "title": "Sehari di Nusa Penida: Pantai Kelingking & Snorkeling di Crystal Bay",
    "excerpt": "Tetangga Bali yang lebih liar dan dramatis menanti dalam petualangan seharian ini. Kapal cepat berangkat pagi-pagi dari Pelabuhan Sanur dan tiba di Nusa Penida dalam waktu kurang dari 45 menit. Sopir di pulau menyambut Anda dan memulai perjalanan menantang ke Pantai Kelingking, tebing ikonik berbentuk T-Rex…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Tetangga Bali yang lebih liar dan dramatis menanti</s><s i=\"1\"> dalam petualangan seharian ini. Kapal cepat berangkat pagi-pagi dari Pelabuhan Sanur dan tiba di Nusa Penida dalam waktu kurang dari 45 menit. Sopir di pulau menyambut Anda dan memulai perjalanan menantang ke </s><s i=\"2\">Pantai Kelingking</s><s i=\"3\"> (tebing ikonik berbentuk T-Rex yang telah menjadi titik pandang paling banyak difoto di Bali). Menengoklah ke bawah, ke arah air turquoise yang membasuh pasir putih 200 meter di bawah sana.</s>",
+   "<s i=\"0\">Lanjutkan menyusuri pesisir selatan pulau menuju </s><s i=\"1\">Angel’s Billabong</s><s i=\"2\">, kolam alami tanpa batas yang terukir di batu kapur, dan </s><s i=\"3\">Broken Beach</s><s i=\"4\">, gerbang batu alami yang dialiri air. Setelah makan siang di restoran setempat, pengalaman berpindah ke bawah permukaan laut. Snorkellinglah di </s><s i=\"5\">Crystal Bay</s><s i=\"6\">, teluk terlindung dengan air tenang, karang yang sehat, dan kehidupan laut yang berlimpah, dan Anda mungkin melihat mola-mola (ikan matahari samudra) yang langka jika datang antara Juli dan Oktober.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Speedboat perjalanan pulang, sopir pulau, perlengkapan snorkeling, makan siang, semua tiket masuk, penjemputan dan pengantaran hotel (Bali selatan).</s>"
+  ]
  },
  {
   "id": 59,
@@ -428,7 +644,11 @@
    "title": "Kelas Membuat Perhiasan Perak & Emas di Bali: Lokakarya Perajin di Celuk",
    "excerpt": "Buat sendiri perhiasan khas Bali dalam lokakarya perak dan emas setengah hari di desa perajin Celuk, pusat tradisi kerajinan logam Bali selama beberapa generasi. Anda disambut di bengkel keluarga tempat para perajin perak telah menekuni keahliannya sejak tahun 1960-an."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Buat sendiri perhiasan khas Bali</s><s i=\"1\"> dalam lokakarya perak dan emas setengah hari di desa perajin </s><s i=\"2\">Celuk</s><s i=\"3\"> (pusat tradisi kerajinan logam Bali selama beberapa generasi). Anda diterima di bengkel keluarga tempat para perajin perak telah menekuni keahliannya sejak tahun 1960-an.</s>",
+   "<s i=\"0\">Pilih cincin, liontin, anting-anting, atau gelang. Seorang perajin yang sabar memandu Anda melalui setiap langkah: pelewatan, pemukulan, penyolderan, penghalusan, pemolesan, dan, jika Anda memilih, pemasangan batu. Tidak diperlukan pengalaman sebelumnya; lokakarya ini dirancang untuk pemula, pasangan, dan keluarga alike. Semua alat, bahan (perak atau berlapis emas), dan perlengkapan keselamatan disediakan. Anda pulang dengan karya buatan tangan Anda sendiri yang diberi cap khas lokakarya, serta penghargaan yang lebih dalam atas kesabaran yang dibutuhkan untuk membuat bahkan cincin sederhana.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Lokakarya 3 jam, bahan (sekitar 5 gram perak), alat, kudapan, karya jadi Anda untuk dibawa pulang. Upgrade emas opsional tersedia pada hari itu.</s>"
+  ]
  },
  {
   "id": 60,
@@ -438,7 +658,11 @@
    "title": "Tur Bersepeda Pedesaan Bali: Sawah, Desa & Air Terjun Tersembunyi",
    "excerpt": "Kayuh sepeda menyusuri Bali yang sesungguhnya dalam tur bersepeda santai yang membawa Anda keluar dari jalur wisata ke jantung kehidupan pedesaan. Berangkat dari sebuah desa di utara Ubud, Anda mendapat sepeda gunung dan helm berkualitas sebelum mengikuti pemandu di jalan-jalan sempit yang berkelok di antara…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Kayuh sepeda menyusuri Bali yang sesungguhnya</s><s i=\"1\"> dalam tur bersepeda yang tenang ini, yang membawa Anda keluar dari jalur wisata dan masuk ke jantung kehidupan pedesaan. Berangkat dari sebuah desa di utara Ubud, Anda mendapat sepeda gunung dan helm berkualitas sebelum mengikuti pemandu Anda menyusuri jalan sempit yang berkelok di antara sawah emerald, menembus rumpun bambu, dan melewati pekarangan keluarga tempat anak-anak melambai dan petani berhenti untuk tersenyum.</s>",
+   "<s i=\"0\">Rute ini sebagian besar menurun atau datar, tanpa pendakian yang berat. Sepanjang perjalanan, berhenti di pura setempat untuk menerima berkah dari seorang pendeta, kunjungi pekarangan keluarga untuk melihat bagaimana gula kelapa dibuat, dan isi ulang tenaga dengan air kelapa segar serta buah tropis musiman. Puncaknya adalah berenang di air terjung tersembunyi yang hanya bisa dicapai dengan jalan kaki, tempat Anda bisa menyegarkan diri di bawah derasnya air sebelum makan siang yang santai di rumah warga, yang dimasak oleh keluarga dari bahan yang tumbuh tak jauh dari meja Anda.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Sepeda gunung, helm, pemandu setempat, kunjungan pura, kudapan, makan siang, berenang di air terjung, transfer hotel (area Ubud). Durasi: 4–5 jam.</s>"
+  ]
  },
  {
   "id": 61,
@@ -448,7 +672,11 @@
    "title": "Arung Jeram di Sungai Ayung Bali: Jeram Hutan & Singgah di Air Terjun",
    "excerpt": "Arungi sungai terpanjang di Bali melewati hutan yang asri dalam petualangan arung jeram yang seru ini. Sungai Ayung membelah ngarai yang dalam di dekat Ubud, melewati sulur-sulur yang menjuntai, pahatan batu di dinding tebing, dan sawah terasering yang tampak di sela-sela rimbunnya pepohonan.…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Arungi sungai terpanjang di Bali melewati hutan yang asri</s><s i=\"1\"> dalam petualangan arung jeram yang seru ini. </s><s i=\"2\">Sungai Ayung</s><s i=\"3\"> membelah ngarai yang dalam di dekat Ubud, melewati sulur-sulur yang menjuntai, melintasi pahatan batu di dinding tebing, dan berjalan di samping sawah terasering yang tampak di sela rimbunnya pepohonan. Arus derasnya berkelas II–III, cukup menegangkan untuk membuat adrenalin melonjak, tetapi tetap aman untuk pemula dan keluarga dengan anak-anak berusia 8 tahun ke atas.</s>",
+   "<s i=\"0\">Setiap perahu membawa 4–6 orang beserta pemandu bersertifikat yang mengarahkan perahu dan berbagi cerita tentang makna budaya sungai ini. Rute sepanjang 10 kilometer ditempuh sekitar dua jam, dengan beberapa bagian tenang saat Anda dapat melayang dan menyerap suara hutan, burung, jangkrik, dan gemuruh jauh dari arus berikutnya. Di tengah perjalanan, berhenti sejenak di air terjung kecil untuk berenang di bawah aliran air yang sejuk. Setelah arus terakhir, naiklah di titik akhir, tempat ruang ganti, handuk, dan makan siang bufet panas menunggu.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Perlengkapan arung jeram, pemandu bersertifikat, pengarahan keselamatan, makan siang, handuk, fasilitas ganti pakaian, antar-jemput hotel (Ubud/Bali selatan).</s>"
+  ]
  },
  {
   "id": 62,
@@ -458,7 +686,11 @@
    "title": "Tur Jelajah Bali Timur: Taman Ujung, Virgin Beach & Bukit Asah",
    "excerpt": "Hindari keramaian dan temukan pesisir timur Bali yang masih liar dalam tur seharian ke wilayah yang paling jarang dikunjungi di pulau ini. Perjalanan dimulai dengan berkendara melewati kaki Gunung Agung, melewati sawah terasering dan sesekali tampak puncak gunung api. Perhentian pertama:…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Hindari keramaian dan temukan pesisir timur Bali yang masih liar</s><s i=\"1\"> dalam tur seharian ke wilayah yang paling jarang dikunjungi di pulau ini. Perjalanan Anda dimulai dengan berkendra melewati kaki Gunung Agung, melewati sawah terasering dan sesekali tampak puncak gunung apinya. Perhentian pertama: </s><s i=\"2\">Taman Ujung</s><s i=\"3\"> di Karangasem, kompleks kerajaan yang dipulihkan dengan indah, lengkap dengan kolam teratai, paviliun batu, dan latar laut.</s>",
+   "<s i=\"0\">Lanjutkan ke </s><s i=\"1\">Virgin Beach</s><s i=\"2\"> (</s><s i=\"3\">Pasir Putih</s><s i=\"4\">), teluk berpasir putih yang sunyi, terlindung oleh tebing di kedua ujungnya. Airnya tenang dan jernih, sempurna untuk berenang. Warung tradisional di belakang pantai menyajikan ikan panggang segar dan Bintang dingin, makan siang dengan kaki telanjang di pasir. Hari berakhir di </s><s i=\"5\">Bukit Asah</s><s i=\"6\">, bukit berumput dengan panorama Selat Lombok dan puncak-puncak Nusa Penida di kejauhan. Ini salah satu titik matahari terbenam terbaik di Bali, namun Anda hanya akan berbagi tempat ini dengan segelintir orang lain.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, sopir berbahasa Inggris, semua tiket masuk, makan siang, antar-jemput hotel (Bali selatan).</s>"
+  ]
  },
  {
   "id": 63,
@@ -468,7 +700,11 @@
    "title": "Kelas Memasak Bali: Tur Pasar, Hidangan Tradisional & Suasana Sawah",
    "excerpt": "Pelajari rahasia masakan Bali dari ladang hingga piring dalam kelas memasak setengah hari di tengah sawah Gianyar. Pengalaman dimulai pukul 7:30 pagi dengan mengunjungi pasar setempat, pasar yang sama tempat keluarga Bali berbelanja selama beberapa generasi. Instruktur Anda memandu…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Pelajari rahasia masakan Bali dari ladang hingga piring</s><s i=\"1\"> dalam kelas memasak setengah hari di tengah sawah Gianyar. Pengalaman Anda dimulai pukul 7:30 pagi dengan mengunjungi pasar setempat, pasar yang sama tempat keluarga Bali berbelanja selama beberapa generasi. Instruktur Anda memandu Anda melewati tumpukan kunyit dan lengkuas, tumpukan asam cukuh dan salak, bak berisi ikan yang baru ditangkap, serta kios rempah tempat Anda mencium aroma bahan yang akan Anda pakai.</s>",
+   "<s i=\"0\">Kembali ke sekolah memasak, sebuah paviliun terbuka yang menghadap sawah, Anda mendapat stasiun memasak sendiri. Siapkan menu lengkap: </s><s i=\"1\">Base Gede</s><s i=\"2\"> (bumbu dasar), sate ayam dengan saus kacang, tempeh renyah, sambal matah, dan yang ikonik </s><s i=\"3\">Bebek Betutu</s><s i=\"4\"> (bebek yang dimasak perlahan dibungkus daun pisang). Pelajari cara membelah kelapa dengan belati dan memarut daging kelapa segar. Masak di atas tungku arang tradisional dan selesaikan dengan menata semua hidangan dengan indah. Hadiahnya: memakan hidangan yang Anda siapkan sendiri, dengan pemandangan terbuka lembah di hadapan.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Tur pasar, stasiun memasak, semua bahan, buku resep cetak, hidangan, transfer hotel (area Ubud). Pilihan vegetarian dan vegan tersedia atas permintaan.</s>"
+  ]
  },
  {
   "id": 64,
@@ -478,7 +714,11 @@
    "title": "Petualangan ATV Bali: Lumpur, Sawah & Jalur Hutan",
    "excerpt": "Bersiaplah berlumpur dalam petualangan off-road paling seru di Bali. Pengalaman ATV ini membawa Anda menempuh lintasan 2 jam melewati dasar sungai, hutan bambu, pinggiran sawah, dan jalur lumpur yang dibuat khusus di hutan dekat Ubud. Tidak perlu pengalaman: pengarahan lengkap dan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Bersiaplah berlumpur dalam petualangan off-road paling seru di Bali</s><s i=\"1\">. Pengalaman ATV quad bike ini membawa Anda menempuh lintasan 2 jam yang mencakup dasar sungai, hutan bambu, pinggiran sawah, dan jalur lumpur yang dibuat khusus di hutan dekat Ubud. Tidak perlu pengalaman, pengarahan lengkap dan putaran lambat bersama pemandu memastikan Anda nyaman sebelum membuka gas.</s>",
+   "<s i=\"0\">ATV otomatis mudah dikendalikan oleh pengemudi di semua tingkat keterampilan. Setiap kendaraan terawat baik dengan perlengkapan keselamatan lengkap yang disediakan. Jalur ini dirancang untuk menyenangkan, bukan berbahaya: lubang lumpur yang dalam, turunan yang bergelombang, dan penyebangan sungai yang berciitan air adalah urutan hari ini. Anda akan menjadi kotor, jadi pakailah pakaian yang Anda tidak keberatan dirusak (kamar mandi dan ruang ganti tersedia). Rute ini melewati lahan pertanian setempat dan menawarkan pemandangan bukit di sekitarnya yang jarang sekali dilihat pengunjung.</s>",
+   "<s i=\"0\">Durasi:</s><s i=\"1\"> 2 jam mengendarai, sekitar 4 jam total termasuk transfer dan persiapan. Tersedia tur privat. Tersedia ATV tunggal dan tandem (2 orang).</s>"
+  ]
  },
  {
   "id": 65,
@@ -488,7 +728,11 @@
    "title": "Bali Zoo & Safari Gajah: Pagi di Kebun Binatang dengan Sarapan",
    "excerpt": "Pagi ramah keluarga bersama satwa-satwa paling menarik di Bali. Bali Zoo adalah rumah bagi lebih dari 500 satwa dari 85 spesies, banyak di antaranya asli Indonesia. Dimulai pukul 5:30 pagi memang terdengar pagi sekali, tetapi Anda akan mendapat pengalaman yang benar-benar berkesan: memberi makan gajah saat matahari terbit, sebelum…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Pagi ramah keluarga bersama satwa-satwa paling menarik di Bali</s><s i=\"1\">. Bali Zoo adalah rumah bagi lebih dari 500 satwa dari 85 spesies, banyak di antaranya asli Indonesia. Dimulai pukul 5:30 pagi memang terdengar pagi sekali, tetapi Anda akan mendapat pengalaman yang benar-benar berkesan: memberi makan gajah saat matahari terbit, sebelum keramaian datang.</s>",
+   "<s i=\"0\">Kunjungan Anda mencakup program </s><s i=\"1\">Sarapan dengan Orangutan</s><s i=\"2\"> berupa bufet sarapan yang ditata di atas dek kayu menghadap kandang orangutan, tempat Anda dapat melihat kera jinak ini bangun, saling grooming, dan berinteraksi dengan lingkungannya. Setelah sarapan, jelajahi sisa kebunumerator dengan tempo Anda sendiri: naiki kereta kecil yang melewati area hewan bebas, memegang ular (jika berani), memberi makan rusa dengan tangan, dan menonton pertunjukan burung. Kebunumerator ini cukup ringkas untuk dijelajahi dalam 3–4 jam, sehingga menjadi perjalanan setengah hari yang mudah dari lokasi mana pun di Bali selatan.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Tiket masuk zoo, sarapan bersama orangutan, sesi pemberian makan gajah, antar-jemput hotel (Bali selatan).</s>"
+  ]
  },
  {
   "id": 66,
@@ -498,7 +742,11 @@
    "title": "Trekking Air Terjun Rahasia Sambangan: Lompat Tebing & Seluncuran Alami",
    "excerpt": "Pengalaman air terjun paling menantang di Bali menanti di lembah tersembunyi Sambangan, sedikit di utara Lovina. Berbeda dengan air terjun yang ramai di selatan, Sambangan terasa seperti penemuan, dicapai lewat jalan setapak curam melewati kebun cengkeh dan kopi, dengan suara deras air yang semakin…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Pengalaman air terjun paling berani di Bali</s><s i=\"1\"> menanti Anda di lembah tersembunyi di Sambangan, sedikit di utara Lovina. Berbeda dengan air terjun yang ramai di selatan, Sambangan terasa seperti penemuan baru, yang hanya bisa dicapai lewat jalur curam melewati ladang cengkih dan kopi, sementara suara air yang mengalir deras terdengar semakin dekat saat Anda menurun.</s>",
+   "<s i=\"0\">Pemandu Anda akan mengantar Anda menyusuri sungai melewati rangkaian tujuh air terjun, masing-masing menawarkan pengalaman yang berbeda. Lompat dari tebing setinggi 10 meter ke dalam kolam biru turkuas yang dalam (</s><s i=\"1\">opsional tapi sangat disarankan</s><s i=\"2\">), meluncur turun melalui peluncur air batu alami yang permukaannya sudah dihaluskan oleh aliran selama berabad-abad, berenang melewati ngarai sempit yang dindingnya saling mendekat di atas Anda, dan berdiri di bawah air jatuh yang deras untuk memijat bahu secara alami. Jaket keselamatan disediakan bagi Anda yang ingin mengapung lebih ringan, sementara pemandu membawa perlengkapan pertolongan pertama dan selalu memantau kondisi di lokasi. Trek-nya sendiri berdurasi 30 menit per arah, dengan tingkat sedang, beberapa bagian yang curam, dan beberapa kali menyeberangi sungai.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Pemandu lokal, perlengkapan keselamatan (jaket keselamatan, helm), semua tiket masuk, makan siang, transfer hotel (area Lovina/Ubud). Tidak direkomendasikan untuk anak-anak di bawah 10 tahun atau bagi yang tidak bisa berenang.</s>"
+  ]
  },
  {
   "id": 67,
@@ -508,7 +756,11 @@
    "title": "Yoga & Meditasi Matahari Terbit di Sawah Ubud",
    "excerpt": "Awali hari dengan niat yang baik, dikelilingi hanya oleh sawah dan kicau burung. Sesi yoga pagi selama 2 jam ini berlangsung di panggung bambu yang dibangun khusus di tepi sawah terasering yang masih digarap, di jantung sabuk hijau Ubud. Matras, bantal, dan selimut disediakan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Mulai hari Anda dengan niat yang jelas, dikelilingi oleh hamparan sawah dan kicau burung</s><s i=\"1\">. Sesi yoga pagi selama 2 jam ini berlangsung di platform bambu yang sengaja dibuat, menggantung di tepi sawah yang sedang digarap, di jantung sabuk hijau Ubud. Matras, bantalan, dan selimut disediakan, cukup datang dengan diri Anda sendiri dan pikiran yang terbuka.</s>",
+   "<s i=\"0\">Sesi dimulai dengan latihan pernapasan yang dipandu saat matahari merambat di punggung lembah. Instruktur yoga bersertifikat memimpin aliran lembut yang cocok untuk semua tingkat, yang bergerak melalui pose berdiri, pembuka pinggul, putaran tubuh, dan savasana terpandu yang membuat Anda merasa membumi dan terpusat. Setelah praktik, secangkir teh jahe hasil panen lokal disajikan sementara Anda duduk tenang dan melihat petani menggarap sawah di bawah. Pengalaman ditutup dengan tur berjalan singkat menyusuri sawah, di mana pemandu Anda menjelaskan sistem irigasi subak dan falsafah Tri Hita Karana, prinsip keseimbangan antara manusia, alam, dan yang ilahi khas Bali.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Sesi yoga 90 menit, matras dan properti, teh jahe, jalan menyusuri sawah, transfer hotel (area Ubud). Cocok untuk semua tingkat kebugaran.</s>"
+  ]
  },
  {
   "id": 68,
@@ -518,7 +770,11 @@
    "title": "Bali Hari-Hari: Kehidupan Desa Tradisional & Belajar Bertani seperti Warga Lokal",
    "excerpt": "Rasakan irama pedesaan Bali selama sehari di Desa Taro yang abadi, tempat pariwisata nyaris belum menyentuh dan kehidupan sehari-hari mengikuti pola yang terbentuk berabad-abad lalu. Ini bukan pertunjukan untuk wisatawan: Anda bergabung dengan keluarga sungguhan yang melakukan pekerjaan sungguhan, dari menggarap tanah hingga menyiapkan banten untuk…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ikuti ritme kehidupan pedesaan Bali selama sehari</s><s i=\"1\"> di desa Taro yang abadi, hampir belum tersentuh oleh pariwisata, dan kehidupan sehari-hari mengikuti pola yang sudah ditetapkan berabad-abad lalu. Ini bukan pertunjukan untuk pengunjung, Anda bergabung dengan keluarga-keluarga nyata yang mengerjakan pekerjaan nyata, dari menggarap tanah hingga menyiapkan sesaji untuk pura desa.</s>",
+   "<s i=\"0\">Pagi Anda dimulai di halaman rumah keluarga dengan sarapan sederhana berupa pudding beras hitam dan buah segar. Ganti pakaian menjadi pakaian petani dan ikuti tuan rumah ke sawah: Anda mungkin menanam bibit padi, panen singkong, memberi makan babi, atau memperbaiki saluran irigasi tergantung musim. Tidak ada naskah yang tetap, hari ini mengikuti kebutuhan ladang. Makan siang yang mengenyangkan dimasak di atas api kayu dengan bahan yang baru dipetik beberapa menit lalu. Sore hari, bantu menyiapkan sesaji canang sari dari daun dan bunga kelapa, lalu ikut keluarga menaruhnya di pura rumah. Hari berakhir seperti berakhirnya setiap hari di sini: dengan kopi, percakapan, dan panorama matahari terbenam di atas lembah.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Imersi penuh sehari, semua makan, penerjemah dari pemandu lokal, transfer hotel (area Ubud). Hasilnya langsung mendukung desa.</s>"
+  ]
  },
  {
   "id": 69,
@@ -528,7 +784,10 @@
    "title": "Tur Kilat 2 Hari Ubud & Bali Utara",
    "excerpt": "Nikmati yang terbaik dari Ubud dan Bali utara hanya dalam dua hari yang padat. Hari pertama: kunjungi Sawah Terasering Tegallalang, Pura Tirta Empul, dan Monkey Forest di Ubud. Menginap di resor butik di Ubud dengan kolam renang dan pemandangan sawah. Hari kedua: menuju utara ke Ulun Danu…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Rasakan yang terbaik dari Ubud dan Bali Utara</s><s i=\"1\"> dalam hanya dua hari yang penuh aksi. Hari pertama: kunjungi Sawah Terasering Tegalalang, Pura Tirta Empul, dan Mandala Suci Wenara Wana di Ubud. Menginap semalam di resort butik Ubud dengan kolam renang dan pemandangan sawah terasering. Hari kedua: menuju utara ke Pura Ulun Danu Beratan, Air Terjun Gitgit, dan desa-desa tradisional Wanagiri. Kembali melalui jalan pegunungan yang scenic. Sempurna untuk pelancong yang waktu terbatas dan tidak ingin melewatkan sorotan utama.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 1 malam akomodasi, mobil pribadi, sopir berbahasa Inggris, semua tiket masuk, sarapan, antar-jemput hotel.</s>"
+  ]
  },
  {
   "id": 70,
@@ -538,7 +797,10 @@
    "title": "3 Hari Sorotan Bali: Ubud, Pura & Pantai",
    "excerpt": "Lihat yang terbaik dari Bali dalam itinerary 3 hari yang tertata pas. Hari pertama: tur budaya Ubud termasuk Monkey Forest, Sawah Terasering Tegallalang, dan Puri Ubud. Hari kedua: pura Uluwatu saat senja, tari api Kecak, dan makan malam seafood di Jimbaran. Hari ketiga: Pura Tanah Lot, belanja di Seminyak, dan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Lihat yang terbaik dari Bali</s><s i=\"1\"> dalam rencana perjalanan 3 hari yang berirama pas. Hari pertama: tur budaya Ubud yang mencakup Mandala Suci Wenara Wana, Sawah Terasering Tegalalang, dan Istana Ubud. Hari kedua: pura Uluwatu saat matahari terbenam, tarian api Kecak, dan makan malam seafood di Jimbaran. Hari ketiga: Pura Tanah Lot, belanja di Seminyak, dan klub pantai Canggu. Menginap di hotel Seminyak yang sentral dengan akses mudah ke semua tujuan. Ini adalah istirahat pendek terbaik untuk kunjungan pertama Anda.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 2 malam akomodasi, armada pribadi, tiket masuk, sarapan harian, satu makan malam, pemandu berbahasa Inggris.</s>"
+  ]
  },
  {
   "id": 71,
@@ -548,7 +810,10 @@
    "title": "4 Hari Menjelajah Bali: Gunung, Pesisir & Budaya",
    "excerpt": "Perjalanan 4 hari yang lengkap dari puncak-puncak gunung api Bali hingga pantai-pantai terbaiknya. Hari pertama: tiba dan menginap di Seminyak dengan jalan-jalan sore di pantai. Hari kedua: tur seharian di Ubud dengan sawah terasering, Monkey Forest, dan air terjun. Hari ketiga: pendakian matahari terbit Gunung Batur (opsional) atau…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Perjalanan 4 hari yang menyeluruh</s><s i=\"1\"> membawa Anda dari puncak-puncak vulkanik Bali hingga pantai-pantai terbaiknya. Hari pertama: tiba dan beristirahat di Seminyak dengan jalan-jalan sore di pantai. Hari kedua: tur seharian penuh di Ubud dengan sawah terasering, Mandala Suci Wenara Wana, dan air terjun. Hari ketiga: trekking saat matahari terbit naik Mount Batur (opsional) atau bersantai di resort, disusul matahari terbenam di Uluwatu dan tarian Kecak. Hari keempat: kunjungan ke Pura Tanah Lot dan transfer keberangkatan. Kombinasi seimbang antara petualangan, budaya, dan relaksasi.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 3 malam akomodasi, mobil pribadi dengan sopir, trekking Mount Batur (opsional), tiket masuk, sarapan harian, transfer airport.</s>"
+  ]
  },
  {
   "id": 72,
@@ -558,7 +823,10 @@
    "title": "6 Hari Menjelajah Pulau Bali: Petualangan Keliling",
    "excerpt": "Kelilingi seluruh pulau dalam enam hari yang tak terlupakan. Menginap di tiga wilayah berbeda: Seminyak (2 malam), Ubud (2 malam), dan Amed di pesisir timur (2 malam). Sorotannya antara lain: Tanah Lot saat senja, jantung seni Ubud, pemandangan gunung api Kintamani, Taman Tirta Gangga, pantai hitam Amed…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Kelilingi seluruh pulau</s><s i=\"1\"> selama enam hari yang tak terlupakan. Menginap di tiga wilayah berbeda: Seminyak (2 malam), Ubud (2 malam), dan Amed di pesisir timur (2 malam). Sorotan yang tak boleh dilewatkan: Tanah Lot saat matahari terbenam, pusat seni Ubud, pemandangan gunung api Kintamani, Taman Air Tirta Gangga, pantai pasir hitam dan snorkeling di Amed, Pura Lempuyang (Gerbang Surgawi), serta hari terakhir di Sanur dengan jalur tepi pantainya yang santai. Tur ini dirancang untuk pelancong yang ingin kedalaman dan keragaman.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 5 malam akomodasi, mobil pribadi, pemandu berbahasa Inggris, semua tiket masuk, sarapan harian, transfer airport.</s>"
+  ]
  },
  {
   "id": 73,
@@ -568,7 +836,10 @@
    "title": "7 Hari Bali Terlengkap: Menyelami Seluruh Pulau",
    "excerpt": "Pengalaman Bali yang paling lengkap selama tujuh hari, mencakup setiap wilayah di pulau yang memesona ini. Menginap di Seminyak, Ubud, dan pesisir timur yang tenang. Nikmati matahari terbit di Pura Uluwatu, sore di sawah Ubud, snorkeling pagi di Amed, dan matahari terbenam di Tanah Lot. Tur ini mencakup 11…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Pengalaman Bali yang paling lengkap</s><s i=\"1\"> sepanjang tujuh hari yang mencakup setiap wilayah pulau ajaib ini. Menginap di Seminyak, Ubud, dan pesisir timur yang tenang. Rasakan matahari terbit di Pura Uluwatu, sore hari di sawah Ubud, snorkeling pagi di Amed, dan matahari terbenam di Tanah Lot. Tur ini mencakup 11 kali makan, kelas memasak, pertunjukan tarian Bali, upacara pemberkatan pura, dan waktu luang untuk menjelajah sendiri. Tempo perjalanannya sengaja santai, tanpa terburu-buru antar titik.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 6 malam akomodasi (hotel butik pilihan terbaik), sopir-pemandu pribadi, sarapan harian, 4 makan siang, 2 makan malam, kelas memasak, semua tiket masuk, asuransi perjalanan, transfer airport.</s>"
+  ]
  },
  {
   "id": 74,
@@ -578,7 +849,10 @@
    "title": "8 Hari Grand Tour Bali: Dari Gunung ke Pulau",
    "excerpt": "Tur Bali paling lengkap, termasuk Pulau Nusa Penida dan pesisir timur. Hari 1–2: budaya Ubud, sawah terasering, air terjun. Hari 3–4: Bali timur dengan Tirta Gangga, Pura Lempuyang, dan pesisir Amed yang tenang. Hari 5: sehari penuh di Nusa Penida (Pantai Kelingking, Crystal Bay). Hari…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Tur Bali paling menyeluruh</s><s i=\"1\"> mencakup pulau Nusa Penida dan pesisir timur. Hari 1-2: budaya Ubud, sawah terasering, air terjun. Hari 3-4: Bali timur dengan Tirta Gangga, Pura Lempuyang, dan pesisir tenang di Amed. Hari 5: perjalanan seharian ke pulau Nusa Penida (Pantai Kelingking, Crystal Bay). Hari 6-7: bersantai di pantai Seminyak/Canggu, matahari terbenam di Uluwatu, Tanah Lot. Hari 8: perpisahan. Kelas memasak, lokakarya kerajinan perak, dan pertunjukan tarian tradisional sudah termasuk.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 7 malam akomodasi, feri ke Nusa Penida, semua transfer, pemandu, 4 kali makan, lokakarya, semua tiket masuk.</s>"
+  ]
  },
  {
   "id": 75,
@@ -588,7 +862,10 @@
    "title": "9 Hari Liburan di Bali & Kepulauan Gili",
    "excerpt": "Padukan yang terbaik dari Bali dengan surga Kepulauan Gili. Hari 1–3: sorotan budaya dan pantai Bali (Ubud, Uluwatu, Tanah Lot). Hari 4–6: kapal cepat ke Gili Trawangan untuk pantai pasir putih, snorkeling bersama penyu, dan bersepeda keliling pulau. Hari 7–9: kembali ke Bali untuk bersantai di Seminyak dan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Gabungkan yang terbaik dari Bali dengan Kepulauan Gili yang surgawi</s><s i=\"1\">. Hari 1-3: sorotan budaya dan pantai Bali (Ubud, Uluwatu, Tanah Lot). Hari 4-6: kapal cepat ke Gili Trawangan untuk pantai pasir putih, snorkeling bersama penyu, dan bersepeda keliling pulau. Hari 7-9: kembali ke Bali untuk bersantai di Seminyak dan matahari terbenam perpisahan di Teluk Jimbaran. Rute ini menyeimbangkan budaya, petualangan, dan relaksasi pantai murni.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 8 malam akomodasi, kapal cepat ke Gili, perlengkapan snorkeling, sewa sepeda di Gili T, semua transfer, sarapan harian, 3 makan siang.</s>"
+  ]
  },
  {
   "id": 76,
@@ -598,7 +875,10 @@
    "title": "10 Hari Menyelami Bali: Budaya, Alam & Kebugaran",
    "excerpt": "Pengalaman Bali paling mendalam bagi Anda yang ingin melampaui jalur wisata. Menginap 3 malam di Ubud untuk pura, sawah, dan kebugaran, 2 malam di Bali utara (Lovina) untuk lumba-lumba dan pantai pasir hitam, 2 malam di Amed untuk snorkeling dan bersantai, dan 3 malam di Seminyak untuk…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Pengalaman Bali paling mendalam</s><s i=\"1\"> bagi Anda yang ingin melampaui jalur wisata. Menginap 3 malam di Ubud untuk pura, sawah, dan kebugaran, 2 malam di Bali utara (Lovina) untuk lumba-lumba dan pantai pasir hitam, 2 malam di Amed untuk snorkeling dan bersantai, dan 3 malam di Seminyak untuk bersantai di pantai mewah. Termasuk yoga harian, sesi pengobatan tradisional, kunjungan ke sekolah lokal, dan hari spa perpisahan.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 9 malam akomodasi, mobil pribadi dengan sopir dan pemandu, sesi yoga harian, pengobatan tradisional, kunjungan ke sekolah, sebagian besar makan, antar-jemput airport, asuransi perjalanan.</s>"
+  ]
  },
  {
   "id": 77,
@@ -608,7 +888,15 @@
    "title": "5 Hari Tur Bali Lengkap: Pura, Pantai & Pemandangan Gunung Api",
    "excerpt": "Itinerary 5 hari yang pas bagi wisatawan yang ingin mendalami Bali tanpa perjalanan yang terlalu panjang. Tur ini mencakup sorotan wajib Bali sambil menyisakan ruang untuk penemuan spontan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Itinerary 5 hari yang pas</s><s i=\"1\"> bagi wisatawan yang ingin mendalami Bali tanpa perjalanan yang terlalu panjang. Tur ini mencakup sorotan wajib Bali sambil menyisakan ruang untuk penemuan spontan.</s>",
+   "<s i=\"0\">Hari 1, kedatangan dan senja di Seminyak:</s><s i=\"1\"> Penjemputan dari airport dan transfer ke hotel butik Seminyak Anda. Jalan kaki sore di sepanjang Double Six Beach, lengkap dengan koktail saat senja di bar tepi pantai.</s>",
+   "<s i=\"0\">Hari 2, jantung budaya Ubud:</s><s i=\"1\"> Jelajah seharian di Ubud: Sawah Terasering Tegalalang, Mandala Suci Wenara Wana, Pura Tirta Empul, dan kunjungan ke rumah tradisional Bali. Makan siang di warung yang menghadap sawah.</s>",
+   "<s i=\"0\">Hari 3, Uluwatu dan Jimbaran:</s><s i=\"1\"> Pagi Anda bebas untuk bersantai. Kunjungan sore ke Pura Uluwatu yang berdiri di tebing dramatis. Pertunjukan Tari Api Kecak saat matahari terbenam. Makan malam seafood bakar di Teluk Jimbaran dengan kaki Anda di pasir.</s>",
+   "<s i=\"0\">Hari 4, Tanah Lot dan Canggu:</s><s i=\"1\"> Kunjungan pagi ke Pura Tanah Lot. Sore menjelajahi beach club dan kafe di Canggu. Malam bebas untuk menjelajahi suasana makan-makan di Seminyak.</s>",
+   "<s i=\"0\">Hari 5, keberangkatan:</s><s i=\"1\"> Berenang pagi dan sarapan. Transfer ke airport dengan berhenti di pasar lokal untuk oleh-oleh menit terakhir.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 4 malam akomodasi, mobil pribadi dengan sopir berbahasa Inggris, semua tiket masuk, sarapan harian, 2 makan siang, 1 makan malam di Jimbaran, antar-jemput airport.</s>"
+  ]
  },
  {
   "id": 78,
@@ -618,7 +906,10 @@
    "title": "Tur Mingguan Jumat–Minggu: Pasar Malam & Beach Club Bali",
    "excerpt": "Rasakan Bali setelah gelap dalam tur mingguan dari Jumat hingga Minggu ini. Setiap malam mengunjungi tempat yang berbeda: bar koktail Seminyak pada Jumat, lounge jazz Ubud pada Sabtu, dan beach club Canggu saat senja pada Minggu. Termasuk akses VIP dan satu minuman selamat datang setiap malam."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Rasakan Bali setelah gelap</s><s i=\"1\"> dalam tur mingguan dari Jumat hingga Minggu ini. Setiap malam mengunjungi tempat yang berbeda: bar koktail Seminyak pada Jumat, lounge jazz Ubud pada Sabtu, dan beach club Canggu saat senja pada Minggu. Termasuk akses VIP dan satu minuman selamat datang setiap malam.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 3 malam, akses VIP, 3 minuman selamat datang, transfer pribadi.</s>"
+  ]
  },
  {
   "id": 79,
@@ -628,7 +919,10 @@
    "title": "Jumat Malam di Ubud: Makan Malam, Tari & Seni Lokal",
    "excerpt": "Ubud hidup pada Jumat malam dengan pertunjukan tari tradisional, pasar seni lokal, dan musik langsung. Tur ini mengajak Anda menikmati suasana malam Ubud: mulai dengan menu cicip di restoran tepi sawah, saksikan tari Legong di Puri Ubud, jelajahi pasar malam, dan akhiri dengan koktail…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ubud hidup pada Jumat malam</s><s i=\"1\"> dengan pertunjukan tari tradisional, pasar seni lokal, dan musik langsung. Tur ini mengajak Anda menikmati suasana malam Ubud: mulai dengan menu cicip di restoran tepi sawah, saksikan tari Legong di Puri Ubud, jelajahi pasar malam, dan akhiri dengan koktail di bar atap.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Makan malam, tiket pertunjukan tari, pemandu, transfer.</s>"
+  ]
  },
  {
   "id": 81,
@@ -638,7 +932,10 @@
    "title": "Paket Mingguan Senin–Rabu: Kebugaran & Budaya Bali",
    "excerpt": "Awali minggu Anda dengan cara Bali. Senin pagi yoga di sawah Ubud, Selasa pengobatan tradisional dan hari spa, Rabu lokakarya membuat perak dan kunjungan ke pura. Program mingguan terstruktur yang dirancang untuk digital nomad dan wisatawan yang tinggal lama."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Awali minggu Anda dengan cara Bali</s><s i=\"1\">. Senin pagi yoga di sawah Ubud, Selasa pengobatan tradisional dan hari spa, Rabu lokakarya membuat perak dan kunjungan ke pura. Program mingguan terstruktur yang dirancang untuk digital nomad dan wisatawan yang tinggal lama.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 3 sesi, semua bahan, makan siang, transfer (area Ubud).</s>"
+  ]
  },
  {
   "id": 82,
@@ -648,7 +945,10 @@
    "title": "Pasar & Memasak Hari Senin: Awali Minggu di Dapur Bali",
    "excerpt": "Senin adalah hari pasar di Gianyar. Bergabunglah dengan koki kami saat fajar untuk menjelajahi pasar malam Gianyar yang ramai, memilih bahan-bahan paling segar, lalu menuju sekolah memasak untuk kelas praktik. Belajar membuat sate lilit, lawar, dan pepes ikan. Santap hasil masakan Anda untuk makan siang."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Senin adalah hari pasar di Gianyar</s><s i=\"1\">. Bergabunglah dengan koki kami saat fajar untuk menjelajahi pasar malam Gianyar yang ramai, memilih bahan-bahan paling segar, lalu menuju sekolah memasak untuk kelas praktik. Belajar membuat sate lilit, lawar, dan pepes ikan. Santap hasil masakan Anda untuk makan siang.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Tur pasar, kelas memasak, semua bahan, resep, makan siang.</s>"
+  ]
  },
  {
   "id": 83,
@@ -658,7 +958,10 @@
    "title": "Open Trip Bali: Gabung Grup & Cari Teman Baru",
    "excerpt": "Berangkat sendiri, menjelajah bersama. Open trip kami adalah perjalanan grup dengan itinerary tetap tempat Anda bergabung dengan wisatawan lain. Cocok untuk petualang solo dan penjelajah yang hemat. Pilih dari wisata sehari di Ubud, Nusa Penida, Bali utara, atau pendakian matahari terbit gunung api."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Berangkat sendiri, menjelajah bersama</s><s i=\"1\">. Open trip kami adalah perjalanan grup dengan itinerary tetap tempat Anda bergabung dengan wisatawan lain. Cocok untuk petualang solo dan penjelajah yang hemat. Pilih dari wisata sehari di Ubud, Nusa Penida, Bali utara, atau pendakian matahari terbit gunung api.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Pemandu, semua tiket masuk, makan siang, antar-jemput hotel (area tertentu). Kelompok kecil 4–8 orang.</s>"
+  ]
  },
  {
   "id": 84,
@@ -668,7 +971,10 @@
    "title": "Sabtu di Seminyak: Belanja, Spa & Koktail Saat Senja",
    "excerpt": "Hari terbaik di Seminyak dimulai dengan belanja di butik-butik Jalan Kayu Aya, dilanjutkan perawatan spa 90 menit, dan diakhiri koktail saat matahari terbenam di La Plancha atau Potato Head. Pemandu mengurus reservasi sehingga Anda tak perlu mengantre."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Hari terbaik di Seminyak</s><s i=\"1\"> dimulai dengan belanja di butik-butik Jalan Kayu Aya, dilanjutkan perawatan spa 90 menit, dan diakhiri koktail saat matahari terbenam di La Plancha atau Potato Head. Pemandu mengurus reservasi sehingga Anda tak perlu mengantre.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Perawatan spa, satu koktail, pemandu, transfer.</s>"
+  ]
  },
  {
   "id": 85,
@@ -678,7 +984,10 @@
    "title": "Brunch Minggu & Hari di Beach Club: Minggu Paling Seru di Bali",
    "excerpt": "Hari Minggu di Bali tidak ada duanya. Mulai dengan brunch sampanye di tempat hits Canggu, habiskan sore bersantai di kolam Finns Beach Club, dan tutup dengan DJ live saat matahari terbenam. Minggu yang dihabiskan dengan baik."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Hari Minggu di Bali tidak ada duanya</s><s i=\"1\">. Mulai dengan brunch sampanye di tempat hits Canggu, habiskan sore bersantai di kolam Finns Beach Club, dan tutup dengan DJ live saat matahari terbenam. Minggu yang dihabiskan dengan baik.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Brunch, reservasi daybed, satu minuman, transfer.</s>"
+  ]
  },
  {
   "id": 86,
@@ -688,7 +997,10 @@
    "title": "Kamis Kreatif di Ubud: Batik, Melukis & Keramik",
    "excerpt": "Salurkan kreativitas Anda dalam sehari penuh seni Bali. Lokakarya batik pagi di sanggar tradisional, kelas melukis siang di galeri tepi sungai, dan sesi membuat tembikar saat senja. Bawa pulang semua karya Anda."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Salurkan kreativitas Anda</s><s i=\"1\"> dalam sehari penuh seni Bali. Lokakarya batik pagi di sanggar tradisional, kelas melukis siang di galeri tepi sungai, dan sesi membuat tembikar saat senja. Bawa pulang semua karya Anda.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 3 lokakarya, semua bahan, makan siang, transfer.</s>"
+  ]
  },
  {
   "id": 87,
@@ -698,7 +1010,10 @@
    "title": "Selasa di Bali Utara: Air Terjun, Pura & Air Panas",
    "excerpt": "Tinggalkan Bali selatan sejenak dan jelajahi lanskap hijau Bali utara. Kunjungi Air Terjun Sekumpul yang menakjubkan, Pura Ulun Danu Beratan di tepi danau, dan berendam di Air Panas Banjar. Sehari penuh keajaiban alam dengan sedikit keramaian."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Tinggalkan Bali selatan untuk satu hari</s><s i=\"1\"> dan jelajahi lanskap hijau Bali Utara. Kunjungi Air Terjun Sekumpul yang menakjubkan, Pura Ulun Danu Beratan di tepi danau, dan berendam di Air Panas Banjar. Sehari penuh keajaiban alam dengan sedikit keramaian.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil pribadi, pemandu, semua tiket masuk, makan siang, air panas.</s>"
+  ]
  },
  {
   "id": 88,
@@ -708,7 +1023,10 @@
    "title": "Rabu di Bali Timur: Gerbang Surga, Tirta Gangga & Virgin Beach",
    "excerpt": "Wisata sehari paling fotogenik di Bali: kunjungi Pura Lempuyang (Gerbang Surga), Taman Tirta Gangga, dan akhiri di Virgin Beach untuk berenang dan menikmati ikan bakar segar. Rabu adalah hari paling sepi di tempat-tempat populer ini."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Perjalanan sehari paling fotogenik di Bali:</s><s i=\"1\"> kunjungi Pura Lempuyang (Gerbang Surga), Taman Air Tirta Gangga, dan akhiri di Virgin Beach untuk berenang serta menikmati ikan bakar segar. Rabu adalah hari paling sepi di titik-titik populer ini.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil pribadi, pemandu, semua tiket masuk, makan siang.</s>"
+  ]
  },
  {
   "id": 89,
@@ -718,7 +1036,10 @@
    "title": "Liburan Akhir Pekan: 2 Malam di Nusa Lembongan",
    "excerpt": "Tinggalkan daratan untuk akhir pekan di Pulau Nusa Lembongan yang santai. Naik kapal cepat pada Jumat pagi, habiskan dua hari snorkeling, berkayak, dan menjelajahi pulau dengan skuter. Kembali Minggu sore. Termasuk menginap di bungalo butik di tepi pantai."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Tinggalkan daratan utama</s><s i=\"1\"> untuk akhir pekan di pulau yang santai, Nusa Lembongan. Ambil perahu cepat pada hari Jumat, habiskan dua hari snorkeling, mengayuh, dan menjelajahi pulau dengan skuter. Kembali pada Minggu sore. Termasuk akomodasi bungalow butik di tepi pantai.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Perahu cepat(return), 2 malam akomodasi, perlengkapan snorkeling, sarapan.</s>"
+  ]
  },
  {
   "id": 90,
@@ -728,7 +1049,10 @@
    "title": "4 Hari Tur Budaya Bali Tengah & Selatan",
    "excerpt": "Temukan jantung spiritual Bali dalam empat hari yang tertata pas. Hari 1: pura, sawah terasering, dan Monkey Forest di Ubud. Hari 2: matahari terbit di Gunung Batur atau bersantai, lalu senja di Uluwatu dan tari Kecak. Hari 3: Tanah Lot, Canggu, dan Seminyak. Hari 4: spa pagi dan kepulangan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Temukan jantung spiritual Bali</s><s i=\"1\"> dalam empat hari yang tertata pas. Hari 1: pura, sawah terasering, dan Monkey Forest di Ubud. Hari 2: matahari terbit di Gunung Batur atau bersantai, lalu senja di Uluwatu dan tari Kecak. Hari 3: Tanah Lot, Canggu, dan Seminyak. Hari 4: spa pagi dan kepulangan.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 3 malam akomodasi, mobil pribadi, pemandu, sarapan, 2 makan siang.</s>"
+  ]
  },
  {
   "id": 91,
@@ -738,7 +1062,10 @@
    "title": "6 Hari Petualangan Bali & Nusa Penida",
    "excerpt": "Enam hari berisi sorotan terbaik Bali ditambah liburan ke pulau. Hari 1–3 mencakup Ubud, Uluwatu, dan Tanah Lot. Hari 4 sehari penuh di Nusa Penida. Hari 5 menjelajahi Seminyak dan Canggu. Hari 6 perpisahan dengan perawatan spa."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Enam hari sorotan terbaik Bali plus perpindahan ke pulau.</s><s i=\"1\"> Hari 1–3 mencakup Ubud, Uluwatu, dan Tanah Lot. Hari 4 adalah tur sehari penuh ke Nusa Penida. Hari 5 menjelajahi Seminyak dan Canggu. Hari 6 adalah perpisahan dengan perawatan spa.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> 5 malam, mobil pribadi, feri ke Nusa Penida, pemandu, sarapan.</s>"
+  ]
  },
  {
   "id": 92,
@@ -798,7 +1125,10 @@
    "title": "Tur Menjelajah Pantai Bali: Matahari, Pasir & Ombak",
    "excerpt": "Jelajahi pantai-pantai terbaik Bali dari selatan ke utara. Pagi di Pantai Padang Padang (terkenal lewat film Eat Pray Love), dilanjutkan ke Pantai Bingin dengan pemandangan tebing kapur yang dramatis. Makan siang seafood segar di Teluk Jimbaran. Sore di Pantai Balangan untuk berselancar (termasuk kelas). Akhiri hari di Pantai Kuta untuk…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Jelajahi pantai-pantai terbaik Bali</s><s i=\"1\"> dari selatan ke utara. Pagi di </s><s i=\"2\">Pantai Padang Padang</s><s i=\"3\"> (terkenal lewat film Eat Pray Love), dilanjutkan ke </s><s i=\"4\">Pantai Bingin</s><s i=\"5\"> dengan pemandangan tebing kapur yang dramatis. Makan siang di </s><s i=\"6\">Teluk Jimbaran</s><s i=\"7\"> dengan seafood segar. Sore di </s><s i=\"8\">Pantai Balangan</s><s i=\"9\"> untuk berselancar (termasuk kelas). Akhiri hari di </s><s i=\"10\">Pantai Kuta</s><s i=\"11\"> untuk matahari terbenam Bali yang ikonik. Hari yang sempurna bagi pencinta pantai yang ingin melihat keragaman garis pantai Bali.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, pelajaran berselancar + perlengkapan, makan siang, tempat duduk payung, penjemputan hotel.</s>"
+  ]
  },
  {
   "id": 100,
@@ -808,7 +1138,10 @@
    "title": "Tur Budaya & Sejarah Bali: Pura Kuno & Warisan Kerajaan",
    "excerpt": "Jelajahi 1.000 tahun peradaban Bali. Kunjungi candi tebing Gunung Kawi dari abad ke-9, taman air kerajaan Tirta Gangga, dan Kerta Gosa dengan lukisan langit-langitnya yang terkenal."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Menyusuri 1 000 tahun peradaban Bali</s><s i=\"1\">. Kunjungi candi tebing </s><s i=\"2\">Gunung Kawi</s><s i=\"3\"> dari abad ke-9, serta taman air kerajaan </s><s i=\"4\">Tirta Gangga</s><s i=\"5\">, dan </s><s i=\"6\">Kerta Gosa</s><s i=\"7\"> (balai pengadilan) dengan lukisan langit-langitnya yang terkenal. Pelajari pengaruh Kerajaan Majapahit, sejarah kolonial Belanda, dan sistem kasta khas Bali dari pemandu Anda yang expert. Termasuk kunjungan ke </s><s i=\"8\">desa tradisional</s><s i=\"9\"> tempat para tetua berbagi sejarah lisan yang diwariskan turun-temurun.</s>",
+   "<s i=\"0\">Termasuk:</s><s i=\"1\"> Mobil privat, pemandu sejarah, semua tiket masuk, makan siang tradisional, penyewaan sarung yang sesuai untuk pura.</s>"
+  ]
  },
  {
   "id": 101,
@@ -898,7 +1231,9 @@
    "title": "Tur Sepeda Listrik Berpemandu di Sawah Terasering Jatiluwih",
    "excerpt": "Temukan keindahan pedesaan Bali yang memukau dengan tur sepeda listrik berpemandu di Sawah Terasering Jatiluwih. Petualangan aktif ini membawa Anda melewati sawah terasering Jatiluwih yang terdaftar sebagai Warisan Dunia UNESCO, terkenal dengan sistem irigasi subak kunonya dan hamparan hijau…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Temukan keindahan memukau pedesaan Bali dengan Tur Sepeda Listrik Berpemandu di Sawah Terasering Jatiluwih. Petualangan aktif ini membawa Anda menyusuri sawah terasering Jatiluwih yang terdaftar sebagai Warisan Dunia UNESCO, terkenal dengan sistem irigasi subak kunonya dan hamparan hijau zamrud. Dengan mengendarai sepeda listrik yang mudah dikendalikan, Anda meluncur dengan santai menyusuri desa-desa yang sepi, jalur pegunungan, dan jalan yang splendid, sambil menikmati angin sejuk dan panorama Gunung Batukaru. Pemandu lokal profesional Anda akan membagikan cerita menarik tentang tradisi sawah, budaya lokal, dan kehidupan sehari-hari di Bali. Sepanjang perjalanan, Anda akan berhenti untuk melihat pura bersejarah dan mengobrol dengan petani yang ramah. Tur ini mencakup antar-jemput hotel, sepeda listrik premium, helm keselamatan, air mineral, dan makan siang lezat yang diolah dari bahan organik segar di restoran lokal yang menghadapi terasering spektakuler itu.</s>"
+  ]
  },
  {
   "id": 110,
@@ -908,7 +1243,9 @@
    "title": "Tur Senja Pura Uluwatu dan Tari Api Kecak",
    "excerpt": "Nikmati salah satu daya tarik budaya dan alam paling ikonik di Bali dengan tur senja Pura Uluwatu dan tari api Kecak. Wisata berpemandu ini membawa Anda ke pura di tepi tebing Uluwatu yang dramatis, bertengger 70 meter di atas deburan Samudra Hindia, dengan panorama matahari terbenam yang spektakuler…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Nikmati salah satu daya tarik budaya dan alam paling ikonik di Bali melalui Tur Senja Pura Uluwatu dan Tari Api Kecak. Excursi berpemandu ini membawa Anda ke Pura Uluwatu yang dramatis di tepi tebing, bertengger 70 meter di atas deburan Samudra Hindia, dengan panorama matahari terbenam yang spektakuler. Saat matahari tenggelam di bawah cakrawala, Anda akan menyaksati Tari Api Kecak yang memukau, tarian dan drama tradisional Bali yang ditampilkan oleh paduan lebih dari 50 pria yang melantunkan ‘cak-cak-cak’ sementara penari api memperagakan adegan dari epos Ramayana. Pemandu lokal Anda akan menjelaskan sejarah kaya Pura Uluwatu, makna spiritualnya dalam Hindu Bali, serta simbolisme tarian tersebut. Tur ini mencakup antar-jemput bolak-balik yang nyaman dari hotel Anda, layanan pemandu profesional, dan tiket masuk Pura Uluwatu. Sebuah malam yang tak terlupakan, penuh energi spiritual, budaya, dan keindahan alam.</s>"
+  ]
  },
  {
   "id": 111,
@@ -918,7 +1255,9 @@
    "title": "Pengalaman Kuliner Lobong di Ubud",
    "excerpt": "Selami budaya Bali dengan Pengalaman Kuliner Lobong di Ubud. Tur memasak langsung ini dimulai di pasar lokal yang ramai, tempat Anda belajar memilih bahan tropis segar, rempah-rempah yang harum, dan bumbu tradisional. Setibanya di pekarangan keluarga, Anda…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Selami budaya Bali dengan Pengalaman Kuliner Lobong di Ubud. Tur memasak langsung ini dimulai di pasar lokal yang ramai, tempat Anda belajar memilih bahan tropis segar, rempah yang harum, dan herba tradisional. Upon tiba di pekarangan keluarga, Anda disambut dengan minuman yang menyegarkan sebelum menjelajah kebun organik mereka. Di bawah bimbingan koki lokal profesional, Anda akan menyiapkan beberapa hidangan klasik Bali menggunakan cobek dan ulekan batu tradisional. Pelajari keseimbangan rasa rahasia yang menjadi ciri khas bumbu base gede. Sesi ini berakhir dengan makan siang prasmanan bersama, di mana Anda dapat menikmati hidangan lezat yang baru saja Anda masak. Ideal untuk pencinta kuliner yang mencari pengalaman budaya otentik bersama keluarga di jantung Bali.</s>"
+  ]
  },
  {
   "id": 112,
@@ -928,7 +1267,9 @@
    "title": "Kelas Memasak Paon Bali di Ubud",
    "excerpt": "Pelajari rahasia masakan Bali yang otentik di kelas memasak Paon Bali di desa tradisional Laplapan, dekat Ubud. Petualangan kuliner Anda dimulai dengan kunjungan pagi ke pasar lokal yang ramai untuk memilih bahan tropis segar, bumbu yang harum, dan rempah lokal. Setelah itu,…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Buka rahasia kuliner Bali yang otentik dengan Kelas Memasak Paon Bali di desa tradisional Laplapan, dekat Ubud. Petualangan kuliner Anda dimulai dengan kunjungan pagi ke pasar lokal yang ramai untuk memilih bahan tropis segar, herba yang harum, dan rempah lokal. Setelah itu, nikmati jalan kaki berpemandu yang splendid melintasi sawah lokal untuk mengamati kehidupan bertani Bali tradisional. Berlangsung di dalam pekarangan keluarga yang indah, Anda akan dibimbing dengan hangat oleh Puspa dan para koki lokal ahli yang membantu Anda menyiapkan resep tradisional Bali dalam suasana dapur-kebun yang santai dan ramah. Pelajari seni menyeimbangkan rasa manis, pedas, dan gurih dengan menggunakan cobek dan ulekan batu. Pengalaman ini berakhir dengan jamuan lezat dari kreasi Anda sendiri, dilengkapi buku resep agar Anda dapat membuat kembali cita rasa Bali ini di rumah.</s>"
+  ]
  },
  {
   "id": 113,
@@ -998,7 +1339,9 @@
    "title": "Tur Trekking Berpemandu ke Air Terjun Gitgit",
    "excerpt": "Temukan keindahan Bali utara dengan tur trekking berpemandu ke Air Terjun Gitgit. Petualangan ini membawa Anda melewati kebun kopi, cengkeh, dan kakao yang rimbun menuju Air Terjun Gitgit yang megah, salah satu air terjun tertinggi dan paling spektakuler di Bali. Dipandu oleh…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Temukan keindahan Bali utara dengan tur trekking berpemandu ke Air Terjun Gitgit. Petualangan ini membawa Anda melewati kebun kopi, cengkeh, dan kakao yang rimbun menuju Air Terjun Gitgit yang megah, salah satu air terjun tertinggi dan paling spektakuler di Bali. Dibimbing pemandu lokal profesional, Anda akan mendaki jalur-jalur lembah yang indah, menyeberangi jembatan bambu yang sederhana, serta berenang di kolam alami yang sejuk dan menyegarkan di bawah air terjunan. Sepanjang rute, pemandu Anda akan menjelaskan ekologi setempat, praktik bertani tradisional, serta makna spiritual air dalam Hindu Bali. Paket tur ini mencakup antar-jemput hotel dengan kendaraan ber-AC dari Lovina atau Singaraja, layanan pemandu profesional, seluruh tiket masuk, air mineral dingin, serta makan siang lezat berisi hidangan khas Bali di restoran dengan pemandangan jurang hutan yang memukau.</s>"
+  ]
  },
  {
   "id": 120,
@@ -1008,7 +1351,9 @@
    "title": "Tur Budaya Pura Besakih, Pura Induk",
    "excerpt": "Temukan jantung spiritual Bali dengan tur budaya ke Pura Besakih. Terletak di lereng Gunung Agung yang disucikan, Besakih adalah kompleks pura terbesar, terpenting, dan paling suci bagi umat Hindu Bali. Wisata budaya berpemandu ini mengajak Anda melewati…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Temukan jantung spiritual Bali dengan tur budaya ke Pura Besakih. Terletak di lereng Gunung Agung yang disucikan, Besakih adalah kompleks pura terbesar, terpenting, dan paling suci bagi umat Hindu Bali. Wisata budaya berpemanduan ini membawa Anda menyusuri kompleks megah yang terdiri atas 23 pura berbeda, dengan Pura Penataran Agung sebagai pusatnya. Pemandu lokal profesional Anda akan membagikan wawasan menarik tentang sejarah pura yang beribu-ribu tahun, kelangsungan hayatnya yang ajaib melewati letusan gunung berapi tahun 1963, serta perannya yang penting dalam kehidupan spiritual Bali. Kagumilah candi bertingkat (meru) yang menjulang dan gerbang candi bentar yang megah dengan latar gunung yang dramatis. Tur ini mencakup antar-jemput bolak-balik yang nyaman, penyewaan sarung lokal, pemandu yang berpengalaman, dan seluruh biaya masuk. Pengalaman penting bagi siapa pun yang ingin memahami warisan budaya yang dalam dan devosi spiritual Bali.</s>"
+  ]
  },
  {
   "id": 121,
@@ -1018,7 +1363,9 @@
    "title": "Bersantai di Pemandian Air Panas Alami Batur",
    "excerpt": "Santai dan segarkan tubuh serta pikiran di pemandian air panas alami Batur, di tepi Danau Batur yang indah di Kintamani. Pemandian ini memiliki beberapa kolam air panas alami berisi air kaya mineral yang dipanaskan jauh di dalam Gunung Batur. Suhu airnya…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Santai dan segarkan tubuh serta pikiran di pemandian air panas alami Batur, di tepi Danau Batur yang indah di Kintamani. Pemandian ini memiliki beberapa kolam air panas alami berisi air kaya mineral yang dipanaskan jauh di dalam Gunung Batur. Suhu air berisar dari 37 hingga 41 derajat Celsius, cocok untuk merelakskan otot yang lelah serta meningkatkan kesehatan dan kesejahteraan. Nikmati panorama yang mengagumkan dari Danau Batur vulkanik dan dinding-dinding kaldera di sekitarnya sambil berendam di air hangat. Fasilitas ini menyediakan perlengkapan modern seperti shower bersih, ruang loker, ruang ganti, handuk segar, restoran tepi danau yang menyajikan makanan lokal dan internasional yang lezat, serta tempat duduk berjemur di sisi kolam. Pelarian yang sempurna dan menenangkan setelah pendakian berat Gunung Batur pada dini hari, atau sebagai perjalanan harian yang tenang dari Ubud.</s>"
+  ]
  },
  {
   "id": 122,
@@ -1028,7 +1375,9 @@
    "title": "Kelas Selancar Berpemandu di Pantai Seminyak",
    "excerpt": "Belajar menunggangi ombak Bali dengan kelas selancar berpemandu yang personal di Pantai Seminyak yang indah. Cocok untuk pemula maupun peselancar tingkat menengah, pengalaman ini dipandu oleh instruktur lokal bersertifikat dan sangat berpengalaman yang mengutamakan keselamatan dan keseruan. Kelas dimulai dengan…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Belajar menunggangi ombak Bali dengan kelas selancar berpemandu yang personal di Pantai Seminyak yang indah. Cocok untuk pemula maupun peselancar tingkat menengah, pengalaman ini dipandu oleh instruktur lokal bersertifikat dan sangat berpengalaman yang mengutamakan keselamatan dan keseruan. Kelas dimulai dengan penjelasan singkat tentang keselamatan di pantai dan peragaan berdayung sebelum Anda bergerak ke area ombak hangat Seminyak yang berdasir pasir. Instruktur khusus Anda akan berada di dalam air bersama Anda sepanjang waktu, memberikan masukan yang personal dan membantu Anda menangkap ombak pertama. Termasuk penyewaan papan selancar premium, baju lengan pelindung, perlindungan matahari, dan air mineral kemasan yang menyegarkan. Aktivitas luar ruangan yang otentik dan sangat direkomendasikan bagi para pelancong yang ingin menikmati budaya selancar kelas dunia Bali dalam lingkungan yang aman dan mendukung.</s>"
+  ]
  },
  {
   "id": 123,
@@ -1038,7 +1387,9 @@
    "title": "Tur Trekking Berpemandu di Lembah Sidemen",
    "excerpt": "Temukan keindahan pedesaan Bali yang masih alami dengan tur trekking berpemandu di Lembah Sidemen. Pengalaman berjalan kaki ini membawa Anda melewati sawah terasering yang tenang, lembah sungai yang indah, dan desa-desa pertanian tradisional Sidemen di Bali timur. Dipimpin oleh…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Temukan keindahan pedesaan Bali yang masih alami dengan tur trekking berpemandu di Lembah Sidemen. Pengalaman berjalan kaki ini membawa Anda melewati sawah terasering yang tenang, lembah sungai yang indah, dan desa-desa pertanian tradisional Sidemen di Bali timur. Dipimpin oleh pemandu lokal yang lahir dan dibesarkan di lembah ini, Anda akan belajar tentang sistem irigasi subak tradisional Bali, pembudidaya buah dan rempah setempat, serta kehidupan sehari-hari di desa. Nikmati pemandangan spektakuler Gunung Agung tanpa halangan saat berjalan menyusuri jalan setapak yang sederhana. Tur ini cocok untuk semua tingkat kebugaran dan dapat disesuaikan dengan ritme Anda. Termasuk biaya masuk, pemandu lokal, air mineral, serta makan siang khas Bali yang lezat di warung lokal yang menghadap lembah. Pengalaman otentik yang jauh dari keramaian wisatawan.</s>"
+  ]
  },
  {
   "id": 124,
@@ -1048,7 +1399,9 @@
    "title": "Tur Pura Lempuyang, Gerbang Surga",
    "excerpt": "Ikuti perjalanan memikat ke Bali timur dengan tur Pura Lempuyang, Gerbang Surga. Pengalaman berpemandu ini membawa Anda ke salah satu pura tertua dan paling dihormati di Bali, Pura Penataran Agung Lempuyang, di lereng Gunung Lempuyang. Berdiri di antara candi bentar yang ikonik,…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ikuti perjalanan memikat ke Bali timur dengan tur Pura Lempuyang, Gerbang Surga. Pengalaman berpemandu ini membawa Anda ke salah satu pura tertua dan paling dihormati di Bali, Pura Penataran Agung Lempuyang, di lereng Gunung Lempuyang. Berdiri di antara candi bentar yang ikonik, Anda akan membingkai Gunung Agung yang agung di latar belakang, dalam pemandangan yang mengagumkan dan menyegarkan secara spiritual. Pemandu lokal ahli Anda akan membagikan sejarah, makna kesucian, serta tata cara yang perlu dihormati di tempat suci ini, sehingga kunjungan Anda berlangsung dengan hormat. Tur ini juga mencakup kunjungan ke elegan Taman Tirta Gangga dan Air Terjun Tukad Cepung yang memukau. Termasuk biaya masuk pura, transportasi dalam kendaraan ber-AC, dan air mineral dalam botol. Sempurna untuk pencinta fotografi dan pencinta budaya.</s>"
+  ]
  },
  {
   "id": 125,
@@ -1058,7 +1411,9 @@
    "title": "Tur Berpemandu Danau dan Pura Bedugul",
    "excerpt": "Temukan keindahan dataran tinggi Bali tengah dengan tur berpemandu danau dan pura Bedugul. Wisata seharian ini membawa Anda ke Pura Ulun Danu Beratan yang ikonik, pura air yang menawan di tepi Danau Beratan, dikelilingi pegunungan vulkanik yang berselimut kabut.…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Temukan keindahan dataran tinggi Bali tengah dengan tur berpemandu danau dan pura Bedugul. Wisata seharian ini membawa Anda ke Pura Ulun Danu Beratan yang ikonik, pura air yang menawan di tepi Danau Beratan, dikelilingi pegunungan vulkanik yang berselimut kabut. Pemandu lokal ahli Anda akan membagikan makna kesucian pura ini, yang didedikasikan kepada Dewi Danu, dewi danau dan sungai. Anda juga akan mengunjungi Pasar Tradisional Bedugul yang subur, penuh buah eksotis segar, rempah, dan bunga, disusul kunjungan ke Danau Buyan dan Danau Tamblingan yang tenang. Tur ini mencakup penjemputan hotel dan pengantaran kembali dengan kendaraan pribadi ber-AC, seluruh biaya masuk, serta makan siang lezat dengan pemandangandanau yang mencolok. Ideal untuk pencinta fotografi dan bagi mereka yang mencari lanskap dataran tinggi yang tenang.</s>"
+  ]
  },
  {
   "id": 126,
@@ -1068,7 +1423,9 @@
    "title": "Tur Jalan Kaki Pasar Seni Tradisional Ubud",
    "excerpt": "Temukan kekayaan kerajinan dan perdagangan lokal Bali dalam tur jalan kaki Pasar Seni Tradisional Ubud. Didampingi pemandu lokal berpengalaman, Anda akan menyusuri lapak-lapak pasar terbuka yang ramai di seberang Puri Ubud. Tur ini mengajak Anda mendalami asal-usul…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Temukan kekayaan kerajinan dan perdagangan lokal Bali dalam tur jalan kaki Pasar Seni Tradisional Ubud. Didampingi pemandu lokal berpengalaman, Anda akan menyusuri lapak-lapak pasar terbuka yang ramai di seberang Puri Ubud. Tur ini mengajak Anda mendalami asal-usul kerajinan tangan Bali, termasuk selendang sutra yang dianyam tangan dengan detail rumit, kemeja katun yang ringan, keranjang anyaman buatan tangan, topi bergaya bohemian, serta ukiran kayu yang unik. Pemandu Anda akan menjelaskan simbolisme budaya di balik motif tradisional dan berbagi teknik tawar-menawar yang hormat dan ramah dalam bahasa setempat. Di sepanjang jalan, nikmati camilan khas Bali dan air mineral yang menyegarkan. Ini adalah pengalaman berjalan edukatif yang menyenangkan bagi mereka yang ingin memahami kehidupan sehari-hari masyarakat setempat yang autentik dan mendukung pengrajin lokal yang mandiri.</s>"
+  ]
  },
  {
   "id": 127,
@@ -1078,7 +1435,9 @@
    "title": "Tur Jalan Kaki Budaya di Sawah Terasering Tegallalang",
    "excerpt": "Ikuti tur jalan kaki budaya di Sawah Terasering Tegallalang di Ubud yang terkenal di dunia. Dipandu oleh seorang petani Bali, Anda akan menyusuri lanskap berundak yang memukau sambil mengagumi kecerdasan sistem irigasi tradisional ‘Subak’, yang berasal dari…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ikuti tur jalan kaki budaya di Sawah Terasering Tegallalang di Ubud yang terkenal di dunia. Dipandu oleh seorang petani Bali, Anda akan menyusuri lanskap berundak yang memukau sambil mengagumi kecerdasan sistem irigasi tradisional ‘Subak’, yang berasal dari abad ke-9 dan diakui sebagai situs Warisan Dunia UNESCO. Pelajari siklus bertani berjenjang, dari menanam dan memanen padi, langsung dari mereka yang memelihara sawah terasering tersebut. Tur ini membawa Anda ke jalur yang jarang dilalui, ke sudut-sudut hening di lembah, tempat Anda dapat bertemu keluarga setempat, mengamati kerajinan tradisional, dan menikmati panorama spektakuler jauh dari titik-titik wisata yang ramai. Termasuk biaya masuk, pencicipan air kelapa langsung dari pohonnya, dan pemandu lokal yang berpengalaman. Rasakanlah jiwa asli dan warisan pertanian Ubud.</s>"
+  ]
  },
  {
   "id": 128,
@@ -1088,7 +1447,9 @@
    "title": "Wisata Snorkeling Sehari di Pulau Menjangan",
    "excerpt": "Ikuti petualangan snorkeling seharian yang luar biasa ke Pulau Menjangan, kawasan laut yang masih asri di dalam Taman Nasional Bali Barat. Terkenal dengan air yang termasuk paling jernih dan terumbu karang paling semarak di Bali, Menjangan menawarkan pengalaman bawah laut yang tak tertandingi. Anda…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ikuti petualangan snorkeling seharian yang luar biasa ke Pulau Menjangan, kawasan laut yang masih asri di dalam Taman Nasional Bali Barat. Terkenal dengan air yang termasuk paling jernih dan terumbu karang paling semarak di Bali, Menjangan menawarkan pengalaman bawah laut yang tak tertandingi. Anda memulai hari dengan perjalanan nyaman ber-AC dari hotel ke Pelabuhan Banyumandi, tempat Anda akan menaiki perahu tradisional. Dengan bimbingan pemandu snorkeling profesional setempat, Anda akan menjelajahi dua titik terumbu yang berbeda, termasuk dinding karang yang curam dan dipenuhi ikan berwarna-warni, penyu laut, serta formasi karang yang masih utuh. Selain snorkeling, tur ini mencakup izin masuk taman nasional, perlengkapan snorkeling berkualitas tinggi, makan siang khas Indonesia yang lezat dihidangkan di pantai, serta air minum yang menyegarkan. Perjalanan seharian yang sempurna bagi pencinta laut dan pencinta alam yang mencari warisan laut terbaik Bali.</s>"
+  ]
  },
  {
   "id": 129,
@@ -1098,7 +1459,9 @@
    "title": "Melukat di Mata Air Suci Tirta Empul",
    "excerpt": "Ikuti perjalanan spiritual yang mendalam dengan tur melukat di Tirta Empul, Tampaksiring. Pengalaman suci ini memperkenalkan Anda pada ritual Hindu Bali kuno, melukat, upacara penyucian untuk membersihkan pikiran, tubuh, dan jiwa. Dipandu oleh pemandu lokal yang penuh hormat…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ikuti perjalanan spiritual yang mendalam dengan tur melukat di mata air suci Tirta Empul, Tampaksiring. Pengalaman suci ini memperkenalkan Anda pada ritual Hindu Bali kuno, melukat, upacara penyucian yang bertujuan untuk membersihkan pikiran, tubuh, dan jiwa. Dipandu oleh pemandu lokal yang penuh hormat, Anda akan mempelajari sejarah pura air dari abad ke-10, kuil-kuil indahnya yang sarat ukiran, serta makna budaya mata air alami ini. Anda akan mengenakkan sarong upacara tradisional dan memasuki kolam jernih yang sejuk untuk berdoa dan berendam di bawah rangkaian tiga puluh sumber air suci. Tur ini mencakup penjemputan dan pengantaran hotel, seluruh biaya masuk pura, sesaji upacara (canang sari), penyewaan sabuk upacara dan sarong, serta pemandu lokal profesional. Cocok bagi pelancong yang mencari koneksi spiritual yang otentik serta pemahaman mendalam tentang tradisi budaya Bali yang masih hidup.</s>"
+  ]
  },
  {
   "id": 130,
@@ -1108,7 +1471,9 @@
    "title": "Tur Air Terjun Kanto Lampo",
    "excerpt": "Ikuti perjalanan memikat ke Air Terjun Kanto Lampo di kawasan Gianyar yang indah. Air terjun musiman bertingkat yang menakjubkan ini terkenal dengan formasi batu berundaknya, yang menciptakan efek seperti tirai bertingkat saat air mata air yang sejuk mengalir…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ikuti perjalanan memikat ke Air Terjun Kanto Lampo, yang terletak di kawasan Gianyar yang indah di Bali. Air Terjun musiman bertingkat yang menakjubkan ini terkenal dengan formasi batu berundak yang unik, yang menciptakan efek tirai bertingkat yang indah ketika air mata air alami yang sejuk mengalir turun ke dalam kolam dangkal yang mudah dijangkau. Berbeda dengan air terjunan lain yang jatuh di dalam ngarai yang dalam, Kanto Lampo memungkinkan pengunjung untuk mudah berjalan menghanyut di dalam air dan berdiri tepat di bawah cipruan air yang lembut dan menyegarkan, untuk peluang memotret dari dekat yang terbaik. Pemandu lokal yang berpengalaman akan mendampingi Anda, menjelaskan detail geologi alami, flora hutan di sekitarnya, serta makna penting sistem sungai ini dalam tradisi pembasuhan air Bali. Paket tur ini mencakup transportasi privat yang nyaman untuk perjalanan pulang-pergi, seluruh biaya masuk, air mineral yang menyegarkan, dan panduan keselamatan. Pengalaman ini sangat direkomendasikan bagi keluarga, pencinta alam, dan fotografer yang mencari suasana alam Bali yang otentik.</s>"
+  ]
  },
  {
   "id": 131,
@@ -1118,7 +1483,9 @@
    "title": "Tur Melukat di Air Terjun Kanto Lampo",
    "excerpt": "Perjalanan setengah hari ke air terjun suci Kanto Lampo di tepi sungai, tempat ritual penyucian melukat telah dijalankan selama berabad-abad. Jalannya menurun melewati sawah terasering dan pohon beringin tua sebelum tiba di tirai air mata air bertingkat yang memberi tempat ini…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Perjalanan setengah hari menuju Air Terjun suci Kanto Lampo di tepi sungai, tempat ritual penyucian melukat Bali telah dijalankan selama berabad-abad. Jalur menuju ke sana menurun melewati sawah terasering dan pohon beringin tua sebelum sampai pada tirai air mata air bertingkat yang memberi nama tempat ini. Pengunjung berjalan langsung masuk ke kolam dangkal di bawah air terjunan ini, satu-satunya air terjunan besar di Bali yang memungkinkan hal tersebut, untuk menikmati air mineral sejuk yang membuat warga lokal datang dari seluruh pulau untuk berendam. Seorang pemangku lokal (pendeta pura) bergabung dalam tur ini untuk menjelaskan makna spiritual tempat ini serta peran pura air dalam kosmologi Bali. Pengalaman ini mencakup transportasi privat yang nyaman untuk perjalanan pulang-pergi dari Ubud atau Sanur, seorang pemandu sopir berbahasa Inggris, seluruh sumbangan masuk, air mineral dalam botol, serta sarong untuk memasuki area pura.</s>"
+  ]
  },
  {
   "id": 132,
@@ -1128,7 +1495,9 @@
    "title": "Trekking Berpemandu ke Air Terjun Suci Sekumpul",
    "excerpt": "Ikuti perjalanan sehari ke Air Terjun Sekumpul, yang dianggap sebagai rangkaian air terjun paling spektakuler di Bali. Terletak di perbukitan berhutan yang terjal di Buleleng, Bali utara, keajaiban alam ini terdiri dari setidaknya tujuh air terjun sempit yang terjun hingga delapan puluh meter ke bawah…"
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Ikuti perjalanan sehari yang sepenuhnya membenami diri ke Air Terjun Sekumpul, yang secara luas dianggap sebagai rangkaian air terjunan paling spektakuler di Bali. Terletak di perbukitan terjal dan berhutan di Buleleng, Bali Utara, keajaiban alam ini terdiri dari setidaknya tujuh air terjunan terpisah yang sempit, jatuh hingga delapan puluh meter menuruni tebing hutan yang curam. Dengan bimbingan pemandu lokal yang mengenal baik tempat ini, Anda akan mendaki jalur-jalur indah melalui desa-desa tradisional, kebun cengkeh, dan kebun buah tropis sebelum turun melalui anak tangga batu ke dalam jurang yang dalam. Anda akan menyeberangi sungai-sungai sejuk dan berdiri di dasar air terjunan utama yang berkabut, merasakan kekuatan mentah mata air gunung. Tur ini mencakup transportasi untuk perjalanan pulang-pergi dengan kendaraan privat ber-AC, seorang pemandu lokal berpengalaman, seluruh biaya masuk taman nasional, air minum dalam botol yang menyegarkan, serta makan siang tradisional yang lezat dengan panorama lembah. Sangat direkomendasikan untuk pencinta alam, pendaki aktif, dan fotografer.</s>"
+  ]
  },
  {
   "id": 133,
@@ -1138,6 +1507,17 @@
    "title": "Jelajah Desa Adat Penglipuran",
    "excerpt": "Jalan-jalan setengah hari di desa Bali Aga berusia 700 tahun di dataran tinggi Bangli: jalan batu, upacara yang masih hidup, dan ketenangan yang sudah lama hilang dari Bali selatan."
   },
-  "bodyLater": true
+  "body": [
+   "<s i=\"0\">Jalan-jalan setengah hari di desa Bali Aga berusia 700 tahun di dataran tinggi Bangli: jalan batu, upacara yang masih hidup, dan ketenangan yang sudah lama hilang dari Bali selatan.</s>",
+   "<s i=\"0\">Pengalamannya</s>",
+   "<s i=\"0\">Tata letak:</s><s i=\"1\"> Satu jalur utama membentang dari gerbang desa ke pura, diapit oleh halaman rumah tradisional yang identik di balik pagar hidup yang rapi. Penglipuran terpilih sebagai </s><s i=\"2\">UN Tourism Best Tourism Village 2023</s><s i=\"3\">.</s>",
+   "<s i=\"0\">Budaya yang hidup:</s><s i=\"1\"> Persembahan harian, tarian tradisional, dan upacara </s><s i=\"2\">Mianin (Ngaben)</s><s i=\"3\"> yang unik. Di sini yang dipersembahkan adalah seekor sapi utuh, bukan arca tiruan yang dipahat.</s>",
+   "<s i=\"0\">Yang bisa dilakukan:</s><s i=\"1\"> Kelas masak Bali, tarian, melukis bambu, dan makan malam khas desa. Tersedia penginapan semalam di Feel Accommodation.</s>",
+   "<s i=\"0\">Hal yang perlu Anda ketahui sebelum berangkat</s>",
+   "<s i=\"0\">Durasi:</s><s i=\"1\"> ~2–3 jam (mandiri atau dengan pemandu lokal).</s>",
+   "<s i=\"0\">Jam:</s><s i=\"1\"> Setiap hari 08:00–18:30.</s>",
+   "<s i=\"0\">Lokasi:</s><s i=\"1\"> Kabupaten Bangli, Bali Timur, dengan perjalanan singkat menuju dataran tinggi.</s>",
+   "<s i=\"0\">Pemesanan:</s><s i=\"1\"> melalui WhatsApp.</s>"
+  ]
  }
 ]
