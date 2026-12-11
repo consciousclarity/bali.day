@@ -1,1 +1,65 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "culture-temples",
+  "hash": "e9a4b971a6",
+  "fields": {
+   "title": "Kultur & Tempel",
+   "description": "Tempel, Zeremonien, traditionelle Dörfer und balinesische Kunst und Handwerk."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "nature-waterfalls",
+  "hash": "93e399853d",
+  "fields": {
+   "title": "Natur & Wasserfälle",
+   "description": "Wasserfälle, Reisterrassen, Vulkane, Seen und Wanderungen durch den Dschungel."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "beaches-islands",
+  "hash": "b38f755189",
+  "fields": {
+   "title": "Strände, Inseln & Meer",
+   "description": "Strände, Inseltouren, Schnorcheln, Tauchen und Surfen."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "adventure",
+  "hash": "fa472b531b",
+  "fields": {
+   "title": "Abenteuer",
+   "description": "Rafting, ATV-Fahrten, Schaukeln, Seilrutschen und andere aktive Tage."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "food-cooking",
+  "hash": "f635c995d2",
+  "fields": {
+   "title": "Essen & Kochen",
+   "description": "Kochkurse, Märkte, Kaffee und unvergessliche Mahlzeiten."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "wellness",
+  "hash": "6a68ac5ff1",
+  "fields": {
+   "title": "Wellness",
+   "description": "Yoga, Spa, Meditation, heiße Quellen und traditionelle Heilkunde."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "multi-day-tours",
+  "hash": "89e21b9dad",
+  "fields": {
+   "title": "mehrtägige Touren",
+   "description": "Touren über zwei oder mehr Tage, bei denen wir die Planung für Sie übernehmen."
+  }
+ }
+]
