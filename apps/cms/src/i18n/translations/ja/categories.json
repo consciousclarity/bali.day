@@ -1,1 +1,65 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "culture-temples",
+  "hash": "e9a4b971a6",
+  "fields": {
+   "title": "文化と寺院",
+   "description": "寺院、儀式、伝統の村、そしてバリ島の芸術と工芸。"
+  }
+ },
+ {
+  "id": 2,
+  "slug": "nature-waterfalls",
+  "hash": "93e399853d",
+  "fields": {
+   "title": "自然と滝",
+   "description": "滝、棚田、火山、湖、そしてジャングルウォーク。"
+  }
+ },
+ {
+  "id": 3,
+  "slug": "beaches-islands",
+  "hash": "b38f755189",
+  "fields": {
+   "title": "海と島",
+   "description": "ビーチ、島の旅、スノークリング、ダイビング、サーフィン。"
+  }
+ },
+ {
+  "id": 4,
+  "slug": "adventure",
+  "hash": "fa472b531b",
+  "fields": {
+   "title": "アドベンチャー",
+   "description": "ラフティング、ATV体験、スイング、ZIPライン、そしてアクティブな一日。"
+  }
+ },
+ {
+  "id": 5,
+  "slug": "food-cooking",
+  "hash": "f635c995d2",
+  "fields": {
+   "title": "食と料理",
+   "description": "料理教室、マーケット、コーヒー、そして忘れられない食事。"
+  }
+ },
+ {
+  "id": 6,
+  "slug": "wellness",
+  "hash": "6a68ac5ff1",
+  "fields": {
+   "title": "ウェルネス",
+   "description": "ヨガ、スパ、瞑想、温泉、そして伝統的な療養。"
+  }
+ },
+ {
+  "id": 7,
+  "slug": "multi-day-tours",
+  "hash": "89e21b9dad",
+  "fields": {
+   "title": "周遊ツアー",
+   "description": "2日以上のコースで、旅程の計画はおまかせください。"
+  }
+ }
+]
