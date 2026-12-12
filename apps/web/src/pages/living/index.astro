@@ -5,10 +5,12 @@ import { prayerTimes } from '../../lib/prayer'
 import { hijri, hijriLabel } from '../../lib/hijri'
 import { baliTodayKey } from '../../lib/today'
 import { t, intlLocale } from '../../lib/i18n'
+import { list, safe, emptyList, type Page } from '../../lib/cms'
 
 const today = baliTodayKey()
 const next = occasions(today).slice(0, 3)
 const pt = prayerTimes(today)
+const guides = await safe(list<Page>('pages', { 'where[section][equals]': 'living', sort: 'order', limit: 50, depth: 0 }), emptyList<Page>())
 const fmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
 ---
 <Base title={t('living.title', "Living in Bali")} description={t('living.description', "Practical calendars for everyone living in Bali: holidays and closures for every faith, prayer times, otonan and weton, and today's conditions.")}>
@@ -43,6 +45,17 @@ const fmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 's
       <p>{t('living.temples-desc', "When each temple holds its odalan.")}</p>
     </a>
   </div>
+
+  {guides.docs.length > 0 && (
+    <section class="guides">
+      <h2>{t('living.guides', "Guides for living here")}</h2>
+      <ul>
+        {guides.docs.map((g) => (
+          <li><a href={`/living/${g.slug}/`}><strong>{g.title}</strong>{g.excerpt && <span>{g.excerpt}</span>}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -56,4 +69,11 @@ const fmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 's
   .card li { padding: 3px 0; }
   .tag { font: 600 var(--step--2) / 1.3 var(--sans); color: var(--accent-strong); }
   .times { font-size: var(--step--1); }
+  .guides { margin-top: var(--s-8); border-top: 1px solid var(--ink); padding-top: var(--s-4); }
+  .guides h2 { font-size: var(--step-3); }
+  .guides ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--s-2) var(--s-6); }
+  .guides a { display: block; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .guides a:hover strong { color: var(--accent-strong); }
+  .guides strong { display: block; font-size: var(--step-1); }
+  .guides span { display: block; color: var(--ink-2); font-size: var(--step--1); margin-top: 2px; }
 </style>
