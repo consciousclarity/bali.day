@@ -1020,7 +1020,7 @@
   "hash": "1001385c15",
   "fields": {
    "title": "Descubrimiento de la isla de Bali (Bali) en 6 días: aventura de vuelta completa",
-   "excerpt": "Rodea toda la isla en seis días inolvidables. Alojamiento en tres regiones distintas: Seminyak (Seminyak) (2 noches), Ubud (Ubud) (2 noches) y Amed (Amed) en la costa este (2 noches). Destacan: Tanah Lot (Tanah Lot) al atardecer, el corazón artístico de Ubud (Ubud), las vistas del volcán Kintamani (Kintamani), el Palacio de Agua de Tirta Gangga (Tirta Gangga Water Palace), las playas de arena negra y el esnórquel de Amed (Amed), el Templo Lempuyang (Lempuyang Temple) (Gates of Heaven) y un último día en Sanur (Sanur) con su paseo informal junto al mar. Este tour está pensado para viajeros que quieren profundidad y variedad."
+   "excerpt": "Rodea toda la isla en seis días inolvidables. Alojamiento en tres regiones distintas: Seminyak (Seminyak) (2 noches), Ubud (Ubud) (2 noches) y Amed (Amed) en la costa este (2 noches). Destacan: Tanah Lot (Tanah Lot) al atardecer, el corazón artístico de Ubud (Ubud), las vistas del volcán Kintamani (Kintamani), el Palacio de Agua de Tirta Gangga (Tirta Gangga Water Palace), las playas de arena negra de Amed (Amed)…"
   },
   "body": [
    "<s i=\"0\">Rodea toda la isla</s><s i=\"1\"> en seis días inolvidables. Alojamiento en tres regiones distintas: Seminyak (Seminyak) (2 noches), Ubud (Ubud) (2 noches) y Amed (Amed) en la costa este (2 noches). Destacan: Tanah Lot (Tanah Lot) al atardecer, el corazón artístico de Ubud (Ubud), las vistas del volcán Kintamani (Kintamani), el Palacio de Agua de Tirta Gangga (Tirta Gangga Water Palace), las playas de arena negra y el esnórquel de Amed (Amed), el Templo Lempuyang (Lempuyang Temple) (Gates of Heaven) y un último día en Sanur (Sanur) con su paseo informal junto al mar. Este tour está pensado para viajeros que quieren profundidad y variedad.</s>",
@@ -1199,6 +1199,573 @@
   "body": [
    "<s i=\"0\">Despierta tu creatividad</s><s i=\"1\"> con un día completo de artes balinesas. Taller de batik por la mañana en un estudio tradicional, clase de pintura por la tarde en una galería junto al río y una sesión de alfarería al atardecer. Llévate todo lo que hagas.</s>",
    "<s i=\"0\">Incluye:</s><s i=\"1\"> 3 talleres, todos los materiales, almuerzo, traslados.</s>"
+  ]
+ },
+ {
+  "id": 87,
+  "slug": "tuesday-north-bali-adventure-waterfalls-temples-hot-springs",
+  "hash": "e8398a2ac0",
+  "fields": {
+   "title": "Aventura del martes en el norte de Bali (Bali): cascadas, templos y aguas termales",
+   "excerpt": "Escapa del sur durante un día y explora los paisajes exuberantes del norte de Bali (Bali). Visita la Cascada de Sekumpul (Sekumpul Waterfall), el Templo Ulun Danu Beratan (Ulun Danu Beratan Temple) junto al lago y báñate en las Fuentes Termales de Banjar (Banjar Hot Springs). Un día completo de maravillas naturales con muy poca gente."
+  },
+  "body": [
+   "<s i=\"0\">Escapa del sur durante un día</s><s i=\"1\"> y explora los paisajes exuberantes del norte de Bali (Bali). Visita la Pomposa Cascada de Sekumpul (Sekumpul Waterfall), el Templo Ulun Danu Beratan (Ulun Danu Beratan Temple) junto al lago y báñate en las Fuentes Termales de Banjar (Banjar Hot Springs). Un día completo de maravillas naturales con muy poca gente.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> coche privado, guía, todas las entradas, almuerzo, aguas termales.</s>"
+  ]
+ },
+ {
+  "id": 88,
+  "slug": "wednesday-east-bali-gates-of-heaven-tirta-gangga-virgin-beach",
+  "hash": "72357856ec",
+  "fields": {
+   "title": "Miércoles en el este de Bali (Bali): Gates of Heaven, Tirta Gangga y Playa Virgen",
+   "excerpt": "La excursión de un día más fotogénica de Bali (Bali): visita el Templo Lempuyang (Lempuyang Temple) (Gates of Heaven), el Palacio de Agua de Tirta Gangga (Tirta Gangga Water Palace) y termina en la Playa Virgen (Virgin Beach) para nadar y comer pescado a la parrilla recién hecho. El miércoles es el día más tranquilo en estos lugares tan populares."
+  },
+  "body": [
+   "<s i=\"0\">La excursión de un día más fotogénica de Bali (Bali)</s><s i=\"1\">: visita el Templo Lempuyang (Lempuyang Temple) (Gates of Heaven), el Palacio de Agua de Tirta Gangga (Tirta Gangga Water Palace) y termina en la Playa Virgen (Virgin Beach) para nadar y comer pescado a la parrilla recién hecho. El miércoles es el día más tranquilo en estos lugares tan populares.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> coche privado, guía, todas las entradas, almuerzo.</s>"
+  ]
+ },
+ {
+  "id": 89,
+  "slug": "weekend-gateway-2-night-escape-to-nusa-lembongan",
+  "hash": "d77d52ca39",
+  "fields": {
+   "title": "Escapada de fin de semana: 2 noches en Nusa Lembongan (Nusa Lembongan)",
+   "excerpt": "Escapa del continente para un fin de semana en la relajada isla de Nusa Lembongan (Nusa Lembongan). Toma la lancha rápida el viernes por la mañana, pasa dos días con esnórquel, kayak y explorando la isla en scooter. Regresa el domingo por la tarde. Incluye alojamiento en un bunglow boutique a pie de playa."
+  },
+  "body": [
+   "<s i=\"0\">Escapa del continente</s><s i=\"1\"> para un fin de semana en la relajada isla de Nusa Lembongan (Nusa Lembongan). Toma la lancha rápida el viernes por la mañana, pasa dos días con esnórquel, kayak y explorando la isla en scooter. Regresa el domingo por la tarde. Incluye alojamiento en un bunglow boutique a pie de playa.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> lancha rápida de ida y vuelta, 2 noches de alojamiento, equipo de esnórquel, desayunos.</s>"
+  ]
+ },
+ {
+  "id": 90,
+  "slug": "4-day-central-south-bali-cultural-tour",
+  "hash": "895128e4cf",
+  "fields": {
+   "title": "Tour cultural del centro y el sur de Bali (Bali) en 4 días",
+   "excerpt": "Descubre el corazón espiritual de Bali (Bali) en cuatro días perfectamente medidos. Día 1: templos de Ubud (Ubud), arrozales y bosque de monos. Día 2: amanecer en el Monte Batur (Mount Batur) o tiempo libre, y luego atardecer en Uluwatu (Uluwatu) y baile Kecak (Kecak). Día 3: Tanah Lot (Tanah Lot), Canggu (Canggu) y Seminyak (Seminyak). Día 4: spa matinal y salida."
+  },
+  "body": [
+   "<s i=\"0\">Descubre el corazón espiritual de Bali (Bali)</s><s i=\"1\"> en cuatro días perfectamente medidos. Día 1: templos de Ubud (Ubud), arrozales y bosque de monos. Día 2: amanecer en el Monte Batur (Mount Batur) o tiempo libre, y luego atardecer en Uluwatu (Uluwatu) y baile Kecak (Kecak). Día 3: Tanah Lot (Tanah Lot), Canggu (Canggu) y Seminyak (Seminyak). Día 4: spa matinal y salida.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> 3 noches de alojamiento, coche privado, guía, desayunos, 2 almuerzos.</s>"
+  ]
+ },
+ {
+  "id": 91,
+  "slug": "6-day-bali-nusa-penida-adventure",
+  "hash": "27cde53bc1",
+  "fields": {
+   "title": "Aventura de 6 días por Bali (Bali) y Nusa Penida (Nusa Penida)",
+   "excerpt": "Seis días con lo mejor de Bali (Bali) más una escapada a una isla. Los días 1-3 cubren Ubud (Ubud), Uluwatu (Uluwatu) y Tanah Lot (Tanah Lot). El día 4 es una excursión de día completo a Nusa Penida (Nusa Penida). El día 5 explora Seminyak (Seminyak) y Canggu (Canggu). El día 6 es la despedida con un día de spa."
+  },
+  "body": [
+   "<s i=\"0\">Seis días con lo mejor de Bali (Bali) más una escapada a una isla.</s><s i=\"1\"> Los días 1-3 cubren Ubud (Ubud), Uluwatu (Uluwatu) y Tanah Lot (Tanah Lot). El día 4 es una excursión de día completo a Nusa Penida (Nusa Penida). El día 5 explora Seminyak (Seminyak) y Canggu (Canggu). El día 6 es la despedida con un día de spa.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> 5 noches, coche privado, ferry a Nusa Penida (Nusa Penida), guía, desayunos.</s>"
+  ]
+ },
+ {
+  "id": 92,
+  "slug": "8-day-bali-explorer-from-volcanoes-to-virgin-beaches",
+  "hash": "1268b5fe63",
+  "fields": {
+   "title": "Explorador de Bali (Bali) en 8 días: de los volcanes a las playas vírgenes",
+   "excerpt": "La experiencia completa de Bali (Bali) a lo largo de ocho días. Incluye Ubud (Ubud), el volcán Kintamani (Kintamani), los templos del este de Bali (Bali), la isla de Nusa Penida (Nusa Penida), Uluwatu (Uluwatu), Seminyak (Seminyak) y Canggu (Canggu). Las sesiones de yoga y una clase de cocina se entrelazan en el itinerario para darle profundidad."
+  },
+  "body": [
+   "<s i=\"0\">La experiencia completa de Bali (Bali)</s><s i=\"1\"> a lo largo de ocho días. Incluye Ubud (Ubud), el volcán Kintamani (Kintamani), los templos del este de Bali (Bali), la isla de Nusa Penida (Nusa Penida), Uluwatu (Uluwatu), Seminyak (Seminyak) y Canggu (Canggu). Las sesiones de yoga y una clase de cocina se entrelazan en el itinerario para darle profundidad.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> 7 noches, conductor-guía privado, ferries, 8 desayunos, 4 almuerzos, yoga, clase de cocina.</s>"
+  ]
+ },
+ {
+  "id": 93,
+  "slug": "9-day-bali-deep-immersion-culture-nature-island-life",
+  "hash": "259c400b12",
+  "fields": {
+   "title": "Inmersión profunda en Bali (Bali) durante 9 días: cultura, naturaleza y vida de isla",
+   "excerpt": "Para viajeros que quieren conocer Bali (Bali) de verdad. Nueve días que cubren la escena artística de Ubud (Ubud), las cascadas del norte de Bali (Bali), los templos del este de Bali (Bali), la costa salvaje de Nusa Penida (Nusa Penida) y la cultura de playa del sur de Bali (Bali). Incluye una noche en casa de una familia en una aldea tradicional, un taller de platería y yoga diario."
+  },
+  "body": [
+   "<s i=\"0\">Para viajeros que quieren conocer Bali (Bali) de verdad.</s><s i=\"1\"> Nueve días que cubren la escena artística de Ubud (Ubud), las cascadas del norte de Bali (Bali), los templos del este de Bali (Bali), la costa salvaje de Nusa Penida (Nusa Penida) y la cultura de playa del sur de Bali (Bali). Incluye una noche en casa de una familia en una aldea tradicional, un taller de platería y yoga diario.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> 8 noches de alojamiento mixto (hoteles + casa de familia), guía privado, todas las comidas del día de aldea, talleres, yoga.</s>"
+  ]
+ },
+ {
+  "id": 96,
+  "slug": "11-day-bali-beyond-extended-island-adventure",
+  "hash": "cc19dfbd5a",
+  "fields": {
+   "title": "Bali (Bali) y más allá en 11 días: aventura insular extendida",
+   "excerpt": "El viaje definitivo por Bali (Bali) para quienes tienen tiempo de sobra. Once días que cubren cada rincón de Bali (Bali) más una extensión de 3 días a las Islas Gili (Gili Islands) o Lombok (Lombok). Incluye la cultura de Ubud (Ubud), la naturaleza del norte de Bali (Bali), los templos del este de Bali (Bali), las playas del sur de Bali (Bali), la costa salvaje de Nusa Penida (Nusa Penida) y tiempo de isla. Este tour…"
+  },
+  "body": [
+   "<s i=\"0\">El viaje definitivo por Bali (Bali) para quienes tienen tiempo de sobra</s><s i=\"1\">. Once días que cubren cada rincón de Bali (Bali) más una extensión de 3 días a las Islas Gili (Gili Islands) o Lombok (Lombok). Incluye la cultura de Ubud (Ubud), la naturaleza del norte de Bali (Bali), los templos del este de Bali (Bali), las playas del sur de Bali (Bali), la costa salvaje de Nusa Penida (Nusa Penida) y tiempo de isla. Este tour incluye 3 experiencias gastronómicas únicas, una ceremonia de bendición balinesa y yoga o meditación diaria.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> 10 noches de alojamiento (mixto de hoteles boutique y bunglows a pie de playa), conductor-guía privado, billetes de ferry, la mayoría de las comidas, yoga diario, ceremonia de bendición, traslados del aeropuerto, seguro de viaje.</s>"
+  ]
+ },
+ {
+  "id": 97,
+  "slug": "bali-art-architecture-tour-temples-galleries-design",
+  "hash": "a43162e0c3",
+  "fields": {
+   "title": "Tour de arte y arquitectura de Bali (Bali): templos, galerías y diseño",
+   "excerpt": "El alma artística de Bali (Bali) cobra vida en este tour seleccionado por la arquitectura y el arte más impresionante de la isla. Visita el Templo Ulun Danu Beratan (Ulun Danu Beratan Temple) (el templo icónico junto al lago), el Templo Real de Taman Ayun (Taman Ayun Royal Temple) y el Museo de Bali (Bali Museum) en Denpasar (Denpasar). En Ubud (Ubud), explora las galerías contemporáneas, el Museo de Arte Neka (Neka Art Museum),…"
+  },
+  "body": [
+   "<s i=\"0\">El alma artística de Bali (Bali)</s><s i=\"1\"> cobra vida en este tour seleccionado por la arquitectura y el arte más impresionante de la isla. Visita el </s><s i=\"2\">Templo Ulun Danu Beratan (Ulun Danu Beratan Temple)</s><s i=\"3\"> (el templo icónico junto al lago), el </s><s i=\"4\">Templo Real de Taman Ayun (Taman Ayun Royal Temple)</s><s i=\"5\"> y el </s><s i=\"6\">Museo de Bali (Bali Museum)</s><s i=\"7\"> en Denpasar (Denpasar). En Ubud (Ubud), explora las galerías contemporáneas, el Museo de Arte Neka (Neka Art Museum) y el Museo Blanco Renacentista (Blanco Renaissance Museum). El tour termina en el </s><s i=\"8\">Palacio de Agua de Tirta Gangga (Tirta Gangga Water Palace)</s><s i=\"9\">, una obra maestra de la arquitectura del agua balinesa.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> coche privado, guía que habla inglés, todas las entradas, almuerzo en un restaurante con carácter histórico.</s>"
+  ]
+ },
+ {
+  "id": 98,
+  "slug": "bali-nature-tour-waterfalls-rice-terraces-wildlife",
+  "hash": "bbcbb355e8",
+  "fields": {
+   "title": "Tour de naturaleza en Bali (Bali): cascadas, terrazas de arroz y fauna",
+   "excerpt": "Sumérgete en la belleza natural de Bali (Bali) en un viaje de día completo por los paisajes más espectaculares de la isla. Empieza en las Terrazas de Arroz de Tegalalang (Tegalalang Rice Terraces), recorre el sistema de riego subak (subak) reconocido por la UNESCO. Continúa hasta la Cascada de Tegenungan (Tegenungan Waterfall) para un baño refrescante. Visita el Bosque de Monos Sacred (Sacred Monkey…"
+  },
+  "body": [
+   "<s i=\"0\">Sumérgete en la belleza natural de Bali (Bali)</s><s i=\"1\"> en un viaje de día completo por los paisajes más espectaculares de la isla. Empieza en las </s><s i=\"2\">Terrazas de Arroz de Tegalalang (Tegalalang Rice Terraces)</s><s i=\"3\">, recorre el sistema de riego subak (subak) reconocido por la UNESCO. Continúa hasta la </s><s i=\"4\">Cascada de Tegenungan (Tegenungan Waterfall)</s><s i=\"5\"> para un baño refrescante. Visita el </s><s i=\"6\">Bosque de Monos Sacred (Sacred Monkey Forest)</s><s i=\"7\"> en Ubud (Ubud) (con consejos de un guía profesional para una interacción segura). Por la tarde, el </s><s i=\"8\">Parque de Aves de Bali (Bali Bird Park)</s><s i=\"9\">, hogar de más de 1.000 aves de 250 especies. Termina en la </s><s i=\"10\">Ruta de Campuhan (Campuhan Ridge Walk)</s><s i=\"11\"> para ver el atardecer sobre el valle.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> coche privado, guía de naturaleza, todas las entradas, almuerzo, agua embotellada.</s>"
+  ]
+ },
+ {
+  "id": 99,
+  "slug": "bali-beach-hopping-tour-sun-sand-surf",
+  "hash": "60b87bfe2d",
+  "fields": {
+   "title": "Tour de playas de Bali (Bali): sol, arena y surf",
+   "excerpt": "Explora las mejores playas de Bali (Bali) de sur a norte. Mañana en la Playa de Padang Padang (Padang Padang Beach) (fama de Eat Pray Love), seguida de la Playa de Bingin (Bingin Beach) para ver sus dramáticos acantilados de caliza. Almuerzo en la Bahía de Jimbaran (Jimbaran Bay) con marisco fresco. Tarde en la Playa de Balangan (Balangan Beach) para hacer surf (incluye clase). Termina el día en la Playa de Kuta (Kuta Beach) para…"
+  },
+  "body": [
+   "<s i=\"0\">Explora las mejores playas de Bali (Bali)</s><s i=\"1\"> de sur a norte. Mañana en la </s><s i=\"2\">Playa de Padang Padang (Padang Padang Beach)</s><s i=\"3\"> (fama de Eat Pray Love), seguida de la </s><s i=\"4\">Playa de Bingin (Bingin Beach)</s><s i=\"5\"> para ver sus dramáticos acantilados de caliza. Almuerzo en la </s><s i=\"6\">Bahía de Jimbaran (Jimbaran Bay)</s><s i=\"7\"> con marisco fresco. Tarde en la </s><s i=\"8\">Playa de Balangan (Balangan Beach)</s><s i=\"9\"> para hacer surf (incluye clase). Termina el día en la </s><s i=\"10\">Playa de Kuta (Kuta Beach)</s><s i=\"11\"> para el icónico atardecer de Bali (Bali). Un día perfecto para amantes de la playa que quieren ver la variedad de la costa de Bali (Bali).</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> coche privado, clase de surf y equipo, almuerzo, tumbonas, recogida en el hotel.</s>"
+  ]
+ },
+ {
+  "id": 100,
+  "slug": "bali-culture-history-tour-ancient-temples-royal-legacies",
+  "hash": "2933729691",
+  "fields": {
+   "title": "Tour de cultura e historia de Bali (Bali): templos antiguos y herencia real",
+   "excerpt": "Recorre 1.000 años de civilización balinesa. Visita los santuarios tallados en roca del siglo 9 de Gunung Kawi (Gunung Kawi), el palacio del agua real de Tirta Gangga (Tirta Gangga) y el Salón de Justicia Kerta Gosa (Kerta Gosa Hall of Justice) con sus famosos pinturas del techo. Aprende sobre la influencia del Imperio Majapahit, la historia colonial holandesa y Bali…"
+  },
+  "body": [
+   "<s i=\"0\">Recorre 1.000 años de civilización balinesa</s><s i=\"1\">. Visita los santuarios tallados en roca del siglo 9 de </s><s i=\"2\">Gunung Kawi (Gunung Kawi)</s><s i=\"3\">, el palacio del agua real de </s><s i=\"4\">Tirta Gangga (Tirta Gangga)</s><s i=\"5\"> y el </s><s i=\"6\">Salón de Justicia Kerta Gosa (Kerta Gosa Hall of Justice)</s><s i=\"7\"> con sus famosos pinturas del techo. Aprende sobre la influencia del Imperio Majapahit (Majapahit Empire), la historia colonial holandesa y el sistema de castas único de Bali (Bali) con tu guía experto. Incluye una visita a una </s><s i=\"8\">aldea tradicional</s><s i=\"9\"> donde los ancianos comparten historias orales heredadas de generación en generación.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> coche privado, guía historiador, todas las entradas, comida tradicional, alquiler de sarong para el templo.</s>"
+  ]
+ },
+ {
+  "id": 101,
+  "slug": "bali-wellness-journey-spa-yoga-traditional-healing",
+  "hash": "6c40b8e525",
+  "fields": {
+   "title": "Viaje de bienestar en Bali (Bali): spa, yoga y curación tradicional",
+   "excerpt": "Restaura cuerpo y espíritu con las mejores experiencias de bienestar de Bali (Bali). Sesión matinal de yoga de 90 minutos en un estudio entre arrozales, seguida de un masaje balinés tradicional en un spa de Ubud (Ubud). Por la tarde, con un Balian (Balian) (curandero tradicional) que usa trabajo energético y remedios herbales heredados de generación en generación…"
+  },
+  "body": [
+   "<s i=\"0\">Restaura cuerpo y espíritu</s><s i=\"1\"> con las mejores experiencias de bienestar de Bali (Bali). Sesión matinal de 90 minutos de </s><s i=\"2\">yoga</s><s i=\"3\"> en un estudio entre arrozales, seguida de un </s><s i=\"4\">masaje balinés tradicional</s><s i=\"5\"> en un spa de Ubud (Ubud). Por la tarde, con un </s><s i=\"6\">Balian (Balian) (curandero tradicional)</s><s i=\"7\"> que usa trabajo energético y remedios herbales heredados de generación en generación. Termina con un </s><s i=\"8\">ritual de baño de flores</s><s i=\"9\"> y una sesión de meditación mientras se pone el sol. No es un espectáculo para turistas, nuestros sanadores son profesionales respetados en sus comunidades.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> clase de yoga, masaje de 90 minutos, sesión de curación, baño de flores, té de hierbas, traslados (área de Ubud (Ubud)).</s>"
+  ]
+ },
+ {
+  "id": 102,
+  "slug": "bali-water-sports-adventure-jet-ski-parasailing-banana-boat",
+  "hash": "b03375b960",
+  "fields": {
+   "title": "Aventura de deportes acuáticos en Bali (Bali): jet ski, paracaidismo y banana boat",
+   "excerpt": "Vive la emoción en el agua en Tanjung Benoa (Tanjung Benoa), la capital de los deportes acuáticos de Bali (Bali). Prueba el jet ski en la bahía, haz paracaidismo a 100 metros sobre el océano, súbete a un banana boat con amigos y haz kayak en los bosques de manglar. Todo el equipo es moderno y cuenta con certificación de seguridad. Monitores acompañan cada actividad.…"
+  },
+  "body": [
+   "<s i=\"0\">Vive la emoción en el agua</s><s i=\"1\"> en Tanjung Benoa (Tanjung Benoa), la capital de los deportes acuáticos de Bali (Bali). Prueba el </s><s i=\"2\">jet ski</s><s i=\"3\"> en la bahía, haz </s><s i=\"4\">paracaidismo</s><s i=\"5\"> a 100 metros sobre el océano, </s><s i=\"6\">banana boat</s><s i=\"7\"> con amigos y haz </s><s i=\"8\">kayak</s><s i=\"9\"> en los bosques de manglar. Todo el equipo es moderno y cuenta con certificación de seguridad. Monitores acompañan cada actividad. El paquete incluye un almuerzo relajado en un restaurante a pie de playa entre actividades. Apto para mayores de 8 años.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> 4 actividades acuáticas, equipo de seguridad, monitor, almuerzo, taquillero, toalla, traslados.</s>"
+  ]
+ },
+ {
+  "id": 103,
+  "slug": "romantic-bali-escape-couples-sunset-dinner-spa",
+  "hash": "ee5e5e4bf9",
+  "fields": {
+   "title": "Escape romántico en Bali (Bali): atardecer, cena y spa para dos",
+   "excerpt": "Diseñado para dos. Empieza con un tratamiento de spa para parejas con ingredientes orgánicos balineses. Por la tarde, visita a una villa privada con piscina infinita con vistas a la jungla. Atardecer en el Templo de Uluwatu (Uluwatu Temple) con asiento privado para el baile Kecak (Kecak). Cena sobre la arena en la Bahía de Jimbaran (Jimbaran Bay) con mesa privada, velas y…"
+  },
+  "body": [
+   "<s i=\"0\">Diseñado para dos</s><s i=\"1\">. Empieza con un tratamiento de spa para parejas con ingredientes orgánicos balineses. Por la tarde, visita a una villa privada con piscina infinita con vistas a la jungla. Atardecer en el </s><s i=\"2\">Templo de Uluwatu (Uluwatu Temple)</s><s i=\"3\"> con asiento privado para el baile Kecak (Kecak). Cena sobre la arena en la </s><s i=\"4\">Bahía de Jimbaran (Jimbaran Bay)</s><s i=\"5\"> con mesa privada, velas y un camarero personal. Vuelve a tu hotel con pétalos de rosa sobre la cama y una botella de vino frío, todo preparado de antemano.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> spa para parejas (90 min), asiento privado para Kecak (Kecak), cena de mariscos, vino, decoración de la habitación, traslados privados.</s>"
+  ]
+ },
+ {
+  "id": 104,
+  "slug": "budget-bali-affordable-adventures-hidden-gems",
+  "hash": "5ae2d741ae",
+  "fields": {
+   "title": "Bali (Bali) económico: aventuras asequibles y rincones escondidos",
+   "excerpt": "Vive Bali (Bali) sin gastar de más. Este tour económico cubre lo esencial usando transporte local y comidas en warung (restaurante familiar). Visita el Templo de Tanah Lot (Tanah Lot Temple) (vista gratis desde la zona exterior), explora el Mercado de Ubud (Ubud Market) para comprar a buen precio, báñate en cascadas escondidas sin entrada y camina por la…"
+  },
+  "body": [
+   "<s i=\"0\">Vive Bali (Bali) sin gastar de más</s><s i=\"1\">. Este tour económico cubre lo esencial usando transporte local y comidas en warung (restaurante familiar). Visita el </s><s i=\"2\">Templo de Tanah Lot (Tanah Lot Temple)</s><s i=\"3\"> (vista gratis desde la zona exterior), explora el </s><s i=\"4\">Mercado de Ubud (Ubud Market)</s><s i=\"5\"> para comprar a buen precio, báñate en </s><s i=\"6\">cascadas escondidas</s><s i=\"7\"> sin entrada, camina por la </s><s i=\"8\">Cresta de Campuhan (Campuhan Ridge)</s><s i=\"9\"> y disfruta del mejor </s><s i=\"10\">Nasi Campur (Nasi Campur)</s><s i=\"11\"> de la ciudad por menos de $3. Tu guía comparte consejos para comer, comprar y viajar como un local durante el resto de tu estancia.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> guía local, transporte compartido (minibús), 2 comidas, todas las entradas, cuadernillo de consejos.</s>"
+  ]
+ },
+ {
+  "id": 105,
+  "slug": "luxury-bali-vip-experiences-fine-dining-exclusive-access",
+  "hash": "458079e857",
+  "fields": {
+   "title": "Bali (Bali) de lujo: experiencias VIP, alta cocina y acceso exclusivo",
+   "excerpt": "Bali (Bali) en su versión más exclusiva. Viaja en un Mercedes con chofer. Visita templos antes de que abran al público. Audiencia privada con un sacerdote del templo para una ceremonia de bendición. Almuerzo en un resort de 5 estrellas con un chef formado en la escuela Michelin. Spa por la tarde en una suite de villa privada. Crucero con champán al atardecer en un…"
+  },
+  "body": [
+   "<s i=\"0\">Bali (Bali) en su versión más exclusiva</s><s i=\"1\">. Viaja en un Mercedes con chofer. Visita templos antes de que abran al público. Audiencia privada con un sacerdote del templo para una ceremonia de bendición. Almuerzo en un resort de 5 estrellas con un chef formado en la escuela Michelin. Spa por la tarde en una suite de villa privada. Crucero con champán al atardecer en un catamarán privado. Cena en uno de los 50 mejores restaurantes de Asia (Locavore o Room4Dessert). Así es como el viajero exigente experimenta Bali (Bali).</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> Mercedes con chofer, visita privada a un templo, ceremonia de bendición, alta cocina (2 comidas), spa, Crucero al atardecer, conserje personal.</s>"
+  ]
+ },
+ {
+  "id": 106,
+  "slug": "group-tour-bali-fun-shared-experiences-for-small-parties",
+  "hash": "3a8c3d4bd6",
+  "fields": {
+   "title": "Tour grupal en Bali (Bali): experiencias compartidas para grupos pequeños",
+   "excerpt": "Viaja con tu grupo: tours privados para 4-12 personas. Estos tours se cobran por grupo (no por persona), lo que los hace ideales para familias, grupos de amigos y salidas corporativas. Elige entre: los imprescindibles de Ubud (Ubud), la aventura en la isla de Nusa Penida (Nusa Penida), la naturaleza del norte de Bali (Bali) o un itinerario a medida. Cada tour…"
+  },
+  "body": [
+   "<s i=\"0\">Viaja con tu grupo</s><s i=\"1\">: tours privados para 4-12 personas. Estos tours se cobran por grupo (no por persona), lo que los hace ideales para familias, grupos de amigos y salidas corporativas. Elige entre: los imprescindibles de Ubud (Ubud), la aventura en la isla de Nusa Penida (Nusa Penida), la naturaleza del norte de Bali (Bali) o un itinerario a medida. Cada tour incluye vehículo privado con aire acondicionado, guía que habla inglés y horarios flexibles. Los menores de 12 años tienen tarifas con descuento.</s>",
+   "<s i=\"0\">Incluye:</s><s i=\"1\"> vehículo privado (hasta 12 plazas), guía, todas las entradas, almuerzo, recogida en el hotel.</s>"
+  ]
+ },
+ {
+  "id": 107,
+  "slug": "ayung-river-white-water-rafting",
+  "hash": "c15538e8a1",
+  "fields": {
+   "title": "Rafting en aguas bravas en el río Ayung (Ayung River)",
+   "excerpt": "Vive la emoción del rafting en aguas bravas en el río Ayung (Ayung River), el río más largo y más escarpado de Bali (Bali). Esta aventura te lleva por selvas tropicales exuberantes, desfiladores imponentes y magníficas cascadas. Con la guía de profesionales de rafting altamente cualificados, navegarás por rápidos de clase II y III…"
+  },
+  "body": [
+   "<s i=\"0\">Vive la emoción del rafting en aguas bravas en el río Ayung (Ayung River), el río más largo y más escarpado de Bali (Bali). Esta aventura te lleva por selvas tropicales exuberantes, desfiladores imponentes y magníficas cascadas. Con la guía de profesionales de rafting altamente cualificados, navegarás por rápidos de clase II y III que son seguros y emocionantes tanto para principiantes como para rafters con experiencia. A lo largo de la ruta de 10 kilómetros podrás admirar preciosas tallas de piedra labradas en las paredes del río. El tour incluye todo el equipo de seguridad, una ducha caliente, toallas limpias, vestuarios y un delicioso almuerzo de bufé con vistas al valle. Una combinación perfecta de belleza natural y aventura al aire libre en Ubud (Ubud).</s>"
+  ]
+ },
+ {
+  "id": 108,
+  "slug": "ubud-sacred-monkey-forest-walking-tour",
+  "hash": "eae135b1a3",
+  "fields": {
+   "title": "Tour a pie por el Bosque de Monos Sacred de Ubud (Ubud)",
+   "excerpt": "Sumérgete en la belleza espiritual y natural de Bali (Bali) con el Tour a pie por el Bosque de Monos Sacred de Ubud (Ubud). Este paseo guiado te lleva por los senderos exuberantes y sombreados de este icónico santuario, hogar de más de mil monos de cola larga y traviesos. Tu guía local con experiencia te compartirá…"
+  },
+  "body": [
+   "<s i=\"0\">Sumérgete en la belleza espiritual y natural de Bali (Bali) con el Tour a pie por el Bosque de Monos Sacred de Ubud (Ubud). Este paseo guiado te lleva por los senderos exuberantes y sombreados de este icónico santuario, hogar de más de mil monos de cola larga y traviesos. Tu guía local con experiencia te compartirá datos fascinantes sobre el comportamiento de los monos, sus estructuras sociales y su significado espiritual dentro del hinduismo balinés. Durante el recorrido podrás admirar tres templos sagrados que se remontan al siglo 14, escondidos bajo árboles bodhi centenarios y cubiertos de musgo. El tour pone de relieve la armonía entre la naturaleza, los seres humanos y el mundo espiritual. Incluye las entradas al santuario, un guía conocedor y agua mineral refrescante. Ideal para familias y amantes de la naturaleza.</s>"
+  ]
+ },
+ {
+  "id": 109,
+  "slug": "jatiluwih-rice-terraces-guided-e-bike-cycling-tour",
+  "hash": "707b811820",
+  "fields": {
+   "title": "Paseo en bicicleta eléctrica guiado por las terrazas de arroz de Jatiluwih",
+   "excerpt": "Descubre la belleza del campo de Bali con el Paseo en bicicleta eléctrica guiado por las terrazas de arroz de Jatiluwih. Esta aventura activa te lleva a través de las terrazas de arroz de Jatiluwih, declaradas Patrimonio de la Humanidad por la UNESCO, famosas por su antiguo sistema de riego subak y sus vistas verde esmeralda…"
+  },
+  "body": [
+   "<s i=\"0\">Descubre la belleza del campo de Bali con el Paseo en bicicleta eléctrica guiado por las terrazas de arroz de Jatiluwih. Esta aventura activa te lleva a través de las terrazas de arroz de Jatiluwih, declaradas Patrimonio de la Humanidad por la UNESCO, famosas por su antiguo sistema de riego subak y sus vistas verde esmeralda. Montando una bicicleta eléctrica fácil de manejar, avanzarás sin esfuerzo por aldeas tranquilas, senderos de montaña y carreteras panorámicas, disfrutando de brisas frescas y vistas panorámicas del Monte Batukaru (Mount Batukaru). Tu guía local profesional te compartirá historias intrigantes sobre el cultivo tradicional del arroz, la cultura local y la vida cotidiana en Bali. Por el camino, pararás para ver templos históricos y charlar con agricultores amistosos. El tour incluye traslados desde el hotel, una bicicleta eléctrica de alta gama, casco de seguridad, agua mineral y un delicioso almuerzo con ingredientes orgánicos frescos en un restaurante local con vistas a las terrazas.</s>"
+  ]
+ },
+ {
+  "id": 110,
+  "slug": "uluwatu-temple-sunset-and-kecak-fire-dance-tour",
+  "hash": "c4db28610b",
+  "fields": {
+   "title": "Tour del atardecer en el templo de Uluwatu y la danza de fuego Kecak",
+   "excerpt": "Vive uno de los tesoros culturales y naturales más icónicos de Bali con el Tour del atardecer en el templo de Uluwatu y la danza de fuego Kecak. Esta visita guiada te lleva al imponente templo de Uluwatu, ubicado 70 metros sobre el rugiente océano Índico, con vistas panorámicas del atardecer…"
+  },
+  "body": [
+   "<s i=\"0\">Vive uno de los tesoros culturales y naturales más icónicos de Bali con el Tour del atardecer en el templo de Uluwatu y la danza de fuego Kecak. Esta visita guiada te lleva al imponente templo de Uluwatu, ubicado 70 metros sobre el rugiente océano Índico, con vistas panorámicas del atardecer. Cuando el sol se pone tras el horizonte, podrás disfrutar del encantador Kecak Fire Dance, una danza y un drama tradicional balineses interpretados por un coro de más de 50 hombres que cantan ‘cak-cak-cak’ mientras los bailarines de fuego protagonizan escenas de la epopeya del Ramayana. Tu guía local experto te explicará la rica historia del templo, su significado espiritual en el hinduismo balinés y el simbolismo de la danza. El tour incluye cómodos traslados de ida y vuelta desde tu hotel, servicio de guía profesional y las entradas al templo de Uluwatu. Una noche inolvidable de energía espiritual, cultura y belleza natural.</s>"
+  ]
+ },
+ {
+  "id": 111,
+  "slug": "lobong-culinary-experience-in-ubud",
+  "hash": "afbfd1a0a7",
+  "fields": {
+   "title": "Experiencia gastronómica Lobong en Ubud",
+   "excerpt": "Sumérgete en la cultura balinesa con la Experiencia gastronómica Lobong en Ubud. Este tour de cocina práctico comienza en un abarrotado mercado local, donde aprenderás a elegir ingredientes tropicales frescos, especias aromáticas y hierbas tradicionales. Una vez llegues a la finca familiar, la familia te recibe con…"
+  },
+  "body": [
+   "<s i=\"0\">Sumérgete en la cultura balinesa con la Experiencia gastronómica Lobong en Ubud. Este tour de cocina práctico comienza en un abarrotado mercado local, donde aprenderás a elegir ingredientes tropicales frescos, especias aromáticas y hierbas tradicionales. Una vez llegues a la finca familiar, la familia te recibe con una bebida refrescante antes de explorar su jardín orgánico. Bajo la guía de cocineros locales profesionales, prepararás varios platos clásicos balineses usando morteros de piedra y pilones tradicionales. Aprende el equilibrio secreto de sabores que caracteriza a la pasta de especias base gede. La sesión culmina con un almuerzo buffet comunitario donde podrás disfrutar los deliciosos platos que has cocinado. Ideal para amantes de la cocina que buscan una experiencia cultural auténtica, vivida en el corazón de Bali.</s>"
+  ]
+ },
+ {
+  "id": 112,
+  "slug": "paon-bali-cooking-class-in-ubud",
+  "hash": "44ac63be43",
+  "fields": {
+   "title": "Clase de cocina Paon Bali en Ubud",
+   "excerpt": "Descubre los secretos de la cocina balinesa auténtica con la Clase de cocina Paon Bali en la aldea tradicional de Laplapan, cerca de Ubud. Tu aventura gastronómica comienza con una visita matinal a un abarrotado mercado local para elegir ingredientes tropicales frescos, hierbas fragantes y especias locales. Después,…"
+  },
+  "body": [
+   "<s i=\"0\">Descubre los secretos de la cocina balinesa auténtica con la Clase de cocina Paon Bali en la aldea tradicional de Laplapan, cerca de Ubud. Tu aventura gastronómica comienza con una visita matinal a un abarrotado mercado local para elegir ingredientes tropicales frescos, hierbas fragantes y especias locales. Después, da un paseo guiado panorámico por los arrozales locales para observar la vida agrícola tradicional balinesa. Alojado dentro de un precioso entorno familiar, te guiarán con calidez Puspa y cocineros locales expertos, que te ayudarán a preparar recetas tradicionales balinesas en un ambiente relajado y acogedor de cocina-jardín. Aprende el arte de equilibrar los sabores dulce, picante y salado usando un mortero de piedra y su mano. La experiencia concluye con un banquete delicioso de tus propias creaciones, además de recetarios para recrear en casa estos sabores balineses.</s>"
+  ]
+ },
+ {
+  "id": 113,
+  "slug": "mount-batur-sunrise-trekking-tour",
+  "hash": "165df7abd2",
+  "fields": {
+   "title": "Tour de senderismo al amanecer del Monte Batur",
+   "excerpt": "Asciende al Monte Batur, un volcán activo en la región de Kintamani, para presenciar un amanecer incomparable por encima de las nubes. Esta caminata guiada comienza bajo un manto de estrellas mientras subes por los senderos de grava volcánica hasta la cumbre de 1.717 metros. Con guías locales experimentados, el ascenso dura aproximadamente…"
+  },
+  "body": [
+   "<s i=\"0\">Asciende al Monte Batur, un volcán activo en la región de Kintamani, para presenciar un amanecer incomparable por encima de las nubes. Esta caminata guiada comienza bajo un manto de estrellas mientras subes por los senderos de grava volcánica hasta la cumbre de 1.717 metros. Con guías locales experimentados, el ascenso dura aproximadamente dos horas, y ofrece panorámicas del Monte Abang, el Monte Agung y el lago Batur abajo, justo cuando rompe el amanecer. En el borde del cráter, disfruta de un desayuno cocido con las bocas de vapor volcánico natural. Después de explorar la cumbre y sus recientes flujos de lava, el descenso da paso a una visita relajante a las aguas termales naturales cercanas para aliviar los músculos doloridos. El tour incluye traslados desde el hotel, linterna, desayuno, entrada a las aguas termales y agua mineral.</s>"
+  ]
+ },
+ {
+  "id": 114,
+  "slug": "ubud-scenic-waterfalls-tour-tukad-cepung-tibumana-kanto-lampo",
+  "hash": "fd9496753a",
+  "fields": {
+   "title": "Tour de cascadas panorámicas en Ubud: Tukad Cepung, Tibumana y Kanto Lampo",
+   "excerpt": "Embárcate en un viaje cautivador por los santuarios acuáticos escondidos de Ubud con este Tour de cascadas panorámicas. La aventura comienza en la cascada Kanto Lampo, un precioso salto en cascada donde el agua fluye sobre formaciones rocosas escalonadas hasta una charca poco profunda, perfecta para…"
+  },
+  "body": [
+   "<s i=\"0\">Embárcate en un viaje cautivador por los santuarios acuáticos escondidos de Ubud con este Tour de cascadas panorámicas. La aventura comienza en la cascada Kanto Lampo, un precioso salto en cascada donde el agua fluye sobre formaciones rocosas escalonadas hasta una charca poco profunda, perfecta para la fotografía. A continuación, descubre la cascada Tibumana, una cortina de agua de un solo hilo perdida en lo profundo de un frondoso bosque tropical, que ofrece un lugar tranquilo para bañarte rodeado de acantilados cubiertos de musgo. Finalmente, dirígete a la cascada Tukad Cepung, famosa por sus mágicos rayos de sol que se filtran por una abertura circular en el cañón e iluminan la cortina de agua dentro de un desfiladero con forma de cueva. Este tour guiado incluye transporte privado con aire acondicionado, todas las entradas, un conductor-guía local profesional y agua mineral fría. El tour muestra la belleza de los ecosistemas de agua dulce del centro de Bali, asegurando un ritmo cómodo y pausado para viajeros de cualquier nivel de condición física.</s>"
+  ]
+ },
+ {
+  "id": 115,
+  "slug": "tirta-empul-holy-water-temple-purification-experience",
+  "hash": "56d6375fb1",
+  "fields": {
+   "title": "Experiencia de purificación en el templo de agua santa de Tirta Empul",
+   "excerpt": "Embarca en un profundo viaje espiritual a Tirta Empul, el templo de agua más sagrado de Bali, situado en la aldea de Manukaya, cerca de Tampaksiring. Esta experiencia guiada invita a los viajeros a participar en el antiguo ritual balinés de ‘Melukat’, una ceremonia tradicional de purificación con agua diseñada para…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en un profundo viaje espiritual a Tirta Empul, el templo de agua más sagrado de Bali, situado en la aldea de Manukaya, cerca de Tampaksiring. Esta experiencia guiada invita a los viajeros a participar en el antiguo ritual balinés de ‘Melukat’, una ceremonia tradicional de purificación con agua diseñada para limpiar el cuerpo, la mente y el espíritu. Guiado por un practicante local conocedor, aprenderás el rico significado histórico y espiritual del templo, que se remonta al 962 d. C. Descubre cómo ofrecer una ofrenda floral artesanal de ‘Canang Sari’ a las divinidades del templo antes de entrar en las pozas cristalinas alimentadas por manantiales para bañarte bajo los caños de agua designados, cada uno con su propia bendición. La experiencia incluye el alquiler de sarong y faja local, las entradas al templo, un guía local profesional y un delicioso almuerzo con vistas al panorámico valle de Tampaksiring.</s>"
+  ]
+ },
+ {
+  "id": 116,
+  "slug": "campuhan-ridge-walk-scenic-trekking-tour",
+  "hash": "18449257c8",
+  "fields": {
+   "title": "Tour de senderismo panorámico por la cresta de Campuhan",
+   "excerpt": "Embarca en un viaje tranquilo por el sendero natural más famoso de Ubud con el Tour de senderismo panorámico por la cresta de Campuhan. Este paseo guiado y relajado sigue un camino empedrado, elevado entre dos valles fluviales preciosos: el Sungai Wos y el Sungai Cerik. Contempla las laderas verdes…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en un viaje tranquilo por el sendero natural más famoso de Ubud con el Tour de senderismo panorámico por la cresta de Campuhan. Este paseo guiado y relajado sigue un camino empedrado, elevado entre dos valles fluviales hermosos: el Sungai Wos y el Sungai Cerik. Contempla las laderas verdes, la exuberante vegetación tropical y las villas tradicionales de techo de paja que recortan el horizonte. Tu guía local experimentado te compartirá información fascinante sobre la geografía única de la región, las tradiciones agrícolas locales y la historia de Pura Gunung Lebah, un templo del siglo 8 que se esconde en la confluencia de los dos ríos. La mejor forma de vivir el tour es a primera hora de la mañana o al final de la tarde, para disfrutar de un amanecer o un atardecer incomparable. Incluye traslados cómodos dentro de Ubud, servicio de guía profesional, agua mineral refrescante y un desayuno o una merienda vespertina en un restaurante orgánico con vistas a la cresta.</s>"
+  ]
+ },
+ {
+  "id": 117,
+  "slug": "sekumpul-waterfall-guided-trekking-adventure",
+  "hash": "6de81c5ecc",
+  "fields": {
+   "title": "Aventura de senderismo guiado a la cascada de Sekumpul",
+   "excerpt": "Explora el dramático valle de Sekumpul en el norte de Bali en una excursión de senderismo guiada. Este tour desciende por senderos de tierra y escalones de bambú hasta una profunda garganta selvática donde confluyen siete cascadas. Los visitantes cruzan arroyos poco profundos y frescos y suben junto a plantaciones de clavo, árboles de durian…"
+  },
+  "body": [
+   "<s i=\"0\">Explora el dramático valle de Sekumpul en el norte de Bali en una excursión de senderismo guiada. Este tour desciende por senderos de tierra y escalones de bambú hasta una profunda garganta selvática donde confluyen siete cascadas. Los visitantes cruzan arroyos poco profundos y frescos y suben junto a plantaciones de clavo, árboles de durian y helechos silvestres hasta la base de la cascada principal de ochenta metros. Guiado por un vecino local de la aldea de Sekumpul, el recorrido hace énfasis en la historia geológica de la zona y en los esfuerzos de conservación liderados por la comunidad. El paquete incluye transporte de ida y vuelta desde hoteles en Ubud o Lovina, una charla de seguridad, las tasas del registro de guía local, agua mineral en botella y una comida tradicional de pollo asado y frutas frescas preparada por una familia de la aldea. Recomendado para caminantes activos con un nivel de condición física moderado, debido a las subidas empinadas del camino de regreso.</s>"
+  ]
+ },
+ {
+  "id": 118,
+  "slug": "mount-abang-guided-jungle-trekking",
+  "hash": "1ed25b3546",
+  "fields": {
+   "title": "Senderismo guiado por la selva del Monte Abang",
+   "excerpt": "Embarca en una extraordinaria aventura de senderismo guiado por el Monte Abang, la tercera cima más alta de Bali, que se eleva 2.151 metros sobre el nivel del mar. Este sendero serpentea por magníficas selvas tropicales densas, pasa junto a templos antiguos escondidos en la naturaleza y sigue líneas de cresta panorámicas que ofrecen…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en una extraordinaria aventura de senderismo guiado por el Monte Abang, la tercera cima más alta de Bali, que se eleva 2.151 metros sobre el nivel del mar. Este sendero serpentea por magníficas selvas tropicales densas, pasa junto a templos antiguos escondidos en la naturaleza y sigue líneas de cresta panorámicas que ofrecen vistas spectaculares del Monte Batur y del lago Batur. Guiado por un guía local experimentado, el recorrido abunda en detalles culturales y ecológicos sobre la flora y la fauna de Bali. En la cumbre, los escaladores reciben una vista panorámica incomparable del paisaje volcánico. El paquete del tour incluye traslados de ida y vuelta desde el hotel, un guía local experto, las tasas de registro del parque nacional, una charla de seguridad, agua en botella y un desayuno caliente de panqueques de plátano y café preparado en la cumbre. Ideal para viajeros activos que buscan una alternativa tranquila y con menos multitudes al Monte Batur.</s>"
+  ]
+ },
+ {
+  "id": 119,
+  "slug": "gitgit-waterfall-guided-trekking-tour",
+  "hash": "d0335e50f4",
+  "fields": {
+   "title": "Tour de senderismo guiado a la cascada de Gitgit",
+   "excerpt": "Descubre la belleza del norte de Bali con el Tour de senderismo guiado a la cascada de Gitgit. Esta aventura te lleva a través de exuberantes plantaciones tropicales de café, clavo y cacao hasta llegar a la majestuosa cascada de Gitgit, una de las más altas y espectaculares cascadas de Bali. Guiado por un…"
+  },
+  "body": [
+   "<s i=\"0\">Descubre la belleza del norte de Bali con el Tour de senderismo guiado a la cascada de Gitgit. Esta aventura te lleva a través de exuberantes plantaciones tropicales de café, clavo y cacao hasta llegar a la majestuosa cascada de Gitgit, una de las más altas y espectaculares cascadas de Bali. Guiado por un guía local profesional, caminarás por senderos panorámicos del valle, cruzarás puentes rústicos de bambú y te bañarás en las pozas naturales, frescas y refrescantes, que hay al pie de las cascadas. A lo largo del recorrido, tu guía explicará la ecología local, las prácticas agrícolas tradicionales y el significado espiritual del agua en el hinduismo balinés. El paquete del tour incluye traslados desde el hotel en vehículo con aire acondicionado desde Lovina o Singaraja, servicio de guía profesional, todas las entradas, agua mineral fría y un delicioso almuerzo de platos balineses locales auténtico en un restaurante con vistas a la garganta selvática.</s>"
+  ]
+ },
+ {
+  "id": 120,
+  "slug": "besakih-great-mother-temple-cultural-tour",
+  "hash": "3a73ec620e",
+  "fields": {
+   "title": "Tour cultural del templo de la Gran Madre Besakih",
+   "excerpt": "Descubre el corazón espiritual de Bali con el Tour cultural del templo de la Gran Madre Besakih. Situado en las laderas del sagrado Mount Agung, Besakih es el conjunto de templos más grande, importante y sagrado del hinduismo balinés. Esta excursión cultural guiada te lleva a recorrer el magnífico…"
+  },
+  "body": [
+   "<s i=\"0\">Descubre el corazón espiritual de Bali con el Tour cultural del templo de la Gran Madre Besakih. Situado en las laderas del sagrado Mount Agung, Besakih es el conjunto de templos más grande, importante y sagrado del hinduismo balinés. Esta excursión cultural guiada te lleva a recorrer el magnífico conjunto de 23 templos distintos, de los cuales Pura Penataran Agung es el centro. Tu guía local profesional te compartirá datos fascinantes sobre los mil años de historia del templo, su milagrosa supervivencia a la erupción volcánica de 1963 y su papel central en la vida espiritual balinesa. Admira los altos santuarios de varios niveles (meru) y las majestuosas entradas de puertas divididas, con los volcanes de fondo como escenario imponente. El tour incluye cómodos traslados de ida y vuelta, el alquiler de sarong local, un guía conocedor y todas las entradas. Una experiencia imprescindible para quien quiera entender el rico patrimonio cultural y la devoción espiritual de Bali.</s>"
+  ]
+ },
+ {
+  "id": 121,
+  "slug": "batur-natural-hot-spring-relaxation",
+  "hash": "4247e1d8c6",
+  "fields": {
+   "title": "Relax en las aguas termales naturales de Batur",
+   "excerpt": "Relaja y tonifica tu cuerpo y tu mente en las aguas termales naturales de Batur, situadas a orillas del precioso lago Batur, en Kintamani. Este precioso balneario térmico cuenta con varias pozas de agua caliente natural, llenas de agua rica en minerales que se calienta en el interior del Monte Batur. La temperatura del agua…"
+  },
+  "body": [
+   "<s i=\"0\">Relaja y tonifica tu cuerpo y tu mente en las aguas termales naturales de Batur, situadas a orillas del precioso lago Batur, en Kintamani. Este precioso balneario térmico cuenta con varias pozas de agua caliente natural, llenas de agua rica en minerales que se calienta en el interior del Monte Batur. La temperatura del agua va de 37 a 41 grados Celsius, perfecta para aliviar los músculos cansados y favorecer la salud y el bienestar. Disfruta de las vistas panorámicas del lago volcánico Batur y de las paredes de la caldera mientras te bañas en las aguas cálidas. El complejo ofrece instalaciones modernas como duchas limpias, vestuarios, taquillas y toallas limpias, un restaurante junto al lago que sirve deliciosa comida local e internacional y tumbonas junto a la piscina. Una escapada perfecta para relajarte después de una exigente caminata de madrugada al Monte Batur o como excursión tranquila desde Ubud.</s>"
+  ]
+ },
+ {
+  "id": 122,
+  "slug": "seminyak-beach-guided-surf-lesson",
+  "hash": "802a522bfd",
+  "fields": {
+   "title": "Clase de surf guiada en la playa de Seminyak",
+   "excerpt": "Aprende a navegar las olas de Bali con una clase de surf personalizada y guiada en la preciosa playa de Seminyak. Perfecta para principiantes y surfistas intermedios por igual, esta experiencia la dirigen instructores locales certificados y con mucha experiencia, que priorizan la seguridad y la diversión. Tu clase comienza con una breve…"
+  },
+  "body": [
+   "<s i=\"0\">Aprende a navegar las olas de Bali con una clase de surf personalizada y guiada en la preciosa playa de Seminyak. Perfecta para principiantes y surfistas intermedios por igual, esta experiencia la dirigen instructores locales certificados y con mucha experiencia, que priorizan la seguridad y la diversión. Tu clase comienza con un breve tutorial de seguridad en la playa y una demostración de remo antes de salir hacia las rupturas de fondo arenoso y agua templada de Seminyak. Tu instructor dedicado estará en el agua contigo en todo momento, ofreciéndote comentarios personalizados y ayudándote a coger tus primeras olas. Incluye el alquiler de una tabla de surf de calidad, un bañador de lycra, protección solar y agua mineral en botella. Una actividad al aire libre auténtica y muy recomendada para quienes viajan y quieren conocer la cultura del surf de Bali de primera mano en un entorno seguro y acogedor.</s>"
+  ]
+ },
+ {
+  "id": 123,
+  "slug": "sidemen-valley-guided-trekking-tour",
+  "hash": "1f26ce8741",
+  "fields": {
+   "title": "Tour de senderismo guiado por el valle de Sidemen",
+   "excerpt": "Descubre la belleza intacta del campo de Bali con el Tour de senderismo guiado por el valle de Sidemen. Esta experiencia de caminata inmersiva te lleva por los tranquilos arrozales en terrazas, los valles fluviales panorámicos y las aldeas agrícolas tradicionales de Sidemen, en el este de Bali. Guiado por un…"
+  },
+  "body": [
+   "<s i=\"0\">Descubre la belleza intacta del campo de Bali con el Tour de senderismo guiado por el valle de Sidemen. Esta experiencia de caminata inmersiva te lleva por los tranquilos arrozales en terrazas, los valles fluviales panorámicos y las aldeas agrícolas tradicionales de Sidemen, en el este de Bali. Guiado por un guía local conocedor, nacido y criado en el valle, aprenderás sobre el tradicional sistema de riego subak de Bali, el cultivo local de frutas y especias y la vida cotidiana de la aldea. Disfruta de vistas inigualables del Mount Agung mientras caminas por los senderos rústicos. El recorrido es apto para todos los niveles de condición física y puede adaptarse a tu ritmo. Incluye las entradas, un guía local, agua mineral y un delicioso almuerzo tradicional balinés en un warung local con vistas al valle. Una experiencia auténtica lejos de las multitudes de turistas.</s>"
+  ]
+ },
+ {
+  "id": 124,
+  "slug": "lempuyang-temple-gates-of-heaven-tour",
+  "hash": "0638b14162",
+  "fields": {
+   "title": "Tour al templo de Lempuyang, las Puertas del Cielo",
+   "excerpt": "Embarca en un viaje cautivador al este de Bali con el Tour al templo de Lempuyang, las Puertas del Cielo. Esta experiencia guiada te lleva a uno de los templos más antiguos y respetados de Bali, Pura Penataran Agung Lempuyang, situado en las laderas del Mount Lempuyang. Colócate entre la icónica puerta partida…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en un viaje cautivador al este de Bali con el Tour al templo de Lempuyang, las Puertas del Cielo. Esta experiencia guiada te lleva a uno de los templos más antiguos y respetados de Bali, Pura Penataran Agung Lempuyang, situado en las laderas del Mount Lempuyang. Colócate entre la icónica puerta partida, que encuadra a la perfección al majestuoso Mount Agung al fondo, y disfruta de una vista incomparable que eleva el espíritu. Tu guía local experto te compartirá la historia, el significado sagrado y la etiqueta de este lugar santo, para que la visita sea respetuosa. El tour también incluye visitas al elegante Tirta Gangga Water Palace y a la espectacular cascada de Tukad Cepung. Incluye las entradas al templo, el transporte en vehículo con aire acondicionado y agua mineral en botella. Perfecto para amantes de la fotografía y de la cultura.</s>"
+  ]
+ },
+ {
+  "id": 125,
+  "slug": "bedugul-scenic-lakes-and-temple-guided-tour",
+  "hash": "6df296085b",
+  "fields": {
+   "title": "Tour guiado por los lagos y el templo de Bedugul",
+   "excerpt": "Descubre la belleza de las tierras altas centrales de Bali con el Tour guiado por los lagos y el templo de Bedugul. Esta excursión de día completo te lleva al icónico Pura Ulun Danu Bratan, un precioso templo de agua situado a la orilla del lago Bratan, rodeado de montañas volcánicas envueltas en niebla.…"
+  },
+  "body": [
+   "<s i=\"0\">Descubre la belleza de las tierras altas centrales de Bali con el Tour guiado por los lagos y el templo de Bedugul. Esta excursión de día completo te lleva al icónico Pura Ulun Danu Bratan, un precioso templo de agua situado a la orilla del lago Bratan, rodeado de montañas volcánicas envueltas en niebla. Tu guía local experto te explicará el significado sagrado del templo, dedicado a Dewi Danu, la diosa de los lagos y los ríos. También visitarás el exuberante mercado tradicional de Bedugul, rebosante de frutas exóticas frescas, especias y flores, seguido de una visita al tranquilo lago Buyan y al lago Tamblingan. El tour incluye la recogida y el traslado al hotel en vehículo privado con aire acondicionado, todas las entradas y un delicioso almuerzo con vistas al paisaje de los lagos. Ideal para amantes de la fotografía y para quienes buscan paisajes tranquilos de montaña.</s>"
+  ]
+ },
+ {
+  "id": 126,
+  "slug": "ubud-traditional-art-market-walking-tour",
+  "hash": "7d89ebe5d4",
+  "fields": {
+   "title": "Tour a pie por el mercado tradicional de artes de Ubud",
+   "excerpt": "Descubre la rica artesanía y el comercio local de Bali con el Tour a pie por el mercado tradicional de artes de Ubud. Acompañado por un guía local experimentado, pasearás entre los puestos de un bullicioso mercado al aire libre, situados frente al Palacio de Ubud. Este tour te ofrece una mirada profunda al origen de…"
+  },
+  "body": [
+   "<s i=\"0\">Descubre la rica artesanía y el comercio local de Bali con el Tour a pie por el mercado tradicional de artes de Ubud. Acompañado por un guía local experimentado, pasearás entre los puestos de un bullicioso mercado al aire libre, situados frente al Palacio de Ubud. Este tour te ofrece una mirada profunda al origen de la artesanía balinesa, desde las bufandas de seda tejidas a mano con mucho detalle hasta las camisas ligeras de algodón, las cestas tejidas a mano, los sombreros de estilo bohemio y las tallas de madera únicas. Tu guía explicará el simbolismo cultural de los motivos tradicionales y compartirá técnicas imprescindibles para regatear de forma respetuosa y amable en el idioma local. Por el camino, disfruta de una muestra de aperitivos balineses tradicionales y de agua mineral refrescante. Es una experiencia formativa y placentera para quien quiera entender la vida local cotidiana auténtica y apoyar a los artesanos independientes de la comunidad.</s>"
+  ]
+ },
+ {
+  "id": 127,
+  "slug": "tegalalang-rice-terrace-cultural-walking-tour",
+  "hash": "62ae0e5a40",
+  "fields": {
+   "title": "Tour cultural a pie por las terrazas de arroz de Tegalalang",
+   "excerpt": "Embarca en un tour cultural a pie por las terrazas de arroz de Tegalalang, de fama mundial, en Ubud. Guiado por un agricultor balinés local, caminarás por el escocado paisaje escalonado, admirando la ingeniosidad del tradicional sistema de riego cooperativo ‘Subak’, que se remonta al…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en un tour cultural a pie por las terrazas de arroz de Tegalalang, de fama mundial, en Ubud. Guiado por un agricultor balinés local, caminarás por el paisaje escalonado, admirando la ingeniosidad del tradicional sistema de riego cooperativo ‘Subak’, que se remonta al siglo 9 y está reconocido como Patrimonio de la Humanidad por la UNESCO. Aprende el ciclo de varias etapas de la siembra, la cosecha y el cultivo del arroz directamente de quienes mantienen las terrazas. El tour te saca de los senderos más transitados hacia rincones tranquilos del valle, donde puedes conocer a familias locales, observar oficios tradicionales y disfrutar de vistas panorámicas spectaculares lejos de los puntos turísticos abarrotados. Incluye las entradas, una degustación de agua de coco recién sacada del árbol y un guía local conocedor. Vive el alma real y la herencia agrícola de Ubud.</s>"
+  ]
+ },
+ {
+  "id": 128,
+  "slug": "menjangan-island-snorkeling-day-trip",
+  "hash": "2346f95218",
+  "fields": {
+   "title": "Excursión de un día de buceo con esnórquel a la isla de Menjangan",
+   "excerpt": "Embarca en una extraordinaria aventura de esnórquel de todo el día a la isla de Menjangan, un santuario marino intacto situado dentro del West Bali National Park. Famosa por algunas de las aguas más cristalinas y los arrecifes de coral más vibrantes de Bali, Menjangan ofrece una experiencia subacuática inigualable. Tu…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en una extraordinaria aventura de esnórquel de todo el día a la isla de Menjangan, un santuario marino intacto situado dentro del West Bali National Park. Famosa por algunas de las aguas más cristalinas y los arrecifes de coral más vibrantes de Bali, Menjangan ofrece una experiencia subacuática inigualable. Tu día comienza con un cómodo traslado en vehículo con aire acondicionado desde tu hotel hasta Banyumandi Harbour, donde embarcarás en un barco tradicional. Guiado por un guía local profesional de esnórquel, explorarás dos puntos de arrecife distintos, entre ellos pronunciados paredes verticales rebosantes de peces de colores, tortugas marinas y formaciones de coral intactas. Además del esnórquel, el tour incluye los permisos de entrada al parque nacional, el equipo de esnórquel de alta calidad, un delicioso almuerzo indonesio servido en la playa y agua potable refrescante. Una excursión perfecta para amantes del mar y naturaleza que buscan el patrimonio marino más valioso de Bali.</s>"
+  ]
+ },
+ {
+  "id": 129,
+  "slug": "tirta-empul-holy-spring-purification",
+  "hash": "c763306513",
+  "fields": {
+   "title": "Purificación en el manantial sagrado de Tirta Empul",
+   "excerpt": "Participa en un profundo viaje espiritual con el tour de Purificación en el manantial sagrado de Tirta Empul, en Tampaksiring. Esta experiencia sagrada te introduce en el antiguo ritual hindú balinés del melukat, una ceremonia de purificación pensada para limpiar la mente, el cuerpo y el alma. Guiado por un guía local respetuoso…"
+  },
+  "body": [
+   "<s i=\"0\">Participa en un profundo viaje espiritual con el tour de Purificación en el manantial sagrado de Tirta Empul, en Tampaksiring. Esta experiencia sagrada te introduce en el antiguo ritual hindú balinés del melukat, una ceremonia de purificación pensada para limpiar la mente, el cuerpo y el alma. Guiado por un guía local respetuoso, aprenderás la historia de este templo de agua del siglo 10, sus intrincados santuarios y el significado cultural de los manantiales naturales. Te vestirás con sarongs ceremoniales tradicionales y entrarás en las pozas claras y frescas para rezar y bañarte bajo una serie de treinta caños de agua sagrados. El tour incluye la recogida y el traslado al hotel, todas las entradas al templo, una ofrenda ritual (canang sari), el alquiler de la faja ceremonial y el sarong, y un guía local profesional. Ideal para viajeros que buscan una conexión espiritual auténtica y un conocimiento profundo de las tradiciones culturales vivas de Bali.</s>"
+  ]
+ },
+ {
+  "id": 130,
+  "slug": "kanto-lampo-waterfall-scenic-tour",
+  "hash": "95f659ce38",
+  "fields": {
+   "title": "Tour panorámico de la cascada de Kanto Lampo",
+   "excerpt": "Embarca en un viaje cautivador a la cascada de Kanto Lampo, situada en la región de Gianyar, en Bali. Esta impresionante cascada estacional de varios niveles es conocida por sus originales formaciones de escalones de piedra, que crean un precioso efecto de cortina al caer el agua fresca del manantial natural…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en un viaje cautivador a la cascada de Kanto Lampo, situada en la región de Gianyar, en Bali. Esta impresionante cascada estacional de varios niveles es conocida por sus originales formaciones de escalones de piedra, que crean un precioso efecto de cortina al caer el agua fresca del manantial natural hasta una charca poco profunda y accesible. A diferencia de otras cascadas profundas en un cañón, Kanto Lampo permite a los visitantes entrar con facilidad en el agua y colocarse justo debajo de los rocíos suaves y refrescante para tener oportunidades fotográficas inigualables y de cerca. Un guía local conocedor te acompañará y compartirá detalles sobre la geología natural, la flora de la selva circundante y la importancia cultural del sistema fluvial en las costumbres balinesas de bendición con agua. El paquete del tour incluye transporte privado cómodo de ida y vuelta, todas las entradas, agua mineral refrescante y las indicaciones de seguridad. Esta experiencia está muy recomendada para familias, amantes de la naturaleza y fotógrafos que buscan un paisaje natural balinés auténtico.</s>"
+  ]
+ },
+ {
+  "id": 131,
+  "slug": "kanto-lampo-heritage-water-blessing-tour",
+  "hash": "160fdac59f",
+  "fields": {
+   "title": "Tour de herencia y bendición con agua en Kanto Lampo",
+   "excerpt": "Un viaje de medio día hasta la sagrada cascada junto al río de Kanto Lampo, donde los rituales de purificación melukat balineses se practican desde hace siglos. El camino desciende entre arrozales en terrazas y árboles de higueraindia ancestrales hasta llegar a la cortina de agua de manantial que da nombre al…"
+  },
+  "body": [
+   "<s i=\"0\">Un viaje de medio día hasta la sagrada cascada junto al río de Kanto Lampo, donde los rituales de purificación melukat balineses se practican desde hace siglos. El camino desciende entre arrozales en terrazas y árboles de higueraindia ancestrales hasta llegar a la cortina de agua de manantial que da nombre al lugar. Los visitantes entran directamente en la charca poco profunda que hay bajo las cascadas, la única cascada grande de Bali donde esto es posible, para disfrutar del agua mineral fresca por la que los lugareños viajan desde toda la isla para bañarse. Un pemangku local (sacerdote del templo) se une al tour para explicar el significado espiritual del lugar y el papel de los templos de agua en la cosmología balinesa. La experiencia incluye transporte privado cómodo de ida y vuelta desde Ubud o Sanur, un conductor-guía que habla inglés, todas las donaciones de entrada, agua mineral en botella y un sarong para entrar en la zona del templo.</s>"
+  ]
+ },
+ {
+  "id": 132,
+  "slug": "sekumpul-sacred-waterfalls-guided-trek",
+  "hash": "15f8bd21b4",
+  "fields": {
+   "title": "Senderismo guiado por las cascadas sagradas de Sekumpul",
+   "excerpt": "Embarca en una excursión de un día inmersiva a la cascada de Sekumpul, considerada ampliamente el sistema de cascadas más espectacular de Bali. Situada en las colinas escarpadas y boscosas de Buleleng, en el norte de Bali, esta maravilla natural consta de al menos siete cascadas estrechas y separadas que se precipitan hasta ochenta metros…"
+  },
+  "body": [
+   "<s i=\"0\">Embarca en una excursión de un día inmersiva a la cascada de Sekumpul, considerada ampliamente el sistema de cascadas más espectacular de Bali. Situada en las colinas escarpadas y boscosas de Buleleng, en el norte de Bali, esta maravilla natural consta de al menos siete cascadas estrechas y separadas que se precipitan hasta ochenta metros por abruptas paredes de selva. Guiado por un guía local conocedor, caminarás por senderos panorámicos que atraviesan aldeas tradicionales, plantaciones de clavo y huertos tropicales, antes de bajar por escalones de piedra hasta el cañón profundo. Cruzarás ríos frescos y te quedarás en la base brumosa de las cascadas principales, viviendo la fuerza bruta del agua de manantial de montaña. El tour incluye transporte de ida y vuelta en vehículo privado con aire acondicionado, un guía local experimentado, todas las entradas al parque nacional, agua embotellada refrescante y un delicioso almuerzo tradicional con vistas al valle. Muy recomendado para amantes de la naturaleza, caminantes empedernidos y fotógrafos.</s>"
+  ]
+ },
+ {
+  "id": 133,
+  "slug": "explore-penglipuran-traditional-village",
+  "hash": "5919c24da0",
+  "fields": {
+   "title": "Explora la aldea tradicional de Penglipuran",
+   "excerpt": "Un paseo de medio día por una aldea Bali Aga de 700 años de antigüedad en las tierras altas de Bangli • senderos de piedra, ceremonias vivas y ese tipo de silencio que el sur de la isla hace tiempo que ha olvidado."
+  },
+  "body": [
+   "<s i=\"0\">Un paseo de medio día por una aldea Bali Aga de 700 años de antigüedad en las tierras altas de Bangli • senderos de piedra, ceremonias vivas y ese tipo de silencio que el sur de la isla hace tiempo que ha olvidado.</s>",
+   "<s i=\"0\">La experiencia</s>",
+   "<s i=\"0\">Entorno:</s><s i=\"1\"> Un único camino principal va desde la puerta de la aldea hasta el templo, flanqueado por recintos tradicionales idénticos detrás de setos bien cuidados. Penglipuran fue nombrada </s><s i=\"2\">Mejor Aldea Turística de la ONU 2023</s><s i=\"3\">.</s>",
+   "<s i=\"0\">Cultura viva:</s><s i=\"1\"> Ofrendas diarias, danza tradicional y la ceremonia exclusiva </s><s i=\"2\">Mianin (Ngaben)</s><s i=\"3\"> , aquí se ofrece una vaca entera en lugar de una efigie tallada.</s>",
+   "<s i=\"0\">Qué hacer:</s><s i=\"1\"> Clase de cocina balinesa, danza, pintura en bambú y una cena auténtica en la aldea. Hay alojamientos disponibles en Feel Accommodation.</s>",
+   "<s i=\"0\">Antes de ir</s>",
+   "<s i=\"0\">Duración:</s><s i=\"1\"> ~2–3 horas (por tu cuenta o con un guía local).</s>",
+   "<s i=\"0\">Horario:</s><s i=\"1\"> Todos los días de 08:00 a 18:30.</s>",
+   "<s i=\"0\">Ubicación:</s><s i=\"1\"> Regencia de Bangli, este de Bali • un recorrido corto hacia las tierras altas.</s>",
+   "<s i=\"0\">Reservas:</s><s i=\"1\"> por WhatsApp.</s>"
   ]
  }
 ]
