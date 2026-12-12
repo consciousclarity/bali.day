@@ -157,5 +157,780 @@
    "<s i=\"0\">Während die Tour endet, bleibt unser Engagement für Ihre Sicherheit unverändert. Unser professioneller Bali Tour Driver sorgt für Ihre reibungslose Rückkehr zu Ihrem Hotel. Reisen Sie bequem in einem privaten Auto mit hervorragender Klimaanlage und makelloser Sauberkeit.</s>",
    "<s i=\"0\">Diese Bali Rafting- und ATV-Fahrt ist das ultimative Combo-Abenteuer für Ihren Urlaub. Tauchen Sie ein in den Nervenkitzel dieser beiden Aktivitäten und bereiten Sie sich auf einen wirklich fantastischen Tag vor. Überlassen Sie uns alle Arrangements und schaffen Sie unvergessliche Erinnerungen, die Sie für immer schätzen.</s>"
   ]
+ },
+ {
+  "id": 25,
+  "slug": "ubud-art-and-culture-tour",
+  "hash": "77173b470b",
+  "fields": {
+   "title": "Kunst- und Kulturtour in Ubud",
+   "excerpt": "Besuchen Sie den Kunstmarkt von Ubud, den Ubud Palace, die Tegalalang Reisterrasse und den Heiligen Affenwald. Dauer: 8 Stunden."
+  },
+  "body": [
+   "<s i=\"0\">Besuchen Sie den Kunstmarkt von Ubud, den Ubud Palace, die Tegalalang Reisterrasse und den Heiligen Affenwald. Dauer: 8 Stunden.</s>"
+  ]
+ },
+ {
+  "id": 27,
+  "slug": "beach-exploration-sunset-serenity-bali-paradise-holiday",
+  "hash": "094d6edaa1",
+  "fields": {
+   "title": "Bali-Urlaub am Paradies: Stranderkundung und Sonnenuntergang",
+   "excerpt": "Ein entspannter Tag an den schönsten Stränden Balis, vom Sonnenaufgang bis zum Sonnenuntergang. Morgenschwimmen im ruhigen Wasser von Sanur, nachmittags Faulenzen in einem Beachclub in Seminyak und bei Sonnenuntergang Drinks in einer Bar am Kliff in Uluwatu. Für alle, die Balis Strandkultur auf ihre beste Art erleben möchten."
+  },
+  "body": [
+   "<s i=\"0\">Ein entspannter Tag an den schönsten Stränden Balis</s><s i=\"1\"> vom Sonnenaufgang bis zum Sonnenuntergang. Morgenschwimmen im ruhigen Wasser von Sanur, nachmittags Faulenzen in einem Beachclub in Seminyak und bei Sonnenuntergang Drinks in einer Bar am Kliff in Uluwatu. Für alle, die Balis Strandkultur auf ihre beste Art erleben möchten.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Privater Fahrer, Eintritt in den Beachclub, Sonnenuntergangs-Cocktail.</s>"
+  ]
+ },
+ {
+  "id": 28,
+  "slug": "arts-of-ubud-kintamani-volcano-gaze-bali-paradise-holiday",
+  "hash": "cd417a371e",
+  "fields": {
+   "title": "Kunst in Ubud und Blick auf den Vulkan Kintamani: Bali-Urlaub am Paradies",
+   "excerpt": "Verbinden Sie das künstlerische Erbe von Ubud mit den atemberaubenden Ausblicken auf den Mount Batur und Kintamani. Besuchen Sie in Ubud traditionelle Malerei- und Holzschnitzwerkstätten und fahren Sie dann in das Hochland von Kintamani, wo Sie bei einem Mittagessen Panorama-Ausblicke auf den Vulkan genießen. Die perfekte Mischung aus Kultur und Natur an einem einzigen Tag."
+  },
+  "body": [
+   "<s i=\"0\">Verbinden Sie das künstlerische Erbe von Ubud mit den atemberaubenden Ausblicken auf den Mount Batur</s><s i=\"1\"> und Kintamani. Besuchen Sie in Ubud traditionelle Malerei- und Holzschnitzwerkstätten und fahren Sie dann in das Hochland von Kintamani, wo Sie bei einem Mittagessen Panorama-Ausblicke auf den Vulkan genießen. Die perfekte Mischung aus Kultur und Natur an einem einzigen Tag.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Privater Wagen, Guide, Mittagessen mit Vulkanblick, Eintritt ins Handwerksdorf.</s>"
+  ]
+ },
+ {
+  "id": 29,
+  "slug": "balis-cultural-heritage-a-journey-through-time",
+  "hash": "ca49cd0e5e",
+  "fields": {
+   "title": "Balis Kulturerbe: Eine Reise durch die Zeit",
+   "excerpt": "Selamat datang (willkommen), liebe Entdecker! Heute führen wir Sie durch das Herz Balis und enthüllen seinen reichen kulturellen Teppich und die atemberaubenden Landschaften. Als erfahrener Guide durfte ich die Magie dieser Stätte immer wieder erleben. Heute teile ich nicht nur die Geschichte, sondern…"
+  },
+  "body": [
+   "<s i=\"0\">Selamat datang (willkommen), liebe Entdecker! Heute führen wir Sie durch das Herz Balis und enthüllen seinen reichen kulturellen Teppich und die atemberaubenden Landschaften. Als erfahrener Guide durfte ich die Magie dieser Stätte immer wieder erleben. Heute teile ich nicht nur die Geschichte, sondern auch die Seele dieser Orte mit Ihnen und vermittle Einblicke, die nur ein Einheimischer kennen kann.</s>",
+   "<s i=\"0\">Ablauf:</s>",
+   "<s i=\"0\">8:00 Uhr – Abfahrt vom Hotel</s>",
+   "<s i=\"0\">Unser Tag beginnt mit einer zügigen Abholung an Ihrer Unterkunft. Unterwegs gebe ich Ihnen einen kurzen Überblick über die kulturelle Bedeutung Balis und bereite so unser Abenteuer vor.</s>",
+   "<s i=\"0\">9:00 Uhr – Taman Ayun Tempel</s>",
+   "<s i=\"0\">Mit den Jahren habe ich die Morgenruhe von Taman Ayun zu schätzen gelernt, wo das weiche Sonnenlicht den Tempel in einen goldenen Schein hüllt.</s>",
+   "<s i=\"0\">Erkunden Sie das majestätische Gelände dieses Welterbes der UNESCO. Bewundern Sie die hohen Meru-Schreine und die Pracht der utama mandala. Spüren Sie die spirituelle Energie, die seit Jahrhunderten bewahrt wird.</s>",
+   "<s i=\"0\">11:00 Uhr – Pura Ulun Danu Beratan</s>",
+   "<s i=\"0\">Die Spiegelung des Tempels auf dem stillen Wasser des Beratan-Sees ist ein Anblick, der viele sprachlos gemacht hat. Es ist ein Moment, in dem sich Natur und Spiritualität in vollkommener Harmonie vereinen.</s>",
+   "<s i=\"0\">Entdecken Sie die Bedeutung dieses Tempels, der der Wassergöttin Dewi Danu geweiht ist. Erfahren Sie über seine Rolle in den balinesischen Ritualen und über die Bedeutung des Wassers in den Traditionen der Insel.</s>",
+   "<s i=\"0\">13:00 Uhr – Mittagessen bei Bali Subak</s>",
+   "<s i=\"0\">Das „Lawar Bali“ (baliischer Mixsalat) ist ein Muss. Es ist eine Mischung aus Aromen, die das Wesen Balis perfekt einfängt.</s>",
+   "<s i=\"0\">Genießen Sie eine reizvolle Mahlzeit mit Panorama-Ausblick auf die Jatiluwih Reisterrasse. Verstehen Sie den Genius hinter dem alten subak-Bewässerungssystem, das diese Terrassen über Generationen hinweg am Leben gehalten hat.</s>",
+   "<s i=\"0\">15:00 Uhr – Erkundung der Jatiluwih Reisterrasse</s>",
+   "<s i=\"0\">Das leise Flüstern des Windes und der rhythmische Tanz der Reisepflanzen erzählen von den fleißigen Bauern, die diese Landschaften gepflegt haben.</s>",
+   "<s i=\"0\">Schlendern Sie durch die grünen Felder, spüren Sie die kühle Erde unter den Füßen und die Ruhe der Natur rings um sich.</s>",
+   "<s i=\"0\">16:30 Uhr – Handara Tor</s>",
+   "<s i=\"0\">Das Handara Tor ist nicht nur ein malerischer Ort, es ist ein Tor zur Seele Balis. Die üppige Grünkulisse der Bedugul Caldera versinnbildlicht die vitale Lebensenergie der Insel.</s>",
+   "<s i=\"0\">Posieren Sie sich für Fotos, genießen Sie die Aussicht und spüren Sie die spirituelle Energie, die von diesem ikonischen Tor ausgeht.</s>",
+   "<s i=\"0\">18:00 Uhr – Rückkehr zum Hotel</s>",
+   "<s i=\"0\">Am Ende unserer Reise hoffe ich, dass die Erinnerungen und Geschichten von heute bei Ihnen bleiben und Sie an die zeitlose Schönheit und das reiche Erbe Balis erinnern.</s>"
+  ]
+ },
+ {
+  "id": 30,
+  "slug": "balis-south-coast-splendor-uluwatu-tanah-lot-and-jimbaran-day-trip",
+  "hash": "08a4104740",
+  "fields": {
+   "title": "Schönheit der Südküste Balis: Tagesausflug nach Uluwatu, Tanah Lot und Jimbaran",
+   "excerpt": "Selamat datang, liebe Abenteurer! Heute enthüllen wir die faszinierende Schönheit der Südküste Balis. Von der spirituellen Anziehungskraft alter Tempel bis zu den unberührten Stränden, die der Indische Ozean umspült, wird diese Reise ein Fest für alle Sinne sein. Als Ihr Guide freue ich mich darauf, Geschichten und…"
+  },
+  "body": [
+   "<s i=\"0\">Selamat datang, liebe Abenteurer! Heute enthüllen wir die faszinierende Schönheit der Südküste Balis. Von der spirituellen Anziehungskraft alter Tempel bis zu den unberührten Stränden, die der Indische Ozean umspült, wird diese Reise ein Fest für alle Sinne sein. Als Ihr Guide freue ich mich darauf, Geschichten und Einblicke zu teilen, die nur ein Einheimischer kennen kann, und dieses Erlebnis so unvergesslich zu machen.</s>",
+   "<s i=\"0\">Ablauf:</s>",
+   "<s i=\"0\">8:00 Uhr – Abfahrt vom Hotel</s>",
+   "<s i=\"0\">Unser Erkundungstag beginnt mit einer zügigen Abholung an Ihrer Unterkunft. Auf dem Weg zu unserem ersten Ziel erzähle ich Ihnen einige faszinierende Geschichten über die Sagen Balis Küste.</s>",
+   "<s i=\"0\">9:30 Uhr – Tanah Lot Tempel</s>",
+   "<s i=\"0\">Die Silhouette des Tempels vor der Morgensonne schafft eine mystische Aura, einen perfekten Einstieg in die spirituelle Seite Balis.</s>",
+   "<s i=\"0\">Erkunden Sie das ikonische Tanah Lot, das auf einer Felsformation thront und über den weiten Indischen Ozean blickt. Spüren Sie die Meeresbrise und lauschen Sie den Wellen, die gegen die Felsen schlagen, und genießen Sie diese ruhige Kulisse.</s>",
+   "<s i=\"0\">12:00 Uhr – Mittagessen in der berühmten Restaurantstraße</s>",
+   "<s i=\"0\">Ich empfehle Ihnen sehr, „Ayam Betutu“ (scharfes balinesisches Hähnchen) in einem der einheimischen Restaurants zu probieren. Es ist ein explosionsartiges Zusammenspiel von Aromen, das das Wesen der balinesischen Küche einfängt</s>",
+   "<s i=\"0\">Genießen Sie ein entspanntes Mittagessen (auf eigene Kosten) in einem der renommierten Restaurants und laben Sie an den kulinarischen Köstlichkeiten der Region.</s>",
+   "<s i=\"0\">14:00 Uhr – Suluban Strand an Blue Point</s>",
+   "<s i=\"0\">Die verborgenen Höhlen am Suluban Strand sind ein Schatzkasten voller Geschichten. Die Einheimischen glauben, dass sie alte Geheimnisse bewahren.</s>",
+   "<s i=\"0\">Schlendern Sie am makellosen weißen Sand entlang, erkunden Sie die faszinierenden Höhlen und bewundern Sie die einzigartigen Felsformationen. Lassen Sie sich vom rhythmischen Rauschen der Wellen die Seele beruhigen.</s>",
+   "<s i=\"0\">16:30 Uhr – Uluwatu Tempel und Kecak Tanz (optional)</s>",
+   "<s i=\"0\">Der Kecak Tanz in Uluwatu mit der untergehenden Sonne im Hintergrund ist ein transzendentes Erlebnis. Die rhythmischen Chorrufe und die flammende Darbietung erzählen von Balis reichem kulturellem Erbe. Wenn Sie das Kecak-Add-on gebucht haben, erwartet Sie der traditionelle balinesische Feuertanz in der majestätischen Uluwatu Tempelanlage, die auf einer Klippe über dem Meer liegt.</s>",
+   "<s i=\"0\">19:00 Uhr – Meeresfrüchte-Abendessen in der Jimbaran Bay (optional)</s>",
+   "<s i=\"0\">Die gegrillten Garnelen in Jimbaran sind einheimischer Liebling. Zusammen mit dem Blick auf die mondbeschienene Bucht ist das ein Speiseerlebnis ganz besonderer Art.</s>",
+   "<s i=\"0\">Genießen Sie ein üppiges Meeresfrüchtefest mit den Zehen im Sand und lauschen Sie dem sanften Plätschern der Wellen.</s>",
+   "<s i=\"0\">21:00 Uhr – Rückweg</s>",
+   "<s i=\"0\">Für alle, die eine private Tour gebucht haben, sorgen wir für eine bequeme Rückfahrt zu Ihrem Hotel. Teilnehmer einer Gruppentour können ihre Rückkehr ab Jimbaran planen, voller Erinnerungen an einen gut verbrachten Tag.</s>"
+  ]
+ },
+ {
+  "id": 31,
+  "slug": "mount-batur-sunrise-4wd-adventure-a-day-of-thrills-and-beauty",
+  "hash": "a8cec06323",
+  "fields": {
+   "title": "Mount Batur Sonnenaufgang 4WD Abenteuer: Ein Tag voller Nervenkitzel und Schönheit",
+   "excerpt": "Guten Tag, Abenteurer! Unsere heutige Reise verspricht eine atemberaubende Mischung aus natürlicher Schönheit und adrenalinfüllender Action. Wir bezwingen den Mount Batur mit Stil, in einem 4WD Jeep, und erleben einen der beeindruckendsten Sonnenaufgänge Balis. Von vulkanischen Landschaften bis zu heiligen Tempeln und einem aufregenden…"
+  },
+  "body": [
+   "<s i=\"0\">Guten Tag, Abenteurer! Unsere heutige Reise verspricht eine atemberaubende Mischung aus natürlicher Schönheit und adrenalinfüllender Action. Wir bezwingen den Mount Batur mit Stil, in einem 4WD Jeep, und erleben einen der beeindruckendsten Sonnenaufgänge Balis. Von vulkanischen Landschaften bis zu heiligen Tempeln und einem aufregenden Dschungelschlitten ist diese Tour eine Achterbahn der Erlebnisse.</s>",
+   "<s i=\"0\">Ablauf:</s>",
+   "<s i=\"0\">2:00 Uhr – Abfahrt vom Hotel</s><s i=\"1\"> Ihr Tag beginnt mit einer bequemen Abholung am Hotel. Steigen Sie in unseren komfortablen 4WD Jeep und während wir zum Mount Batur fahren, teile ich Ihnen einige faszinierende Fakten über diesen aktiven Vulkan mit.</s>",
+   "<s i=\"0\">4:00 Uhr – Sonnenaufgang am Mount Batur</s><s i=\"1\"> Kommen Sie am Mount Batur an und finden Sie den perfekten Platz für den Sonnenaufgang. Wenn die ersten Sonnenstrahlen den Himmel erleuchten, verstehen Sie, warum dieser als einer der schönsten Sonnenaufgänge Balis gilt. Genießen Sie bei dem Blick ein leichtes Frühstück, das Sie für den Rest Ihres Abenteuers versorgt.</s>",
+   "<s i=\"0\">6:00 Uhr – Batur Black Lava</s><s i=\"1\"> Als Nächstes erkunden wir die Batur Black Lava, eine surrealistische Landschaft an der Westseite des Vulkans. Die von alten Lavaströmen geformte geschwärzte Erde bietet einen starken Kontrast zum üppigen Grün Balis.</s>",
+   "<s i=\"0\">8:00 Uhr – Prapen Tempel</s><s i=\"1\"> Auf dem Rückweg machen wir Halt am Prapen Tempel. Dieser Tempel nimmt einen besonderen Platz in den Herzen der Familie Pande ein und ist ein Zeugnis für Balis reiches spirituelles Erbe.</s>",
+   "<s i=\"0\">10:00 Uhr – Dschungelschlitten in Ubud</s><s i=\"1\"> Unser letzter Halt ist ein aufregendes Erlebnis mit dem Dschungelschlitten in Ubud. Spüren Sie den Rausch, wenn Sie über die ikonischen Reisterrassen und Tropenwälder Ubuds hinwegfliegen. Es ist die perfekte Gelegenheit für ein paar Instagram-taugliche Fotos.</s>",
+   "<s i=\"0\">12:00 Uhr – Rückkehr zum Hotel</s><s i=\"1\"> Auf dem Rückweg zu Ihrem Hotel denken Sie über die Abenteuer des Tages nach. Von der entrückten Schönheit eines Sonnenaufgangs am Mount Batur bis zum Nervenkitzel des Dschungelschlittens war heute ein Tag unvergesslicher Erlebnisse.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Erleben Sie einen faszinierenden Sonnenaufgang vom Mount Batur aus.</s>",
+   "<s i=\"0\">Erkunden Sie die einzigartige Landschaft der Batur Black Lava.</s>",
+   "<s i=\"0\">Besuchen Sie den verehrten Prapen Tempel, einen bedeutenden Ort für die Familie Pande.</s>",
+   "<s i=\"0\">Erleben Sie den Nervenkitzel des Dschungelschlittens in Ubud, hoch über Reisterrassen und üppigen Wäldern.</s>"
+  ]
+ },
+ {
+  "id": 32,
+  "slug": "bali-adventure-extravaganza-rafting-jungle-swing-and-rice-terraces",
+  "hash": "8da8408474",
+  "fields": {
+   "title": "Bali Abenteuer-Extravaganza: Rafting, Dschungelschlitten und Reisterrassen",
+   "excerpt": "Hallo, unerschrockliche Entdecker! Heute gehen wir auf ein wildes Abenteuer, das eine reizvolle Mischung aus Adrenalin, landschaftlicher Schönheit und kulturellem Eintauchen verspricht. Von den tosenden Stromschnellen des Ayung River bis zur friedlichen Schönheit der Tegallalang Reisterrassen zeigt diese Tour das vielfältige Angebot…"
+  },
+  "body": [
+   "<s i=\"0\">Hallo, unerschrockliche Entdecker! Heute gehen wir auf ein wildes Abenteuer, das eine reizvolle Mischung aus Adrenalin, landschaftlicher Schönheit und kulturellem Eintauchen verspricht. Von den tosenden Stromschnellen des Ayung River bis zur friedlichen Schönheit der Tegallalang Reisterrassen zeigt diese Tour das vielfältige Angebot Balis. Mit unseren erfahrenen Guides an Ihrer Seite sind Sie sicher: Sie erleben ein sicheres und aufregendes Abenteuer.</s>",
+   "<s i=\"0\">8:00 Uhr – Abfahrt vom Hotel</s><s i=\"1\">Ihr Abenteuertag beginnt mit einer zügigen Abholung an Ihrer Unterkunft. Auf dem Weg zu unserem ersten Ziel können Sie die landschaftliche Schönheit Balis auf sich wirken lassen.</s>",
+   "<s i=\"0\">9:00 Uhr – Rafting auf dem Ayung River</s><s i=\"1\">Gurten Sie sich und machen Sie sich bereit, die Stromschnellen des Ayung River zu bezwingen. Navigieren Sie 2,5 Stunden durch die Windungen und Kurven des Flusses, umgeben von üppiger Dschungellandschaft. Ob erfahrener Paddler oder zum ersten Mal unterwegs: Das Gefühl auf den Stromschnellen ist unerreicht.</s>",
+   "<s i=\"0\">11:30 Uhr – Mittagessen als Buffet</s><s i=\"1\">Der Appetit ist angeregt, jetzt ist die Zeit für ein üppiges Buffet mit einheimischer Küche. Genießen Sie die Aromen der balinesischen Küche und erzählen Sie Ihren Mitreisenden von den Abenteuern des Vormittags.</s>",
+   "<s i=\"0\">13:00 Uhr – Dschungelschlitten in Kumulilir</s><s i=\"1\">Als Nächstes fahren wir nach Kumulilir, dem Heimatort des berühmten Bali Dschungelschlitten. Schnallen Sie sich an und schweben Sie hoch über den grünen Tälern. Spüren Sie den Wind in den Haaren und das Kribbeln im Herzen, wenn Sie über den Baumkronen schwingen. Vergessen Sie nicht, diesen Moment festzuhalten, er ist es wert!</s>",
+   "<s i=\"0\">15:00 Uhr – Tegallalang Reisterrassen</s><s i=\"1\">Unser letzter Halt sind die malerischen Tegallalang Reisterrassen. Schlendern Sie durch die gestaffelten Terrassen und bewundern Sie die kunstvollen Muster sowie das harmonische Zusammenspiel von Mensch und Natur. Halten Sie einen Moment inne, atmen Sie die frische Luft ein und tauchen Sie in die Ruhe dieser ikonischen Landschaft ein.</s>",
+   "<s i=\"0\">17:00 Uhr – Rückkehr zum Hotel</s><s i=\"1\">Auf dem Rückweg erleben Sie die Höhepunkte des Tages noch einmal und freuen sich auf das nächste Abenteuer.</s>",
+   "<s i=\"0\">•</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie uns auf dieser actionreichen Reise durch die Natur- und Kulturschätze Balis begleitet haben. Vom Adrenalin des Raftings bis zur Ruhe der Reisterrassen hoffen wir, dass dieser Tag einen unauslöschlichen Eindruck in Ihrem Herzen hinterlassen hat. Auf viele weitere Abenteuer gemeinsam. Gute Reise und sampai jumpa lagi (bis bald)!</s>"
+  ]
+ },
+ {
+  "id": 33,
+  "slug": "bali-customized-adventure-your-day-your-way",
+  "hash": "06c560eee5",
+  "fields": {
+   "title": "Individuelles Bali-Abenteuer: Ihr Tag, Ihre Way",
+   "excerpt": "Selamat datang, liebe Reisende! Heute bieten wir Ihnen die einzigartige Gelegenheit, Ihr eigenes Bali-Abenteuer zu gestalten. Ob Sie sich von der spirituellen Aura alter Tempel, vom künstlerischen Flair Ubuds oder von den Naturwundern unserer Landschaften angezogen fühlen, bei dieser Tour geht es um Ihre Wünsche. Mit unserem…"
+  },
+  "body": [
+   "<s i=\"0\">Selamat datang, liebe Reisende! Heute bieten wir Ihnen die einzigartige Gelegenheit, Ihr eigenes Bali-Abenteuer zu gestalten. Ob Sie sich von der spirituellen Aura alter Tempel, vom künstlerischen Flair Ubuds oder von den Naturwundern unserer Landschaften angezogen fühlen, bei dieser Tour geht es um Ihre Wünsche. Mit unserem kundigen Guide und komfortablen Fahrzeug steht Ihnen ein Erkundungstag offen, der ganz auf Sie zugeschnitten ist.</s>",
+   "<s i=\"0\">Start – Persönliche Abholung</s><s i=\"1\">Ihr Tag beginnt mit einer Abholung zur selbst gewählten Uhrzeit. Auf dem Weg sprechen Sie Ihre Wünsche mit unserem Guide ab, und wir stellen den perfekten Tagesplan für Sie zusammen.</s>",
+   "<s i=\"0\">Ubud erkunden (optional)</s><s i=\"1\">Tauchen Sie tief in das künstlerische Herz Balis ein. Schlendern Sie durch Kunstgalerien, sehen Sie Handwerkern bei der Arbeit und nehmen Sie vielleicht das eine oder andere Souvenir mit. Die lebendige Kultur Ubuds wird Sie sicher faszinieren.</s>",
+   "<s i=\"0\">Tempelanlage Padangtegal (optional)</s><s i=\"1\">Erleben Sie das spirituelle Wesen Balis in Padangtegal. Diese hinduistische Tempelanlage mit ihren filigranen Schnitzereien und ihrer stillen Atmosphäre gewährt einen Einblick in das reiche religiöse Gefüge Balis.</s>",
+   "<s i=\"0\">Lempuyang Tempel (optional)</s><s i=\"1\">Der Lempuyang Tempel ist als „Tor zum Himmel“ bekannt und bietet Panorama-Ausblicke und eine geistliche Reise. Das ikonische gespaltene Tor mit dem Mount Agung im Hintergrund ist der Traum jedes Fotografen.</s>",
+   "<s i=\"0\">Ubud Affenwald (optional)</s><s i=\"1\">Kommen Sie den verspielten Bewohnern des Affenwaldes ganz nah. Zwischen alten Tempeln und üppigem Grün werden diese Affen Ihnen sicher den Kopf verdrehen (und vielleicht auch eine Banane oder zwei!).</s>",
+   "<s i=\"0\">Vulkan Mt. Batur (optional)</s><s i=\"1\">Für alle, die etwas Abenteuer suchen, ist ein Ausflug zum majestätischen Mt. Batur ein Muss. Die Aussicht vom Vulkan, besonders bei Sonnenaufgang, ist geradezu magisch.</s>",
+   "<s i=\"0\">Wassersport und Strandid (optional)</s><s i=\"1\">Wenn der Ruf des Meeres unwiderstehlich ist, fahren Sie nach Süden zu den Wassersportaktivitäten. Ob Jetski, Drachenfliegen oder einfach nur Faulenzen am Strand, die azurblauen Gewässer Balis warten auf Sie.</s>",
+   "<s i=\"0\">Mittagessen und Freizeit (in Ihrem Tempo)</s><s i=\"1\">Machen Sie Pause, wann immer Sie mögen. Unser Guide kann Ihnen einheimische Restaurants empfehlen, in denen Sie balinesische Köstlichkeiten genießen.</s>",
+   "<s i=\"0\">Ende – Rückkehr zum Hotel</s><s i=\"1\">Wenn der Tag sich dem Ende neigt, bringen wir Sie zurück zu Ihrer Unterkunft und plaudern über die Abenteuer des Tages.</s>",
+   "<s i=\"0\">– Erleben Sie eine vollständig persönliche Tour, ganz auf Ihre Interessen abgestimmt.</s><s i=\"1\">– Reisen Sie bequem in einem klimatisierten Auto, das bis zu 5 Personen Platz bietet.</s><s i=\"2\">– Tauchen Sie mit unserem erfahrenen Guide tief in die Kultur, Geschichte und Natur Schönheit Balis ein.</s>",
+   "<s i=\"0\">Terima kasih, dass Sie uns erlauben, einen Erkundungstag ganz für Sie zusammenzustellen. Wir hoffen, dass diese persönliche Reise Ihnen unvergessliche Erinnerungen und eine tiefere Verbindung zur Insel Bali geschenkt hat. Bis zum nächsten Mal, selamat jalan!</s>"
+  ]
+ },
+ {
+  "id": 34,
+  "slug": "nusa-penida-private-exploration-island-wonders-tailored-to-you",
+  "hash": "9d4d3b8adf",
+  "fields": {
+   "title": "Private Erkundung von Nusa Penida: Inselwunder nach Ihren Wünschen",
+   "excerpt": "Selamat datang, verehrte Reisende! Heute geht es auf die bezaubernde Insel Nusa Penida. Mit ihrer rauen Landschaft, ihren unberührten Stränden und ihren spirituellen Rückzugsorten ist Nusa Penida Balis bestgehütetes Geheimnis. Bei unserer privaten Tour haben Sie die Freiheit, dieses Inseljuwel in Ihrem eigenen…"
+  },
+  "body": [
+   "<s i=\"0\">Selamat datang, verehrte Reisende! Heute geht es auf die bezaubernde Insel Nusa Penida. Mit ihrer rauen Landschaft, ihren unberührten Stränden und ihren spirituellen Rückzugsorten ist Nusa Penida Balis bestgehütetes Geheimnis. Bei unserer privaten Tour haben Sie die Freiheit, dieses Inseljuwel in Ihrem eigenen Tempo zu erkunden und so ein wirklich persönliches Erlebnis zu erleben.</s>",
+   "<s i=\"0\">Ablauf:</s>",
+   "<s i=\"0\">Start – Persönliche Abholung</s><s i=\"1\"> Ihr Nusa Penida Abenteuer beginnt mit einer bequemen Abholung am Hafen oder in Ihrem Hotel. Auf dem Weg zur Insel teilen Sie Ihre Wünsche mit unserem Fahrer, und wir sorgen dafür, dass Ihr Tag genau Ihren Träumen entspricht.</s>",
+   "<s i=\"0\">Kelingking Strand</s><s i=\"1\"> Unser erster Halt ist der ikonische Kelingking Strand, der wegen seiner einzigartigen Kliffformation auch „T-Rex Bay“ genannt wird. Das türkisblaue Wasser im Kontrast zu den dramatischen Kliffs ist ein Anblick, den Sie nie wieder vergessen werden.</s>",
+   "<s i=\"0\">Rumah Pohon (Baumhaus)</s><s i=\"1\"> Als Nächstes fahren wir zum berühmten Baumhaus mit Panorama-Ausblick über die Insel und das weite Meer dahinter. Ein perfekter Ort für einen Moment der Besinnung oder um einfach die Schönheit der Natur zu bewundern.</s>",
+   "<s i=\"0\">Goa Giri Putri Tempel</s><s i=\"1\"> Tauchen Sie in die Ruhe des Goa Giri Putri Tempels ein. In einer Höhle verborgen, ist dieser heilige Ort ein Zeugnis für Balis reiches spirituelles Erbe. Lassen Sie die Ruhe über sich herein, während Sie beten oder einfach die Atmosphäre auf sich wirken lassen.</s>",
+   "<s i=\"0\">Mittagessen und Freizeit (in Ihrem Tempo)</s><s i=\"1\"> Hungrig von den Abenteuern des Vormittags? Unser Fahrer kann Ihnen einheimische Restaurants empfehlen, in denen Sie authentische balinesische Küche genießen können.</s>",
+   "<s i=\"0\">Individuelle Erkundung</s><s i=\"1\"> Der Nachmittag gehört Ihnen. Ob Sie verborgene Strände erkunden, örtliche Dörfer besuchen oder andere versteckte Perlen entdecken möchten, unser Fahrer steht Ihnen gerne zur Verfügung.</s>",
+   "<s i=\"0\">Optionale Extras</s><s i=\"1\"> Verfeinern Sie Ihr Nusa Penida Erlebnis mit optionalen Extras. Genießen Sie den feinsten balinesischen Kaffee oder lassen Sie sich bei einer traditionellen Massage verwöhnen. (Bitte beachten Sie: die Verfügbarkeit der Extras kann variieren.)</s>",
+   "<s i=\"0\">Ende – Rückweg</s><s i=\"1\"> Wenn die Sonne sinkt, machen wir uns auf den Weg zurück zum Hafen oder in Ihr Hotel, damit Sie nach einem Tag voller Erkundungen entspannt zurückkommen.</s>",
+   "<s i=\"0\">Erleben Sie Nusa Penida mit dem Luxus und Komfort einer privaten Autovermietung.</s>",
+   "<s i=\"0\">Erkunden Sie ikonische Orte wie den Kelingking Strand und den Goa Giri Putri Tempel.</s>",
+   "<s i=\"0\">Genießen Sie die Flexibilität, Ihren Tag individuell zu gestalten und ein wirklich persönliches Inselabenteuer zu erleben.</s>",
+   "<s i=\"0\">Terima kasih, dass Sie sich für die Erkundung von Nusa Penida mit uns entschieden haben. Wir hoffen, dass diese Reise Ihnen ein tieferes Verständnis für das vielfältige Angebot der Insel geschenkt hat. Auf viele weitere Abenteuer gemeinsam in der Zukunft. Gute Reise und sampai jumpa lagi!</s>"
+  ]
+ },
+ {
+  "id": 35,
+  "slug": "bali-instagram-tour-capture-the-islands-most-iconic-spots",
+  "hash": "2cba2128f1",
+  "fields": {
+   "title": "Bali Instagram Tour: Die ikonischsten Orte der Insel im Bild",
+   "excerpt": "Selamat datang, digitale Entdecker! Heute treten wir zu einer visuellen Reise durch Balis Instagram-tauglichste Orte an. Ob leidenschaftliche Fotograf, Influencer oder einfach jemand, der Erinnerungen festhalten möchte, diese Tour verspricht eine Fülle von bildperfekten Momenten. Mit unserem erfahrenen…"
+  },
+  "body": [
+   "<s i=\"0\">Selamat datang, digitale Entdecker! Heute treten wir zu einer visuellen Reise durch Balis Instagram-tauglichste Orte an. Ob leidenschaftliche Fotograf, Influencer oder einfach jemand, der Erinnerungen festhalten möchte, diese Tour verspricht eine Fülle von bildperfekten Momenten. Mit unserem erfahrenen lokalen Guide an Ihrer Seite erhalten Sie nicht nur die begehrten Aufnahmen, sondern tauchen auch tief in die Geschichten und Traditionen ein, die Bali so bezaubernd machen.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Tauchen Sie in Balis fotogenste Orte ein und sammeln Sie eine Schatzkammer an Instagram-tauglichen Aufnahmen.</s><s i=\"1\">Gewinnen Sie mit unserem kundigen lokalen Guide tiefe Einblicke in die balinesische Kultur und Geschichte.</s><s i=\"2\">Gestalten Sie Ihr Erlebnis mit optionalen Extras, so dass der Tag genau zu Ihren Wünschen passt.</s>",
+   "<s i=\"0\">Terima kasih, dass Sie uns auf dieser visuellen Reise durch Bali begleiten. Wir hoffen, dass Sie nicht nur atemberaubende Fotos gemacht haben, sondern auch ein tieferes Verständnis für das reiche Gefüge aus Kultur und Natur unserer Insel mitnehmen. Bis zu unserem nächsten Abenteuer, selamat jalan!</s>"
+  ]
+ },
+ {
+  "id": 36,
+  "slug": "ubud-adventure-monkeys-swings-and-coffee-delights",
+  "hash": "17a23fde3c",
+  "fields": {
+   "title": "Ubud Abenteuer: Affen, Schaukeln und Kaffeegenuss",
+   "excerpt": "Selamat datang, liebe Entdecker! Heute tauchen wir tief in das Herz Ubuds ein, dem kulturellen Zentrum Balis. Von verspielten Affen über aufregende Schaukeln bis zum einzigartigen Geschmack des Luwak Kaffees verspricht diese Tour eine Mischung aus Abenteuer, Kultur und natürlicher Schönheit. Mit unserem erfahrenen Guide an der Spitze…"
+  },
+  "body": [
+   "<s i=\"0\">Selamat datang, liebe Entdecker! Heute tauchen wir tief in das Herz Ubuds ein, dem kulturellen Zentrum Balis. Von verspielten Affen über aufregende Schaukeln bis zum einzigartigen Geschmack des Luwak Kaffees verspricht diese Tour eine Mischung aus Abenteuer, Kultur und natürlicher Schönheit. Mit unserem erfahrenen Guide an der Spitze wird Ihnen ein unvergessliches balinesisches Erlebnis zuteil.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Begegnen Sie den verspielten Asiatischen Langschwanzmakaken im heiligen Ubud Monkey Forest Sanctuary.</s>",
+   "<s i=\"0\">Erleben Sie den Nervenkitzel der Bali Swing mit Panorama-Ausblicken auf Ubuds natürliche Schönheit.</s>",
+   "<s i=\"0\">Tauchen Sie tief in die faszinierende Welt des Luwak Kaffees ein, vom Rohstoff bis zur Tasse.</s>",
+   "<s i=\"0\">Schlendern Sie durch die ikonischen Tegalalang Reisterrassen, ein Zeugnis des landwirtschaftlichen Erbes Balis.</s>",
+   "<s i=\"0\">Terima kasih, dass Sie uns erlauben, Sie durch die Wunder Ubuds zu führen. Wir hoffen, dass diese Reise Ihr Verständnis für das vielfältige Angebot Balis bereichert hat, von Tierwelt und Landschaften bis zu den einzigartigen kulturellen Praktiken. Bis wir uns wiedersehen, selamat jalan und eine gute Reise!</s>"
+  ]
+ },
+ {
+  "id": 37,
+  "slug": "bali-bird-watching-extravaganza-from-ubud-terraces-to-bat-cave-temple",
+  "hash": "467c6898bf",
+  "fields": {
+   "title": "Vogelbeobachtungs-Extravaganza auf Bali: Von den Ubud Terrassen zur Fledermaushöhlen-Tempelanlage"
+  },
+  "body": [
+   "<s i=\"0\">Dauer:</s><s i=\"1\"> 7-8 Stunden</s>",
+   "<s i=\"0\">Willkommen, liebe Vogelbeobachter! Bali, die Insel der Götter, ist nicht nur für ihre unberührten Strände und ihre lebendige Kultur bekannt, sondern auch als Paradies für Vogelliebhaber. Mit über hundert Vogelarten in Himmel und Wäldern verspricht diese Tour einen angenehmen Tag mit Vogelbeobachtung, Einblicken in den Naturschutz und einem Hauch balinesischer Geschichte.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Genießen Sie die Schönheit der Ubud Reisterrasse, ein Hotspot für Reiher.</s>",
+   "<s i=\"0\">Tauchen Sie tief in die Naturschutzbemühungen der Begawan Foundation ein.</s>",
+   "<s i=\"0\">Erkunden Sie das Dorf Petulu, den natürlichen Lebensraum von Weißschopf- und javanischen Teichreihern.</s>",
+   "<s i=\"0\">Erleben Sie die Mystik von Goa Lawah, der antiken Fledermaushöhlen-Tempelanlage Balis.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Experte Vogelbeobachtungs-Guide.</s>",
+   "<s i=\"0\">Erfrischendes Mineralwasser.</s>",
+   "<s i=\"0\">Alle Eintrittskarten.</s>",
+   "<s i=\"0\">Bequeme Abholung und Rückfahrt zum Hotel.</s>",
+   "<s i=\"0\">Optionale Extras: Drohnenaufnahmen, die die Landschaft von oben einfangen, und ein professioneller Fotograf, der Ihre Vogelbeobachtungsmomente verewigt.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unsere Vogelbeobachtungs-Extravaganza auf Bali entschieden haben. Wir hoffen, dass diese Tour Ihnen unvergessliche Erinnerungen, ein tieferes Verständnis für die Vogelwelt Balis und Geschichten zum Erzählen mit anderen Vogelliebhabern schenkt. Selamat menjelajahi! (Viel Freude beim Entdecken!)</s>"
+  ]
+ },
+ {
+  "id": 38,
+  "slug": "penglipuran-village-and-beyond-a-dive-into-balis-authentic-life",
+  "hash": "59c99682bb",
+  "fields": {
+   "title": "Dorf Penglipuran und Umgebung: Ein Blick in Balis authentisches Leben"
+  },
+  "body": [
+   "<s i=\"0\">Einführung:</s><s i=\"1\"> Reisen Sie in der Zeit zurück und tauchen Sie ein in die unberührte Schönheit Balis. Dieser Ganztagestour verspricht eine Reise durch das Herz des authentischen Dorflebens Balis, seiner Naturwunder und seines reichen kulturellen Erbes. Mit einem privaten Guide an Ihrer Seite erleben Sie die verborgenen Schätze und Traditionen der Insel, die der Zeit widerstanden haben.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Tauchen Sie tief in das authentische Dorfleben Balis in Penglipuran und Kintamani ein.</s>",
+   "<s i=\"0\">Bewundern Sie die Kunst und das Können der balinesischen Handwerker in Ubud.</s>",
+   "<s i=\"0\">Genießen Sie den vollen Geschmack des balinesischen Kaffees auf einer örtlichen Plantage.</s>",
+   "<s i=\"0\">Erleben Sie geistliche Erfrischung in Tirta Empul und bewundern Sie die grüne Schönheit der Tegalalang Reisterrasse.</s>",
+   "<s i=\"0\">Genießen Sie die Ruhe des Tibumana Wasserfalls und des umgebenden Regenwalds.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide mit persönlichen Einblicken.</s>",
+   "<s i=\"0\">Komfortabler Transfer mit Abholung und Rückfahrt zum Hotel.</s>",
+   "<s i=\"0\">Eine Reise durch Zeit, Natur und Kultur, die Erinnerungen für ein Leben hinterlässt.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unsere Tour durch das Dorf Penglipuran und Umgebung entschieden haben. Wir hoffen, dass diese Reise Ihnen ein tieferes Verständnis für die Traditionen, Naturwunder und kulturellen Schätze Balis vermittelt. Selamat berkelana! (Gute Reise!)</s>"
+  ]
+ },
+ {
+  "id": 39,
+  "slug": "ubuds-waterfall-wonders-a-day-amidst-natures-marvels",
+  "hash": "5b4da8be1e",
+  "fields": {
+   "title": "Die Wasserfälle von Ubud: Ein Tag zwischen den Wundern der Natur"
+  },
+  "body": [
+   "<s i=\"0\">Tauchen Sie mit einem Tag, der Balis faszinierendsten Wasserfällen gewidmet ist, in das Herz seiner natürlichen Pracht. Eingebettet in die grünen Dschungel Ubuds versprechen diese Kaskaden eine erfrischende Abwechslung vom Alltag. Ob Sie sich erfrischen, atemberaubende Fotos machen oder einfach die Schönheit der Natur genießen möchten, diese Tour bietet all das.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Genießen Sie die Ruhe des Bergquellwassers am Tibumana Wasserfall.</s>",
+   "<s i=\"0\">Entdecken Sie die abgelegene Schönheit des Tukad Cepung, tief im Dschungel verborgen.</s>",
+   "<s i=\"0\">Genießen Sie authentische balinesische Küche, ein Fest für Gaumen und Seele.</s>",
+   "<s i=\"0\">Staunen Sie über die majestätische Schönheit des Tegenungan Wasserfalls und die Panorama-Ausblicke über den Dschungel.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Experter Guide mit Einblicken in jedes Ziel.</s>",
+   "<s i=\"0\">Komfortabler Transfer mit Abholung und Rückfahrt zum Hotel.</s>",
+   "<s i=\"0\">Eine Reise, die unvergessliche Erinnerungen zwischen den schönsten Schöpfungen der Natur verspricht.</s>",
+   "<s i=\"0\">Fazit:</s><s i=\"1\"> Vielen Dank, dass Sie sich für unsere Tour der Wasserfälle Ubuds entschieden haben. Wir hoffen, dass diese Reise Ihnen eine erfrischende Abwechslung und ein tieferes Verständnis für die Naturschätze Balis schenkt. Selamat menjelajahi! (Viel Freude beim Entdecken!)</s>"
+  ]
+ },
+ {
+  "id": 40,
+  "slug": "denpasar-discovery-a-glimpse-into-balis-heart-and-history",
+  "hash": "694b350669",
+  "fields": {
+   "title": "Denpasar entdecken: Ein Blick in Herz und Geschichte Balis",
+   "excerpt": "Erleben Sie eine private Reise durch die belebten Straßen Denpasars, der lebendigen Hauptstadt Balis. Diese Tour verbindet die reiche Geschichte der Stadt mit ihrem heutigen Puls auf harmonische Weise. Von antiken Tempeln und Museen bis zu belebten Märkten, erleben Sie das Wesen Balis in seiner Hauptstadt."
+  },
+  "body": [
+   "<s i=\"0\">Erleben Sie eine private Reise durch die belebten Straßen Denpasars, der lebendigen Hauptstadt Balis. Diese Tour verbindet die reiche Geschichte der Stadt mit ihrem heutigen Puls auf harmonische Weise. Von antiken Tempeln und Museen bis zu belebten Märkten, erleben Sie das Wesen Balis in seiner Hauptstadt.</s>",
+   "<s i=\"0\">Highlights:</s>",
+   "<s i=\"0\">Tauchen Sie ein in die geschichtliche Bedeutung des Puputan Square.</s>",
+   "<s i=\"0\">Erkunden Sie die spirituellen und kulturellen Facettten Denpasars im Jagatnatha Tempel und im Bali Museum.</s>",
+   "<s i=\"0\">Tauchen Sie auf dem Pasar Badung in ein kulinarisches Abenteuer ein, kosten Sie lokale Aromen und beobachten Sie den Alltag der Balinesen.</s>",
+   "<s i=\"0\">Blicken Sie am Bajra Sandhi Denkmal auf Balis widerstandsfähige Vergangenheit zurück.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide mit fundierten Einblicken in jedes Ziel.</s>",
+   "<s i=\"0\">Komfortabler Transfer für ein reibungsloses Erlebnis.</s>",
+   "<s i=\"0\">Eine Reise, die einen reichhaltigen Teppich an Erlebnissen verspricht, von Geschichte bis Gastronomie.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unsere Denpasar Tour entschieden haben. Wenn Sie durch die Straßen der Hauptstadt Balis gehen, hoffen wir, dass Sie ein tieferes Verständnis für die Seele, die Geschichte und die lebendige Gegenwart der Insel gewinnen. Selamat berkelana! (Gute Reise!)</s>"
+  ]
+ },
+ {
+  "id": 41,
+  "slug": "ubuds-natural-wonders-waterfalls-monkeys-and-terraced-beauty",
+  "hash": "0f6e1a1215",
+  "fields": {
+   "title": "Die Naturwunder Ubuds: Wasserfälle, Affen und Terrassen Schönheit",
+   "excerpt": "Beginnen Sie eine fesselnde Reise durch das Herz von Ubud, dem kulturellen Zentrum Balis. Diese Tour verspricht eine Mischung aus Naturwundern, von stürzenden Wasserfällen bis zu verspielten Affen, vor dem Hintergrund der grünen Landschaften Ubuds. Dazu kommt ein aufregendes Erlebnis mit dem Dschungelschlitten, und Sie…"
+  },
+  "body": [
+   "<s i=\"0\">Beginnen Sie eine fesselnde Reise durch das Herz von Ubud, dem kulturellen Zentrum Balis. Diese Tour verspricht eine Mischung aus Naturwundern, von stürzenden Wasserfällen bis zu verspielten Affen, vor dem Hintergrund der grünen Landschaften Ubuds. Dazu kommt ein aufregendes Erlebnis mit dem Dschungelschlitten, und Sie erleben einen Tag, der sich tief in Ihre Erinnerung einbrennt.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Entdecken Sie die Ruhe des Leke-Leke Wasserfalls, Tabanans verstecktes Kleinod.</s>",
+   "<s i=\"0\">Begegnen Sie den verspielten Makaken im verehrten Ubud Affenwald.</s>",
+   "<s i=\"0\">Schwingen Sie über die smaragdgrünen Terrassen von Tegalalang und genießen Sie atemberaubende Ausblicke.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Kundiger privater Guide mit Einblicken und Geschichten.</s>",
+   "<s i=\"0\">Komfortabler Transfer für eine reibungslose Reise.</s>",
+   "<s i=\"0\">Restaurantempfehlungen in Ubud für jeden Geschmack.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unsere Tour der Naturwunder Ubuds entschieden haben. Wenn Sie durch die malerischen Landschaften Ubuds gehen, hoffen wir, dass Sie sich in die Schönheit, Kultur und die Abenteuer dieses balinesischen Kleinods vertiefen. Selamat menjelajahi! (Viel Freude beim Entdecken!)</s>"
+  ]
+ },
+ {
+  "id": 42,
+  "slug": "iconic-bali-postcard-wonders-cultural-immersion",
+  "hash": "c442e38ae8",
+  "fields": {
+   "title": "Ikonisches Bali: Postkartenwunder und kulturelles Eintauchen",
+   "excerpt": "Treten Sie ein in die malerischen Landschaften Balis, die zahllose Postkarten und Feeds sozialer Medien geziert haben. Diese private Tour ist für alle gedacht, die die ikonischen Wunder Nord-Balis erleben möchten, und bietet nicht nur Foto-Möglichkeiten, sondern auch einen tiefen Einblick in die reiche Kultur und…"
+  },
+  "body": [
+   "<s i=\"0\">Treten Sie ein in die malerischen Landschaften Balis, die zahllose Postkarten und Feeds sozialer Medien geziert haben. Diese private Tour ist für alle gedacht, die die ikonischen Wunder Nord-Balis erleben möchten, und bietet nicht nur Foto-Möglichkeiten, sondern auch einen tiefen Einblick in die reiche Kultur und Geschichte der Insel.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Genießen Sie die stille Schönheit des Beratan-Sees und seines ikonischen Tempels.</s>",
+   "<s i=\"0\">Machen Sie faszinierende Aufnahmen am Handara Tor und am Banyumala Zwillingswasserfall.</s>",
+   "<s i=\"0\">Erleben Sie Panorama-Ausblicke von den Wanagiri Hidden Hills und genießen Sie aufregende Aktivitäten wie den Dschungelschlitten.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide mit Einblicken in Balis Kultur und Geschichte.</s>",
+   "<s i=\"0\">Komfortabler Transfer für eine reibungslose Reise.</s>",
+   "<s i=\"0\">Möglichkeiten, Erinnerungen mit einer Polaroid Kamera festzuhalten oder für den Tag einen professionellen Fotografen zu beauftragen.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unsere Tour Iconic Bali entschieden haben. Wenn Sie durch diese postkartentauglichen Landschaften ziehen, hoffen wir, dass Sie nicht nur schöne Erinnerungen mitnehmen, sondern auch ein tieferes Verständnis für Balis kulturellen Teppich und seine Naturwunder gewinnen. Selamat berwisata! (Viel Spaß beim Reisen!)</s>"
+  ]
+ },
+ {
+  "id": 43,
+  "slug": "ubud-jungle-adventure-zipline-swing-natural-pools",
+  "hash": "a8c4db056f",
+  "fields": {
+   "title": "Dschungelabenteuer in Ubud: Seilrutsche, Schaukel und Naturpools"
+  },
+  "body": [
+   "<s i=\"0\">Erleben Sie die Wildnis, wenn Sie sich auf eine aufregende Reise durch Ubuds unberührte Dschungel begeben. Vom Flug durch die Baumkronen bis zum erfrischenden Bad in versteckten Pools verspricht dieses Abenteuer eine Mischung aus Adrenalin und Ruhe, während Sie den authentischen Geschmack des balinesischen Kaffees genießen.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Erleben Sie den Nervenkitzel der Seilrutsche durch Ubuds üppiges Blätterdach des Dschungels.</s>",
+   "<s i=\"0\">Schwingen Sie zwischen Kokospalmen hoch über dem Boden und genießen Sie eine einzigartige Perspektive aus der Luft.</s>",
+   "<s i=\"0\">Erfrischen und erholen Sie sich in einem abgeschiedenen Naturpool, tief im Dschungel verborgen.</s>",
+   "<s i=\"0\">Genießen Sie den kräftigen Geschmack des balinesischen schwarzen Kaffees und von Kräutergetränken.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Experter Guide für ein sicheres und lehrreiches Erlebnis.</s>",
+   "<s i=\"0\">Alle erforderlichen Geräte für Seilrutsche und Schaukel.</s>",
+   "<s i=\"0\">Erfrischende Getränke, darunter authentischer balinesischer Kaffee.</s>",
+   "<s i=\"0\">Komfortabler Transfer nach Ubud und zurück.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unser Dschungelabenteuer in Ubud entschieden haben. Wir hoffen, dass dieses Erlebnis Ihnen unvergessliche Erinnerungen und ein tieferes Verständnis für Balis natürliche Schönheit und kulturelle Vielfalt hinterlässt. Selamat berpetualang! (Viel Spaß beim Abenteuer!)</s>"
+  ]
+ },
+ {
+  "id": 44,
+  "slug": "romantic-ubud-escape-private-tour-for-couples",
+  "hash": "e4756aee99",
+  "fields": {
+   "title": "Romantischer Aufenthalt in Ubud: Private Tour für Paare"
+  },
+  "body": [
+   "<s i=\"0\">Entdecken Sie die bezaubernde Schönheit Balis mit Ihrem Lieblingsmenschen auf dieser privaten romantischen Tour. Von stillen Naturwanderungen bis zu aufregenden Dschungelschlitten genießen Sie Erlebnisse, die die reiche Kultur der Insel mit ihren atemberaubenden Landschaften verbinden. Lassen Sie sich von der Magie Ubuds verzaubern, während Sie Erinnerungen schaffen, die ein Leben lang halten.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Erleben Sie ein einzigartiges schwebendes Frühstück in einem abgeschiedenen Dschungelpool.</s>",
+   "<s i=\"0\">Erkunden Sie das malerische Umland Ubuds und den ikonischen Tjampuhan Grat.</s>",
+   "<s i=\"0\">Tauchen Sie in die balinesische Kultur auf der Tegalalang Terrasse ein und erfahren Sie mehr über das subak Bewässerungssystem.</s>",
+   "<s i=\"0\">Erleben Sie den Nervenkitzel des Dschungelschlittens mit atemberaubenden Ausblicken auf das Tal.</s>",
+   "<s i=\"0\">Genießen Sie eine luxuriöse Spa-Behandlung vor der Naturkulisse.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide, der sich ganz auf Ihr Erlebnis konzentriert.</s>",
+   "<s i=\"0\">Schwebendes Frühstück an einem Naturpool.</s>",
+   "<s i=\"0\">Geführte Naturwanderung und Besuch der Tegalalang Terrasse.</s>",
+   "<s i=\"0\">Dschungelschlitten-Abenteuer.</s>",
+   "<s i=\"0\">90-minütige Spa-Behandlung mit Nachmittagstee.</s>",
+   "<s i=\"0\">Komfortabler Transfer zu Ihrem Hotel und zurück.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unseren romantischen Aufenthalt in Ubud entschieden haben. Wir hoffen, dass diese private Tour Ihnen und Ihrem Lieblingsmenschen unvergessliche Erinnerungen an Balis bezaubernde Schönheit und reiche Kultur schenkt. Selamat menikmati! (Genießen Sie Ihre Reise!)</s>"
+  ]
+ },
+ {
+  "id": 45,
+  "slug": "gates-of-heaven-eastern-bali-exploration-private-day-tour",
+  "hash": "dd1f4af825",
+  "fields": {
+   "title": "Tore des Himmels und Erkundung Ost-Balis: Private Tagestour"
+  },
+  "body": [
+   "<s i=\"0\">Begeben Sie sich auf eine geistliche Reise in die östlichen Gefilde Balis, wo die majestätischen Tore des Himmels auf Sie warten. Diese private Tour bietet ein intensives Erlebnis von Balis reichem kulturellem Erbe, vor dem Hintergrund seiner atemberaubenden Landschaften. Von antiken Tempeln bis zu königlichen Wasserschlössern, lassen Sie sich von der Magie Balis verzaubern.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Erleben Sie die überirdische Schönheit der Tore des Himmels am Lempuyang Tempel.</s>",
+   "<s i=\"0\">Erkunden Sie die architektonische Pracht von Tirta Gangga, einem ehemaligen königlichen Wasserschloss.</s>",
+   "<s i=\"0\">Genießen Sie ein Buffet-Mittagessen mit faszinierenden Ausblicken auf Balis Landschaften.</s>",
+   "<s i=\"0\">Tauchen Sie am Pura Besakih, dem Muttertempel, in das geistliche Wesen Balis ein.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide, der Ihr Erlebnis bereichern soll.</s>",
+   "<s i=\"0\">Besuche von Lempuyang Tempel, Tirta Gangga und Pura Besakih.</s>",
+   "<s i=\"0\">Buffet-Mittagessen mit malerischer Aussicht.</s>",
+   "<s i=\"0\">Komfortabler Transfer, einschließlich Abholung und Rückfahrt zum Hotel.</s>",
+   "<s i=\"0\">Möglichkeit, die Tour mit Extras wie Kaffeeverkostung oder traditioneller Massage zu ergänzen.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unsere Tour zu den Toren des Himmels und der Erkundung Ost-Balis entschieden haben. Wir hoffen, dass diese private Tour Ihnen ein tieferes Verständnis für Balis kulturellen Teppich schenkt und Ihnen Erinnerungen hinterlässt, die Sie für immer schätzen werden. Selamat jalan! (Gute Reise!)</s>"
+  ]
+ },
+ {
+  "id": 46,
+  "slug": "eastern-bali-cultural-exploration-private-day-tour",
+  "hash": "4f9bc025a1",
+  "fields": {
+   "title": "Kulturelle Erkundung Ost-Balis: Private Tagestour",
+   "excerpt": "Tauchen Sie tief in das Herz der unberührten östlichen Landschaften Balis ein, wo Tradition auf Natur trifft. Diese private Tour verbindet kulturelles Eintauchen und landschaftliche Schönheit auf einzigartige Weise und führt Sie zu weniger bekannten Perlen, die das reiche Erbe und die atemberaubenden Aussichten der Insel zeigen."
+  },
+  "body": [
+   "<s i=\"0\">Tauchen Sie tief in das Herz der unberührten östlichen Landschaften Balis ein, wo Tradition auf Natur trifft. Diese private Tour verbindet kulturelles Eintauchen und landschaftliche Schönheit auf einzigartige Weise und führt Sie zu weniger bekannten Perlen, die das reiche Erbe und die atemberaubenden Aussichten der Insel zeigen.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Bewundern Sie die einzigartige Mischung aus holländischen und arabischen Einflüssen im Wasserpalast Taman Ujung.</s>",
+   "<s i=\"0\">Erleben Sie im Dorf Candidasa die traditionelle Kunst der Salzgewinnung und kommen Sie mit einheimischen Handwerkern ins Gespräch.</s>",
+   "<s i=\"0\">Genießen Sie die malerischen Landschaften des Dorfs Sidemen mit seinen Terrassenfeldern und dem Mount Agung als Kulisse.</s>",
+   "<s i=\"0\">Entspannen und erfrischen Sie sich im Swimmingpool der Monkey Bar im üppigen Wald von Dawan.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide, der sich ganz auf die Verbesserung Ihres Erlebnisses konzentriert.</s>",
+   "<s i=\"0\">Besuche des Wasserpalasts Taman Ujung sowie der Dörfer Candidasa und Sidemen.</s>",
+   "<s i=\"0\">Mitmachen bei der traditionellen Salzgewinnung in Kusamba.</s>",
+   "<s i=\"0\">Entspannungszeit am Swimmingpool der Monkey Bar.</s>",
+   "<s i=\"0\">Komfortabler Transfer, einschließlich Abholung und Rückfahrt zum Hotel.</s>",
+   "<s i=\"0\">Fazit:</s><s i=\"1\"> Vielen Dank, dass Sie sich für unsere Kulturelle Erkundung Ost-Balis entschieden haben. Wir hoffen, dass diese Tour Ihnen ein tieferes Verständnis für die weniger bekannten Schätze Balis schenkt und Ihnen Erinnerungen hinterlässt, die ein Leben lang halten. Selamat jalan! (Gute Reise!)</s>"
+  ]
+ },
+ {
+  "id": 47,
+  "slug": "north-bali-waterfall-trekking-adventure-private-day-tour",
+  "hash": "355e6e093c",
+  "fields": {
+   "title": "Wasserfall-Trekking-Abenteuer in Nord-Bali: Private Tagestour"
+  },
+  "body": [
+   "<s i=\"0\">Begeben Sie sich auf eine Reise zu den verborgenen Perlen Nord-Balis, wo sich die Schönheit der Natur in reinster Form offenbart. Diese maßgeschneiderte Trekking-Tour bietet ein unvergleichliches Erlebnis mit sieben faszinierenden Wasserfällen, jeder mit seinem eigenen Charme, eingebettet in die dichten Tropenwälder. Mit erfahrener Führung tauchen Sie in die kaskadierenden Gewässer ein, erfahren Sie mehr über die reiche Biodiversität der Region und genießen Sie die stille Atmosphäre der Berge.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Erleben Sie die Magie der sieben Wasserfälle Nord-Balis, darunter die bekannten Wasserfälle Pucak Manik und Campuhan.</s>",
+   "<s i=\"0\">Trekken Sie durch das Herz der Wanagiri Hügel, umgeben von dichtem tropischem Regenwald und atemberaubenden Aussichten.</s>",
+   "<s i=\"0\">Engagieren Sie sich für nachhaltiges Trekking und erfahren Sie mehr über die Biodiversität der Region und ihre Naturschutzbemühungen.</s>",
+   "<s i=\"0\">Tauchen Sie in die kaskadierenden Gewässer ein, schwimmen Sie oder wagen Sie sogar einen mutigen Sprung für einen Adrenalinschub.</s>",
+   "<s i=\"0\">Genießen Sie eine authentische balinesische Mahlzeit inmitten der ruhigen Atmosphäre der Berge.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide für ein unvergessliches Trekking-Erlebnis.</s>",
+   "<s i=\"0\">Geführte Wanderung zu sieben Wasserfällen in Nord-Bali.</s>",
+   "<s i=\"0\">Authentische balinesische Mittagessen.</s>",
+   "<s i=\"0\">Optionale Extras nach Ihrer Wahl.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unser Wasserfall-Trekking-Abenteuer in Nord-Bali entschieden haben. Wir setzen uns dafür ein, Ihnen ein unvergessliches Erlebnis zu bieten, das den Nervenkitzel der Entdeckung mit der Ruhe der Natur verbindet. Selamat berpetualang! (Viel Spaß beim Abenteuer!)</s>"
+  ]
+ },
+ {
+  "id": 48,
+  "slug": "north-bali-nature-wonders-twin-lakes-and-waterfall-trekking-adventure",
+  "hash": "8926c76574",
+  "fields": {
+   "title": "Naturwunder in Nord-Bali: Zwillingsseen und Wasserfall-Trekking-Abenteuer",
+   "excerpt": "Einführung: Tauchen Sie tief in die unberührte Schönheit Nord-Balis ein, wo die Wunder der Natur an jeder Abzweigung warten. Diese Ganztagestour verbindet Abenteuer, Ruhe und kulturelles Eintauchen auf einzigartige Weise und führt Sie durch die malerischen Landschaften des Wanagiri Hügels, der Zwillingsseen, und endet am…"
+  },
+  "body": [
+   "<s i=\"0\">Einführung:</s><s i=\"1\"> Tauchen Sie tief in die unberührte Schönheit Nord-Balis ein, wo die Wunder der Natur an jeder Abzweigung warten. Diese Ganztagestour verbindet Abenteuer, Ruhe und kulturelles Eintauchen auf einzigartige Weise und führt Sie durch die malerischen Landschaften des Wanagiri Hügels, der Zwillingsseen, und endet am faszinierenden Banyumala Zwillingswasserfall.</s>",
+   "<s i=\"0\">Highlights im Überblick:</s>",
+   "<s i=\"0\">Erleben Sie einen faszinierenden Sonnenaufgang über den Zwillingsseen, der den Ton für einen Tag voller Abenteuer setzt.</s>",
+   "<s i=\"0\">Trekken Sie durch die üppigen Regenwälder des Wanagiri Hügels und entdecken Sie alte Tempel, riesige Bäume und vielfältige Pflanzen.</s>",
+   "<s i=\"0\">Erleben Sie eine traditionelle Kanufahrt über die Zwillingsseen, genau wie die Einheimischen es seit Jahrhunderten tun.</s>",
+   "<s i=\"0\">Besuchen Sie den ikonischen Ulun Danu Tamblingan Tempel, ein Zeugnis für Balis reiches kulturelles Erbe.</s>",
+   "<s i=\"0\">Erfrischen und erholen Sie sich am Banyumala Zwillingswasserfall, einem versteckten Kleinod in den Wäldern Nord-Balis.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s>",
+   "<s i=\"0\">Privater Guide für ein persönliches Erlebnis.</s>",
+   "<s i=\"0\">Geführte Wanderung durch den Wanagiri Hügel und zu den Zwillingsseen.</s>",
+   "<s i=\"0\">Traditionelles balinesisches Frühstück und Mittagessen.</s>",
+   "<s i=\"0\">Kanufahrt über die Zwillingsseen.</s>",
+   "<s i=\"0\">Besuch des Ulun Danu Tamblingan Tempels und des Banyumala Zwillingswasserfalls.</s>",
+   "<s i=\"0\">Vielen Dank, dass Sie sich für unsere Tour der Naturwunder in Nord-Bali entschieden haben. Wir wollen Ihnen ein unvergessliches Erlebnis bieten, das Abenteuer, Kultur und die Schönheit der Natur vereint. Selamat berpetualang! (Viel Spaß beim Abenteuer!)</s>"
+  ]
+ },
+ {
+  "id": 49,
+  "slug": "bali-car-rental-with-english-speaking-driver",
+  "hash": "8efdd3f409",
+  "fields": {
+   "title": "Autovermietung auf Bali mit englischsprachigem Fahrer"
+  },
+  "body": [
+   "<s i=\"0\">Erkunden Sie die bezaubernde Insel Bali mit unserem erstklassigen Autovermietungsservice. Mit unseren erfahrenen englischsprachigen Fahrern am Steuer tauchen Sie in Balis reiche Kultur, seine atemberaubenden Landschaften und seine verborgenen Schätze ein, ohne sich sorgen zu müssen.</s>",
+   "<s i=\"0\">Wichtige Merkmale:</s>",
+   "<s i=\"0\">Unsere Fahrer sprechen nicht nur fließend Englisch, sondern kennen auch Balis Straßen, die Verkehrslage und die kulturellen Sehenswürdigkeiten bestens.</s>",
+   "<s i=\"0\">Zahlen Sie, wenn Ihre Reise abgeschlossen ist.</s>",
+   "<s i=\"0\">400.000 IDR für einen halben Tag (6 Stunden) und 600000 für einen ganzen Tag (10 Stunden).</s>",
+   "<s i=\"0\">Unsere Fahrzeuge bieten bequem Platz für 1-5 Passagiere.</s>",
+   "<s i=\"0\">Warum uns wählen?</s>",
+   "<s i=\"0\">Bequemlichkeit:</s><s i=\"1\"> Verabschieden Sie sich vom Stress der Orientierung auf unbekannten Straßen. Unsere Fahrer kümmern sich um alles.</s>",
+   "<s i=\"0\">Sicherheit:</s><s i=\"1\"> Mit lizenzierten und erfahrenen Fahrern ist Ihre Sicherheit unsere oberste Priorität.</s>",
+   "<s i=\"0\">Flexibilität:</s><s i=\"1\"> Passen Sie Ihre Route an Ihre Interessen und Ihren Zeitplan an.</s>",
+   "<s i=\"0\">Lokale Expertise:</s><s i=\"1\"> Erhalten Sie Tipps aus erster Hand, Restaurantempfehlungen und mehr von unseren lokalen Experten.</s>",
+   "<s i=\"0\">Komfort:</s><s i=\"1\"> Reisen Sie stilvoll in unseren gut gewarteten, klimatisierten Fahrzeugen.</s>",
+   "<s i=\"0\">Wir decken große Bereiche wie Denpasar, Kuta, Seminyak und mehr ab. Sie wollen darüber hinaus erkunden? Sagen Sie uns einfach Bescheid!</s><s i=\"1\">Transparente Preise:</s><s i=\"2\"> Keine versteckten Kosten. US$ 5 pro zusätzlicher Stunde nach den ersten 10 Stunden.</s><s i=\"3\">Buchungsdetails:</s><s i=\"4\"> Geben Sie genaue Angaben für ein reibungsloses Erlebnis. Unvollständige Informationen können zu Verzögerungen bei der Abholung führen.</s>",
+   "<s i=\"0\">Zahlungsdetails:</s>",
+   "<s i=\"0\">Bargeldzahlungen:</s><s i=\"1\"> Bezahlen Sie den Fahrer direkt in indonesischen Rupiah (IDR) oder in einer anderen Währung wie Euro oder USD. Bitte halten Sie den genauen Betrag bereit, da die Fahrer für große Scheine nicht immer Kleingeld dabei haben.</s>",
+   "<s i=\"0\">Keine Online-Zahlungen:</s><s i=\"1\"> Wir akzeptieren Kreditkarten oder Online-Zahlungen.</s>",
+   "<s i=\"0\">Erleben Sie mit unserem ausgezeichneten Autovermietungsservice eine unvergessliche Reise durch Bali. Kontaktieren Sie uns heute und erkunden Sie Bali wie nie zuvor!</s>"
+  ]
+ },
+ {
+  "id": 50,
+  "slug": "tanah-lot-temple-sunset-tour-with-dinner",
+  "hash": "098a216388",
+  "fields": {
+   "title": "Tanah Lot Tempel Sonnenuntergangstour mit Abendessen"
+  },
+  "body": [
+   "<s i=\"0\">Erleben Sie die faszinierende Schönheit des ikonischen Tanah Lot Tempels bei Sonnenuntergang und tauchen Sie tief in das reiche kulturelle Erbe der Insel ein. Dieser Halbtagestour ist eine der meistverkauften Ausflüge Balis und verbindet Geschichte, Spiritualität und natürliche Schönheit.</s>",
+   "<s i=\"0\">Komplettpaket:</s><s i=\"1\"> Vom Eintrittspreis bis zum Abendessen ist alles organisiert.</s>",
+   "<s i=\"0\">Erfahrene Guides:</s><s i=\"1\"> Persönlicher Fahrer und Tour-Guide für ein unvergessliches Erlebnis.</s>",
+   "<s i=\"0\">Flexible Zahlung:</s><s i=\"1\"> Jetzt buchen, später bezahlen! Die Preise richten sich nach der Gruppengröße.</s>",
+   "<s i=\"0\">Persönliches Erlebnis:</s><s i=\"1\"> Privater Wagen für Sie und Ihre Gruppe.</s>",
+   "<s i=\"0\">Preise:</s><s i=\"1\"> Je nach Gruppengröße von 450000 IDR (Gruppe ab 6 Personen) bis 1000000 IDR (Einzelperson).</s>",
+   "<s i=\"0\">Zahlung:</s><s i=\"1\"> Bezahlen Sie nach der Fahrt in bar, entweder in USD oder in IDR.</s>",
+   "<s i=\"0\">Persönlicher Fotograf:</s><s i=\"1\"> Ihr Guide hilft Ihnen dabei, die perfekten Instagram-Motive einzufangen!</s>",
+   "<s i=\"0\">Warum diese Tour wählen?</s>",
+   "<s i=\"0\">Bequemlichkeit:</s><s i=\"1\"> Von der Abholung bis zur Rückfahrt ist alles für Sie organisiert.</s>",
+   "<s i=\"0\">Kultureller Einblick:</s><s i=\"1\"> Erfahren Sie von kundigen Guides mehr über Balis Geschichte, Kultur und Religion.</s>",
+   "<s i=\"0\">Natürliche Schönheit:</s><s i=\"1\"> Erleben Sie Balis atemberaubende Landschaften und ikonische Wahrzeichen.</s>",
+   "<s i=\"0\">Buchen Sie heute Ihre Sonnenuntergangstour zum Tanah Lot Tempel und tauchen Sie ein in die Magie Balis!</s>"
+  ]
+ },
+ {
+  "id": 51,
+  "slug": "uluwatu-sunset-kecak-dance-jimbaran-seafood-dinner-tour",
+  "hash": "ad827094ea",
+  "fields": {
+   "title": "Uluwatu Sonnenuntergang, Kecak Tanz und Meeresfrüchte-Abendessen in Jimbaran",
+   "excerpt": "Begeben Sie sich auf eine Reise, die das Wesen Balis einfängt. Beginnen Sie mit dem Uluwatu Tempel, einem ikonischen Wahrzeichen, das als Zeugnis für Balis reiches Erbe steht. Wenn die Sonne untergeht, malt der Himmel ein Farbenspektrum, das einen perfekten Hintergrund für den Kecak Tanz bietet. Diese traditionelle Darbietung, mit…"
+  },
+  "body": [
+   "<s i=\"0\">Begeben Sie sich auf eine Reise, die das Wesen Balis einfängt. Beginnen Sie mit dem Uluwatu Tempel, einem ikonischen Wahrzeichen, das als Zeugnis für Balis reiches Erbe steht. Wenn die Sonne untergeht, malt der Himmel ein Farbenspektrum, das einen perfekten Hintergrund für den Kecak Tanz bietet. Diese traditionelle Darbietung, mit ihren rhythmischen Chorrufen und dramatischen Erzählungen, ist ein kultureller Genuss. Beenden Sie Ihren Abend am Jimbaran Strand, wo der Klang der Wellen Ihr Meeresfrüchtefest begleitet. Da jedes Gericht frisch zubereitet wird, ist es ein kulinarischer Genuss, der die Eindrücke des Tages abrundet.</s>",
+   "<s i=\"0\">Ob Sie allein unterwegs sind oder in einer Gruppe, diese Tour verbindet Abenteuer, Kultur und Gastronomie und gehört damit auf jede Bali-Reiseroute.</s>",
+   "<s i=\"0\">Preise:</s>",
+   "<s i=\"0\">Gruppe ab 11 Personen</s><s i=\"1\">: 500000 IDR pro Person</s>",
+   "<s i=\"0\">Gruppe von 5-10 Personen</s><s i=\"1\">: 600000 IDR pro Person</s>",
+   "<s i=\"0\">Gruppe von 2-4 Personen</s><s i=\"1\">: 680000 IDR pro Person</s>",
+   "<s i=\"0\">Solo</s><s i=\"1\">: 1200000 IDR</s>",
+   "<s i=\"0\">Hinweis: Die Zahlung ist nach der Tour in IDR, EUR, USD, CHF möglich</s>",
+   "<s i=\"0\">Im Preis der Tour enthalten:</s>",
+   "<s i=\"0\">Geführte Tour durch den Uluwatu Tempel.</s>",
+   "<s i=\"0\">Eintrittstickt für die Kecak Tanz Darbietung.</s>",
+   "<s i=\"0\">Meeresfrüchte-Abendessen am Jimbaran Strand.</s>",
+   "<s i=\"0\">Persönlicher Fahrer und Tour-Guide.</s>",
+   "<s i=\"0\">Privater Autotransfer.</s>",
+   "<s i=\"0\">Alle Eintrittsgebühren.</s>"
+  ]
+ },
+ {
+  "id": 52,
+  "slug": "one-day-excursion-from-labuan-bajo-to-komodo",
+  "hash": "d7c9642dd0",
+  "fields": {
+   "title": "Tagesausflug von Labuan Bajo zum Komodo",
+   "excerpt": "Naturfreunde, willkommen im bewahrten Kleinods Indonesiens, dem Komodo Nationalpark. Weit entfernt von den belebten Nächten Balis bietet diese friedliche Inselgruppe unberührte weiße Sandstrände, üppige Parks, die sich ideal zum Wandern eignen, und Tauch- und Schnorchelplätze auf Weltniveau."
+  },
+  "body": [
+   "<s i=\"0\">Naturfreunde, willkommen im bewahrten Kleinods Indonesiens, dem Komodo Nationalpark. Weit entfernt von den belebten Nächten Balis bietet diese friedliche Inselgruppe unberührte weiße Sandstrände, üppige Parks, die sich ideal zum Wandern eignen, und Tauch- und Schnorchelplätze auf Weltniveau.</s>",
+   "<s i=\"0\">So viel im Komodo Nationalpark zu entdecken, lohnt sich die Reise von Bali in jedem Moment!</s>",
+   "<s i=\"0\">Kommen Sie am Vortag in Labuan Bajo an und bleiben Sie in der Nähe des Hafens. Die Abfahrt von Ihrem Hotel erfolgt sehr früh am Morgen, gegen 06:00. Sie sollten daher mindestens einen Tag früher in Labuan Bajo eintreffen und am besten in einem Hotel nicht weit vom Stadtzentrum übernachten, denn je weiter Ihr Hotel liegt, desto früher ist die Abfahrt am Morgen.</s>",
+   "<s i=\"0\">Einen Flug nach Labuan Bajo finden Sie ganz leicht, mit vielen Direktflügen ab Bali (Denpasar), Surabaya, Jakarta, und für andere Städte finden Sie ebenso einfach Anschlussflüge.</s>",
+   "<s i=\"0\">Hier finden Sie Fluggesellschaften und Flüge nach Labuan </s><s i=\"1\">Bajo</s><s i=\"2\">.</s>",
+   "<s i=\"0\">Bei den Hotels haben Sie eine große Auswahl: von 1- bis 5-Sterne-Hotels, Hostels, Gästehäusern bis zu Villen, für jedes Budget ist etwas dabei.</s>"
+  ]
+ },
+ {
+  "id": 53,
+  "slug": "nature-art-monkeys",
+  "hash": "347be19ca6",
+  "fields": {
+   "title": "Natur, Kunst und Affen!",
+   "excerpt": "Die Kombinationstour Bali Bird Park und Ubud erlaubt es Ihnen, die vielfältigen Sehenswürdigkeiten Balis an einem einzigen Tag zu erleben. Die Tour beginnt mit einem Besuch des Bali Bird Park, Heimat einer großen Sammlung indonesischer und exotischer Vögel aus aller Welt. Sie werden Gelegenheit haben, …"
+  },
+  "body": [
+   "<s i=\"0\">Die Kombinationstour Bali Bird Park und Ubud erlaubt es Ihnen, die vielfältigen Sehenswürdigkeiten Balis an einem einzigen Tag zu erleben. Die Tour beginnt mit einem Besuch des Bali Bird Park, Heimat einer großen Sammlung indonesischer und exotischer Vögel aus aller Welt. Sie werden Gelegenheit haben, über 1.000 Vögel aus 250 verschiedenen Arten zu beobachten sowie verschiedene tropische Pflanzen und Schmetterlinge.</s>",
+   "<s i=\"0\">Nach der Erkundung des Parks genießen Sie ein indonesisches Mittagessen, bevor es nach Ubud geht. Der Teil der Tour in Ubud umfasst Besuche des Ubud Affenwalds, eines Naturreservats mit verspielten Affen, des Ubud Palace, eines künstlerischen und kulturellen Zentrums, sowie des Ubud Kunstmarkts, wo Sie einheimisches Kunsthandwerk und Souvenirs stöbern können.</s>",
+   "<s i=\"0\">Die Tour wird von einem freundlichen und erfahrenen Fahrer geleitet, der Ihnen den ganzen Tag über einen angenehmen und lehrreichen Weg verspricht.</s>"
+  ]
+ },
+ {
+  "id": 54,
+  "slug": "bali-full-day-ubud-rice-terraces-tour-temples-art-jungle",
+  "hash": "d598bfd5ab",
+  "fields": {
+   "title": "Ganztagestour durch Ubud und die Reisterrassen Balis: Tempel, Kunst und Dschungel",
+   "excerpt": "Entdecken Sie die kulturelle Seele Balis auf dieser intensiven Ganztagestour durch Ubud und sein grünes Umland. Ihr Tag beginnt mit einer malerischen Fahrt an Reisfeldern vorbei zur Tegalalang Reisterrasse, wo jahrhundertealte Bewässerungssysteme smaragdgrüne Stufen in den Hang schneiden. Gehen Sie zwischen den Feldern, …"
+  },
+  "body": [
+   "<s i=\"0\">Entdecken Sie die kulturelle Seele Balis</s><s i=\"1\"> auf dieser intensiven Ganztagestour durch Ubud und sein grünes Umland. Ihr Tag beginnt mit einer malerischen Fahrt an Reisfeldern vorbei zur </s><s i=\"2\">Tegalalang Reisterrasse</s><s i=\"3\">, wo jahrhundertealte Bewässerungssysteme smaragdgrüne Stufen in den Hang schneiden. Gehen Sie zwischen den Feldern, machen Sie Fotos von den ikonischen Schaukeln und genießen Sie frisches Kokoswasser, während sich der Morgennebel über den Dschungel hebt.</s>",
+   "<s i=\"0\">Weiter geht es zum </s><s i=\"1\">Heiligen Affenwald</s><s i=\"2\">, wo Hunderte Langschwanzmakaken frei zwischen moosbedeckten Tempelruinen umherstreifen. Ein einheimischer Guide gibt Ihnen Tipps für den sicheren Umgang mit den Tieren und erklärt die spirituelle Bedeutung des Waldes. Nach einem Mittagessen mit traditionellem Nasi Campur in einem Familienwarung mit Blick auf die Reisefelder besuchen Sie den </s><s i=\"3\">Tirta Empul Tempel der heiligen Quellen</s><s i=\"4\"> und erleben Sie das Reinigungsritual, oder Sie machen mit, wenn Sie möchten. Der Nachmittag endet am </s><s i=\"5\">Tegenungan Wasserfall</s><s i=\"6\">, wo Sie im kühlen Becken am Fuße des Wasserfalls schwimmen können, bevor Sie zu Ihrem Hotel zurückkehren.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Privater klimatisierter Wagen, englischsprachiger Fahrer, Abholung und Rückfahrt zum Hotel (Ubud/Seminyak/Canggu/Kuta), Mineralwasser, flexibler Routenplan.</s>"
+  ]
+ },
+ {
+  "id": 55,
+  "slug": "mount-batur-sunrise-trekking-experience-with-breakfast-at-summit",
+  "hash": "f9752027d6",
+  "fields": {
+   "title": "Trekking am Mount Batur zum Sonnenaufgang mit Frühstück am Gipfel",
+   "excerpt": "Erleben Sie den Sonnenaufgang vom Rand eines aktiven Vulkans bei dieser unvergesslichen Wanderung am Mount Batur. Das Abenteuer beginnt um 1:30 Uhr mit der Abholung am Hotel, der Startpunkt am Wanderweg ist kurz vor 3 Uhr erreicht. Ein zertifizierter einheimischer Guide führt Sie über 2 Stunden mit Stirnlampe durch den dunklen tropischen Dschungel und passieren dabei…"
+  },
+  "body": [
+   "<s i=\"0\">Erleben Sie den Sonnenaufgang vom Rand eines aktiven Vulkans</s><s i=\"1\"> bei dieser unvergesslichen Wanderung am Mount Batur. Das Abenteuer beginnt um 1:30 Uhr mit der Abholung am Hotel, der Startpunkt am Wanderweg ist kurz vor 3 Uhr erreicht. Ein zertifizierter einheimischer Guide führt Sie über 2 Stunden mit Stirnlampe durch den dunklen tropischen Dschungel und passieren dabei vulkanische Felsformationen und Dampfquellen, die aus der Erde selbst dringen.</s>",
+   "<s i=\"0\">Erreichen Sie den Gipfel (1.717m) mit Zeitreserve vor dem Morgengrauen. Ihr Guide bereitet ein einfaches Frühstück aus gedämpften Bananen, Brot und heißem Tee zu, gekocht mit den Dampfquellen des Vulkans. Während der Himmel von Indigo über Orange zu Gold wechselt, sehen Sie die Silhouette des Mount Agung über dem Kaldera aufsteigen und die Sonne über Lombok aufgehen. Nach dem Sonnenaufgang wandern Sie am Kraterrand entlang und steigen dann über einen anderen Weg hinab, vorbei an den </s><s i=\"1\">Batur Naturheißquellen</s><s i=\"2\">, wo Sie Ihre müden Beine in mineralreichem Thermalwasser baden können.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Privater Transfer, erfahrener Bergführer, Trekking-Frühstück, Eintrittsgebühren, Zugang zu den Heißquellen, Abholung und Rückfahrt zum Hotel (Ubud/Süd-Bali).</s>"
+  ]
+ },
+ {
+  "id": 56,
+  "slug": "west-bali-national-park-snorkeling-adventure-coral-reefs-turtle-spotting",
+  "hash": "dde4b3fabd",
+  "fields": {
+   "title": "Schnorchel-Abenteuer im West Bali Nationalpark: Korallenriffe und Schildkröten",
+   "excerpt": "Erkunden Sie das unberührteste Meeresökosystem Balis auf dieser Ganztagestour zum Schnorcheln im West Bali Nationalpark. Starten Sie früh von Süd-Bali und fahren Sie durch malerische Dörfer an der Westküste zum abgelegenen Fischerhafen Labuhan Lalang. Besteigen Sie ein privates Auslegerboot und kreuzen über ruhiges…"
+  },
+  "body": [
+   "<s i=\"0\">Erkunden Sie das unberührteste Meeresökosystem Balis</s><s i=\"1\"> auf dieser Ganztagestour zum Schnorcheln im West Bali Nationalpark. Starten Sie früh von Süd-Bali und fahren Sie durch malerische Dörfer an der Westküste zum abgelegenen Fischerhafen </s><s i=\"2\">Labuhan Lalang</s><s i=\"3\">. Besteigen Sie ein privates Auslegerboot und kreuzen über ruhiges türkises Wasser zur Insel </s><s i=\"4\">Menjangan</s><s i=\"5\">, einem geschützten Meeresschutzgebiet, das für seine unberührten Korallengärten bekannt ist.</s>",
+   "<s i=\"0\">Bei einer Sichtweite von oft über 30 Metern zählt das Schnorcheln hier zu den besten Indonesiens. Schwimmen Sie über farbenfrohe Tischkorallen, Schwärme tropischer Fische, Riffhaie und mit etwas Glück Meeresschildkröten, die auf Seegraswiesen weiden. Ihr Guide weist Ihnen die Arten vor und sorgt für Ihre Sicherheit. Nach zwei Schnorchel-Etappen an verschiedenen Plätzen genießen Sie ein frisches indonesisches Mittagessen an Bord, während das Boot nahe am Mangrovenufer treibt. Auf dem Rückweg halten Sie an den </s><s i=\"1\">Banyuwedang Heißquellen</s><s i=\"2\"> für ein stilles Bad in einem natürlichen Thermalbecken, das zwischen Palmen verborgen liegt.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Privater Wagen, Bootscharter, Schnorchelausrüstung, Mittagessen, Abholung und Rückfahrt zum Hotel (Süd-Bali).</s>"
+  ]
+ },
+ {
+  "id": 57,
+  "slug": "uluwatu-sunset-tour-kecak-dance-temple-jimbaran-seafood-dinner",
+  "hash": "513ababa23",
+  "fields": {
+   "title": "Uluwatu Sonnenuntergangstour: Kecak Tanz, Tempel und Meeresfrüchte-Abendessen in Jimbaran",
+   "excerpt": "Ein Abend voller Drama, Kultur und Essen am Meer erwartet Sie auf dieser klassischen Sonnenuntergangstour auf Bali. Ihr Fahrer holt Sie am frühen Nachmittag ab und fährt zur Bukit Halbinsel, die einige der eindrucksvollsten Küstenlandschaften Balis beherbergt. Erster Halt: Uluwatu Tempel, der auf einer steilen Klippe 70 Meter über dem tosenden…"
+  },
+  "body": [
+   "<s i=\"0\">Ein Abend voller Drama, Kultur und Essen am Meer</s><s i=\"1\"> erwartet Sie auf dieser klassischen Sonnenuntergangstour auf Bali. Ihr Fahrer holt Sie am frühen Nachmittag ab und fährt zur Bukit Halbinsel, die einige der eindrucksvollsten Küstenlandschaften Balis beherbergt. Erster Halt: </s><s i=\"2\">Uluwatu Tempel</s><s i=\"3\">, auf einer steilen Klippe 70 Meter über dem tosenden Indischen Ozean. Gehen Sie am Klippenrand entlang an verspielten Affen vorbei, während Ihr Guide Ihnen die Legenden der 11. Jahrhundert-Gründung des Tempels erzählt.</s>",
+   "<s i=\"0\">Wenn die Sonne sinkt, nehmen Sie Ihren Platz im Freilichttheater innerhalb der Tempelanlage ein. Der </s><s i=\"1\">Kecak Feuertanz</s><s i=\"2\"> beginnt, eine hypnotische Darbietung von Dutzenden halbnackter Männer, die in rhythmischen, sich verwebenden Mustern singen und das Ramayana Epos vor dem Hintergrund der untergehenden Sonne neu inszenieren. Keine Instrumente, kein Dialog, nur Feuer, Stimmen und das Rauschen des Meeres unterhalb.</s>",
+   "<s i=\"0\">Der Abend endet in der </s><s i=\"1\">Jimbaran Bay</s><s i=\"2\">, wo Tische direkt auf dem Sand unter einem Dach aus Sternen aufgestellt sind. Serviert wird ein frisches Meeresfrüchte-Barbecue, gegrillter Fisch, Garnelen, Tintenfisch und Muscheln mit balinesischem Sambal, gedämpftem Reis und gemischtem Gemüse. Weiches Laternenlicht und Wellen, die Ihre Füße umspielen, machen daraus eine Mahlzeit, die Sie nie wieder vergessen werden.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Privater Wagen, englischsprachiger Fahrer, Eintritt in den Tempel, Kecak Eintritt, Meeresfrüchte-Abendessen, Abholung und Rückfahrt zum Hotel.</s>"
+  ]
+ },
+ {
+  "id": 58,
+  "slug": "nusa-penida-island-day-trip-kelingking-beach-crystal-bay-snorkeling",
+  "hash": "1e6cf67bbe",
+  "fields": {
+   "title": "Tagesausflug zur Insel Nusa Penida: Kelingking Strand und Schnorcheln in Crystal Bay",
+   "excerpt": "Balis wilderes, dramatischeres Nachbarinsel erwartet Sie auf diesem Ganztagesausflug mit Inselsprüngen. Am frühen Morgen fährt ein Speedboot vom Sanur Hafen ab und erreicht Nusa Penida in unter 45 Minuten. Ihr Fahrer auf der Insel empfängt Sie und beginnt die raue Fahrt zum Kelingking Strand, der ikonischen T-Rex-förmigen…"
+  },
+  "body": [
+   "<s i=\"0\">Balis wilderes, dramatischeres Nachbarinsel wartet</s><s i=\"1\"> auf diesem Ganztagesausflug mit Inselsprüngen. Am frühen Morgen fährt ein Speedboot vom Sanur Hafen ab und erreicht Nusa Penida in unter 45 Minuten. Ihr Fahrer auf der Insel empfängt Sie und beginnt die raue Fahrt zum </s><s i=\"2\">Kelingking Strand</s><s i=\"3\">, der ikonischen T-Rex-förmigen Klippe, die zum meistfotografierten Aussichtspunkt Balis geworden ist. Schauen Sie über den Rand auf das türkise Wasser, das 200 Meter unterhalb gegen den weißen Sand schlägt.</s>",
+   "<s i=\"0\">Fahren Sie weiter entlang der Südküste der Insel zum </s><s i=\"1\">Angel’s Billabong</s><s i=\"2\">, einem natürlichen Infinity-Pool, der in den Kalkstein geschlagen wurde, und zum </s><s i=\"3\">Broken Beach</s><s i=\"4\">, einem natürlichen Steintor, durch das Wasser fließt. Nach dem Mittagessen in einem örtlichen Restaurant verlagert sich das Erlebnis unter die Wellen. Schnorcheln Sie in der </s><s i=\"5\">Crystal Bay</s><s i=\"6\">, einer geschützten Bucht mit ruhigem Wasser, gesunden Korallen und reichem Meeresleben, und Sie können den seltenen Mola-Mola (Sonnenfisch) entdecken, wenn Sie zwischen Juli und Oktober kommen.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Rückfahrt mit dem Speedboot, Fahrer auf der Insel, Schnorchelausrüstung, Mittagessen, alle Eintrittsgebühren, Abholung und Rückfahrt zum Hotel (Süd-Bali).</s>"
+  ]
+ },
+ {
+  "id": 59,
+  "slug": "bali-silver-gold-jewellery-making-class-artisan-workshop-in-celuk",
+  "hash": "476dc29a89",
+  "fields": {
+   "title": "Schmuckherstellung aus Silber und Gold auf Bali: Handwerkswerkstatt in Celuk",
+   "excerpt": "Fertigen Sie in dieser Halbtages-Werkstatt für Silber- und Goldschmuck im Handwerkerdorf Celuk Ihr eigenes balinesisches Erbstück an, dem Herzen der Metalltradition Balis seit Generationen. Sie werden in einer Familienwerkstatt willkommen geheißen, in der erfahrene Silberschmiede ihr Handwerk seit den 1960er-Jahren ausüben."
+  },
+  "body": [
+   "<s i=\"0\">Fertigen Sie Ihr eigenes balinesisches Erbstück an</s><s i=\"1\"> in dieser Halbtages-Werkstatt für Silber- und Goldschmuck im Handwerkerdorf </s><s i=\"2\">Celuk</s><s i=\"3\">, dem Herzen der Metalltradition Balis seit Generationen. Sie werden in einer Familienwerkstatt willkommen geheißen, in der erfahrene Silberschmiede ihr Handwerk seit den 1960er-Jahren ausüben.</s>",
+   "<s i=\"0\">Wählen Sie aus Ringen, Anhängern, Ohrringen oder Armbändern. Ein geduldiger Handwerker führt Sie durch jeden Schritt: Glühen, Hämmern, Löten, Feilen, Polieren und, wenn Sie möchten, das Setzen von Steinen. Vorkenntnisse sind nicht nötig, die Werkstatt ist für Einsteiger, Paare und Familien gleichermaßen gedacht. Alle Werkzeuge, Materialien (Silber oder vergoldet) und Schutzausrüstung werden gestellt. Sie gehen mit Ihrem eigenen handgefertigten Stück nach Hause, geprägt mit dem Werkstattzeichen, und mit einer tiefen Wertschätzung für die Geduld, die selbst ein schlichtes Band verlangt.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> 3-stündige Werkstatt, Materialien (ca. 5g Silber), Werkzeuge, Erfrischungen, Ihr fertiges Stück zum Mitnehmen. Optionale Gold-Aufrüstung vor Ort möglich.</s>"
+  ]
+ },
+ {
+  "id": 60,
+  "slug": "bali-countryside-cycling-tour-rice-fields-villages-hidden-waterfalls",
+  "hash": "7738f4bf3c",
+  "fields": {
+   "title": "Radtour durch das balinesische Umland: Reisfelder, Dörfer und versteckte Wasserfälle",
+   "excerpt": "Treten Sie auf dieser sanften Radtour in das echte Bali ein, fernab der Touristenrouten und mitten ins Herz des Landlebens. Startpunkt ist ein Dorf kurz nördlich von Ubud, wo Sie ein Qualitäts-Mountainbike und einen Helm erhalten, bevor Sie Ihrem Guide auf schmalen Wegen folgen, die sich zwischen…"
+  },
+  "body": [
+   "<s i=\"0\">Treten Sie in das echte Bali ein</s><s i=\"1\"> auf dieser sanften Radtour, fernab der Touristenrouten und mitten ins Herz des Landlebens. Startpunkt ist ein Dorf kurz nördlich von Ubud, wo Sie ein Qualitäts-Mountainbike und einen Helm erhalten, bevor Sie Ihrem Guide auf schmalen Wegen folgen, die sich zwischen smaragdgrünen Reisfeldern winden, durch Bambushaine führen und an Familienhäusern vorbeiziehen, wo Kinder winken und Bauern lächelnd innehalten.</s>",
+   "<s i=\"0\">Die Strecke verläuft überwiegend bergab oder eben, anstrengendes Klettern ist nicht nötig. Unterwegs halten Sie an einem örtlichen Tempel an, um den Segen eines Priesters entgegenzunehmen, besuchen eine Familienanlage und sehen, wie Palmzucker hergestellt wird, und stärken sich mit frischem Kokoswasser und saisonaler tropischer Frucht. Der Höhepunkt ist ein Bad an einem versteckten Wasserfall, der nur zu Fuß erreichbar ist, wo Sie sich unter dem Wasserfall abkühlen können, bevor Sie in einem Dorffamilienhaus ein entspanntes Mittagessen genießen, zubereitet aus Zutaten, die direkt vor Ihrem Tisch angebaut werden.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Mountainbike, Helm, örtlicher Guide, Tempelbesuch, Erfrischungen, Mittagessen, Bad am Wasserfall, Hoteltransfers (Raum Ubud). Dauer: 4–5 Stunden.</s>"
+  ]
+ },
+ {
+  "id": 61,
+  "slug": "bali-white-water-rafting-on-the-ayung-river-jungle-rapids-waterfall-stop",
+  "hash": "d8999aa891",
+  "fields": {
+   "title": "Wildwasserrafting auf dem Ayung River in Bali: Dschungel Stromschnellen und Wasserfallhalt",
+   "excerpt": "Befahren Sie Balis längsten Fluss durch unberührten Dschungel auf diesem aufregenden Wildwasserrafting-Abenteuer. Der Ayung River schneidet sich nahe Ubud durch eine tiefe Schlucht, vorbei an hängenden Ranken, an Steinreliefs an den Felswänden und entlang von Reisterrassen, die durch Lücken im Blätterdach sichtbar werden.…"
+  },
+  "body": [
+   "<s i=\"0\">Befahren Sie Balis längsten Fluss durch unberührten Dschungel</s><s i=\"1\"> auf diesem aufregenden Wildwasserrafting-Abenteuer. Der </s><s i=\"2\">Ayung River</s><s i=\"3\"> schneidet sich nahe Ubud durch eine tiefe Schlucht, vorbei an hängenden Ranken, an Steinreliefs an den Felswänden und entlang von Reisterrassen, die durch Lücken im Blätterdach sichtbar werden. Die Stromschnellen sind Klasse II–III, aufregend genug für einen Adrenalinschub, aber sicher für Anfänger und Familien mit Kindern ab 8 Jahren.</s>",
+   "<s i=\"0\">Jedes Boot trägt 4–6 Personen plus einen zertifizierten Guide, der steuert und Geschichten über die kulturelle Bedeutung des Flusses erzählt. Die 10-Kilometer-Route dauert etwa zwei Stunden, mit mehreren ruhigen Abschnitten, in denen Sie treiben und die Dschungelgeräusche aufnehmen können, Vogelstimmen, Zikaden und das ferne Rauschen der nächsten Stromschnelle. Auf halber Strecke halten Sie an einem kleinen Wasserfall an, um unter dem kühlen Wasserschwall zu schwimmen. Nach der letzten Stromschnelle steigen Sie am Zielpunkt aus, wo Umkleideräume, Handtücher und ein warmes Buffet-Mittagessen auf Sie warten.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Rafting-Ausrüstung, zertifizierter Guide, Sicherheitseinweisung, Mittagessen, Handtücher, Umkleidemöglichkeiten, Abholung und Rückfahrt zum Hotel (Ubud/Süd-Bali).</s>"
+  ]
+ },
+ {
+  "id": 62,
+  "slug": "east-bali-discovery-tour-taman-ujung-water-palace-virgin-beach-asah-hill",
+  "hash": "a030b1dbdb",
+  "fields": {
+   "title": "Entdeckungstour durch Ost-Bali: Wasserpalast Taman Ujung, Virgin Beach und Bukit Asah",
+   "excerpt": "Entfliehen Sie den Menschenmengen und entdecken Sie die wilde Ostküste Balis auf dieser Ganztagestour durch die am wenigsten besuchte Region der Insel. Ihre Reise beginnt mit einer malerischen Fahrt durch die Ausläufer des Mount Agung, vorbei an terrassenförmigen Reisfeldern und dem gelegentlichen Blick auf den Gipfel des Vulkans. Erster Halt:…"
+  },
+  "body": [
+   "<s i=\"0\">Entfliehen Sie den Menschenmengen und entdecken Sie die wilde Ostküste Balis</s><s i=\"1\"> auf dieser Ganztagestour durch die am wenigsten besuchte Region der Insel. Ihre Reise beginnt mit einer malerischen Fahrt durch die Ausläufer des Mount Agung, vorbei an terrassenförmigen Reisfeldern und dem gelegentlichen Blick auf den Gipfel des Vulkans. Erster Halt: </s><s i=\"2\">Wasserpalast Taman Ujung</s><s i=\"3\"> in Karangasem, einer wunderschön restaurierten königlichen Anlage mit Lotusbecken, steinernen Pavillons und dem Meer als Kulisse.</s>",
+   "<s i=\"0\">Fahren Sie weiter zum </s><s i=\"1\">Virgin Beach</s><s i=\"2\"> (</s><s i=\"3\">Pasir Putih</s><s i=\"4\">), einer abgelegenen Bucht mit weißem Sand, die an beiden Enden von Kliffs geschützt wird. Das Wasser ist ruhig und klar, ideal zum Schwimmen. Traditionelle warungs am hinteren Strand servieren frisch gegrillten Fisch und eiskaltes Bintang, Mittagessen mit den Zehen im Sand. Der Tag endet am </s><s i=\"5\">Bukit Asah</s><s i=\"6\">, einer grasbewachsenen Landspitze mit Panorama-Ausblicken auf die Lombok Straße und in der Ferne auf die Gipfel von Nusa Penida. Einer der schönsten Sonnenuntergangsplätze Balis, und dennoch teilen Sie ihn nur mit einer Handvoll anderer.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Privater Wagen, englischsprachiger Fahrer, alle Eintrittsgebühren, Mittagessen, Abholung und Rückfahrt zum Hotel (Süd-Bali).</s>"
+  ]
+ },
+ {
+  "id": 63,
+  "slug": "bali-cooking-class-market-tour-traditional-dishes-rice-field-setting",
+  "hash": "e3130a734e",
+  "fields": {
+   "title": "Kochklasse auf Bali: Markttour, traditionelle Gerichte und Ambiente zwischen den Reisfeldern",
+   "excerpt": "Lernen Sie in diesem praktischen Halbtages-Kochkurs inmitten der Reisfelder von Gianyar die Geheimnisse der balinesischen Küche vom Bauernhof bis zum Teller. Ihr Erlebnis beginnt um 7:30 Uhr mit einem Besuch auf dem örtlichen Markt, demselben Markt, auf dem balinesische Familien seit Generationen einkaufen. Ihr Kursleiter führt Sie…"
+  },
+  "body": [
+   "<s i=\"0\">Lernen Sie in diesem praktischen Halbtages-Kochkurs inmitten der Reisfelder von Gianyar die Geheimnisse der balinesischen Küche vom Bauernhof bis zum Teller</s><s i=\"1\">. Ihr Erlebnis beginnt um 7:30 Uhr mit einem Besuch auf dem örtlichen Markt, demselben Markt, auf dem balinesische Familien seit Generationen einkaufen. Ihr Kursleiter führt Sie an Stapeln von Kurkuma und Galangal, Haufen von Schlangenfrüchten und Salak, Wannen mit frisch gefangenen Fischen und am Gewürzstand vorbei, an dem Sie die Zutaten, die Sie verwenden werden, mit der Nase erkunden.</s>",
+   "<s i=\"0\">Zurück in der Kochschule, einem offenen Pavillon mit Blick auf die Reisefelder, wird Ihnen eine eigene Kochstation zugeteilt. Bereiten Sie eine komplette Speisekarte: </s><s i=\"1\">Base Gede</s><s i=\"2\">, die grundlegende Gewürzpaste, Hähnchensatay mit Erdnusssauce, knuspriges Tempeh, Sambal matah und das ikonische </s><s i=\"3\">Bebek Betutu</s><s i=\"4\">, langsam geschmortes Ente in Bananenblättern. Lernen Sie, eine Kokosnuss mit einem Machet aufzuschlagen und frisches Kokosfleisch zu reiben. Kochen Sie auf traditionellen Holzkohleöfen und richten Sie alles am Ende schön an. Die Belohnung: das Gericht zu essen, das Sie selbst zubereitet haben, mit freiem Blick über das Tal.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Markttour, Kochstation, alle Zutaten, gedrucktes Rezeptheft, Mahlzeit, Hoteltransfers (Raum Ubud). Vegetarische und vegane Optionen auf Wunsch.</s>"
+  ]
+ },
+ {
+  "id": 64,
+  "slug": "bali-atv-quad-bike-adventure-mud-rice-fields-jungle-tracks",
+  "hash": "41177e932e",
+  "fields": {
+   "title": "ATV Quad Bike Abenteuer auf Bali: Schlamm, Reisfelder und Dschungelpfade",
+   "excerpt": "Kleben Sie in Balis aufregendstem Geländeabenteuer voller Schlamm. Dieses ATV Quad Bike Erlebnis führt Sie über einen 2-stündigen Parcours, der Flussbetten, Bambuswälder, Reisfeldränder und eigens angelegte Schlammpfade im Dschungel nahe Ubud umfasst. Vorkenntnisse sind nicht nötig, eine ausführliche Einweisung und…"
+  },
+  "body": [
+   "<s i=\"0\">Kleben Sie in Balis aufregendstem Geländeabenteuer voller Schlamm</s><s i=\"1\">. Dieses ATV Quad Bike Erlebnis führt Sie über einen 2-stündigen Parcours, der Flussbetten, Bambuswälder, Reisfeldränder und eigens angelegte Schlammpfade im Dschungel nahe Ubud umfasst. Vorkenntnisse sind nicht nötig, eine ausführliche Einweisung und eine geführte Runde in langsamem Tempo sorgen dafür, dass Sie sich sicher fühlen, bevor Sie voll Gas geben.</s>",
+   "<s i=\"0\">Automatische ATVs machen die Fahrweise für alle Könnensstufen einfach. Jedes Quad ist gut gewartet, und die komplette Schutzausrüstung wird gestellt. Die Strecke ist so angelegt, dass sie mehr Spaß als Gefahr macht, tiefe Schlammlöcher, holprige Abfahrten und spritzige Flussdurchquerungen gehören zum Tag. Sie werden schmutzig, tragen Sie also Kleidung, die Ihnen egal ist, Duschen und Umkleideräume sind vorhanden. Die Route führt durch einheimische Bauerngebiete und bietet Blicke auf die umliegenden Hügel, die nur wenige Besucher je zu sehen bekommen.</s>",
+   "<s i=\"0\">Dauer:</s><s i=\"1\"> 2 Stunden Fahrt, ~4 Stunden insgesamt mit Transfers und Vorbereitung. Private Touren möglich. Einzel- und Tandem-ATVs (2 Personen) verfügbar.</s>"
+  ]
+ },
+ {
+  "id": 65,
+  "slug": "bali-zoo-elephant-safari-morning-at-the-zoo-with-breakfast",
+  "hash": "8db625184f",
+  "fields": {
+   "title": "Bali Zoo und Elefanten-Safari: Ein Morgen im Zoo mit Frühstück",
+   "excerpt": "Ein familienfreundlicher Vormittag mit den faszinierendsten Tieren Balis. Der Bali Zoo beherbergt über 500 Tiere aus 85 Arten, viele davon aus Indonesien. Der Start um 5:30 Uhr klingt früh, lohnt sich aber mit einem wirklich unvergesslichen Erlebnis: Elefanten füttern, wenn die Sonne aufgeht, bevor die…"
+  },
+  "body": [
+   "<s i=\"0\">Ein familienfreundlicher Vormittag mit den faszinierendsten Tieren Balis</s><s i=\"1\">. Der Bali Zoo beherbergt über 500 Tiere aus 85 Arten, viele davon aus Indonesien. Der Start um 5:30 Uhr klingt früh, lohnt sich aber mit einem wirklich unvergesslichen Erlebnis: Elefanten füttern, wenn die Sonne aufgeht, bevor die Menschenmengen kommen.</s>",
+   "<s i=\"0\">Ihr Besuch umfasst das Erlebnis </s><s i=\"1\">Frühstück mit Orangutans</s><s i=\"2\">, ein Buffetfrühstück auf einem Holzdeck mit Blick auf das Orangutan-Gehege, in dem Sie zusehen können, wie diese sanften Primaten aufwachen, sich gegenseitig putzen und mit ihrer Umgebung interagieren. Nach dem Frühstück erkunden Sie den restlichen Zoo in Ihrem eigenen Tempo: fahren Sie mit einer kleinen Bahn durch das Freigelände, halten Sie eine Schlange in der Hand, wenn Sie sich trauen, füttern Sie Hirsche und sehen Sie der Vorführung der Vögel zu. Der Zoo ist kompakt genug für 3–4 Stunden und damit eine leichte Halbtagestour von jedem Ort in Süd-Bali aus.</s>",
+   "<s i=\"0\">Im Preis enthalten:</s><s i=\"1\"> Zoo-Eintritt, Frühstück mit Orangutans, Elefantenfütterung, Abholung und Rückfahrt zum Hotel (Süd-Bali).</s>"
+  ]
  }
 ]
