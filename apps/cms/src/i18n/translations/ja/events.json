@@ -88,5 +88,50 @@
    "title": "Ubud Village Jazz Festival 2027",
    "excerpt": "ウブド（Ubud）の川沿いで2晩開かれるジャズフェスティバル。インドネシアと海外のミュージシャンが出演し、2013年から地元のミュージシャンが運営しています。"
   }
+ },
+ {
+  "id": 11,
+  "slug": "buleleng-festival-2027",
+  "hash": "87b25e4918",
+  "fields": {
+   "title": "Buleleng Festival 2027",
+   "excerpt": "バリ（Bali）北部の Buleleng（Buleleng）県 Singaraja（Singaraja）で開かれる祭りです。数日間、舞台公演、屋台のグルメ、展示会が Buleleng の村々から集まります。"
+  }
+ },
+ {
+  "id": 12,
+  "slug": "makepung-festival-2027",
+  "hash": "df0a5f3685",
+  "fields": {
+   "title": "Makepung buffalo races 2027",
+   "excerpt": "バリ（Bali）西側の Jembrana（Jembrana）では、飾りつけられた水牛が一対ずつ組になって、小さな戦車を引いて、稲畑のあいだの土道を競走します。祭りは八月に行われ、地域の試合は年の後半まで続きます。"
+  }
+ },
+ {
+  "id": 13,
+  "slug": "jembrana-cultural-parade-2027",
+  "hash": "85fc326209",
+  "fields": {
+   "title": "Jembrana Cultural Parade 2027",
+   "excerpt": "バリ（Bali）西側の芸術の行列が Negara（Negara）を通って進みます。Jembrana（Jembrana）に特有の竹管オーケストラ（jegog）も登場します。"
+  }
+ },
+ {
+  "id": 14,
+  "slug": "tanah-lot-art-food-festival-2027",
+  "hash": "1128ec6a99",
+  "fields": {
+   "title": "Tanah Lot Art & Food Festival 2027",
+   "excerpt": "タナ・ロット（Tanah Lot）の敷地では舞台公演と屋台のグルメが行われ、夕暮れ時には海寺がステージの背景となります。"
+  }
+ },
+ {
+  "id": 15,
+  "slug": "sanur-village-festival-2027",
+  "hash": "919abe296a",
+  "fields": {
+   "title": "Sanur Village Festival 2027",
+   "excerpt": "サヌール（Sanur）の海岸で開かれる地域の祭りです。ダンスと音楽、地元の料理、ランニング大会（fun run）、水上スポーツ、環境保護のイベントなどが催され、2006年から村が主催しています。"
+  }
  }
 ]
