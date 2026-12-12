@@ -47,11 +47,11 @@ git checkout -b i18n/<code>
 
 ## The files
 
-Source (read only): `translations/en/<name>.json`. Target: `translations/<code>/<name>.json`. Every target file already exists: `{}` for strings and `[]` for the others.
+Source (read only): `translations/en/<name>.json`. Target: `translations/<code>/<name>.json`. Every target file already exists: `{}` for strings and `[]` for the others. If `translations/en/pages.json` is still `[]` when you start, pull `main` again later: the guides are exported after they go live.
 
 **`strings.json`** holds the interface texts as a flat map: `{ "key": "English text" }`. In the target, use the same keys and the translated text, and keep the keys sorted.
 
-**`temples`, `categories`, `events`, `tours` and `destinations`** hold arrays of entries:
+**`temples`, `categories`, `events`, `pages`, `tours` and `destinations`** hold arrays of entries (`pages` are the Living in Bali guides):
 
 ```json
 { "id": 15, "slug": "sanur-village-festival-2027", "hash": "919abe296a",
@@ -61,12 +61,13 @@ Source (read only): `translations/en/<name>.json`. Target: `translations/<code>/
 
 In the target, write the same `id`, `slug` and `hash`, the translated `fields` (every field the English has), and a `body` array of the same length as the English, with one translated string per English string. Entries without a `body` in English have none in the target. Keep the entries in the same order as the English file, and never add entries that are not in it.
 
-**Order within a language:** `strings`, `categories`, `temples`, `events`, `tours`, then `destinations` (the longest).
+**Order within a language:** `strings`, `categories`, `temples`, `events`, `pages`, `tours`, then `destinations` (the longest).
 
 **Indonesian is mostly done.** What is missing:
 - 11 new entries in `id/events.json` (the 2027 festivals). Keep the 4 already there.
 - The `body` of all 115 tours. Their fields are already translated and marked `"bodyLater": true`: keep the fields, add `body`, and remove `bodyLater`.
 - All 46 destinations.
+- All the guides in `pages`.
 
 ## Hard rules (the checker enforces most of them)
 

@@ -1385,6 +1385,36 @@
   "context": "components/SiteFooter.astro"
  },
  {
+  "key": "guide.breadcrumb",
+  "source": "Breadcrumb",
+  "context": "pages/living/[slug].astro"
+ },
+ {
+  "key": "guide.checked",
+  "source": "Last checked {date}.",
+  "context": "pages/living/[slug].astro"
+ },
+ {
+  "key": "guide.more",
+  "source": "More guides",
+  "context": "pages/living/[slug].astro"
+ },
+ {
+  "key": "guide.print",
+  "source": "Print",
+  "context": "pages/living/[slug].astro"
+ },
+ {
+  "key": "guide.rules-change",
+  "source": "Rules and prices change. Check the official sources before you act on them.",
+  "context": "pages/living/[slug].astro"
+ },
+ {
+  "key": "guide.sources",
+  "source": "Sources",
+  "context": "pages/living/[slug].astro"
+ },
+ {
   "key": "header.all-destinations",
   "source": "All destinations →",
   "context": "components/SiteHeader.astro"
@@ -2335,6 +2365,11 @@
   "context": "pages/living/index.astro"
  },
  {
+  "key": "living.guides",
+  "source": "Guides for living here",
+  "context": "pages/living/index.astro"
+ },
+ {
   "key": "living.holidays",
   "source": "Holidays and closures",
   "context": "pages/living/index.astro"
@@ -2382,7 +2417,7 @@
  {
   "key": "living.title",
   "source": "Living in Bali",
-  "context": "pages/living/holidays.astro"
+  "context": "pages/living/[slug].astro"
  },
  {
   "key": "living.today",
@@ -2477,6 +2512,16 @@
  {
   "key": "otonan.about-weton",
   "source": "The weton combines the seven-day week with the five-day market week (Legi, Pahing, Pon, Wage, Kliwon), the same cycle the Balinese call Umanis, Paing, Pon, Wage and Kliwon. Its values (neptu) are added up for matching couples and choosing dates.",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.add-calendar",
+  "source": "Add otonan and weton to my calendar",
+  "context": "pages/living/otonan.astro"
+ },
+ {
+  "key": "otonan.add-calendar-note",
+  "source": "Repeating events with a reminder the evening before each otonan.",
   "context": "pages/living/otonan.astro"
  },
  {
@@ -3895,11 +3940,6 @@
   "context": "pages/today/index.astro"
  },
  {
-  "key": "today.add",
-  "source": "(add",
-  "context": "pages/today/index.astro"
- },
- {
   "key": "today.advice.crowds",
   "source": "Expect crowds and slow traffic near {temples}. Visitors in temple dress can watch respectfully.",
   "context": "lib/today.ts"
@@ -3945,6 +3985,16 @@
   "context": "lib/today.ts"
  },
  {
+  "key": "today.air",
+  "source": "Air and sun in Denpasar",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.air-src",
+  "source": "Model estimates (Copernicus CAMS via Open-Meteo), not station measurements.",
+  "context": "pages/today/index.astro"
+ },
+ {
   "key": "today.all-holidays",
   "source": "All holidays and closures",
   "context": "pages/today/index.astro"
@@ -3952,6 +4002,41 @@
  {
   "key": "today.all-temple-ceremonies",
   "source": "All temple ceremonies",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.aqi",
+  "source": "Air quality",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.aqi-good",
+  "source": "Good",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.aqi-hazardous",
+  "source": "Hazardous",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.aqi-moderate",
+  "source": "Moderate",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.aqi-sensitive",
+  "source": "Unhealthy for sensitive groups",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.aqi-unhealthy",
+  "source": "Unhealthy",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.aqi-very-unhealthy",
+  "source": "Very unhealthy",
   "context": "pages/today/index.astro"
  },
  {
@@ -4025,11 +4110,6 @@
   "context": "pages/today/index.astro"
  },
  {
-  "key": "today.developers-the-same-data-is-available",
-  "source": "Developers: the same data is available as",
-  "context": "pages/today/index.astro"
- },
- {
   "key": "today.events",
   "source": "Events",
   "context": "pages/today/index.astro"
@@ -4062,11 +4142,6 @@
  {
   "key": "today.holy-day",
   "source": "Holy day",
-  "context": "pages/today/index.astro"
- },
- {
-  "key": "today.json",
-  "source": "JSON",
   "context": "pages/today/index.astro"
  },
  {
@@ -4242,6 +4317,41 @@
  {
   "key": "today.triwara-day",
   "source": "Day of the triwara",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.uv",
+  "source": "UV index today",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.uv-advice",
+  "source": "shade around midday, sunscreen and a hat",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.uv-extreme",
+  "source": "Extreme",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.uv-high",
+  "source": "High",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.uv-low",
+  "source": "Low",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.uv-moderate",
+  "source": "Moderate",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.uv-very-high",
+  "source": "Very high",
   "context": "pages/today/index.astro"
  },
  {
