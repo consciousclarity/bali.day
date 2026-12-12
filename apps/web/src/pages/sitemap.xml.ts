@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro'
 import { list } from '../lib/cms'
 import { ALL_HOLY_DAYS } from '../lib/balinese'
 
-type Doc = { slug: string; updatedAt?: string }
+type Doc = { slug: string; updatedAt?: string; section?: string | null }
 
 const sections: [collection: string, prefix: string][] = [
   ['temples', '/temples/'],
@@ -23,7 +23,10 @@ export const GET: APIRoute = async ({ site }) => {
     try {
       for (let page = 1; ; page++) {
         const result = await list<Doc>(collection, { limit: 500, page, depth: 0 })
-        for (const doc of result.docs) urls.push({ loc: `${base}${prefix}${doc.slug}/`, lastmod: doc.updatedAt })
+        for (const doc of result.docs) {
+          const p = collection === 'pages' && doc.section === 'living' ? '/living/' : prefix
+          urls.push({ loc: `${base}${p}${doc.slug}/`, lastmod: doc.updatedAt })
+        }
         if (page >= result.totalPages) break
       }
     } catch (error) {

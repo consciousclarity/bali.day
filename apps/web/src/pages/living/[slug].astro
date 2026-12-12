@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro'
+import { bySlug, list, safe, emptyList, type Page } from '../../lib/cms'
+import { richTextToHtml } from '../../lib/richtext'
+import { t, intlLocale, localePath } from '../../lib/i18n'
+
+// A "Living in Bali" guide from the CMS (Pages with section = living).
+const page = await safe(bySlug<Page>('pages', Astro.params.slug ?? '', { 'where[section][equals]': 'living' }), null)
+if (!page) return Astro.rewrite('/404/')
+
+const others = await safe(list<Page>('pages', { 'where[section][equals]': 'living', sort: 'order', limit: 50, depth: 0 }), emptyList<Page>())
+const checked = page.lastChecked
+  ? new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Makassar' }).format(new Date(page.lastChecked))
+  : null
+const sources = (page.sources ?? []).filter((s) => s.label)
+const href = (url: string) => (url.startsWith('/') ? localePath(url) : url)
+---
+<Base title={page.seo?.title || page.title} description={page.seo?.description || page.excerpt || undefined} noindex={page.seo?.noindex}>
+  <nav class="crumbs" aria-label={t('guide.breadcrumb', "Breadcrumb")}><a href="/living/">{t('living.title', "Living in Bali")}</a></nav>
+  <article class="guide">
+    <h1>{page.title}</h1>
+    {page.excerpt && <p class="lede">{page.excerpt}</p>}
+    {checked && <p class="checked">{t('guide.checked', "Last checked {date}.", { date: checked })} <button type="button" class="print" onclick="window.print()">{t('guide.print', "Print")}</button></p>}
+    <div class="prose" set:html={richTextToHtml(page.body)} />
+    {sources.length > 0 && (
+      <aside class="sources">
+        <h2>{t('guide.sources', "Sources")}</h2>
+        <ul>{sources.map((s) => <li>{s.url ? <a href={href(s.url)}>{s.label}</a> : s.label}</li>)}</ul>
+        <p class="meta">{t('guide.rules-change', "Rules and prices change. Check the official sources before you act on them.")}</p>
+      </aside>
+    )}
+  </article>
+  {others.docs.length > 1 && (
+    <nav class="more" aria-label={t('guide.more', "More guides")}>
+      <h2>{t('guide.more', "More guides")}</h2>
+      <ul>{others.docs.filter((o) => o.slug !== page.slug).map((o) => <li><a href={`/living/${o.slug}/`}>{o.title}</a></li>)}</ul>
+    </nav>
+  )}
+</Base>
+
+<style>
+  .guide { max-width: 46rem; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); }
+  .checked { font-size: var(--step--1); color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+  .print { font: inherit; font-weight: 600; color: var(--accent-strong); background: none; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 2px var(--s-3); cursor: pointer; min-height: 32px; }
+  .print:hover { border-color: var(--ink); }
+  .prose :global(h2) { font-size: var(--step-3); margin-top: var(--s-7); }
+  .prose :global(h3) { font-size: var(--step-2); margin-top: var(--s-6); }
+  .prose :global(ul) { padding-left: 1.2em; }
+  .prose :global(li) { margin: var(--s-2) 0; }
+  .sources { margin-top: var(--s-8); background: var(--sand); border-radius: var(--radius); padding: var(--s-5) var(--s-6); }
+  .sources h2 { font-size: var(--step-2); margin-top: 0; }
+  .sources ul { padding-left: 1.2em; font-size: var(--step--1); }
+  .sources .meta { font-size: var(--step--1); color: var(--ink-2); margin-bottom: 0; }
+  .more { margin-top: var(--s-8); border-top: 1px solid var(--ink); padding-top: var(--s-4); max-width: 46rem; }
+  .more h2 { font-size: var(--step-2); }
+  .more ul { list-style: none; padding: 0; columns: 2 16rem; }
+  .more li { padding: var(--s-1) 0; break-inside: avoid; }
+  @media print {
+    :global(header), :global(footer), :global(.site-header), :global(.site-footer), .crumbs, .more, .print { display: none !important; }
+    .guide { max-width: none; }
+    .sources { background: none; padding: 0; }
+  }
+</style>
