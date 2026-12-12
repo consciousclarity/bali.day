@@ -52,6 +52,12 @@ const fmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'l
           <ul>{r.nextWeton.map((d) => <li>{fmt(d)}</li>)}</ul>
         </div>
       </div>
+
+      <form class="ics" method="post" action="/living/otonan.ics">
+        <input type="hidden" name="born" value={q} />
+        <button class="btn" type="submit">{t('otonan.add-calendar', "Add otonan and weton to my calendar")}</button>
+        <span class="meta">{t('otonan.add-calendar-note', "Repeating events with a reminder the evening before each otonan.")}</span>
+      </form>
     </section>
   )}
 
@@ -82,4 +88,5 @@ const fmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'l
   .about { margin-top: var(--s-8); background: var(--sand); border-radius: var(--radius); padding: var(--s-5) var(--s-6); max-width: 48rem; }
   .about h2 { font-size: var(--step-2); }
   @media (max-width: 40rem) { .cards, .cols { grid-template-columns: 1fr; gap: 0; } .cards div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+  .ics { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: var(--s-5) 0; }
 </style>

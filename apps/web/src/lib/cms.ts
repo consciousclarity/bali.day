@@ -112,7 +112,11 @@ export type Notice = {
 export type Translation = 'machine' | 'reviewed' | null | undefined
 
 export type Faq = { id: number; question: string; answer: unknown; topic?: string }
-export type Page = { id: number; title: string; slug: string; body?: unknown; seo?: Tour['seo'] }
+export type Page = {
+  id: number; title: string; slug: string; body?: unknown; seo?: Tour['seo']
+  section?: 'living' | null; order?: number | null; excerpt?: string | null; lastChecked?: string | null
+  sources?: { label: string; url?: string | null }[] | null; translation?: Translation
+}
 export type Redirect = { from: string; to: string; code: '301' | '302' | '410' }
 
 type List<T> = { docs: T[]; totalDocs: number; page: number; totalPages: number }
