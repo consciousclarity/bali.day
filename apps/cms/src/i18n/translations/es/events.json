@@ -88,5 +88,50 @@
    "title": "Ubud Village Jazz Festival 2027",
    "excerpt": "Dos noches de jazz junto al río en Ubud, con músicos indonesios e internacionales, organizado por músicos locales desde 2013."
   }
+ },
+ {
+  "id": 11,
+  "slug": "buleleng-festival-2027",
+  "hash": "87b25e4918",
+  "fields": {
+   "title": "Buleleng Festival 2027",
+   "excerpt": "El festival del regimiento del norte de Bali en Singaraja: varios días de actuaciones, puestos de comida y exposiciones de las aldeas de Buleleng."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "makepung-festival-2027",
+  "hash": "df0a5f3685",
+  "fields": {
+   "title": "Carreras de búfalos Makepung 2027",
+   "excerpt": "En Jembrana, al oeste de Bali, parejas de búfalos de agua decorados tiran de pequeños carros en carreras por caminos de tierra entre los arrozales. El festival es en agosto; las carreras locales se alargan hasta la segunda mitad del año."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "jembrana-cultural-parade-2027",
+  "hash": "85fc326209",
+  "fields": {
+   "title": "Desfile cultural de Jembrana 2027",
+   "excerpt": "Un desfile del arte del oeste de Bali por Negara, con las orquestas de bambú jegog, que son toda una especialidad de Jembrana."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "tanah-lot-art-food-festival-2027",
+  "hash": "1128ec6a99",
+  "fields": {
+   "title": "Tanah Lot Art & Food Festival 2027",
+   "excerpt": "Actuaciones y puestos de comida en los terrenos de Tanah Lot, con el templo del mar como escenario al atardecer."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "sanur-village-festival-2027",
+  "hash": "919abe296a",
+  "fields": {
+   "title": "Sanur Village Festival 2027",
+   "excerpt": "El festival comunitario de Sanur en la playa: baile y música, comida local, una carrera divertida, deportes acuáticos y actividades ambientales, que la aldea organiza desde 2006."
+  }
  }
 ]
