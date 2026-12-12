@@ -8,6 +8,7 @@ export const SPEC: Record<string, { texts: string[]; rich?: string; arrays?: [st
   events: { texts: ['title', 'excerpt'], rich: 'body', seo: true, status: true },
   tours: { texts: ['title', 'excerpt'], rich: 'body', arrays: [['highlights', 'text']], seo: true, status: true },
   destinations: { texts: ['title', 'excerpt'], rich: 'body', seo: true, status: true },
+  pages: { texts: ['title', 'excerpt'], rich: 'body', seo: true, status: true },
 }
 export const COLLECTIONS = Object.keys(SPEC)
 
