@@ -501,7 +501,7 @@
  "notice-banner.details": "자세히 보기",
  "otonan.about": "otonan과 weton에 관해",
  "otonan.about-otonan": "otonan(오토난) 날에는 가족이 집에서 봉사를 올리고, 사제나 어른이 건강과 보호를 빌어 축복해 줍니다. 210일째 되는 첫 번째 otonan은 더 큰 의식이며, 많은 집에서는 그날 아기의 머리를 처음 깎습니다. 많은 발리인은 평생 otonan을 지킵니다.",
- "otonan.about-weton": "weton(웨톤)은 7일 주와 5일 시장 주(Legi(레기), Pahing(파힝), Pon(폰), Wage(와게), Kliwon(클리웡))를 함께 쓰며, 발리에서는 같은 주기를 Umanis(우마니스), Paing(파잉), Pon(폰), Wage(와게), Kliwon(클리웡)이라고 부릅니다. 그 값인 neptu(넵투)는 연인의 궁합을 맞추고 날짜를 고를 때 더해집니다.",
+ "otonan.about-weton": "weton(웨톤)은 7일 주와 5일 시장 주(Legi(레기), Pahing(파힝), Pon(폰), Wage(와게), Kliwon(클리웡))를 함께 쓰며, 발리에서는 같은 주기를 Umanis(우마니스), Paing(파잉), Pon, Wage, Kliwon이라고 부릅니다. 그 값인 neptu(넵투)는 연인의 궁합을 맞추고 날짜를 고를 때 더해집니다.",
  "otonan.add-calendar": "otonan(오토난)과 weton(웨톤)을 캘린더에 추가",
  "otonan.add-calendar-note": "각 otonan 전날 저녁에 알림을 주는 반복 일정.",
  "otonan.balinese": "발리의 otonan",
