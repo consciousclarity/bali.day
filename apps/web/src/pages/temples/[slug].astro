@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro'
+import EmbedMap, { type EmbedMarker } from '../../components/EmbedMap.astro'
 import PageHead from '../../components/PageHead.astro'
 import RelatedTours from '../../components/RelatedTours.astro'
 import { holyDays, pawukon } from '../../lib/balinese'
 import { baliToday, daysUntil, ymd } from '../../lib/calendar'
 import { emptyList, list, safe, type Tour } from '../../lib/cms'
+import { resolvePoint } from '../../lib/geo'
 import { shortTitle } from '../../lib/nav'
 import { getTemples, KIND_LABEL, nextOdalan, ruleText, VISITOR_LABEL } from '../../lib/odalan'
 import { richTextToHtml } from '../../lib/richtext'
@@ -24,7 +26,11 @@ const place = typeof t.destination === 'object' && t.destination ? t.destination
 const ceremony = t.odalan.ceremony || 'Odalan'
 const short = t.name.replace(/^Pura (Luhur )?/, '')
 const tours = await safe(list<Tour>('tours', { 'where[title][like]': short, limit: 3, depth: 1 }), emptyList<Tour>())
-const maps = t.geo?.lat && t.geo?.lng ? `https://www.google.com/maps/search/?api=1&query=${t.geo.lat},${t.geo.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.name} ${t.village ?? 'Bali'}`)}`
+const pt = resolvePoint({ geo: t.geo, templeSlug: t.slug, destinationSlug: place?.slug, destinationGeo: place?.geo })
+const maps = pt ? `https://www.google.com/maps/search/?api=1&query=${pt.lat},${pt.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.name} ${t.village ?? 'Bali'}`)}`
+const templeMarkers: EmbedMarker[] = pt
+  ? [{ id: `temple:${t.slug}`, lat: pt.lat, lng: pt.lng, title: t.name, subtitle: t.village ?? undefined, mapsUrl: maps, variant: 'accent' }]
+  : []
 const jsonLd = dates[0] && {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -32,7 +38,7 @@ const jsonLd = dates[0] && {
   startDate: dates[0],
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
-  location: { '@type': 'Place', name: t.name, address: { '@type': 'PostalAddress', addressLocality: t.village ?? undefined, addressRegion: 'Bali', addressCountry: 'ID' }, ...(t.geo?.lat ? { geo: { '@type': 'GeoCoordinates', latitude: t.geo.lat, longitude: t.geo.lng } } : {}) },
+  location: { '@type': 'Place', name: t.name, address: { '@type': 'PostalAddress', addressLocality: t.village ?? undefined, addressRegion: 'Bali', addressCountry: 'ID' }, ...(pt ? { geo: { '@type': 'GeoCoordinates', latitude: pt.lat, longitude: pt.lng } } : {}) },
   description: t.excerpt ?? undefined,
 }
 import { t as tr, intlLocale } from '../../lib/i18n'
@@ -64,8 +70,17 @@ import { t as tr, intlLocale } from '../../lib/i18n'
       <p class="v"><strong>{VISITOR_LABEL[t.visitors ?? 'outer']}</strong></p>
       {t.visitorNote && <p>{t.visitorNote}</p>}
       <p>{tr('temple.wear-a-sarong-and-sash-keep', "Wear a sarong and sash, keep to the side of the worshippers, and never step over offerings.")}</p>
+      {templeMarkers.length > 0 && (
+        <EmbedMap
+          markers={templeMarkers}
+          height="11.5rem"
+          singleZoom={11.5}
+          ariaLabel={tr('temple.map-aria', "Location of {temple}", { temple: t.name })}
+        />
+      )}
       <p class="links">
-        <a class="pill" href={maps} rel="noopener" target="_blank">{tr('temple.map', "Map ↗")}</a>
+        <a class="pill" href={`/map/?focus=temple:${t.slug}`}>{tr('temple.bali-map', "Bali map")}</a>
+        <a class="pill" href={maps} rel="noopener" target="_blank">{tr('temple.map', "Directions ↗")}</a>
         {place && <a class="pill" href={`/destinations/${place.slug}/`}>{shortTitle(place.title)}</a>}
       </p>
     </aside>

@@ -1,9 +1,11 @@
 ---
 import TourCard from '../../components/TourCard.astro'
+import EmbedMap, { type EmbedMarker } from '../../components/EmbedMap.astro'
 import Img from '../../components/Img.astro'
 import PageHead from '../../components/PageHead.astro'
 import Base from '../../layouts/Base.astro'
 import { bySlug, emptyList, imageUrl, list, safe, type Destination, type Tour } from '../../lib/cms'
+import { resolvePoint } from '../../lib/geo'
 import { shortTitle } from '../../lib/nav'
 import { richTextToHtml } from '../../lib/richtext'
 
@@ -25,6 +27,34 @@ const subtitle = place.title.includes(':') ? place.title.split(':').slice(1).joi
 const showLead = place.excerpt && !bodyHtml.replace(/<[^>]+>/g, '').trimStart().startsWith(place.excerpt.slice(0, 60))
 const crumbs = [{ href: '/destinations/', label: 'Destinations' }, ...(parent ? [{ href: `/destinations/${parent.slug}/`, label: shortTitle(parent.title) }] : [])]
 import { t } from '../../lib/i18n'
+
+const localMarkers: EmbedMarker[] = []
+const selfPt = resolvePoint({ geo: place.geo, destinationSlug: place.slug })
+if (selfPt) {
+  localMarkers.push({
+    id: `place:${place.slug}`,
+    lat: selfPt.lat,
+    lng: selfPt.lng,
+    title: name,
+    summary: place.excerpt,
+    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${selfPt.lat},${selfPt.lng}`,
+    variant: 'accent',
+  })
+}
+for (const town of towns.docs) {
+  const pt = resolvePoint({ geo: town.geo, destinationSlug: town.slug })
+  if (!pt) continue
+  localMarkers.push({
+    id: `town:${town.slug}`,
+    lat: pt.lat,
+    lng: pt.lng,
+    title: shortTitle(town.title),
+    summary: town.excerpt,
+    href: `/destinations/${town.slug}/`,
+    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${pt.lat},${pt.lng}`,
+    variant: 'leaf',
+  })
+}
 ---
 <Base title={place.seo?.title || name} description={place.seo?.description || place.excerpt} image={hero} noindex={place.seo?.noindex}>
   <PageHead crumbs={crumbs} title={name} lede={subtitle} media={place.heroImage} />
@@ -33,6 +63,18 @@ import { t } from '../../lib/i18n'
     {showLead && <p class="lede">{place.excerpt}</p>}
     <Fragment set:html={bodyHtml} />
   </div>
+
+  {localMarkers.length > 0 && (
+    <EmbedMap
+      markers={localMarkers}
+      heading={t('destination.map-heading', "Where {place} is", { place: name })}
+      actionHref={`/map/?focus=destination:${place.slug}`}
+      actionLabel={t('destination.map-open-full', "See on the Bali map →")}
+      height="20rem"
+      singleZoom={11.5}
+      ariaLabel={t('destination.map-aria', "Map of {place}", { place: name })}
+    />
+  )}
 
   {towns.docs.length > 0 && (
     <section class="section" aria-labelledby="towns-h">

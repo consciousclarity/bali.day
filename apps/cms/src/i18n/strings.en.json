@@ -650,6 +650,21 @@
   "context": "pages/destinations/[slug].astro"
  },
  {
+  "key": "destination.map-aria",
+  "source": "Map of {place}",
+  "context": "pages/destinations/[slug].astro"
+ },
+ {
+  "key": "destination.map-heading",
+  "source": "Where {place} is",
+  "context": "pages/destinations/[slug].astro"
+ },
+ {
+  "key": "destination.map-open-full",
+  "source": "See on the Bali map →",
+  "context": "pages/destinations/[slug].astro"
+ },
+ {
   "key": "destination.no-tours-listed-here-yet-a",
   "source": "No tours listed here yet. <a href=\"/tours/\">Browse all tours</a>.",
   "context": "pages/destinations/[slug].astro"
@@ -672,6 +687,21 @@
  {
   "key": "destinations.destinations-in-bali",
   "source": "Destinations in Bali",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "destinations.map-aria",
+  "source": "Map of Bali's regencies and towns",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "destinations.map-heading",
+  "source": "Bali by region and town",
+  "context": "pages/destinations/index.astro"
+ },
+ {
+  "key": "destinations.map-open-full",
+  "source": "Open full Bali map →",
   "context": "pages/destinations/index.astro"
  },
  {
@@ -1312,6 +1342,11 @@
  {
   "key": "footer.bali-day",
   "source": "Bali Day",
+  "context": "components/SiteFooter.astro"
+ },
+ {
+  "key": "footer.bali-map",
+  "source": "Bali map",
   "context": "components/SiteFooter.astro"
  },
  {
@@ -2290,6 +2325,11 @@
   "context": "pages/index.astro"
  },
  {
+  "key": "home.explore-map",
+  "source": "Explore the map",
+  "context": "pages/index.astro"
+ },
+ {
   "key": "home.full-calendar",
   "source": "Full calendar",
   "context": "pages/index.astro"
@@ -2430,6 +2470,256 @@
   "context": "pages/living/index.astro"
  },
  {
+  "key": "map.all-categories",
+  "source": "All categories",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.base-any",
+  "source": "Staying anywhere in Bali",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.canvas-label",
+  "source": "Interactive map of Bali",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.ceremony",
+  "source": "Ceremony",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "map.ceremony-day",
+  "source": "Day {day} of {of}",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.ceremony-today",
+  "source": "Peak today",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.check-availability",
+  "source": "Check availability",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.choose-date",
+  "source": "Choose date",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.closed-to-visitors",
+  "source": "Closed to tourists",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.date",
+  "source": "Date",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.directions",
+  "source": "Directions ↗",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.drive-from",
+  "source": "{time} from {base}",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.event",
+  "source": "Event",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.full-day-brief",
+  "source": "Full day briefing →",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.heading",
+  "source": "Bali, day by day",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.in-days",
+  "source": "Odalan in {n}d",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.layer.activity",
+  "source": "On this day",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.layer.conditions",
+  "source": "Weather & volcanoes",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.layer.places",
+  "source": "Places",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.layer.temples",
+  "source": "Temples",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.layer.tours",
+  "source": "Tours",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.layers",
+  "source": "Map layers",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.leg-alert",
+  "source": "Closed / urgent notice",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.leg-ceremony",
+  "source": "Ceremony / event",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.leg-place",
+  "source": "Place",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.leg-temple",
+  "source": "Temple",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.leg-weather",
+  "source": "Weather now",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.legend",
+  "source": "Legend",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.loading",
+  "source": "Loading day…",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.next-day",
+  "source": "Next day",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.next-odalan",
+  "source": "Next {ceremony}: {date} (in {days} days). {visitors}",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.no-items",
+  "source": "Nothing matches the current filters on this day.",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.nyepi",
+  "source": "Nyepi: the whole island is silent from 6 am to 6 am tomorrow. Roads and the airport are closed.",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.page-description",
+  "source": "Interactive map of Bali by date: temple ceremonies (odalan), live notices, BMKG weather across the island, volcano levels, destinations and bookable tours.",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.page-title",
+  "source": "Bali map: ceremonies, weather and places",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.plan-trip",
+  "source": "Plan a trip →",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.prev-day",
+  "source": "Previous day",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.read-guide",
+  "source": "Read guide →",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.regency",
+  "source": "Bali regency",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.regency-badge",
+  "source": "Regency",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.showing-items",
+  "source": "{n} places on the map",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.sidebar-label",
+  "source": "Places and day details",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.source",
+  "source": "Source",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.staying-in",
+  "source": "Staying in",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.staying-in-place",
+  "source": "Staying in {place}",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.today",
+  "source": "Today",
+  "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.volcano-check",
+  "source": "Follow the official PVMBG exclusion zone.",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.weather-dry",
+  "source": "No significant rain forecast today (BMKG).",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.weather-rain",
+  "source": "{mm} mm of rain forecast today (BMKG).",
+  "context": "lib/map-data.ts"
+ },
+ {
+  "key": "map.within-drive",
+  "source": "Within ~1.5 h",
+  "context": "pages/map/index.astro"
+ },
+ {
   "key": "nav.all-things-to-do",
   "source": "All things to do",
   "context": "lib/nav.ts"
@@ -2448,6 +2738,11 @@
   "key": "nav.getting-around.label",
   "source": "Getting around",
   "context": "data"
+ },
+ {
+  "key": "nav.map",
+  "source": "Map",
+  "context": "lib/nav.ts"
  },
  {
   "key": "nav.travel-tips.label",
@@ -3280,6 +3575,26 @@
   "context": "pages/plan/index.astro"
  },
  {
+  "key": "plan.map-aria",
+  "source": "Map of your planned Bali itinerary",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.map-base",
+  "source": "Your base",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.map-heading",
+  "source": "Your route across Bali",
+  "context": "pages/plan/index.astro"
+ },
+ {
+  "key": "plan.map-open-full",
+  "source": "Open full Bali map →",
+  "context": "pages/plan/index.astro"
+ },
+ {
   "key": "plan.note.galungan",
   "source": "Galungan: Balinese spend the day at family and village temples. Some drivers, shops and restaurants take the day off; book ahead.",
   "context": "lib/planner.ts"
@@ -3760,6 +4075,11 @@
   "context": "layouts/Base.astro"
  },
  {
+  "key": "temple.bali-map",
+  "source": "Bali map",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
   "key": "temple.crumb",
   "source": "Temple ceremonies",
   "context": "pages/temples/[slug].astro"
@@ -3816,7 +4136,12 @@
  },
  {
   "key": "temple.map",
-  "source": "Map ↗",
+  "source": "Directions ↗",
+  "context": "pages/temples/[slug].astro"
+ },
+ {
+  "key": "temple.map-aria",
+  "source": "Location of {temple}",
   "context": "pages/temples/[slug].astro"
  },
  {
@@ -3897,6 +4222,11 @@
  {
   "key": "temples.every-temple-in-bali-celebrates-its",
   "source": "Every temple in Bali celebrates its anniversary, the odalan, on a fixed day of the Balinese calendar. These are the next ceremonies at the temples visitors know best, sorted by date.",
+  "context": "pages/temples/index.astro"
+ },
+ {
+  "key": "temples.see-on-map",
+  "source": "See temples on the map →",
   "context": "pages/temples/index.astro"
  },
  {
@@ -4097,7 +4427,7 @@
  {
   "key": "today.depth",
   "source": "depth",
-  "context": "pages/today/index.astro"
+  "context": "lib/map-data.ts"
  },
  {
   "key": "today.description",
@@ -4117,12 +4447,12 @@
  {
   "key": "today.every-evening",
   "source": "Every evening",
-  "context": "pages/today/index.astro"
+  "context": "lib/map-data.ts"
  },
  {
   "key": "today.felt",
   "source": "Felt (MMI):",
-  "context": "pages/today/index.astro"
+  "context": "lib/map-data.ts"
  },
  {
   "key": "today.good-days-for-locals",
@@ -4152,7 +4482,7 @@
  {
   "key": "today.level-important",
   "source": "Important",
-  "context": "pages/today/index.astro"
+  "context": "lib/map-data.ts"
  },
  {
   "key": "today.level-info",
@@ -4162,11 +4492,31 @@
  {
   "key": "today.level-urgent",
   "source": "Urgent",
-  "context": "pages/today/index.astro"
+  "context": "lib/map-data.ts"
  },
  {
   "key": "today.live-notices",
   "source": "Live notices",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.map-aria",
+  "source": "Map of today's weather, ceremonies and notices in Bali",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.map-heading",
+  "source": "Across Bali right now",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.map-heading-date",
+  "source": "On the map for this day",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.map-open-full",
+  "source": "Open full interactive map →",
   "context": "pages/today/index.astro"
  },
  {
@@ -4362,7 +4712,7 @@
  {
   "key": "today.volcano-normal",
   "source": "Level I means normal activity; climbing Batur is allowed.",
-  "context": "pages/today/index.astro"
+  "context": "lib/map-data.ts"
  },
  {
   "key": "today.volcano-src",
@@ -4397,7 +4747,7 @@
  {
   "key": "tour.from",
   "source": "From",
-  "context": "pages/tours/[slug].astro"
+  "context": "lib/map-data.ts"
  },
  {
   "key": "tour.highlights",

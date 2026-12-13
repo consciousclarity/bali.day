@@ -53,7 +53,7 @@ export async function getNav(): Promise<Nav> {
 }
 
 function empty(): Nav {
-  return { thingsToDo: { all: { href: '/tours/', label: 'All things to do' }, categories: [] }, destinations: { bali: [], beyond: [], popular: [] }, plan: [], map: null }
+  return { thingsToDo: { all: { href: '/tours/', label: 'All things to do' }, categories: [] }, destinations: { bali: [], beyond: [], popular: [] }, plan: [], map: { href: '/map/', label: t('nav.map', 'Map') } }
 }
 
 async function build(): Promise<Nav> {
@@ -111,6 +111,6 @@ async function build(): Promise<Nav> {
       popular,
     },
     plan,
-    map: null,
+    map: { href: '/map/', label: t('nav.map', 'Map') },
   }
 }

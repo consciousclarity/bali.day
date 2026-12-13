@@ -154,7 +154,11 @@ import { t, intlLocale } from '../lib/i18n'
       <section class="section" aria-labelledby="places-h">
         <div class="section-head">
           <h2 id="places-h">{t('home.where-to-go', "Where to go")}</h2>
-          <a class="more" href="/destinations/">{t('home.all-destinations', "All destinations")}</a>
+          <span class="more-links">
+            <a class="more" href="/map/">{t('home.explore-map', "Explore the map")}</a>
+            <span aria-hidden="true"> · </span>
+            <a class="more" href="/destinations/">{t('home.all-destinations', "All destinations")}</a>
+          </span>
         </div>
         <ul class="mosaic">
           {places.map((d, i) => (

@@ -1,0 +1,247 @@
+---
+/**
+ * Reusable lightweight editorial MapLibre map for contextual embeds
+ * (Trip Planner, Today in Bali, Destinations overview, Destination & Temple detail pages).
+ * MapLibre GL JS is bundled only on pages that render this component.
+ */
+export type EmbedMarker = {
+  id: string
+  lat: number
+  lng: number
+  title: string
+  subtitle?: string
+  summary?: string
+  badge?: string
+  href?: string
+  mapsUrl?: string
+  /** Visual variant for marker styling. */
+  variant?: 'accent' | 'leaf' | 'urgent' | 'ink' | 'weather' | 'base' | 'day'
+  /** Optional short label inside the marker (e.g. "D1", "28°", "★"). */
+  label?: string
+  /** Optional day number (1-indexed) for trip planner day filtering. */
+  day?: number
+}
+
+export type Props = {
+  markers: EmbedMarker[]
+  /** Optional caption/header shown above the map. */
+  heading?: string
+  /** Optional action link on the right of the header (e.g. "Open full map →"). */
+  actionHref?: string
+  actionLabel?: string
+  /** CSS height of the map canvas. */
+  height?: string
+  /** Initial zoom when showing a single marker. */
+  singleZoom?: number
+  /** Show day filter pills when markers have `day` values. */
+  dayFilters?: { day: number; label: string }[]
+  /** Accessible label for the map region. */
+  ariaLabel?: string
+}
+
+const {
+  markers,
+  heading,
+  actionHref,
+  actionLabel,
+  height = '24rem',
+  singleZoom = 12,
+  dayFilters = [],
+  ariaLabel = 'Map of Bali',
+} = Astro.props
+
+const config = JSON.stringify({ markers, singleZoom })
+---
+{markers.length > 0 && (
+  <section class="embed-map" data-embed-map aria-label={ariaLabel}>
+    {(heading || actionHref) && (
+      <div class="em-head">
+        {heading && <h3>{heading}</h3>}
+        {actionHref && actionLabel && <a class="em-more" href={actionHref}>{actionLabel}</a>}
+      </div>
+    )}
+
+    {dayFilters.length > 1 && (
+      <div class="em-days" role="group" aria-label="Filter by day">
+        <button type="button" class="em-chip active" data-day="all">All days</button>
+        {dayFilters.map((d) => (
+          <button type="button" class="em-chip" data-day={String(d.day)}>{d.label}</button>
+        ))}
+      </div>
+    )}
+
+    <div class="em-frame" style={`height: ${height}`}>
+      <div class="em-canvas" data-canvas></div>
+      <div class="em-fallback" data-fallback hidden>
+        Interactive map tiles could not be loaded.
+      </div>
+    </div>
+
+    <script type="application/json" data-config set:html={config} />
+  </section>
+)}
+
+<script>
+  import * as maplibregl from 'maplibre-gl'
+  import 'maplibre-gl/dist/maplibre-gl.css'
+  import { applyEditorialTint, BALI_FIT_BOUNDS, BALI_MAX_BOUNDS, escapeHtml, MAP_STYLE_URL } from '../lib/map-style'
+
+  type MarkerData = {
+    id: string
+    lat: number
+    lng: number
+    title: string
+    subtitle?: string
+    summary?: string
+    badge?: string
+    href?: string
+    mapsUrl?: string
+    variant?: string
+    label?: string
+    day?: number
+  }
+
+  function popupHtml(m: MarkerData): string {
+    const parts: string[] = []
+    if (m.badge) parts.push(`<span class="em-pop-badge em-v-${escapeHtml(m.variant ?? 'ink')}">${escapeHtml(m.badge)}</span>`)
+    parts.push(`<strong class="em-pop-title">${escapeHtml(m.title)}</strong>`)
+    if (m.subtitle) parts.push(`<p class="em-pop-sub">${escapeHtml(m.subtitle)}</p>`)
+    if (m.summary) parts.push(`<p class="em-pop-sum">${escapeHtml(m.summary)}</p>`)
+    const links: string[] = []
+    if (m.href) links.push(`<a href="${escapeHtml(m.href)}">Open details →</a>`)
+    if (m.mapsUrl) links.push(`<a href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener">Directions ↗</a>`)
+    if (links.length) parts.push(`<p class="em-pop-links">${links.join(' · ')}</p>`)
+    return `<div class="em-pop">${parts.join('')}</div>`
+  }
+
+  function initEmbed(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLElement>('[data-canvas]')
+    const configEl = root.querySelector<HTMLScriptElement>('[data-config]')
+    const fallbackEl = root.querySelector<HTMLElement>('[data-fallback]')
+    if (!canvas || !configEl) return
+
+    const { markers, singleZoom } = JSON.parse(configEl.textContent || '{}') as {
+      markers: MarkerData[]
+      singleZoom: number
+    }
+    if (!markers?.length) return
+
+    const map = new maplibregl.Map({
+      container: canvas,
+      style: MAP_STYLE_URL,
+      center: [markers[0].lng, markers[0].lat],
+      zoom: markers.length === 1 ? singleZoom : 9.4,
+      maxBounds: BALI_MAX_BOUNDS,
+      attributionControl: { compact: true },
+    })
+
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
+    map.scrollZoom.disable()
+
+    map.on('style.load', () => applyEditorialTint(map))
+    map.on('error', () => {
+      if (fallbackEl && !map.isStyleLoaded()) fallbackEl.hidden = false
+    })
+
+    const created: { marker: maplibregl.Marker; data: MarkerData; el: HTMLElement }[] = []
+
+    const fit = (list: MarkerData[]) => {
+      if (!list.length) return
+      if (list.length === 1) {
+        map.easeTo({ center: [list[0].lng, list[0].lat], zoom: singleZoom, duration: 400 })
+        return
+      }
+      const b = new maplibregl.LngLatBounds()
+      for (const m of list) b.extend([m.lng, m.lat])
+      map.fitBounds(b, { padding: 48, maxZoom: 12.5, duration: 400 })
+    }
+
+    for (const m of markers) {
+      const el = document.createElement('button')
+      el.type = 'button'
+      const variant = m.variant ?? 'ink'
+      el.className = `em-pin em-pin-${variant}`
+      el.setAttribute('aria-label', m.title)
+      if (m.label) el.textContent = m.label
+      const popup = new maplibregl.Popup({ offset: 14, maxWidth: '260px' }).setHTML(popupHtml(m))
+      const marker = new maplibregl.Marker({ element: el }).setLngLat([m.lng, m.lat]).setPopup(popup).addTo(map)
+      created.push({ marker, data: m, el })
+    }
+
+    if (markers.length > 1) {
+      const b = new maplibregl.LngLatBounds()
+      for (const m of markers) b.extend([m.lng, m.lat])
+      map.fitBounds(b, { padding: 44, maxZoom: 12.2, duration: 0 })
+    } else if (markers.length === 0) {
+      map.fitBounds(BALI_FIT_BOUNDS, { padding: 24, duration: 0 })
+    }
+
+    // Optional day filter buttons (used on /plan/)
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-day]')]
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.day
+        buttons.forEach((b) => b.classList.toggle('active', b === btn))
+        const visible: MarkerData[] = []
+        for (const item of created) {
+          const show = val === 'all' || item.data.variant === 'base' || String(item.data.day) === val
+          item.el.style.display = show ? '' : 'none'
+          if (!show) item.marker.getPopup()?.remove()
+          else visible.push(item.data)
+        }
+        fit(visible)
+      })
+    })
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-embed-map]').forEach(initEmbed)
+</script>
+
+<style>
+  .embed-map { margin: var(--s-5) 0; }
+  .em-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-3); }
+  .em-head h3 { margin: 0; font-size: var(--step-1); }
+  .em-more { font-size: var(--step--1); font-weight: 600; }
+  .em-days { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
+  .em-chip {
+    min-height: 36px; padding: 0 .8rem; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--paper); color: var(--ink); font: 600 var(--step--2)/1 var(--sans); cursor: pointer;
+  }
+  .em-chip:hover { background: var(--sand); }
+  .em-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .em-frame { position: relative; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: var(--sand); }
+  .em-canvas { width: 100%; height: 100%; }
+  .em-fallback { position: absolute; inset: auto var(--s-3) var(--s-3); background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s-2) var(--s-3); font-size: var(--step--2); color: var(--muted); }
+</style>
+
+<style is:global>
+  .em-pin {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 14px; height: 14px; padding: 0;
+    border-radius: 999px; border: 2px solid #fff; cursor: pointer;
+    box-shadow: 0 2px 6px rgb(23 21 15 / 0.28);
+    font: 700 11px/1 var(--sans); color: #fff; background: var(--ink);
+    transition: transform .15s ease;
+  }
+  .em-pin:hover { transform: scale(1.15); z-index: 4; }
+  .em-pin-accent { background: var(--accent); width: 16px; height: 16px; }
+  .em-pin-leaf { background: var(--leaf); width: 15px; height: 15px; }
+  .em-pin-urgent { background: #b42318; width: 18px; height: 18px; }
+  .em-pin-base { background: var(--ink); min-width: 28px; height: 28px; padding: 0 7px; font-size: 12px; }
+  .em-pin-day { background: var(--accent); min-width: 26px; height: 26px; padding: 0 6px; font-size: 11px; }
+  .em-pin-weather {
+    background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink);
+    min-width: auto; height: auto; padding: 3px 7px; border-radius: 999px;
+    font: 600 11px/1.15 var(--sans); white-space: nowrap;
+  }
+  .em-pop { font-family: var(--sans); color: var(--ink); }
+  .em-pop-badge { display: inline-block; font: 600 11px/1.2 var(--sans); color: var(--accent-strong); margin-bottom: 3px; }
+  .em-pop-badge.em-v-leaf { color: var(--leaf); }
+  .em-pop-badge.em-v-urgent { color: #b42318; }
+  .em-pop-title { display: block; font: 600 15px/1.25 var(--serif); margin-bottom: 2px; }
+  .em-pop-sub { margin: 0 0 4px; font-size: 12px; color: var(--muted); }
+  .em-pop-sum { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .em-pop-links { margin: 0; font-size: 12px; font-weight: 600; }
+  .em-pop-links a { color: var(--ink); text-decoration-color: var(--accent); }
+  .maplibregl-popup-content { border-radius: var(--radius) !important; padding: 11px 13px !important; box-shadow: var(--shadow-2) !important; border: 1px solid var(--line-strong); }
+</style>

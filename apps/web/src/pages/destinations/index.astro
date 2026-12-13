@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro'
+import EmbedMap, { type EmbedMarker } from '../../components/EmbedMap.astro'
 import Img from '../../components/Img.astro'
 import PageHead from '../../components/PageHead.astro'
 import { emptyList, list, safe, type Destination } from '../../lib/cms'
+import { resolvePoint } from '../../lib/geo'
 import { shortTitle } from '../../lib/nav'
 
 const all = await safe(list<Destination>('destinations', { limit: 300, sort: 'title', depth: 1 }), emptyList<Destination>())
@@ -13,9 +15,38 @@ const childrenOf = (id: number) => all.docs.filter((d) => parentId(d) === id)
 const bali = top.filter((d) => d.regency)
 const beyond = top.filter((d) => !d.regency)
 import { t } from '../../lib/i18n'
+
+const destMarkers: EmbedMarker[] = all.docs
+  .map((d) => {
+    const pt = resolvePoint({ geo: d.geo, destinationSlug: d.slug })
+    if (!pt) return null
+    const isRegency = parentId(d) === null && Boolean(d.regency)
+    return {
+      id: `dest:${d.slug}`,
+      lat: pt.lat,
+      lng: pt.lng,
+      title: shortTitle(d.title),
+      subtitle: isRegency ? t('map.regency', 'Bali regency') : d.regency ? d.regency.charAt(0).toUpperCase() + d.regency.slice(1) : undefined,
+      summary: d.excerpt,
+      href: `/destinations/${d.slug}/`,
+      variant: isRegency ? 'accent' : 'leaf',
+    } as EmbedMarker
+  })
+  .filter((m): m is EmbedMarker => m !== null)
 ---
 <Base title={t('destinations.destinations-in-bali', "Destinations in Bali")} description={t('destinations.bali-by-regency-gianyar-and-ubud', "Bali by regency: Gianyar and Ubud, Badung's beaches, the temples of Karangasem, the north coast and the islands beyond.")}>
   <PageHead title={t('destinations.where-to-go-in-bali', "Where to go in Bali")} lede={t('destinations.bali-s-regencies-each-with-its', "Bali's regencies, each with its own temples, coastline and character. Start with a region, then pick the town.")} />
+
+  {destMarkers.length > 0 && (
+    <EmbedMap
+      markers={destMarkers}
+      heading={t('destinations.map-heading', "Bali by region and town")}
+      actionHref="/map/?layers=places,temples"
+      actionLabel={t('destinations.map-open-full', "Open full Bali map →")}
+      height="22rem"
+      ariaLabel={t('destinations.map-aria', "Map of Bali's regencies and towns")}
+    />
+  )}
 
   {[{ title: 'Bali', items: bali }, { title: t('destinations.beyond-bali', "Beyond Bali"), items: beyond }].filter((g) => g.items.length).map((g) => (
     <section class="region-group" aria-label={g.title}>

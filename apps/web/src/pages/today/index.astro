@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro'
+import EmbedMap, { type EmbedMarker } from '../../components/EmbedMap.astro'
 import { formatTime } from '../../lib/format'
-import { KIND_LABEL } from '../../lib/odalan'
+import { KIND_LABEL, VISITOR_LABEL } from '../../lib/odalan'
 import { PURPOSE_LABEL } from '../../lib/dewasa'
 import { addDays, baliDay, baliTodayKey, ceremonyName } from '../../lib/today'
-import { conditions, LEVEL_NAME, quakeArea, aqiBand, uvBand } from '../../lib/conditions'
+import { conditions, LEVEL_NAME, quakeArea, aqiBand, uvBand, VOLCANO_COORDS } from '../../lib/conditions'
+import { resolvePoint } from '../../lib/geo'
 import { occasionOn, FAITH_LABEL } from '../../lib/closures'
 import { prayerTimes } from '../../lib/prayer'
 import { hijri, hijriLabel, inRamadan } from '../../lib/hijri'
@@ -47,6 +49,69 @@ const highlights = (d: Awaited<ReturnType<typeof baliDay>>) => [
 const timeRange = (a: string, b: string) => `${formatTime(a)} to ${new Date(b).getTime() - new Date(a).getTime() > 86_400_000 ? new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'short', timeZone: 'Asia/Makassar' }).format(new Date(b)) + ' ' : ''}${formatTime(b)}`
 import { t, intlLocale } from '../../lib/i18n'
 import { holidayName } from '../../lib/holidays'
+
+const todayMarkers: EmbedMarker[] = []
+if (cond) {
+  for (const w of cond.weather) {
+    todayMarkers.push({
+      id: `wx:${w.slug}`,
+      lat: w.lat,
+      lng: w.lng,
+      title: `${w.place} · ${w.temp}°C`,
+      subtitle: `${w.desc} (${w.tMin}–${w.tMax}°C)`,
+      summary: w.rain > 0 ? t('today.rain-mm', "{mm} mm rain today", { mm: w.rain }) : undefined,
+      href: `/destinations/${w.slug}/`,
+      variant: 'weather',
+      label: w.rain > 0 ? `${w.place} ${w.temp}° · ${w.rain}mm` : `${w.place} ${w.temp}°`,
+    })
+  }
+  for (const v of cond.volcanoes) {
+    if (v.level <= 1) continue
+    const pt = VOLCANO_COORDS[v.name]
+    todayMarkers.push({
+      id: `volc:${v.name}`,
+      lat: pt.lat,
+      lng: pt.lng,
+      title: `Mount ${v.name}`,
+      badge: `Level ${['I', 'II', 'III', 'IV'][v.level - 1]} (${LEVEL_NAME[v.level]})`,
+      variant: v.level >= 3 ? 'urgent' : 'accent',
+      label: '▲',
+    })
+  }
+}
+for (const c of day.ceremonies) {
+  const dest = typeof c.temple.destination === 'object' ? c.temple.destination : null
+  const pt = resolvePoint({ geo: c.temple.geo, templeSlug: c.temple.slug, destinationSlug: dest?.slug, destinationGeo: dest?.geo })
+  if (!pt) continue
+  todayMarkers.push({
+    id: `cer:${c.temple.slug}`,
+    lat: pt.lat,
+    lng: pt.lng,
+    title: ceremonyName(c.temple),
+    subtitle: c.temple.village ?? undefined,
+    summary: VISITOR_LABEL[c.temple.visitors ?? 'outer'],
+    badge: c.temple.visitors === 'closed' ? t('map.closed-to-visitors', 'Closed to tourists') : t('map.ceremony', 'Ceremony'),
+    href: `/temples/${c.temple.slug}/`,
+    variant: c.temple.visitors === 'closed' ? 'urgent' : c.temple.visitors === 'welcome' ? 'leaf' : 'accent',
+  })
+}
+for (const n of day.notices) {
+  const linkedTemple = typeof n.temple === 'object' ? n.temple : null
+  const linkedDest = typeof n.destination === 'object' ? n.destination : null
+  const pt = resolvePoint({ geo: n.geo, templeSlug: linkedTemple?.slug, destinationSlug: linkedDest?.slug, destinationGeo: linkedDest?.geo, areaText: n.area ?? n.title })
+  if (!pt) continue
+  todayMarkers.push({
+    id: `not:${n.id}`,
+    lat: pt.lat,
+    lng: pt.lng,
+    title: n.title,
+    subtitle: n.area ?? undefined,
+    summary: n.details ?? undefined,
+    badge: `${noticeKind[n.kind]} · ${levelLabel[n.severity]}`,
+    variant: n.severity === 'urgent' ? 'urgent' : 'accent',
+    label: '!',
+  })
+}
 ---
 <Base title={isToday ? t('today.title', "Today in Bali") : t('today.title-date', "Bali on {date}", { date: long })} description={isToday ? t('today.description', "What is happening in Bali today: the Balinese day, holy days, temple ceremonies, closures and practical advice.") : t('today.description-date', "What is happening in Bali on {date}: the Balinese day, holy days, temple ceremonies, closures and practical advice.", { date: long })} noindex={!isToday}>
   <header class="head">
@@ -73,6 +138,17 @@ import { holidayName } from '../../lib/holidays'
     <span>{hijriLabel(hijri(date))}</span>
     <a href="/living/prayer-times/">{ramadan ? t('today.ramadan-fast', "Ramadan fast: imsak {imsak}, maghrib {maghrib}", { imsak: prayer.imsak, maghrib: prayer.maghrib }) : t('today.prayer-line', "Prayer times, Denpasar: subuh {subuh}, dzuhur {dzuhur}, maghrib {maghrib}", { subuh: prayer.subuh, dzuhur: prayer.dzuhur, maghrib: prayer.maghrib })}</a>
   </p>
+
+  {todayMarkers.length > 0 && (
+    <EmbedMap
+      markers={todayMarkers}
+      heading={isToday ? t('today.map-heading', "Across Bali right now") : t('today.map-heading-date', "On the map for this day")}
+      actionHref={`/map/${isToday ? '' : `?date=${date}`}`}
+      actionLabel={t('today.map-open-full', "Open full interactive map →")}
+      height="22rem"
+      ariaLabel={t('today.map-aria', "Map of today's weather, ceremonies and notices in Bali")}
+    />
+  )}
 
   {occasion && (
     <section class="block" aria-labelledby="occ-h">

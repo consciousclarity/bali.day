@@ -23,6 +23,8 @@ import { t as tr, intlLocale } from '../../lib/i18n'
     lede={tr('temples.every-temple-in-bali-celebrates-its', "Every temple in Bali celebrates its anniversary, the odalan, on a fixed day of the Balinese calendar. These are the next ceremonies at the temples visitors know best, sorted by date.")}
   />
 
+  <p class="map-link"><a class="pill" href="/map/?layers=activity,temples">{tr('temples.see-on-map', "See temples on the map →")}</a></p>
+
   <ol class="list">
     {temples.map(({ t, next }) => (
       <li class="row">
@@ -48,6 +50,7 @@ import { t as tr, intlLocale } from '../../lib/i18n'
 </Base>
 
 <style>
+  .map-link { margin: calc(var(--s-4) * -1) 0 var(--s-5); }
   .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
   .row { position: relative; display: grid; grid-template-columns: 8rem 1fr 11rem; gap: var(--s-5); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
   .frame { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--sand); display: grid; place-items: center; }

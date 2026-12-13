@@ -72,7 +72,7 @@ The `placeholder` branch holds the static coming-soon page that bali.day shows u
 - **Events**: `/events/` monthly calendar.
 - **Destinations**: Bali regencies with their towns, and "Beyond Bali" (top-level destinations without a regency).
 - **Plan your trip**: appears once the pages listed in `PLAN_PAGES` are published (and FAQ once FAQs exist).
-- **Map**: `nav.map` stays `null` until the map exists.
+- **Map**: `/map/` date-aware Bali map (ceremonies, notices, BMKG weather, volcanoes, temples, destinations, tours), fed by `/map.json`.
 - **Search**: `/search/?q=` over tours, destinations and events.
 
 `tools/navtest.py` runs Playwright checks (desktop/tablet/mobile, keyboard, Escape, tap targets) against a local build.

@@ -37,18 +37,18 @@ async function cached<T>(key: string, ttlMs: number, load: () => Promise<T | nul
 /* ---------- Weather ---------- */
 
 export const WEATHER_PLACES = [
-  { name: 'Denpasar', code: '51.71.01.1006' },
-  { name: 'Kuta', code: '51.03.01.1002' },
-  { name: 'Canggu', code: '51.03.06.2005' },
-  { name: 'Uluwatu', code: '51.03.05.2001' },
-  { name: 'Ubud', code: '51.04.05.1005' },
-  { name: 'Kintamani', code: '51.06.04.2029' },
-  { name: 'Amed', code: '51.07.05.2003' },
-  { name: 'Lovina', code: '51.08.06.2001' },
-  { name: 'Nusa Penida', code: '51.05.01.2010' },
+  { name: 'Denpasar', slug: 'denpasar-city', code: '51.71.01.1006', lat: -8.6500, lng: 115.2167 },
+  { name: 'Kuta', slug: 'kuta', code: '51.03.01.1002', lat: -8.7185, lng: 115.1686 },
+  { name: 'Canggu', slug: 'canggu-berawa', code: '51.03.06.2005', lat: -8.6478, lng: 115.1385 },
+  { name: 'Uluwatu', slug: 'uluwatu', code: '51.03.05.2001', lat: -8.8291, lng: 115.0849 },
+  { name: 'Ubud', slug: 'ubud', code: '51.04.05.1005', lat: -8.5069, lng: 115.2625 },
+  { name: 'Kintamani', slug: 'kintamani', code: '51.06.04.2029', lat: -8.2414, lng: 115.3688 },
+  { name: 'Amed', slug: 'amed', code: '51.07.05.2003', lat: -8.3346, lng: 115.6475 },
+  { name: 'Lovina', slug: 'lovina', code: '51.08.06.2001', lat: -8.1520, lng: 115.0253 },
+  { name: 'Nusa Penida', slug: 'nusa-penida', code: '51.05.01.2010', lat: -8.7278, lng: 115.5444 },
 ] as const
 
-export type Forecast = { place: string; desc: string; descId: string; icon: string; temp: number; tMin: number; tMax: number; rain: number; at: string }
+export type Forecast = { place: string; slug: string; lat: number; lng: number; desc: string; descId: string; icon: string; temp: number; tMin: number; tMax: number; rain: number; at: string }
 
 /** The forecast slot closest to now, and the day's temperature range and rain (mm). */
 export async function weather(now = new Date()): Promise<Forecast[]> {
@@ -63,6 +63,9 @@ export async function weather(now = new Date()): Promise<Forecast[]> {
     const sameDay = slots.filter((s) => s.local_datetime.startsWith(day))
     return {
       place: p.name,
+      slug: p.slug,
+      lat: p.lat,
+      lng: p.lng,
       desc: current.weather_desc_en,
       descId: current.weather_desc,
       icon: current.image,
@@ -93,8 +96,14 @@ export async function warnings(now = new Date()): Promise<Warning[]> {
 
 /* ---------- Earthquakes ---------- */
 
-export type Quake = { when: string; magnitude: string; depth: string; area: string; felt: string; shakemap?: string }
+export type Quake = { when: string; magnitude: string; depth: string; area: string; felt: string; shakemap?: string; lat?: number; lng?: number }
 const BALI_PLACES = /\b(Bali|Denpasar|Badung|Gianyar|Tabanan|Bangli|Klungkung|Karangasem|Buleleng|Jembrana|Kuta|Singaraja|Negara|Amlapura|Nusa Penida)\b/i
+
+function parseCoords(raw?: string): { lat: number; lng: number } | undefined {
+  if (!raw) return undefined
+  const [a, b] = raw.split(',').map((s) => Number(s.trim()))
+  return Number.isFinite(a) && Number.isFinite(b) ? { lat: a, lng: b } : undefined
+}
 
 /** Earthquakes BMKG reports as felt in Bali in the last seven days. */
 export async function feltQuakes(now = new Date()): Promise<Quake[]> {
@@ -104,7 +113,10 @@ export async function feltQuakes(now = new Date()): Promise<Quake[]> {
     if (!list) return null
     return list
       .filter((g) => BALI_PLACES.test(g.Dirasakan ?? ''))
-      .map((g) => ({ when: g.DateTime, magnitude: g.Magnitude, depth: g.Kedalaman, area: g.Wilayah, felt: g.Dirasakan }))
+      .map((g) => {
+        const coords = parseCoords(g.Coordinates)
+        return { when: g.DateTime, magnitude: g.Magnitude, depth: g.Kedalaman, area: g.Wilayah, felt: g.Dirasakan, ...coords }
+      })
   }) ?? []).filter((q) => now.getTime() - Date.parse(q.when) < 7 * 86_400_000)
 }
 
@@ -121,6 +133,10 @@ export function quakeArea(area: string): string {
 
 export type Volcano = { name: 'Agung' | 'Batur'; level: 1 | 2 | 3 | 4 }
 export const LEVEL_NAME = { 1: 'Normal', 2: 'Waspada', 3: 'Siaga', 4: 'Awas' } as const
+export const VOLCANO_COORDS: Record<Volcano['name'], { lat: number; lng: number }> = {
+  Agung: { lat: -8.3433, lng: 115.5071 },
+  Batur: { lat: -8.2419, lng: 115.3753 },
+}
 
 /** Current PVMBG alert level for Bali's two active volcanoes, read from MAGMA's level page. */
 export async function volcanoes(): Promise<Volcano[]> {

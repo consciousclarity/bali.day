@@ -38,10 +38,12 @@ export type Tour = {
   highlights?: { text: string }[]
   heroImage?: Media | null
   destination?: Destination | number | null
+  categories?: ({ id: number; title: string; slug: string } | number)[] | null
   durationHours?: number
   pickupTime?: string
   price?: { from?: number; currency?: string }
   booking?: { provider?: string; url?: string }
+  geo?: { lat?: number | null; lng?: number | null } | null
   seo?: { title?: string; description?: string; noindex?: boolean }
 }
 
@@ -63,6 +65,7 @@ export type CmsEvent = {
   destination?: Destination | number | null
   relatedTours?: (Tour | number)[] | null
   externalUrl?: string | null
+  geo?: { lat?: number | null; lng?: number | null } | null
 }
 
 export type Temple = {
@@ -106,6 +109,7 @@ export type Notice = {
   details?: string | null
   sourceLabel: string
   sourceUrl?: string | null
+  geo?: { lat?: number | null; lng?: number | null } | null
 }
 
 /** Per-language translation state (see the CMS); empty = not translated. */

@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
+import EmbedMap, { type EmbedMarker } from '../../components/EmbedMap.astro'
+import { BASE_COORDS, OUTING_COORDS } from '../../lib/geo'
 import { buildPlan, MAX_DAYS, planQuery, readPlanRequest } from '../../lib/plan-request'
 import { BASE_LABEL, INTEREST_LABEL, REGION_LABEL, SLOT_LABEL, type Interest } from '../../lib/planner'
 import { addDays, baliTodayKey, sunTimes } from '../../lib/today'
@@ -18,6 +20,48 @@ const hrs = (h: number) => { const m = Math.round(h * 4) * 15; return h < 0.4 ? 
 const nights = plan ? plan.days.length - 1 : 0
 const intro = plan ? `${nights} night${nights === 1 ? '' : 's'} based in ${BASE_LABEL[input.base]}, ${short.format(d(input.from))} to ${short.format(d(input.to))}` : ''
 import { t, intlLocale } from '../../lib/i18n'
+
+const planMarkers: EmbedMarker[] = []
+const planDayFilters: { day: number; label: string }[] = []
+if (plan) {
+  const basePt = BASE_COORDS[input.base]
+  if (basePt) {
+    planMarkers.push({
+      id: `base:${input.base}`,
+      lat: basePt.lat,
+      lng: basePt.lng,
+      title: BASE_LABEL[input.base],
+      badge: t('plan.map-base', 'Your base'),
+      variant: 'base',
+      label: '★',
+    })
+  }
+  plan.days.forEach((day, idx) => {
+    const dayNum = idx + 1
+    let hasStop = false
+    for (const it of day.items) {
+      if (!it.outing) continue
+      const pt = OUTING_COORDS[it.outing.slug]
+      if (!pt) continue
+      hasStop = true
+      planMarkers.push({
+        id: `day${dayNum}:${it.outing.slug}`,
+        lat: pt.lat,
+        lng: pt.lng,
+        title: it.title,
+        subtitle: `${SLOT_LABEL[it.slot]} · ${REGION_LABEL[it.outing.region]} · ${hrs(it.drive ?? 0)}`,
+        summary: it.why ?? it.summary,
+        badge: `Day ${dayNum} · ${short.format(d(day.date))}`,
+        href: it.href,
+        mapsUrl: `https://www.google.com/maps/search/?api=1&query=${pt.lat},${pt.lng}`,
+        variant: 'day',
+        label: `D${dayNum}`,
+        day: dayNum,
+      })
+    }
+    if (hasStop) planDayFilters.push({ day: dayNum, label: `Day ${dayNum}` })
+  })
+}
 ---
 <Base title={plan ? t('plan.title-with', "Your Bali plan: {intro}", { intro }) : t('plan.title', "Bali trip planner that knows the Balinese calendar")}
   description={t('plan.plan-your-days-in-bali-around', "Plan your days in Bali around Nyepi, Galungan, temple ceremonies, full moons and holidays: a day-by-day plan from your dates, base and interests.")}
@@ -65,6 +109,18 @@ import { t, intlLocale } from '../../lib/i18n'
             {plan.highlights.map((h) => <li><time datetime={h.date}>{short.format(d(h.date))}</time> {h.href ? <a href={h.href}>{h.text}</a> : h.text}</li>)}
           </ul>
         </section>
+      )}
+
+      {planMarkers.length > 1 && (
+        <EmbedMap
+          markers={planMarkers}
+          dayFilters={planDayFilters}
+          heading={t('plan.map-heading', "Your route across Bali")}
+          actionHref={`/map/?date=${input.from}&base=${input.base}`}
+          actionLabel={t('plan.map-open-full', "Open full Bali map →")}
+          height="24rem"
+          ariaLabel={t('plan.map-aria', "Map of your planned Bali itinerary")}
+        />
       )}
 
       <ol class="days">

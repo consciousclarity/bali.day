@@ -1,0 +1,807 @@
+---
+import Base from '../../layouts/Base.astro'
+import { currentLocale, localePath, t } from '../../lib/i18n'
+import { buildMapData } from '../../lib/map-data'
+import { BASE_COORDS } from '../../lib/geo'
+import { BASE_LABEL, type Base as PlanBase } from '../../lib/planner'
+import { baliTodayKey } from '../../lib/today'
+
+const todayKey = baliTodayKey()
+const dateParam = Astro.url.searchParams.get('date')
+const baseParam = Astro.url.searchParams.get('base') as PlanBase | null
+const initialBase = baseParam && baseParam in BASE_LABEL ? baseParam : ''
+const layersParam = Astro.url.searchParams.get('layers')
+const focusParam = Astro.url.searchParams.get('focus') ?? ''
+
+const initial = await buildMapData(dateParam)
+const lang = currentLocale()
+const apiBase = localePath('/map.json', lang)
+
+const baseEntries = Object.entries(BASE_LABEL) as [PlanBase, string][]
+const uiLabels = {
+  today: t('map.today', 'Today'),
+  prevDay: t('map.prev-day', 'Previous day'),
+  nextDay: t('map.next-day', 'Next day'),
+  readGuide: t('map.read-guide', 'Read guide →'),
+  directions: t('map.directions', 'Directions ↗'),
+  checkAvailability: t('map.check-availability', 'Check availability'),
+  driveFrom: t('map.drive-from', '{time} from {base}'),
+  noItems: t('map.no-items', 'Nothing matches the current filters on this day.'),
+  source: t('map.source', 'Source'),
+  allCategories: t('map.all-categories', 'All categories'),
+  showingItems: t('map.showing-items', '{n} places on the map'),
+  loading: t('map.loading', 'Loading day…'),
+  nyepiNotice: t('map.nyepi', 'Nyepi: the whole island is silent from 6 am to 6 am tomorrow. Roads and the airport are closed.'),
+  layers: {
+    activity: t('map.layer.activity', 'On this day'),
+    conditions: t('map.layer.conditions', 'Weather & volcanoes'),
+    temples: t('map.layer.temples', 'Temples'),
+    places: t('map.layer.places', 'Places'),
+    tours: t('map.layer.tours', 'Tours'),
+  },
+}
+
+const bootData = JSON.stringify({
+  initial,
+  todayKey,
+  apiBase,
+  initialBase,
+  initialLayers: layersParam ? layersParam.split(',').filter(Boolean) : null,
+  initialFocus: focusParam,
+  baseCoords: BASE_COORDS,
+  baseLabels: Object.fromEntries(baseEntries.map(([k, v]) => [k, v.split(' (')[0]])),
+  labels: uiLabels,
+})
+---
+<Base
+  title={t('map.page-title', 'Bali map: ceremonies, weather and places')}
+  description={t('map.page-description', 'Interactive map of Bali by date: temple ceremonies (odalan), live notices, BMKG weather across the island, volcano levels, destinations and bookable tours.')}
+  noindex={!initial.isToday}
+  bleed
+>
+  <div class="map-shell" data-bali-map>
+    <header class="map-bar">
+      <div class="wrap bar-top">
+        <div class="bar-title">
+          <h1>{t('map.heading', 'Bali, day by day')}</h1>
+          <p class="bar-day" data-day-line>
+            <strong data-date-label>{initial.summary.dateLabel}</strong>
+            <span> · </span>
+            <span data-pawukon>{initial.summary.pawukon}</span>
+            {initial.summary.sasih && <span data-sasih> · {initial.summary.sasih}</span>}
+          </p>
+        </div>
+
+        <div class="bar-controls">
+          <div class="date-nav" role="group" aria-label={t('map.choose-date', 'Choose date')}>
+            <button type="button" class="ctrl-btn" data-shift="-1" aria-label={t('map.prev-day', 'Previous day')}>←</button>
+            <input type="date" class="ctrl-date" data-date-input value={initial.date} aria-label={t('map.date', 'Date')} />
+            <button type="button" class="ctrl-btn" data-shift="1" aria-label={t('map.next-day', 'Next day')}>→</button>
+            <button type="button" class="ctrl-btn ctrl-today" data-today hidden={initial.isToday}>{t('map.today', 'Today')}</button>
+          </div>
+
+          <label class="base-pick">
+            <span class="sr-only">{t('map.staying-in', 'Staying in')}</span>
+            <select data-base-select aria-label={t('map.staying-in', 'Staying in')}>
+              <option value="">{t('map.base-any', 'Staying anywhere in Bali')}</option>
+              {baseEntries.map(([k, v]) => (
+                <option value={k} selected={k === initialBase}>{t('map.staying-in-place', 'Staying in {place}', { place: v })}</option>
+              ))}
+            </select>
+          </label>
+
+          <label class="near-toggle" data-near-wrap hidden={!initialBase}>
+            <input type="checkbox" data-near-only />
+            <span>{t('map.within-drive', 'Within ~1.5 h')}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="wrap bar-layers">
+        <div class="layer-pills" role="group" aria-label={t('map.layers', 'Map layers')}>
+          <button type="button" class="l-pill active" data-layer="activity">
+            <i class="dot dot-accent" aria-hidden="true"></i>
+            <span>{uiLabels.layers.activity}</span>
+            <em data-count="activity">{initial.counts.activity}</em>
+          </button>
+          <button type="button" class:list={['l-pill', { active: initial.isToday }]} data-layer="conditions" data-conditions-btn hidden={!initial.isToday}>
+            <i class="dot dot-weather" aria-hidden="true"></i>
+            <span>{uiLabels.layers.conditions}</span>
+            <em data-count="conditions">{initial.counts.conditions}</em>
+          </button>
+          <button type="button" class="l-pill active" data-layer="temples">
+            <i class="dot dot-ink" aria-hidden="true"></i>
+            <span>{uiLabels.layers.temples}</span>
+            <em data-count="temples">{initial.counts.temples}</em>
+          </button>
+          <button type="button" class="l-pill active" data-layer="places">
+            <i class="dot dot-leaf" aria-hidden="true"></i>
+            <span>{uiLabels.layers.places}</span>
+            <em data-count="places">{initial.counts.places}</em>
+          </button>
+          <button type="button" class="l-pill" data-layer="tours">
+            <i class="dot dot-tour" aria-hidden="true"></i>
+            <span>{uiLabels.layers.tours}</span>
+            <em data-count="tours">{initial.counts.tours}</em>
+          </button>
+        </div>
+
+        <div class="cat-pills" data-cat-bar hidden>
+          <button type="button" class="c-pill active" data-cat="">{uiLabels.allCategories}</button>
+          {initial.categories.map((c) => (
+            <button type="button" class="c-pill" data-cat={c.slug}>{c.title}</button>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <div class="map-workspace">
+      <div class="map-stage">
+        <div class="map-canvas" data-map-canvas aria-label={t('map.canvas-label', 'Interactive map of Bali')}></div>
+        <div class="map-status" data-status hidden></div>
+        <div class="map-legend" aria-label={t('map.legend', 'Legend')}>
+          <span><i class="dot dot-accent"></i>{t('map.leg-ceremony', 'Ceremony / event')}</span>
+          <span><i class="dot dot-urgent"></i>{t('map.leg-alert', 'Closed / urgent notice')}</span>
+          <span><i class="dot dot-weather"></i>{t('map.leg-weather', 'Weather now')}</span>
+          <span><i class="dot dot-ink"></i>{t('map.leg-temple', 'Temple')}</span>
+          <span><i class="dot dot-leaf"></i>{t('map.leg-place', 'Place')}</span>
+        </div>
+      </div>
+
+      <aside class="map-rail" aria-label={t('map.sidebar-label', 'Places and day details')}>
+        <div class="rail-detail" data-detail hidden></div>
+
+        <div class="rail-brief" data-brief>
+          <div class="brief-holy" data-holy></div>
+          <div class="brief-warnings" data-warnings></div>
+          <p class="rail-count" data-rail-count></p>
+        </div>
+
+        <ol class="rail-list" data-rail-list></ol>
+
+        <div class="rail-foot">
+          <a href={localePath(`/today/?date=${initial.date}`, lang)} data-today-link>{t('map.full-day-brief', 'Full day briefing →')}</a>
+          <a href={localePath('/plan/', lang)}>{t('map.plan-trip', 'Plan a trip →')}</a>
+        </div>
+      </aside>
+    </div>
+
+    <script type="application/json" data-boot set:html={bootData} />
+  </div>
+</Base>
+
+<script>
+  import * as maplibregl from 'maplibre-gl'
+  import 'maplibre-gl/dist/maplibre-gl.css'
+  import type { MapLayer, MapPayload, MapPoint } from '../../lib/map-data'
+  import type { Base } from '../../lib/planner'
+  import {
+    applyEditorialTint,
+    BALI_FIT_BOUNDS,
+    BALI_MAX_BOUNDS,
+    escapeHtml,
+    estimateDriveHours,
+    formatDrive,
+    MAP_STYLE_URL,
+  } from '../../lib/map-style'
+
+  type Boot = {
+    initial: MapPayload
+    todayKey: string
+    apiBase: string
+    initialBase: Base | ''
+    initialLayers: MapLayer[] | null
+    initialFocus: string
+    baseCoords: Record<Base, { lat: number; lng: number }>
+    baseLabels: Record<Base, string>
+    labels: {
+      today: string
+      readGuide: string
+      directions: string
+      checkAvailability: string
+      driveFrom: string
+      noItems: string
+      source: string
+      allCategories: string
+      showingItems: string
+      loading: string
+      nyepiNotice: string
+      layers: Record<MapLayer, string>
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-bali-map]')
+  const bootEl = root?.querySelector<HTMLScriptElement>('[data-boot]')
+  if (root && bootEl) {
+    const boot = JSON.parse(bootEl.textContent || '{}') as Boot
+    let payload: MapPayload = boot.initial
+    let selectedId: string | null = boot.initialFocus || null
+    let base: Base | '' = boot.initialBase
+    let nearOnly = false
+    let activeCat = ''
+
+    const defaultLayers: MapLayer[] = boot.initial.isToday
+      ? ['activity', 'conditions', 'temples', 'places']
+      : ['activity', 'temples', 'places']
+    const activeLayers = new Set<MapLayer>(
+      boot.initialLayers?.length
+        ? boot.initialLayers.filter((l): l is MapLayer => ['activity', 'conditions', 'temples', 'places', 'tours'].includes(l))
+        : defaultLayers,
+    )
+
+    const canvas = root.querySelector<HTMLElement>('[data-map-canvas]')!
+    const statusEl = root.querySelector<HTMLElement>('[data-status]')!
+    const dateInput = root.querySelector<HTMLInputElement>('[data-date-input]')!
+    const todayBtn = root.querySelector<HTMLButtonElement>('[data-today]')!
+    const baseSelect = root.querySelector<HTMLSelectElement>('[data-base-select]')!
+    const nearWrap = root.querySelector<HTMLElement>('[data-near-wrap]')!
+    const nearCheck = root.querySelector<HTMLInputElement>('[data-near-only]')!
+    const condBtn = root.querySelector<HTMLButtonElement>('[data-conditions-btn]')!
+    const catBar = root.querySelector<HTMLElement>('[data-cat-bar]')!
+    const dateLabelEl = root.querySelector<HTMLElement>('[data-date-label]')!
+    const pawukonEl = root.querySelector<HTMLElement>('[data-pawukon]')!
+    const sasihEl = root.querySelector<HTMLElement>('[data-sasih]')
+    const holyEl = root.querySelector<HTMLElement>('[data-holy]')!
+    const warningsEl = root.querySelector<HTMLElement>('[data-warnings]')!
+    const countEl = root.querySelector<HTMLElement>('[data-rail-count]')!
+    const listEl = root.querySelector<HTMLElement>('[data-rail-list]')!
+    const detailEl = root.querySelector<HTMLElement>('[data-detail]')!
+    const todayLink = root.querySelector<HTMLAnchorElement>('[data-today-link]')!
+
+    const map = new maplibregl.Map({
+      container: canvas,
+      style: MAP_STYLE_URL,
+      center: [115.1889, -8.4595],
+      zoom: 9.2,
+      maxBounds: BALI_MAX_BOUNDS,
+      attributionControl: { compact: true },
+    })
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
+    map.addControl(
+      new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: false },
+        trackUserLocation: false,
+      }),
+      'top-right',
+    )
+    map.on('style.load', () => {
+      applyEditorialTint(map)
+      statusEl.hidden = true
+    })
+    map.on('error', () => {
+      if (!map.isStyleLoaded()) {
+        statusEl.textContent = 'Map tiles could not be loaded right now; places remain browsable in the list.'
+        statusEl.hidden = false
+      }
+    })
+    map.fitBounds(BALI_FIT_BOUNDS, { padding: 28, duration: 0 })
+
+    const markers = new Map<string, { marker: maplibregl.Marker; el: HTMLElement; point: MapPoint }>()
+    let baseMarker: maplibregl.Marker | null = null
+
+    const shiftIso = (iso: string, delta: number) => {
+      const ms = Date.parse(`${iso}T00:00:00Z`) + delta * 86_400_000
+      return new Date(ms).toISOString().slice(0, 10)
+    }
+
+    const syncUrl = () => {
+      const qs = new URLSearchParams()
+      if (!payload.isToday) qs.set('date', payload.date)
+      if (base) qs.set('base', base)
+      const layerList = [...activeLayers].join(',')
+      if (layerList) qs.set('layers', layerList)
+      if (selectedId) qs.set('focus', selectedId)
+      const next = qs.toString() ? `${location.pathname}?${qs}` : location.pathname
+      history.replaceState(null, '', next)
+    }
+
+    const driveLabel = (p: MapPoint): string | null => {
+      if (!base) return null
+      const hrs = estimateDriveHours(base, p.region)
+      return boot.labels.driveFrom
+        .replace('{time}', formatDrive(hrs))
+        .replace('{base}', boot.baseLabels[base])
+    }
+
+    const visiblePoints = (): MapPoint[] => {
+      return payload.points.filter((p) => {
+        if (!activeLayers.has(p.layer)) return false
+        if (p.layer === 'tours' && activeCat && !(p.categorySlugs ?? []).includes(activeCat)) return false
+        if (nearOnly && base && p.layer !== 'conditions') {
+          if (estimateDriveHours(base, p.region) > 1.55) return false
+        }
+        return true
+      })
+    }
+
+    const renderBaseMarker = () => {
+      if (baseMarker) {
+        baseMarker.remove()
+        baseMarker = null
+      }
+      if (!base) return
+      const pt = boot.baseCoords[base]
+      if (!pt) return
+      const el = document.createElement('div')
+      el.className = 'bm-base-pin'
+      el.title = boot.baseLabels[base]
+      el.innerHTML = `<span>★ ${escapeHtml(boot.baseLabels[base])}</span>`
+      baseMarker = new maplibregl.Marker({ element: el }).setLngLat([pt.lng, pt.lat]).addTo(map)
+    }
+
+    const renderDetail = (p: MapPoint | null) => {
+      if (!p) {
+        detailEl.hidden = true
+        detailEl.innerHTML = ''
+        return
+      }
+      const drive = driveLabel(p)
+      const actions: string[] = []
+      if (p.bookingUrl) {
+        const provider = p.bookingProvider ? ` (${escapeHtml(p.bookingProvider)})` : ''
+        actions.push(
+          `<a class="btn bm-act" href="${escapeHtml(p.bookingUrl)}" rel="sponsored noopener" target="_blank" data-umami-event="map-booking-click">${escapeHtml(boot.labels.checkAvailability)}${provider}</a>`,
+        )
+      }
+      if (p.href) {
+        actions.push(`<a class="${p.bookingUrl ? 'pill' : 'btn'} bm-act" href="${escapeHtml(p.href)}">${escapeHtml(boot.labels.readGuide)}</a>`)
+      }
+      actions.push(`<a class="pill bm-act" href="${escapeHtml(p.mapsUrl)}" target="_blank" rel="noopener">${escapeHtml(boot.labels.directions)}</a>`)
+
+      detailEl.innerHTML = `
+        <div class="det-card">
+          <button type="button" class="det-close" data-close-detail aria-label="Close">×</button>
+          ${p.image ? `<img class="det-img" src="${escapeHtml(p.image)}" alt="" loading="lazy" />` : ''}
+          ${p.badge ? `<span class="det-badge tone-${escapeHtml(p.tone)}">${escapeHtml(p.badge)}</span>` : ''}
+          <h2>${escapeHtml(p.title)}</h2>
+          ${p.subtitle ? `<p class="det-sub">${escapeHtml(p.subtitle)}</p>` : ''}
+          ${drive ? `<p class="det-drive">${escapeHtml(drive)}</p>` : ''}
+          ${p.summary ? `<p class="det-sum">${escapeHtml(p.summary)}</p>` : ''}
+          ${p.note ? `<p class="det-note">${escapeHtml(p.note)}</p>` : ''}
+          ${
+            p.sourceLabel
+              ? `<p class="det-src">${escapeHtml(boot.labels.source)}: ${
+                  p.sourceUrl
+                    ? `<a href="${escapeHtml(p.sourceUrl)}" target="_blank" rel="noopener nofollow">${escapeHtml(p.sourceLabel)}</a>`
+                    : escapeHtml(p.sourceLabel)
+                }</p>`
+              : ''
+          }
+          <div class="det-actions">${actions.join('')}</div>
+        </div>
+      `
+      detailEl.hidden = false
+      detailEl.querySelector('[data-close-detail]')?.addEventListener('click', () => selectPoint(null))
+    }
+
+    const selectPoint = (id: string | null, fly = false) => {
+      selectedId = id
+      for (const [k, item] of markers) {
+        item.el.classList.toggle('is-selected', k === id)
+      }
+      listEl.querySelectorAll<HTMLElement>('[data-point-id]').forEach((li) => {
+        li.classList.toggle('is-selected', li.dataset.pointId === id)
+      })
+      const p = id ? payload.points.find((x) => x.id === id) ?? null : null
+      renderDetail(p)
+      if (p && fly) {
+        map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 11.4), duration: 480 })
+      }
+      syncUrl()
+    }
+
+    const makeMarkerEl = (p: MapPoint): HTMLElement => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.setAttribute('aria-label', p.badge ? `${p.title} (${p.badge})` : p.title)
+
+      if (p.kind === 'weather') {
+        btn.className = `bm-pill bm-weather tone-${p.tone}`
+        btn.innerHTML = `<strong>${escapeHtml(p.title)}</strong> <span>${escapeHtml(p.badge ?? '')}</span>`
+      } else if (p.kind === 'volcano') {
+        btn.className = `bm-pill bm-volcano tone-${p.tone}`
+        btn.textContent = `▲ ${p.badge ?? p.title}`
+      } else if (p.kind === 'quake') {
+        btn.className = `bm-pill bm-quake tone-${p.tone}`
+        btn.textContent = p.badge ?? 'Quake'
+      } else if (p.kind === 'ceremony') {
+        btn.className = `bm-pin bm-ceremony tone-${p.tone}`
+        btn.textContent = '●'
+      } else if (p.kind === 'notice') {
+        btn.className = `bm-pin bm-notice tone-${p.tone}`
+        btn.textContent = '!'
+      } else if (p.kind === 'event' || p.kind === 'regular') {
+        btn.className = `bm-pin bm-event tone-${p.tone}`
+      } else if (p.kind === 'temple') {
+        btn.className = `bm-pin bm-temple ${p.soon ? 'is-soon' : ''}`
+      } else if (p.kind === 'regency' || p.kind === 'town') {
+        btn.className = `bm-pin bm-place ${p.kind === 'regency' ? 'is-regency' : ''}`
+      } else {
+        btn.className = 'bm-pin bm-tour'
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation()
+        selectPoint(p.id, false)
+      })
+      return btn
+    }
+
+    const ORDER: Record<MapPoint['kind'], number> = {
+      notice: 0,
+      ceremony: 1,
+      event: 2,
+      regular: 3,
+      volcano: 4,
+      quake: 5,
+      weather: 6,
+      temple: 7,
+      regency: 8,
+      town: 9,
+      tour: 10,
+    }
+
+    const renderSummary = () => {
+      dateInput.value = payload.date
+      todayBtn.hidden = payload.isToday
+      condBtn.hidden = !payload.isToday
+      dateLabelEl.textContent = payload.summary.dateLabel
+      pawukonEl.textContent = payload.summary.pawukon
+      if (sasihEl) {
+        sasihEl.textContent = payload.summary.sasih ? ` · ${payload.summary.sasih}` : ''
+      }
+      todayLink.href = `${todayLink.pathname}?date=${payload.date}`
+
+      for (const layer of ['activity', 'conditions', 'temples', 'places', 'tours'] as MapLayer[]) {
+        const el = root.querySelector(`[data-count="${layer}"]`)
+        if (el) el.textContent = String(payload.counts[layer] ?? 0)
+      }
+
+      const holyChips = payload.summary.holy
+        .map((h) => `<a class="h-chip ${h.major ? 'is-major' : ''}" href="${escapeHtml(h.href)}">${escapeHtml(h.name)}</a>`)
+        .join('')
+      holyEl.innerHTML = holyChips
+
+      const warns: string[] = []
+      if (payload.summary.isNyepi) {
+        warns.push(`<p class="w-box urgent">${escapeHtml(boot.labels.nyepiNotice)}</p>`)
+      }
+      for (const w of payload.summary.warnings) {
+        warns.push(`<p class="w-box urgent"><strong>${escapeHtml(w.title)}</strong> · <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener">BMKG ↗</a></p>`)
+      }
+      warningsEl.innerHTML = warns.join('')
+    }
+
+    const render = () => {
+      // Clear previous markers
+      for (const item of markers.values()) item.marker.remove()
+      markers.clear()
+
+      const shown = visiblePoints()
+
+      // Sort so high-priority pins render on top
+      const sortedForMap = [...shown].sort((a, b) => ORDER[b.kind] - ORDER[a.kind])
+      for (const p of sortedForMap) {
+        const el = makeMarkerEl(p)
+        if (p.id === selectedId) el.classList.add('is-selected')
+        const marker = new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map)
+        markers.set(p.id, { marker, el, point: p })
+      }
+
+      // Render sidebar list
+      const sortedForList = [...shown].sort((a, b) => {
+        const d = ORDER[a.kind] - ORDER[b.kind]
+        if (d !== 0) return d
+        if (a.soon !== b.soon) return a.soon ? -1 : 1
+        if (base) {
+          const da = estimateDriveHours(base, a.region)
+          const db = estimateDriveHours(base, b.region)
+          if (da !== db) return da - db
+        }
+        return a.title.localeCompare(b.title)
+      })
+
+      countEl.textContent = boot.labels.showingItems.replace('{n}', String(sortedForList.length))
+      if (!sortedForList.length) {
+        listEl.innerHTML = `<li class="rail-empty">${escapeHtml(boot.labels.noItems)}</li>`
+      } else {
+        listEl.innerHTML = sortedForList
+          .slice(0, 120)
+          .map((p) => {
+            const drive = base ? formatDrive(estimateDriveHours(base, p.region)) : ''
+            return `
+              <li class="${p.id === selectedId ? 'is-selected' : ''}" data-point-id="${escapeHtml(p.id)}">
+                <button type="button" class="rail-item">
+                  <span class="ri-meta">
+                    <span class="ri-badge tone-${escapeHtml(p.tone)}">${escapeHtml(p.badge ?? p.kind)}</span>
+                    ${drive ? `<span class="ri-drive">${escapeHtml(drive)}</span>` : ''}
+                  </span>
+                  <strong class="ri-title">${escapeHtml(p.title)}</strong>
+                  ${p.subtitle ? `<span class="ri-sub">${escapeHtml(p.subtitle)}</span>` : ''}
+                </button>
+              </li>
+            `
+          })
+          .join('')
+        listEl.querySelectorAll<HTMLElement>('[data-point-id]').forEach((li) => {
+          li.querySelector('button')?.addEventListener('click', () => {
+            selectPoint(li.dataset.pointId ?? null, true)
+          })
+        })
+      }
+
+      // Sync layer pill states & category bar visibility
+      root.querySelectorAll<HTMLButtonElement>('[data-layer]').forEach((btn) => {
+        const l = btn.dataset.layer as MapLayer
+        btn.classList.toggle('active', activeLayers.has(l))
+        btn.setAttribute('aria-pressed', String(activeLayers.has(l)))
+      })
+      catBar.hidden = !activeLayers.has('tours')
+
+      // Keep selected detail valid
+      if (selectedId && !shown.some((p) => p.id === selectedId)) {
+        renderDetail(null)
+      } else if (selectedId) {
+        renderDetail(shown.find((p) => p.id === selectedId) ?? null)
+      }
+      renderBaseMarker()
+      syncUrl()
+    }
+
+    const loadDate = async (iso: string) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return
+      statusEl.textContent = boot.labels.loading
+      statusEl.hidden = false
+      try {
+        const res = await fetch(`${boot.apiBase}?date=${encodeURIComponent(iso)}`, { headers: { Accept: 'application/json' } })
+        if (!res.ok) throw new Error(String(res.status))
+        payload = (await res.json()) as MapPayload
+        if (payload.isToday) activeLayers.add('conditions')
+        else activeLayers.delete('conditions')
+        renderSummary()
+        render()
+      } catch {
+        // Keep last loaded data if request fails.
+      } finally {
+        statusEl.hidden = true
+      }
+    }
+
+    // Event bindings
+    root.querySelectorAll<HTMLButtonElement>('[data-shift]').forEach((btn) => {
+      btn.addEventListener('click', () => loadDate(shiftIso(payload.date, Number(btn.dataset.shift))))
+    })
+    dateInput.addEventListener('change', () => {
+      if (dateInput.value) loadDate(dateInput.value)
+    })
+    todayBtn.addEventListener('click', () => loadDate(boot.todayKey))
+
+    baseSelect.addEventListener('change', () => {
+      base = (baseSelect.value as Base | '') || ''
+      nearWrap.hidden = !base
+      if (!base) {
+        nearOnly = false
+        nearCheck.checked = false
+      }
+      render()
+      if (base && boot.baseCoords[base]) {
+        const pt = boot.baseCoords[base]
+        map.flyTo({ center: [pt.lng, pt.lat], zoom: Math.max(map.getZoom(), 10.3), duration: 480 })
+      }
+    })
+
+    nearCheck.addEventListener('change', () => {
+      nearOnly = nearCheck.checked
+      render()
+    })
+
+    root.querySelectorAll<HTMLButtonElement>('[data-layer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const l = btn.dataset.layer as MapLayer
+        if (activeLayers.has(l)) activeLayers.delete(l)
+        else activeLayers.add(l)
+        render()
+      })
+    })
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat ?? ''
+        root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.classList.toggle('active', b === btn))
+        render()
+      })
+    })
+
+    map.on('click', () => selectPoint(null))
+
+    // Initial render
+    renderSummary()
+    render()
+    if (selectedId) {
+      const target = payload.points.find((p) => p.id === selectedId)
+      if (target) {
+        if (!activeLayers.has(target.layer)) {
+          activeLayers.add(target.layer)
+          render()
+        }
+        selectPoint(target.id, true)
+      }
+    }
+  }
+</script>
+
+<style>
+  .map-shell { display: grid; grid-template-rows: auto 1fr; }
+  .map-bar { background: var(--paper); border-bottom: 1px solid var(--line); padding: var(--s-4) 0 var(--s-3); }
+  .bar-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3) var(--s-5); }
+  .bar-title h1 { font-size: var(--step-3); margin: 0 0 var(--s-1); }
+  .bar-day { margin: 0; font-size: var(--step--1); color: var(--ink-2); }
+  .bar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .date-nav { display: inline-flex; align-items: center; gap: 4px; }
+  .ctrl-btn, .ctrl-date, .base-pick select {
+    min-height: 40px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    background: var(--paper); color: var(--ink); font: 500 var(--step--1)/1 var(--sans);
+    padding: 0 .65rem;
+  }
+  .ctrl-btn { cursor: pointer; min-width: 38px; font-weight: 600; }
+  .ctrl-btn:hover { background: var(--sand); }
+  .ctrl-today { background: var(--sand); }
+  .base-pick select { max-width: 16rem; cursor: pointer; }
+  .near-toggle {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 .7rem;
+    border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: var(--step--2);
+    font-weight: 600; cursor: pointer; background: var(--paper);
+  }
+  .near-toggle:has(input:checked) { background: var(--sand); border-color: var(--ink); }
+
+  .bar-layers { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
+  .layer-pills, .cat-pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .l-pill {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 .8rem;
+    border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper);
+    color: var(--ink-2); font: 600 var(--step--2)/1 var(--sans); cursor: pointer;
+  }
+  .l-pill:hover { background: var(--sand); }
+  .l-pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .l-pill em { font-style: normal; opacity: .72; font-variant-numeric: tabular-nums; }
+  .c-pill {
+    min-height: 32px; padding: 0 .7rem; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--sand); color: var(--ink-2); font: 500 var(--step--2)/1 var(--sans); cursor: pointer;
+  }
+  .c-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; flex: none; }
+  .dot-accent { background: var(--accent); }
+  .dot-urgent { background: #b42318; }
+  .dot-weather { background: #fff; border: 2px solid var(--ink); }
+  .dot-ink { background: var(--ink); border: 1px solid #fff; }
+  .dot-leaf { background: var(--leaf); }
+  .dot-tour { background: #625c51; }
+
+  .map-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; min-height: calc(100vh - 14rem); }
+  .map-stage { position: relative; min-height: 32rem; background: var(--sand); }
+  .map-canvas { position: absolute; inset: 0; }
+  .map-status {
+    position: absolute; top: var(--s-3); left: var(--s-3); z-index: 5;
+    background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius);
+    padding: 6px 12px; font-size: var(--step--2); color: var(--ink-2); box-shadow: var(--shadow-1);
+  }
+  .map-legend {
+    position: absolute; left: var(--s-3); bottom: var(--s-3); z-index: 4;
+    display: flex; flex-wrap: wrap; gap: 4px 12px; max-width: calc(100% - 2rem);
+    background: rgb(255 255 255 / 0.94); border: 1px solid var(--line-strong); border-radius: var(--radius);
+    padding: 6px 10px; font-size: 12px; color: var(--ink-2);
+  }
+  .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+  .map-rail {
+    border-left: 1px solid var(--line); background: var(--paper);
+    display: flex; flex-direction: column; max-height: calc(100vh - 11rem); overflow: hidden;
+  }
+  .rail-brief { padding: var(--s-4) var(--s-4) var(--s-3); border-bottom: 1px solid var(--line); }
+  .brief-holy { display: flex; flex-wrap: wrap; gap: 6px; }
+  .brief-holy:not(:empty) { margin-bottom: var(--s-2); }
+  .rail-count { margin: 0; font-size: var(--step--2); color: var(--muted); font-weight: 600; }
+  .rail-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+  .rail-foot {
+    display: flex; justify-content: space-between; gap: var(--s-3);
+    padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); background: var(--sand);
+    font-size: var(--step--2); font-weight: 600;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 60rem) {
+    .map-workspace { grid-template-columns: 1fr; min-height: auto; }
+    .map-stage { height: 62vh; min-height: 22rem; }
+    .map-rail { border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+    .rail-list { max-height: 28rem; }
+  }
+</style>
+
+<style is:global>
+  /* Map markers */
+  .bm-pin {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 14px; height: 14px; padding: 0; border-radius: 999px;
+    border: 2px solid #fff; cursor: pointer;
+    box-shadow: 0 2px 6px rgb(23 21 15 / 0.28);
+    transition: transform .15s ease;
+  }
+  .bm-pin:hover, .bm-pin.is-selected { transform: scale(1.28); z-index: 10; }
+  .bm-ceremony { width: 20px; height: 20px; font-size: 9px; color: #fff; background: var(--accent); box-shadow: 0 0 0 4px rgb(181 65 42 / 0.22), 0 2px 6px rgb(23 21 15 / 0.3); }
+  .bm-ceremony.tone-leaf { background: var(--leaf); box-shadow: 0 0 0 4px rgb(44 87 68 / 0.22), 0 2px 6px rgb(23 21 15 / 0.3); }
+  .bm-ceremony.tone-urgent { background: #b42318; box-shadow: 0 0 0 4px rgb(180 35 24 / 0.24), 0 2px 6px rgb(23 21 15 / 0.3); }
+  .bm-notice { width: 22px; height: 22px; font: 700 13px/1 var(--sans); color: #fff; background: var(--accent); }
+  .bm-notice.tone-urgent { background: #b42318; }
+  .bm-event { width: 16px; height: 16px; background: var(--accent); }
+  .bm-temple { width: 13px; height: 13px; background: var(--ink); }
+  .bm-temple.is-soon { width: 16px; height: 16px; background: var(--accent); }
+  .bm-place { width: 11px; height: 11px; background: var(--leaf); }
+  .bm-place.is-regency { width: 15px; height: 15px; }
+  .bm-tour { width: 11px; height: 11px; background: #625c51; }
+
+  .bm-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+    border-radius: 999px; border: 1.5px solid var(--ink); background: var(--paper);
+    color: var(--ink); font: 600 11px/1.15 var(--sans); white-space: nowrap; cursor: pointer;
+    box-shadow: 0 2px 6px rgb(23 21 15 / 0.2);
+    transition: transform .15s ease;
+  }
+  .bm-pill:hover, .bm-pill.is-selected { transform: scale(1.08); z-index: 10; background: var(--ink); color: var(--paper); }
+  .bm-pill span { font-weight: 500; opacity: .82; }
+  .bm-volcano.tone-accent { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
+  .bm-volcano.tone-urgent, .bm-quake.tone-urgent { border-color: #b42318; color: #fff; background: #b42318; }
+  .bm-base-pin span {
+    display: inline-block; padding: 4px 9px; border-radius: 999px;
+    background: var(--ink); color: var(--paper); border: 2px solid #fff;
+    font: 700 11px/1 var(--sans); box-shadow: 0 3px 10px rgb(23 21 15 / 0.35);
+    white-space: nowrap;
+  }
+
+  /* Sidebar items & detail card */
+  .h-chip {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    text-decoration: none; background: var(--sand); color: var(--ink);
+  }
+  .h-chip.is-major { background: var(--accent-soft); color: var(--accent-strong); }
+  .w-box.urgent {
+    margin: 6px 0 0; padding: 8px 10px; border-radius: var(--radius);
+    background: #fdecea; border: 1px solid #b42318; font-size: 13px; color: var(--ink);
+  }
+  .rail-list > li { border-bottom: 1px solid var(--line); }
+  .rail-list > li.is-selected { background: var(--sand); }
+  .rail-item {
+    width: 100%; text-align: left; background: none; border: 0; padding: 11px 16px;
+    display: grid; gap: 2px; cursor: pointer; color: var(--ink); font-family: var(--sans);
+  }
+  .rail-item:hover { background: var(--sand); }
+  .ri-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 600; }
+  .ri-badge { color: var(--muted); }
+  .ri-badge.tone-accent { color: var(--accent-strong); }
+  .ri-badge.tone-leaf { color: var(--leaf); }
+  .ri-badge.tone-urgent { color: #b42318; }
+  .ri-drive { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ri-title { font: 600 15px/1.25 var(--serif); }
+  .ri-sub { font-size: 12px; color: var(--muted); }
+  .rail-empty { padding: 20px 16px; color: var(--muted); font-style: italic; font-size: 14px; }
+
+  .rail-detail { border-bottom: 2px solid var(--ink); background: var(--sand); }
+  .det-card { position: relative; padding: 14px 16px 16px; }
+  .det-close {
+    position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+    font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .det-img { width: 100%; height: 9rem; object-fit: cover; border-radius: var(--radius); margin-bottom: 10px; }
+  .det-badge { display: inline-block; font: 600 11px/1.2 var(--sans); color: var(--accent-strong); margin-bottom: 4px; }
+  .det-badge.tone-leaf { color: var(--leaf); }
+  .det-badge.tone-urgent { color: #b42318; }
+  .det-card h2 { font-size: 1.25rem; margin: 0 28px 4px 0; }
+  .det-sub { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+  .det-drive { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--leaf); }
+  .det-sum { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+  .det-note { margin: 0 0 8px; padding: 8px 10px; border-radius: var(--radius); background: var(--paper); font-size: 13px; color: var(--ink-2); }
+  .det-src { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  .det-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bm-act { min-height: 36px !important; padding: 0 12px !important; font-size: 13px !important; }
+</style>
