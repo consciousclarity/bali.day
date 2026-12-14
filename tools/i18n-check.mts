@@ -63,6 +63,9 @@ for (const f of files) {
     if (!e) { warn(`${f}#${t.id}`, 'not in English export'); continue }
     if (t.hash !== e.hash) warn(`${f}/${e.slug}`, 'English changed since this was translated (re-check)')
     for (const [k, v] of Object.entries(e.fields as Record<string, string>)) compare(`${f}/${e.slug}.${k}`, v, t.fields?.[k])
+    // The CMS refuses search descriptions over 170 characters (fields/index.ts).
+    const desc = t.fields?.['seo.description']
+    if (typeof desc === 'string' && [...desc].length > 170) err(`${f}/${e.slug}.seo.description`, `${[...desc].length} characters; the CMS allows 170`)
     if (e.body) {
       if (!t.body) { if (t.bodyLater !== true) err(`${f}/${e.slug}.body`, 'missing (set "bodyLater": true to import the fields only)') }
       else if (t.body.length !== e.body.length) err(`${f}/${e.slug}.body`, `${t.body.length} paragraphs, English has ${e.body.length}`)
