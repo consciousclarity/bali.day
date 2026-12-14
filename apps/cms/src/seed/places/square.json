@@ -1,1 +1,29 @@
-[]
+[
+ {
+  "osm": "way/326541189",
+  "name": "Alun-Alun Kota Gianyar",
+  "type": "square",
+  "lat": -8.54225,
+  "lng": 115.32986,
+  "destination": "gianyar",
+  "area": "Gianyar"
+ },
+ {
+  "osm": "way/37107816",
+  "name": "Lapangan Puputan Badung I Gusti Ngurah Made Agung",
+  "type": "square",
+  "lat": -8.65712,
+  "lng": 115.21766,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kangin, Denpasar Barat, Denpasar"
+ },
+ {
+  "osm": "way/225169977",
+  "name": "Lapangan Puputan Margarana",
+  "type": "square",
+  "lat": -8.67199,
+  "lng": 115.23394,
+  "destination": "denpasar-city",
+  "area": "Sumerta Kelod, Denpasar Timur, Denpasar"
+ }
+]

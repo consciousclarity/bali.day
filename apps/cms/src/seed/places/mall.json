@@ -1,1 +1,325 @@
-[]
+[
+ {
+  "osm": "way/520645071",
+  "name": "Beachwalk Bali",
+  "type": "mall",
+  "lat": -8.71655,
+  "lng": 115.16931,
+  "destination": "kuta",
+  "area": "Kuta, Badung",
+  "address": "Jalan Pantai Kuta",
+  "openingHours": "10:00-00:00"
+ },
+ {
+  "osm": "way/385135608",
+  "name": "Benoa Square",
+  "type": "mall",
+  "lat": -8.76145,
+  "lng": 115.17947,
+  "destination": "jimbaran",
+  "area": "Kedonganan, Kuta, Badung",
+  "address": "Jalan Bypass Ngurah Rai",
+  "website": "http://www.benoasquarebali.com/"
+ },
+ {
+  "osm": "node/4740730723",
+  "name": "Center of Kuta",
+  "type": "mall",
+  "lat": -8.72344,
+  "lng": 115.17131,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "way/509124301",
+  "name": "Clandy's",
+  "type": "mall",
+  "lat": -8.10232,
+  "lng": 115.09479,
+  "destination": "buleleng",
+  "area": "Kampung Baru, Buleleng"
+ },
+ {
+  "osm": "way/311726100",
+  "name": "Darma",
+  "type": "mall",
+  "lat": -8.65882,
+  "lng": 115.2124,
+  "destination": "denpasar-city",
+  "area": "Pemecutan, Denpasar Barat, Denpasar",
+  "address": "Jalan Hasanuddin 59"
+ },
+ {
+  "osm": "way/312542858",
+  "name": "Dewata Centro",
+  "type": "mall",
+  "lat": -8.68078,
+  "lng": 115.20077,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kauh, Denpasar Barat, Denpasar",
+  "address": "Jalan Teuku Umar"
+ },
+ {
+  "osm": "way/130633772",
+  "name": "Discovery Mall Bali",
+  "type": "mall",
+  "lat": -8.72822,
+  "lng": 115.16801,
+  "destination": "kuta",
+  "area": "Kuta, Badung",
+  "address": "Jalan Kartika Plaza",
+  "website": "https://www.discoveryshoppingmall.com/",
+  "facilities": [
+   "wheelchair"
+  ]
+ },
+ {
+  "osm": "node/4177605811",
+  "name": "Hardy'S Malls Nusa Dua",
+  "type": "mall",
+  "lat": -8.79309,
+  "lng": 115.21468,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung",
+  "address": "Jl. Nusa Dua, Benoa 77"
+ },
+ {
+  "osm": "way/571147939",
+  "name": "Icon Bali",
+  "type": "mall",
+  "lat": -8.68678,
+  "lng": 115.26384,
+  "destination": "sanur",
+  "area": "Sanur, Denpasar Selatan, Denpasar",
+  "address": "Jalan Danau Tamblingan 27",
+  "openingHours": "10:00-22:00",
+  "website": "https://iconbalimall.com/"
+ },
+ {
+  "osm": "node/9813574140",
+  "name": "Istana Kuta Galeria",
+  "type": "mall",
+  "lat": -8.71163,
+  "lng": 115.17931,
+  "destination": "legian",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "node/1456296104",
+  "name": "Jimbaran Corner",
+  "type": "mall",
+  "lat": -8.78338,
+  "lng": 115.16638,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/893897418",
+  "name": "Krisna Oleh-Oleh (Bali Bypass)",
+  "type": "mall",
+  "lat": -8.72985,
+  "lng": 115.17958,
+  "destination": "kuta",
+  "area": "Kuta, Badung",
+  "openingHours": "08:00-23:00",
+  "facilities": [
+   "toilets",
+   "wheelchair"
+  ]
+ },
+ {
+  "osm": "way/803382029",
+  "name": "Kuta Gallery Mall",
+  "type": "mall",
+  "lat": -8.71042,
+  "lng": 115.17939,
+  "destination": "legian",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "way/311366983",
+  "name": "Level 21 Mall Bali",
+  "type": "mall",
+  "lat": -8.66987,
+  "lng": 115.21432,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kelod, Denpasar Barat, Denpasar",
+  "address": "Jalan Teuku Umar 1",
+  "openingHours": "Mo-Su 08:30-22:00",
+  "website": "https://level21mall.com/"
+ },
+ {
+  "osm": "way/311726093",
+  "name": "Libbi Plaza",
+  "type": "mall",
+  "lat": -8.67715,
+  "lng": 115.2054,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kauh, Denpasar Barat, Denpasar",
+  "address": "Jalan Teuku Umar 110",
+  "openingHours": "Mo-Su 09:00-22:00"
+ },
+ {
+  "osm": "way/260884085",
+  "name": "Lippo Mall Kuta",
+  "type": "mall",
+  "lat": -8.73534,
+  "lng": 115.1665,
+  "destination": "kuta",
+  "area": "Kuta, Badung",
+  "address": "Jalan Kartika Plaza",
+  "website": "https://www.lippomalls.com/"
+ },
+ {
+  "osm": "way/416092771",
+  "name": "Lippo Plaza Sunset",
+  "type": "mall",
+  "lat": -8.71496,
+  "lng": 115.18548,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "way/1233967428",
+  "name": "Living World Denpasar",
+  "type": "mall",
+  "lat": -8.63439,
+  "lng": 115.23211,
+  "destination": "denpasar-city",
+  "area": "Tonja, Denpasar Utara, Denpasar",
+  "address": "Jalan Bypass Gatot Subroto",
+  "openingHours": "Mo-Fr 10:00-22:00; Sa-Su 10:00-23:00"
+ },
+ {
+  "osm": "way/311218910",
+  "name": "Mal Duta Plaza",
+  "type": "mall",
+  "lat": -8.66995,
+  "lng": 115.2173,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kelod, Denpasar Barat, Denpasar",
+  "address": "Jalan Dewi Sartika 4G",
+  "openingHours": "Mo-Fr 08:00-22:00; Sa-Su 08:00-22:30"
+ },
+ {
+  "osm": "node/11458909587",
+  "name": "Mall Artasedana",
+  "type": "mall",
+  "lat": -8.11578,
+  "lng": 115.09192,
+  "destination": "buleleng",
+  "area": "Banjar Jawa, Buleleng"
+ },
+ {
+  "osm": "way/492684142",
+  "name": "Mall Bali Galeria",
+  "type": "mall",
+  "lat": -8.72304,
+  "lng": 115.18425,
+  "destination": "kuta",
+  "area": "Kuta, Badung",
+  "address": "Jl. By Pass I Gusti Ngurah Rai, Simpang Dewa Ruci, Kuta, Badung, Bali",
+  "facilities": [
+   "wheelchair"
+  ]
+ },
+ {
+  "osm": "node/11466693209",
+  "name": "Mall Rahayu",
+  "type": "mall",
+  "lat": -8.36081,
+  "lng": 114.62618,
+  "destination": "negara",
+  "area": "Loloan Timur, Jembrana"
+ },
+ {
+  "osm": "way/533844754",
+  "name": "Park23",
+  "type": "mall",
+  "lat": -8.73689,
+  "lng": 115.17571,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "way/515378969",
+  "name": "Plaza Renon",
+  "type": "mall",
+  "lat": -8.67302,
+  "lng": 115.24411,
+  "destination": "sanur",
+  "area": "Sumerta Kelod, Denpasar Timur, Denpasar"
+ },
+ {
+  "osm": "way/316161659",
+  "name": "Plaza Udayana",
+  "type": "mall",
+  "lat": -8.69195,
+  "lng": 115.21718,
+  "destination": "denpasar-city",
+  "area": "Sesetan, Denpasar Selatan, Denpasar",
+  "address": "Jalan Raya Sesetan 122",
+  "openingHours": "Mo-Su 09:00-22:00"
+ },
+ {
+  "osm": "way/312040347",
+  "name": "Ramayana Mal Bali",
+  "type": "mall",
+  "lat": -8.66593,
+  "lng": 115.21613,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri, Denpasar Barat, Denpasar",
+  "address": "Jalan Diponegoro 103",
+  "website": "https://ramayana.co.id/"
+ },
+ {
+  "osm": "node/4260154141",
+  "name": "Rimo Trade Center",
+  "type": "mall",
+  "lat": -8.66673,
+  "lng": 115.2154,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri, Denpasar Barat, Denpasar",
+  "address": "Jalan Diponegoro 136"
+ },
+ {
+  "osm": "node/4177864239",
+  "name": "Robinson",
+  "type": "mall",
+  "lat": -8.70818,
+  "lng": 115.17181,
+  "destination": "legian",
+  "area": "Legian, Kuta, Badung",
+  "address": "Jl. Panglima Besar Sudirman No. 20"
+ },
+ {
+  "osm": "way/568835520",
+  "name": "Seminyak Square",
+  "type": "mall",
+  "lat": -8.68359,
+  "lng": 115.15652,
+  "destination": "seminyak",
+  "area": "Seminyak, Kuta, Badung"
+ },
+ {
+  "osm": "way/900627334",
+  "name": "Seminyak Village",
+  "type": "mall",
+  "lat": -8.68325,
+  "lng": 115.15687,
+  "destination": "seminyak",
+  "area": "Seminyak, Kuta, Badung",
+  "address": "Jl. Kayu Jati No.8",
+  "website": "https://seminyakvillage.com/"
+ },
+ {
+  "osm": "way/1363775659",
+  "name": "Trans Studio Mall Bali",
+  "type": "mall",
+  "lat": -8.70197,
+  "lng": 115.18318,
+  "destination": "legian",
+  "area": "Pemecutan Kelod, Denpasar Barat, Denpasar",
+  "address": "Jalan Imam Bonjol 440"
+ }
+]

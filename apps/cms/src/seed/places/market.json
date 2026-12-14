@@ -1,1 +1,891 @@
-[]
+[
+ {
+  "osm": "node/4231678292",
+  "name": "Artmarket",
+  "type": "market",
+  "lat": -8.72681,
+  "lng": 115.16966,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "node/13542381672",
+  "name": "BBC Batu Bolong Center Bazzar",
+  "type": "market",
+  "lat": -8.65798,
+  "lng": 115.13101,
+  "destination": "canggu-berawa",
+  "area": "Canggu, Kuta Utara, Badung",
+  "address": "Jalan Pantai Batu Bolong"
+ },
+ {
+  "osm": "way/460354893",
+  "name": "Candi Kuning Tourist and Fruit Market",
+  "type": "market",
+  "lat": -8.28286,
+  "lng": 115.1616,
+  "destination": "bedugul",
+  "area": "Candikuning, Baturiti, Tabanan"
+ },
+ {
+  "osm": "node/13765559728",
+  "name": "Les Traditional Market",
+  "type": "market",
+  "lat": -8.14308,
+  "lng": 115.36753,
+  "destination": "buleleng",
+  "area": "Les, Tejakula, Buleleng",
+  "openingHours": "Mo-Su 05:00-09:30",
+  "marketDay": [
+   "daily"
+  ],
+  "marketHours": "05:00-09:30"
+ },
+ {
+  "osm": "node/2481917695",
+  "name": "Mambal Market",
+  "type": "market",
+  "lat": -8.54972,
+  "lng": 115.21997,
+  "destination": "ubud",
+  "area": "Mambal, Abiansemal, Badung"
+ },
+ {
+  "osm": "way/423844191",
+  "name": "Pasar Abiantimbul",
+  "type": "market",
+  "lat": -8.68744,
+  "lng": 115.19306,
+  "destination": "seminyak",
+  "area": "Pemecutan Kelod, Denpasar Barat, Denpasar",
+  "address": "Jalan Imam Bonjol 421"
+ },
+ {
+  "osm": "way/562930602",
+  "name": "Pasar Adat Desa Bualu",
+  "type": "market",
+  "lat": -8.79804,
+  "lng": 115.22301,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/4171857377",
+  "name": "Pasar Adat Sesetan",
+  "type": "market",
+  "lat": -8.68457,
+  "lng": 115.21614,
+  "destination": "denpasar-city",
+  "area": "Sesetan, Denpasar Selatan, Denpasar",
+  "address": "Jalan Raya Sesetan"
+ },
+ {
+  "osm": "way/429282123",
+  "name": "Pasar Amlapura Barat",
+  "type": "market",
+  "lat": -8.44907,
+  "lng": 115.61423,
+  "destination": "karangasem",
+  "area": "Karangasem"
+ },
+ {
+  "osm": "way/566540823",
+  "name": "Pasar Ampera",
+  "type": "market",
+  "lat": -8.81936,
+  "lng": 115.15231,
+  "destination": "ungasan",
+  "area": "Ungasan, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/635882267",
+  "name": "Pasar Anyar",
+  "type": "market",
+  "lat": -8.10836,
+  "lng": 115.08934,
+  "destination": "buleleng",
+  "area": "Kampung Kajanan, Buleleng",
+  "address": "Jalan Durian"
+ },
+ {
+  "osm": "way/847886880",
+  "name": "Pasar Badung",
+  "type": "market",
+  "lat": -8.65654,
+  "lng": 115.21243,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kangin, Denpasar Barat, Denpasar",
+  "address": "Jalan Gajah Mada",
+  "openingHours": "Mo-Su 05:00-20:00",
+  "marketDay": [
+   "daily"
+  ],
+  "marketHours": "05:00-20:00"
+ },
+ {
+  "osm": "node/5982988011",
+  "name": "Pasar Banyuasri",
+  "type": "market",
+  "lat": -8.11507,
+  "lng": 115.07831,
+  "destination": "buleleng",
+  "area": "Banyuasri, Buleleng"
+ },
+ {
+  "osm": "way/189158932",
+  "name": "Pasar Banyuning",
+  "type": "market",
+  "lat": -8.11235,
+  "lng": 115.10727,
+  "destination": "buleleng",
+  "area": "Banyuning, Buleleng"
+ },
+ {
+  "osm": "way/524546108",
+  "name": "Pasar Banyusari",
+  "type": "market",
+  "lat": -8.66208,
+  "lng": 115.19057,
+  "destination": "denpasar-city",
+  "area": "Padangsambian, Denpasar Barat, Denpasar"
+ },
+ {
+  "osm": "node/8703389136",
+  "name": "Pasar Barang Bajera",
+  "type": "market",
+  "lat": -8.50294,
+  "lng": 115.027,
+  "destination": "tabanan",
+  "area": "Bajera, Selemadeg, Tabanan"
+ },
+ {
+  "osm": "way/939580727",
+  "name": "Pasar Barang Pupuan",
+  "type": "market",
+  "lat": -8.31742,
+  "lng": 115.00575,
+  "destination": "tabanan",
+  "area": "Pupuan, Tabanan"
+ },
+ {
+  "osm": "way/568027728",
+  "name": "Pasar Baru Goa Gong",
+  "type": "market",
+  "lat": -8.80235,
+  "lng": 115.17228,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/374814714",
+  "name": "Pasar Batan Kendal",
+  "type": "market",
+  "lat": -8.71125,
+  "lng": 115.22807,
+  "destination": "sanur",
+  "area": "Sidakarya, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "node/4549354686",
+  "name": "Pasar Berawa",
+  "type": "market",
+  "lat": -8.64941,
+  "lng": 115.14856,
+  "destination": "canggu-berawa",
+  "area": "Tibubeneng, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/169558046",
+  "name": "Pasar Bondalem",
+  "type": "market",
+  "lat": -8.11673,
+  "lng": 115.31384,
+  "destination": "buleleng",
+  "area": "Bondalem, Tejakula, Buleleng"
+ },
+ {
+  "osm": "way/763526903",
+  "name": "Pasar Budakeling",
+  "type": "market",
+  "lat": -8.4288,
+  "lng": 115.57172,
+  "destination": "karangasem",
+  "area": "Budakeling, Bebandem, Karangasem"
+ },
+ {
+  "osm": "way/601892749",
+  "name": "Pasar Bungkulan",
+  "type": "market",
+  "lat": -8.08009,
+  "lng": 115.1591,
+  "destination": "buleleng",
+  "area": "Bungkulan, Sawan, Buleleng"
+ },
+ {
+  "osm": "way/315713588",
+  "name": "Pasar Burung Satria",
+  "type": "market",
+  "lat": -8.65047,
+  "lng": 115.2178,
+  "destination": "denpasar-city",
+  "area": "Dangin Puri Kauh, Denpasar Utara, Denpasar",
+  "openingHours": "Mo-Su 08:00-15:00",
+  "marketDay": [
+   "daily"
+  ],
+  "marketHours": "08:00-15:00"
+ },
+ {
+  "osm": "way/1082076643",
+  "name": "Pasar Desa Adat Legian",
+  "type": "market",
+  "lat": -8.69832,
+  "lng": 115.17191,
+  "destination": "legian",
+  "area": "Legian, Kuta, Badung"
+ },
+ {
+  "osm": "way/328141815",
+  "name": "Pasar Desa Adat Mas Ubud",
+  "type": "market",
+  "lat": -8.54464,
+  "lng": 115.27213,
+  "destination": "ubud",
+  "area": "Mas, Ubud, Gianyar"
+ },
+ {
+  "osm": "way/597675282",
+  "name": "Pasar Desa Bungkulan",
+  "type": "market",
+  "lat": -8.07987,
+  "lng": 115.15756,
+  "destination": "buleleng",
+  "area": "Bungkulan, Sawan, Buleleng"
+ },
+ {
+  "osm": "way/605006164",
+  "name": "Pasar Desa Menyali",
+  "type": "market",
+  "lat": -8.12212,
+  "lng": 115.16827,
+  "destination": "buleleng",
+  "area": "Menyali, Sawan, Buleleng"
+ },
+ {
+  "osm": "way/541144869",
+  "name": "Pasar Desa Tambakan",
+  "type": "market",
+  "lat": -8.2235,
+  "lng": 115.24446,
+  "destination": "bangli",
+  "area": "Catur, Kintamani, Bangli"
+ },
+ {
+  "osm": "way/530229602",
+  "name": "Pasar Desa Tejakula",
+  "type": "market",
+  "lat": -8.1249,
+  "lng": 115.34203,
+  "destination": "buleleng",
+  "area": "Tejakula, Buleleng"
+ },
+ {
+  "osm": "node/4081167988",
+  "name": "Pasar Goris",
+  "type": "market",
+  "lat": -8.1442,
+  "lng": 114.58917,
+  "destination": "pemuteran",
+  "area": "Pejarakan, Gerokgak, Buleleng"
+ },
+ {
+  "osm": "way/373180023",
+  "name": "Pasar Gunung Agung",
+  "type": "market",
+  "lat": -8.6537,
+  "lng": 115.20694,
+  "destination": "denpasar-city",
+  "area": "Pemecutan Kaja, Denpasar Utara, Denpasar"
+ },
+ {
+  "osm": "node/11466696288",
+  "name": "Pasar Ijo Gading",
+  "type": "market",
+  "lat": -8.36094,
+  "lng": 114.62539,
+  "destination": "negara",
+  "area": "Loloan Timur, Jembrana"
+ },
+ {
+  "osm": "way/386307269",
+  "name": "Pasar Ikan Jimbaran",
+  "type": "market",
+  "lat": -8.75704,
+  "lng": 115.16835,
+  "destination": "jimbaran",
+  "area": "Kedonganan, Kuta, Badung",
+  "address": "Jalan Pantai Kedonganan"
+ },
+ {
+  "osm": "way/563190478",
+  "name": "Pasar Intaran",
+  "type": "market",
+  "lat": -8.6851,
+  "lng": 115.25012,
+  "destination": "sanur",
+  "area": "Sanur Kauh, Denpasar Selatan, Denpasar",
+  "address": "Jalan Pejang Sari"
+ },
+ {
+  "osm": "node/4418535614",
+  "name": "Pasar Kangkung",
+  "type": "market",
+  "lat": -8.69767,
+  "lng": 115.19235,
+  "destination": "legian",
+  "area": "Pemogan, Denpasar Selatan, Denpasar",
+  "address": "Jl, Gelogor Carik"
+ },
+ {
+  "osm": "node/14418873344",
+  "name": "Pasar Kelurahan Kampung Bugis",
+  "type": "market",
+  "lat": -8.10662,
+  "lng": 115.08696,
+  "destination": "buleleng",
+  "area": "Kampung Bugis, Buleleng",
+  "address": "Jalan Patimura"
+ },
+ {
+  "osm": "way/1462308548",
+  "name": "Pasar Keramas",
+  "type": "market",
+  "lat": -8.57635,
+  "lng": 115.32477,
+  "destination": "sukawati",
+  "area": "Keramas, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "way/322436643",
+  "name": "Pasar Kereneng",
+  "type": "market",
+  "lat": -8.65544,
+  "lng": 115.22494,
+  "destination": "denpasar-city",
+  "area": "Dangin Puri Kangin, Denpasar Utara, Denpasar",
+  "address": "Jalan Kamboja"
+ },
+ {
+  "osm": "way/444898991",
+  "name": "Pasar Ketapian",
+  "type": "market",
+  "lat": -8.65005,
+  "lng": 115.23645,
+  "destination": "denpasar-city",
+  "area": "Sumerta, Denpasar Timur, Denpasar",
+  "address": "Katrangan"
+ },
+ {
+  "osm": "way/544653024",
+  "name": "Pasar Kidul Bangli",
+  "type": "market",
+  "lat": -8.4554,
+  "lng": 115.35699,
+  "destination": "bangli-city",
+  "area": "Kawan, Bangli"
+ },
+ {
+  "osm": "way/541028763",
+  "name": "Pasar Klungkung",
+  "type": "market",
+  "lat": -8.54519,
+  "lng": 115.40182,
+  "destination": "klungkung",
+  "area": "Semarapura Kelod, Klungkung"
+ },
+ {
+  "osm": "way/314738900",
+  "name": "Pasar Kumbasari",
+  "type": "market",
+  "lat": -8.6561,
+  "lng": 115.2118,
+  "destination": "denpasar-city",
+  "area": "Pemecutan, Denpasar Barat, Denpasar",
+  "address": "Jalan Gajah Mada"
+ },
+ {
+  "osm": "node/4418543773",
+  "name": "Pasar Kuta Dua PD",
+  "type": "market",
+  "lat": -8.72357,
+  "lng": 115.17661,
+  "destination": "kuta",
+  "area": "Kuta, Badung",
+  "address": "Jalan Raya Kuta"
+ },
+ {
+  "osm": "way/520799091",
+  "name": "Pasar Kuta I",
+  "type": "market",
+  "lat": -8.72287,
+  "lng": 115.17701,
+  "destination": "kuta",
+  "area": "Kuta, Badung",
+  "address": "Jalan Raya Kuta"
+ },
+ {
+  "osm": "way/603179011",
+  "name": "Pasar Lama Tamblang",
+  "type": "market",
+  "lat": -8.12968,
+  "lng": 115.19931,
+  "destination": "buleleng",
+  "area": "Tamblang, Buleleng",
+  "address": "Jalan Raya Penelokan"
+ },
+ {
+  "osm": "node/5267748775",
+  "name": "Pasar Loca Crana Bangli",
+  "type": "market",
+  "lat": -8.45461,
+  "lng": 115.35603,
+  "destination": "bangli-city",
+  "area": "Kawan, Bangli"
+ },
+ {
+  "osm": "way/615096441",
+  "name": "Pasar Malam Banyuasri",
+  "type": "market",
+  "lat": -8.11429,
+  "lng": 115.07899,
+  "destination": "buleleng",
+  "area": "Banyuasri, Buleleng"
+ },
+ {
+  "osm": "node/6805049371",
+  "name": "Pasar Malam Sindhu",
+  "type": "market",
+  "lat": -8.68523,
+  "lng": 115.25999,
+  "destination": "sanur",
+  "area": "Sanur, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "node/9810442025",
+  "name": "Pasar P.Misol Banjar Sumuh",
+  "type": "market",
+  "lat": -8.6781,
+  "lng": 115.20279,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kauh, Denpasar Barat, Denpasar"
+ },
+ {
+  "osm": "way/764189727",
+  "name": "Pasar Pande Besi",
+  "type": "market",
+  "lat": -8.42417,
+  "lng": 115.57743,
+  "destination": "karangasem",
+  "area": "Budakeling, Bebandem, Karangasem"
+ },
+ {
+  "osm": "node/2491822847",
+  "name": "pasar pemedilan",
+  "type": "market",
+  "lat": -8.6587,
+  "lng": 115.20799,
+  "destination": "denpasar-city",
+  "area": "Pemecutan, Denpasar Barat, Denpasar"
+ },
+ {
+  "osm": "node/13765559719",
+  "name": "Pasar Penutukan",
+  "type": "market",
+  "lat": -8.14126,
+  "lng": 115.38627,
+  "destination": "buleleng",
+  "area": "Penuktukan, Tejakula, Buleleng"
+ },
+ {
+  "osm": "way/763924126",
+  "name": "Pasar Petang",
+  "type": "market",
+  "lat": -8.39609,
+  "lng": 115.21764,
+  "destination": "badung-denpasar",
+  "area": "Petang, Badung"
+ },
+ {
+  "osm": "way/367969115",
+  "name": "Pasar Phula Kerti Sesetan Kaja",
+  "type": "market",
+  "lat": -8.67623,
+  "lng": 115.21673,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kelod, Denpasar Barat, Denpasar",
+  "address": "Jalan Serma Made Pil 55"
+ },
+ {
+  "osm": "way/446941530",
+  "name": "Pasar Pondok Indah",
+  "type": "market",
+  "lat": -8.64179,
+  "lng": 115.19916,
+  "destination": "denpasar-city",
+  "area": "Pemecutan Kaja, Denpasar Utara, Denpasar"
+ },
+ {
+  "osm": "way/1053543756",
+  "name": "Pasar Rakyat Giri Emas",
+  "type": "market",
+  "lat": -8.08225,
+  "lng": 115.14382,
+  "destination": "buleleng",
+  "area": "Giri Emas, Sawan, Buleleng"
+ },
+ {
+  "osm": "node/4418562832",
+  "name": "Pasar Sari Winangun",
+  "type": "market",
+  "lat": -8.65747,
+  "lng": 115.18216,
+  "destination": "denpasar-city",
+  "area": "Padangsambian Kelod, Denpasar Barat, Denpasar",
+  "address": "Jl. Gunung tangkuban perahu"
+ },
+ {
+  "osm": "way/372129637",
+  "name": "Pasar Satria",
+  "type": "market",
+  "lat": -8.65174,
+  "lng": 115.21706,
+  "destination": "denpasar-city",
+  "area": "Dangin Puri Kauh, Denpasar Utara, Denpasar",
+  "address": "Jalan Veteran"
+ },
+ {
+  "osm": "way/763911894",
+  "name": "Pasar Senggol Amlapura",
+  "type": "market",
+  "lat": -8.44938,
+  "lng": 115.6066,
+  "destination": "karangasem",
+  "area": "Subagan, Karangasem"
+ },
+ {
+  "osm": "node/9963415817",
+  "name": "Pasar Senggol Gianyar",
+  "type": "market",
+  "lat": -8.5429,
+  "lng": 115.32226,
+  "destination": "gianyar",
+  "area": "Gianyar"
+ },
+ {
+  "osm": "way/520772696",
+  "name": "Pasar Senggol Kuta",
+  "type": "market",
+  "lat": -8.72483,
+  "lng": 115.17833,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "way/1088850844",
+  "name": "Pasar Senggol Nakula",
+  "type": "market",
+  "lat": -8.6984,
+  "lng": 115.17383,
+  "destination": "legian",
+  "area": "Legian, Kuta, Badung"
+ },
+ {
+  "osm": "node/11466694045",
+  "name": "Pasar Senggol Negara",
+  "type": "market",
+  "lat": -8.36092,
+  "lng": 114.62559,
+  "destination": "negara",
+  "area": "Loloan Timur, Jembrana"
+ },
+ {
+  "osm": "node/4266401290",
+  "name": "Pasar Seni Kuta",
+  "type": "market",
+  "lat": -8.72478,
+  "lng": 115.17041,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "way/302537389",
+  "name": "Pasar Seririt",
+  "type": "market",
+  "lat": -8.19432,
+  "lng": 114.93355,
+  "destination": "buleleng",
+  "area": "Seririt, Buleleng"
+ },
+ {
+  "osm": "way/367969117",
+  "name": "Pasar Sesetan Kaja",
+  "type": "market",
+  "lat": -8.67589,
+  "lng": 115.21681,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kelod, Denpasar Barat, Denpasar",
+  "address": "Jalan Serma Made Pil"
+ },
+ {
+  "osm": "way/438364103",
+  "name": "Pasar Sibetan",
+  "type": "market",
+  "lat": -8.44318,
+  "lng": 115.54051,
+  "destination": "karangasem",
+  "area": "Sibetan, Bebandem, Karangasem"
+ },
+ {
+  "osm": "way/316900938",
+  "name": "Pasar Suci Sari Jaya",
+  "type": "market",
+  "lat": -8.65911,
+  "lng": 115.21455,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kangin, Denpasar Barat, Denpasar",
+  "address": "Jalan Diponegoro",
+  "openingHours": "Mo-Su 07:00-16:00",
+  "marketDay": [
+   "daily"
+  ],
+  "marketHours": "07:00-16:00"
+ },
+ {
+  "osm": "way/747472721",
+  "name": "Pasar T. Pekarisan",
+  "type": "market",
+  "lat": -8.68232,
+  "lng": 115.22618,
+  "destination": "denpasar-city",
+  "area": "Panjer, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "way/1071873617",
+  "name": "Pasar Tabanan",
+  "type": "market",
+  "lat": -8.53883,
+  "lng": 115.12621,
+  "destination": "tabanan",
+  "area": "Delod Peken, Tabanan"
+ },
+ {
+  "osm": "way/1376467121",
+  "name": "Pasar Tampaksiring",
+  "type": "market",
+  "lat": -8.43007,
+  "lng": 115.30779,
+  "destination": "bangli-city",
+  "area": "Tampaksiring, Gianyar"
+ },
+ {
+  "osm": "way/515548219",
+  "name": "Pasar Tanjung Benoa",
+  "type": "market",
+  "lat": -8.7573,
+  "lng": 115.21932,
+  "destination": "nusa-dua",
+  "area": "Tanjung Benoa, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/12732253649",
+  "name": "Pasar Tegallinggah",
+  "type": "market",
+  "lat": -8.43245,
+  "lng": 115.62163,
+  "destination": "karangasem",
+  "area": "Tegalinggah, Karangasem"
+ },
+ {
+  "osm": "way/438362807",
+  "name": "Pasar Telaga Sibetan",
+  "type": "market",
+  "lat": -8.44823,
+  "lng": 115.52972,
+  "destination": "karangasem",
+  "area": "Sibetan, Bebandem, Karangasem"
+ },
+ {
+  "osm": "node/2970224477",
+  "name": "Pasar Tradisional Dalung",
+  "type": "market",
+  "lat": -8.62964,
+  "lng": 115.17464,
+  "destination": "canggu-berawa",
+  "area": "Dalung, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/256127716",
+  "name": "Pasar Tradisional Pupuan",
+  "type": "market",
+  "lat": -8.31744,
+  "lng": 115.00578,
+  "destination": "tabanan",
+  "area": "Pupuan, Tabanan"
+ },
+ {
+  "osm": "way/229363414",
+  "name": "Pasar Tukad Legawa",
+  "type": "market",
+  "lat": -8.18176,
+  "lng": 115.47363,
+  "destination": "karangasem",
+  "area": "Tianyar Barat, Kubu, Karangasem"
+ },
+ {
+  "osm": "way/238194819",
+  "name": "Pasar Ubud",
+  "type": "market",
+  "lat": -8.50781,
+  "lng": 115.26346,
+  "destination": "ubud",
+  "area": "Ubud, Gianyar"
+ },
+ {
+  "osm": "way/503233838",
+  "name": "Pasar Ulakan",
+  "type": "market",
+  "lat": -8.49992,
+  "lng": 115.50685,
+  "destination": "candidasa",
+  "area": "Ulakan, Manggis, Karangasem"
+ },
+ {
+  "osm": "way/602308522",
+  "name": "Pasar Umum Desa Kubutambahan",
+  "type": "market",
+  "lat": -8.0786,
+  "lng": 115.17123,
+  "destination": "buleleng",
+  "area": "Kubutambahan, Buleleng"
+ },
+ {
+  "osm": "way/496241512",
+  "name": "Pasar Umum Gianyar",
+  "type": "market",
+  "lat": -8.54253,
+  "lng": 115.32707,
+  "destination": "gianyar",
+  "area": "Gianyar"
+ },
+ {
+  "osm": "node/13410196901",
+  "name": "Pasar Umum Singakerta",
+  "type": "market",
+  "lat": -8.53048,
+  "lng": 115.25184,
+  "destination": "ubud",
+  "area": "Singakerta, Ubud, Gianyar",
+  "address": "Jalan Jukut Paku"
+ },
+ {
+  "osm": "way/419885979",
+  "name": "Pasar Umum Sukawati",
+  "type": "market",
+  "lat": -8.59646,
+  "lng": 115.28329,
+  "destination": "sukawati",
+  "area": "Sukawati, Gianyar",
+  "address": "Jalan Raya Sukawati"
+ },
+ {
+  "osm": "node/2111194816",
+  "name": "Pasar Umum Suraberata",
+  "type": "market",
+  "lat": -8.4955,
+  "lng": 114.96564,
+  "destination": "tabanan",
+  "area": "Lalanglinggah, Selemadeg Barat, Tabanan"
+ },
+ {
+  "osm": "node/1909854637",
+  "name": "Pasar Yehembang",
+  "type": "market",
+  "lat": -8.3923,
+  "lng": 114.7535,
+  "destination": "jembrana",
+  "area": "Yehembang, Mendoyo, Jembrana"
+ },
+ {
+  "osm": "node/12863417711",
+  "name": "Peliatan Night Market",
+  "type": "market",
+  "lat": -8.51764,
+  "lng": 115.26889,
+  "destination": "ubud",
+  "area": "Peliatan, Ubud, Gianyar"
+ },
+ {
+  "osm": "way/312071766",
+  "name": "Sanglah Market",
+  "type": "market",
+  "lat": -8.67665,
+  "lng": 115.21568,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kelod, Denpasar Barat, Denpasar",
+  "address": "Jalan Raya Sesetan"
+ },
+ {
+  "osm": "way/554783106",
+  "name": "sayan market",
+  "type": "market",
+  "lat": -8.52079,
+  "lng": 115.24021,
+  "destination": "ubud",
+  "area": "Sayan, Ubud, Gianyar"
+ },
+ {
+  "osm": "node/2491823019",
+  "name": "senggol pemedilan",
+  "type": "market",
+  "lat": -8.65841,
+  "lng": 115.20842,
+  "destination": "denpasar-city",
+  "area": "Pemecutan, Denpasar Barat, Denpasar"
+ },
+ {
+  "osm": "node/2276393609",
+  "name": "Taman Bali Market",
+  "type": "market",
+  "lat": -8.67223,
+  "lng": 115.16563,
+  "destination": "seminyak",
+  "area": "Kerobokan Kelod, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/391619140",
+  "name": "Tirta Empul Market",
+  "type": "market",
+  "lat": -8.41628,
+  "lng": 115.3156,
+  "destination": "bangli-city",
+  "area": "Manukaya, Tampaksiring, Gianyar"
+ },
+ {
+  "osm": "node/12522480901",
+  "name": "Ubud Street Market",
+  "type": "market",
+  "lat": -8.50864,
+  "lng": 115.26263,
+  "destination": "ubud",
+  "area": "Ubud, Gianyar"
+ },
+ {
+  "osm": "way/1521983883",
+  "name": "Unit Pasar Nusa Dua",
+  "type": "market",
+  "lat": -8.79614,
+  "lng": 115.21648,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung"
+ }
+]

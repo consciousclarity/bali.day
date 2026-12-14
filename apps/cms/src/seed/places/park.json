@@ -1,1 +1,695 @@
-[]
+[
+ {
+  "osm": "way/809858254",
+  "name": "airud park",
+  "type": "park",
+  "lat": -8.65736,
+  "lng": 115.19938,
+  "destination": "denpasar-city",
+  "area": "Tegal Kertha, Denpasar Barat, Denpasar",
+  "address": "Gunung Agung Gang Bumiayu 6",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/758183279",
+  "name": "Anugrah park",
+  "type": "park",
+  "lat": -8.67148,
+  "lng": 115.21545,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kelod, Denpasar Barat, Denpasar"
+ },
+ {
+  "osm": "way/1351864329",
+  "name": "Aurora Media Garden",
+  "type": "park",
+  "lat": -8.6286,
+  "lng": 115.09636,
+  "destination": "tanah-lot",
+  "area": "Beraban, Kediri, Tabanan"
+ },
+ {
+  "osm": "node/4177797989",
+  "name": "Bale Park",
+  "type": "park",
+  "lat": -8.65638,
+  "lng": 115.17454,
+  "destination": "seminyak",
+  "area": "Kerobokan, Kuta Utara, Badung",
+  "address": "Jl. Raya Kesambi"
+ },
+ {
+  "osm": "node/641637893",
+  "name": "Bali Butterfly Park",
+  "type": "park",
+  "lat": -8.47946,
+  "lng": 115.13463,
+  "destination": "tabanan",
+  "area": "Sesandan, Tabanan",
+  "openingHours": "08:00-17:00"
+ },
+ {
+  "osm": "way/751790414",
+  "name": "Bambu Indah Garden",
+  "type": "park",
+  "lat": -8.51194,
+  "lng": 115.23781,
+  "destination": "ubud",
+  "area": "Sayan, Ubud, Gianyar",
+  "address": "Jalan Baung Jl. Baung, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
+  "openingHours": "Mo-Fr 09:00-17:00"
+ },
+ {
+  "osm": "node/14024305323",
+  "name": "Beji Samuan Park",
+  "type": "park",
+  "lat": -8.45691,
+  "lng": 115.21235,
+  "destination": "badung-denpasar",
+  "area": "Carangsari, Petang, Badung"
+ },
+ {
+  "osm": "relation/19752612",
+  "name": "Bike Park Besakih",
+  "type": "park",
+  "lat": -8.36577,
+  "lng": 115.45534,
+  "destination": "karangasem",
+  "area": "Besakih, Rendang, Karangasem"
+ },
+ {
+  "osm": "way/632686468",
+  "name": "bumi perkemahan kampoeng peneng",
+  "type": "park",
+  "lat": -8.37973,
+  "lng": 115.19175,
+  "destination": "jatiluwih",
+  "area": "Mekarsari, Baturiti, Tabanan",
+  "address": "mekarsari baturiti tabanan"
+ },
+ {
+  "osm": "way/1108834900",
+  "name": "Emilys park",
+  "type": "park",
+  "lat": -8.37469,
+  "lng": 114.76982,
+  "destination": "jembrana",
+  "area": "Yehembang, Mendoyo, Jembrana"
+ },
+ {
+  "osm": "way/1569741300",
+  "name": "Garden of Hope",
+  "type": "park",
+  "lat": -8.80235,
+  "lng": 115.2386,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/750331131",
+  "name": "gunung agung park",
+  "type": "park",
+  "lat": -8.6551,
+  "lng": 115.20648,
+  "destination": "denpasar-city",
+  "area": "Pemecutan, Denpasar Barat, Denpasar",
+  "address": "Jalan Gunung Agung",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/260622582",
+  "name": "I Wayan Bulit Ground",
+  "type": "park",
+  "lat": -8.72576,
+  "lng": 115.23379,
+  "destination": "sanur",
+  "area": "Serangan, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "way/1069995506",
+  "name": "Kebun Raya Jagatnatha Jembrana",
+  "type": "park",
+  "lat": -8.35743,
+  "lng": 114.63892,
+  "destination": "negara",
+  "area": "Dauhwaru, Jembrana"
+ },
+ {
+  "osm": "way/719717656",
+  "name": "Lapangan Astina Blahbatuh",
+  "type": "park",
+  "lat": -8.56745,
+  "lng": 115.29392,
+  "destination": "sukawati",
+  "area": "Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "way/1584320923",
+  "name": "Lapangan Banyuwista",
+  "type": "park",
+  "lat": -8.15111,
+  "lng": 115.03816,
+  "destination": "lovina",
+  "area": "Kalibukbuk, Buleleng",
+  "address": "Jalan Kedasih"
+ },
+ {
+  "osm": "way/750361358",
+  "name": "lapangan bhineka",
+  "type": "park",
+  "lat": -8.62434,
+  "lng": 115.20388,
+  "destination": "denpasar-city",
+  "area": "Ubung Kaja, Denpasar Utara, Denpasar",
+  "address": "kertanegara ubung",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/204904037",
+  "name": "Lapangan Candra Bhuana",
+  "type": "park",
+  "lat": -8.44352,
+  "lng": 115.61413,
+  "destination": "karangasem",
+  "area": "Karangasem"
+ },
+ {
+  "osm": "way/1189088045",
+  "name": "Lapangan Dauhwaru",
+  "type": "park",
+  "lat": -8.36072,
+  "lng": 114.63938,
+  "destination": "negara",
+  "area": "Dauhwaru, Jembrana"
+ },
+ {
+  "osm": "way/963448120",
+  "name": "Lapangan Desa Sanur",
+  "type": "park",
+  "lat": -8.6834,
+  "lng": 115.25676,
+  "destination": "sanur",
+  "area": "Sanur, Denpasar Selatan, Denpasar",
+  "address": "Jalan Danau Buyan IV"
+ },
+ {
+  "osm": "way/964645722",
+  "name": "Lapangan Jambe",
+  "type": "park",
+  "lat": -8.53413,
+  "lng": 115.12253,
+  "destination": "tabanan",
+  "area": "Dajan Peken, Tabanan"
+ },
+ {
+  "osm": "way/543988154",
+  "name": "Lapangan Kapten Mudita",
+  "type": "park",
+  "lat": -8.46183,
+  "lng": 115.35332,
+  "destination": "bangli-city",
+  "area": "Kawan, Bangli"
+ },
+ {
+  "osm": "way/370830713",
+  "name": "Lapangan Lumintang",
+  "type": "park",
+  "lat": -8.63803,
+  "lng": 115.21301,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kaja, Denpasar Utara, Denpasar"
+ },
+ {
+  "osm": "way/964645724",
+  "name": "Lapangan Umum Alit Saputra",
+  "type": "park",
+  "lat": -8.53727,
+  "lng": 115.13601,
+  "destination": "tabanan",
+  "area": "Dajan Peken, Tabanan",
+  "goodFor": [
+   "kids"
+  ]
+ },
+ {
+  "osm": "node/13313188271",
+  "name": "Lapangan Umum Br Adat Dlod Blungbang",
+  "type": "park",
+  "lat": -8.43522,
+  "lng": 115.29366,
+  "destination": "gianyar",
+  "area": "Kenderan, Tegallalang, Gianyar"
+ },
+ {
+  "osm": "way/652239997",
+  "name": "Lapangan Umum Kerambitan",
+  "type": "park",
+  "lat": -8.54854,
+  "lng": 115.08143,
+  "destination": "tabanan",
+  "area": "Kerambitan, Tabanan"
+ },
+ {
+  "osm": "way/1082819609",
+  "name": "N2H Park",
+  "type": "park",
+  "lat": -8.7996,
+  "lng": 115.21304,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung",
+  "address": "Jl. Cemara VI",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/1105651361",
+  "name": "North Area Sacred Park",
+  "type": "park",
+  "lat": -8.501,
+  "lng": 115.41167,
+  "destination": "sidemen",
+  "area": "Tegak, Klungkung"
+ },
+ {
+  "osm": "way/1349928560",
+  "name": "Nuanu Creative City",
+  "type": "park",
+  "lat": -8.62722,
+  "lng": 115.0991,
+  "destination": "tanah-lot",
+  "area": "Beraban, Kediri, Tabanan",
+  "website": "https://www.nuanu.com/",
+  "goodFor": [
+   "kids"
+  ]
+ },
+ {
+  "osm": "way/815688609",
+  "name": "Palapa Park",
+  "type": "park",
+  "lat": -8.70182,
+  "lng": 115.2204,
+  "destination": "sanur",
+  "area": "Sesetan, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "node/9768785505",
+  "name": "Palapa XII B Park",
+  "type": "park",
+  "lat": -8.70553,
+  "lng": 115.2221,
+  "destination": "sanur",
+  "area": "Sesetan, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "way/747461905",
+  "name": "Park Desa Pemecutan Kaja",
+  "type": "park",
+  "lat": -8.64894,
+  "lng": 115.21017,
+  "destination": "denpasar-city",
+  "area": "Pemecutan Kaja, Denpasar Utara, Denpasar",
+  "address": "Jalan Sutomo 3",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/750329943",
+  "name": "park hayam wuruk",
+  "type": "park",
+  "lat": -8.65803,
+  "lng": 115.22407,
+  "destination": "denpasar-city",
+  "area": "Dangin Puri, Denpasar Timur, Denpasar",
+  "address": "Jalan Hayam Wuruk",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/750361359",
+  "name": "park sading",
+  "type": "park",
+  "lat": -8.60724,
+  "lng": 115.19399,
+  "destination": "denpasar-city",
+  "area": "Sading, Mengwi, Badung",
+  "address": "sading 0",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/751069732",
+  "name": "Puputan Park",
+  "type": "park",
+  "lat": -8.53619,
+  "lng": 115.40203,
+  "destination": "klungkung",
+  "area": "Semarapura Kelod, Klungkung",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/753182780",
+  "name": "Pura Beji Park",
+  "type": "park",
+  "lat": -8.52812,
+  "lng": 115.29551,
+  "destination": "ubud",
+  "area": "Bedulu, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "way/753499393",
+  "name": "Pura Gunung Sari Park",
+  "type": "park",
+  "lat": -8.52781,
+  "lng": 115.29811,
+  "destination": "ubud",
+  "area": "Bedulu, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "way/765617963",
+  "name": "Serangan Park",
+  "type": "park",
+  "lat": -8.72543,
+  "lng": 115.23118,
+  "destination": "sanur",
+  "area": "Serangan, Denpasar Selatan, Denpasar",
+  "address": "Tukad Punggawa 00",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/750361874",
+  "name": "taman banteng badung",
+  "type": "park",
+  "lat": -8.60065,
+  "lng": 115.18572,
+  "destination": "badung-denpasar",
+  "area": "Sempidi, Mengwi, Badung",
+  "address": "jalan sempidi 0",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "node/4180593715",
+  "name": "Taman Baruna Blok Anggrek",
+  "type": "park",
+  "lat": -8.77964,
+  "lng": 115.18405,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung",
+  "address": "Jalan Taman Baruna Blok Anggrek"
+ },
+ {
+  "osm": "way/765615909",
+  "name": "taman bermain anak denpasar",
+  "type": "park",
+  "lat": -8.65665,
+  "lng": 115.21717,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kangin, Denpasar Barat, Denpasar",
+  "address": "Jalan Udayana 00",
+  "openingHours": "24/7",
+  "goodFor": [
+   "kids"
+  ]
+ },
+ {
+  "osm": "way/544229222",
+  "name": "Taman Budaya Garuda Wisnu Kencana",
+  "type": "park",
+  "lat": -8.81039,
+  "lng": 115.16676,
+  "destination": "jimbaran",
+  "area": "Ungasan, Kuta Selatan, Badung",
+  "address": "Jl. Raya Uluwatu, Ungasan,",
+  "openingHours": "Mo-Su 08:00-22:00",
+  "wikidata": "Q1132052"
+ },
+ {
+  "osm": "way/496241461",
+  "name": "Taman Ciung Wanara",
+  "type": "park",
+  "lat": -8.54071,
+  "lng": 115.32266,
+  "destination": "gianyar",
+  "area": "Gianyar"
+ },
+ {
+  "osm": "node/8947558000",
+  "name": "Taman Dam Oongan",
+  "type": "park",
+  "lat": -8.63238,
+  "lng": 115.23315,
+  "destination": "denpasar-city",
+  "area": "Tonja, Denpasar Utara, Denpasar",
+  "address": "Jalan Noja Saraswati"
+ },
+ {
+  "osm": "way/751788153",
+  "name": "Taman Desa Sayan",
+  "type": "park",
+  "lat": -8.51895,
+  "lng": 115.23995,
+  "destination": "ubud",
+  "area": "Sayan, Ubud, Gianyar",
+  "address": "Jl. Raya Tebongkang Jl. Raya Tebongkang, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/375772885",
+  "name": "Taman Hortikultura Denpasar",
+  "type": "park",
+  "lat": -8.63803,
+  "lng": 115.21126,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kaja, Denpasar Utara, Denpasar"
+ },
+ {
+  "osm": "way/717054115",
+  "name": "Taman Janggan",
+  "type": "park",
+  "lat": -8.67318,
+  "lng": 115.23697,
+  "destination": "denpasar-city",
+  "area": "Sumerta Kelod, Denpasar Timur, Denpasar"
+ },
+ {
+  "osm": "way/822779889",
+  "name": "Taman Kerambitan",
+  "type": "park",
+  "lat": -8.5481,
+  "lng": 115.08186,
+  "destination": "tabanan",
+  "area": "Kerambitan, Tabanan"
+ },
+ {
+  "osm": "node/5926515804",
+  "name": "Taman Kertha Gosa",
+  "type": "park",
+  "lat": -8.53557,
+  "lng": 115.40333,
+  "destination": "klungkung",
+  "area": "Semarapura Kelod, Klungkung"
+ },
+ {
+  "osm": "way/375772848",
+  "name": "Taman Kota Denpasar",
+  "type": "park",
+  "lat": -8.63617,
+  "lng": 115.21311,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kaja, Denpasar Utara, Denpasar",
+  "goodFor": [
+   "kids"
+  ]
+ },
+ {
+  "osm": "node/9331946393",
+  "name": "Taman Kota Klungkung",
+  "type": "park",
+  "lat": -8.52517,
+  "lng": 115.40181,
+  "destination": "sidemen",
+  "area": "Semarapura Kaja, Klungkung",
+  "address": "Jl. Ahmad Yani No.4a"
+ },
+ {
+  "osm": "way/1069977715",
+  "name": "Taman Kota Pecangakan",
+  "type": "park",
+  "lat": -8.35805,
+  "lng": 114.63674,
+  "destination": "negara",
+  "area": "Dauhwaru, Jembrana",
+  "openingHours": "sunrise-sunset"
+ },
+ {
+  "osm": "way/648321757",
+  "name": "Taman Kota Singaraja",
+  "type": "park",
+  "lat": -8.11733,
+  "lng": 115.09136,
+  "destination": "buleleng",
+  "area": "Banjar Jawa, Buleleng"
+ },
+ {
+  "osm": "relation/12673263",
+  "name": "Taman Kota Tabanan",
+  "type": "park",
+  "lat": -8.53758,
+  "lng": 115.12641,
+  "destination": "tabanan",
+  "area": "Delod Peken, Tabanan",
+  "address": "Jalan Gunung Agung"
+ },
+ {
+  "osm": "way/912272626",
+  "name": "Taman Mumbul",
+  "type": "park",
+  "lat": -8.48418,
+  "lng": 115.21246,
+  "destination": "ubud",
+  "area": "Sangeh, Abiansemal, Badung"
+ },
+ {
+  "osm": "way/967033271",
+  "name": "Taman Narmada Bali Raja",
+  "type": "park",
+  "lat": -8.49999,
+  "lng": 115.34584,
+  "destination": "bangli-city",
+  "area": "Tamanbali, Bangli"
+ },
+ {
+  "osm": "relation/7938316",
+  "name": "Taman Nusa Bali",
+  "type": "park",
+  "lat": -8.53095,
+  "lng": 115.36004,
+  "destination": "gianyar",
+  "area": "Sidan, Gianyar",
+  "address": "Jl. Taman Bali – Banjarangkan, Banjar Blahpane Kelod, Desa Sidan, Sidan, Kec. Gianyar, Kabupaten Gianyar, Bali",
+  "website": "https://www.taman-nusa.com/",
+  "goodFor": [
+   "kids"
+  ]
+ },
+ {
+  "osm": "way/204907934",
+  "name": "Taman Pahlawan",
+  "type": "park",
+  "lat": -8.4475,
+  "lng": 115.60965,
+  "destination": "karangasem",
+  "area": "Karangasem"
+ },
+ {
+  "osm": "way/1070000978",
+  "name": "Taman Patung Dwinda",
+  "type": "park",
+  "lat": -8.35701,
+  "lng": 114.62266,
+  "destination": "negara",
+  "area": "Baler Bale Agung, Negara, Jembrana"
+ },
+ {
+  "osm": "way/734715051",
+  "name": "Taman Patung Rama",
+  "type": "park",
+  "lat": -8.60524,
+  "lng": 115.18597,
+  "destination": "denpasar-city",
+  "area": "Sempidi, Mengwi, Badung"
+ },
+ {
+  "osm": "way/371844098",
+  "name": "taman puspem badung",
+  "type": "park",
+  "lat": -8.60318,
+  "lng": 115.17854,
+  "destination": "canggu-berawa",
+  "area": "Dalung, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/376960003",
+  "name": "Taman Satrya Gatotkaca",
+  "type": "park",
+  "lat": -8.7443,
+  "lng": 115.17883,
+  "destination": "kuta",
+  "area": "Tuban, Kuta, Badung"
+ },
+ {
+  "osm": "way/1146848174",
+  "name": "Taman Segara Kerthi",
+  "type": "park",
+  "lat": -8.74026,
+  "lng": 115.20299,
+  "destination": "kuta",
+  "area": "Pedungan, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "way/849630429",
+  "name": "Taman Sekuta",
+  "type": "park",
+  "lat": -8.44368,
+  "lng": 115.60933,
+  "destination": "karangasem",
+  "area": "Karangasem",
+  "wikidata": "Q99516935"
+ },
+ {
+  "osm": "way/1071877180",
+  "name": "Taman Sri Wedari",
+  "type": "park",
+  "lat": -8.54044,
+  "lng": 115.13769,
+  "destination": "tabanan",
+  "area": "Delod Peken, Tabanan"
+ },
+ {
+  "osm": "way/734716738",
+  "name": "Taman Yuwana Asri",
+  "type": "park",
+  "lat": -8.11557,
+  "lng": 115.07696,
+  "destination": "lovina",
+  "area": "Banyuasri, Buleleng",
+  "address": "Jl Sudirman"
+ },
+ {
+  "osm": "way/818987454",
+  "name": "The Bhatara Park",
+  "type": "park",
+  "lat": -8.55171,
+  "lng": 115.4049,
+  "destination": "klungkung",
+  "area": "Tojan, Klungkung",
+  "address": "Perumahan 21",
+  "openingHours": "Mo-Su 09:00-21:00"
+ },
+ {
+  "osm": "way/818970562",
+  "name": "The Difable Statue Garden",
+  "type": "park",
+  "lat": -8.55189,
+  "lng": 115.40486,
+  "destination": "klungkung",
+  "area": "Tojan, Klungkung",
+  "address": "Perumahan 4",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/818987061",
+  "name": "Tojan Park",
+  "type": "park",
+  "lat": -8.55226,
+  "lng": 115.4048,
+  "destination": "klungkung",
+  "area": "Tojan, Klungkung",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/29567010",
+  "name": "Ulun Danu Bratan",
+  "type": "park",
+  "lat": -8.27498,
+  "lng": 115.16572,
+  "destination": "bedugul",
+  "area": "Candikuning, Baturiti, Tabanan"
+ }
+]

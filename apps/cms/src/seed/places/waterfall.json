@@ -1,1 +1,730 @@
-[]
+[
+ {
+  "osm": "node/4458688089",
+  "name": "Air Tejun Pengempu",
+  "type": "waterfall",
+  "lat": -8.46915,
+  "lng": 115.20281,
+  "destination": "tabanan",
+  "area": "Cau Belayu, Marga, Tabanan"
+ },
+ {
+  "osm": "node/275573945",
+  "name": "Air Terjun Aling-Aling",
+  "type": "waterfall",
+  "lat": -8.17679,
+  "lng": 115.10628,
+  "destination": "buleleng",
+  "area": "Sambangan, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/10951665479",
+  "name": "Air Terjun Grojogan",
+  "type": "waterfall",
+  "lat": -8.34001,
+  "lng": 114.74975,
+  "destination": "jembrana",
+  "area": "Yehembang Kauh, Mendoyo, Jembrana"
+ },
+ {
+  "osm": "node/4715189403",
+  "name": "Air Terjun Kembar",
+  "type": "waterfall",
+  "lat": -8.17319,
+  "lng": 115.10651,
+  "destination": "buleleng",
+  "area": "Sambangan, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/4388529390",
+  "name": "Air Terjun Kroya",
+  "type": "waterfall",
+  "lat": -8.17377,
+  "lng": 115.10659,
+  "destination": "buleleng",
+  "area": "Sambangan, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/9307536469",
+  "name": "Air Terjun Kuning",
+  "type": "waterfall",
+  "lat": -8.49111,
+  "lng": 115.36004,
+  "destination": "bangli-city",
+  "area": "Bebalang, Bangli"
+ },
+ {
+  "osm": "node/275573932",
+  "name": "Air Terjun Pucuk",
+  "type": "waterfall",
+  "lat": -8.17173,
+  "lng": 115.10633,
+  "destination": "buleleng",
+  "area": "Ambengan, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/10860037605",
+  "name": "Air terjun singsing",
+  "type": "waterfall",
+  "lat": -8.18559,
+  "lng": 115.00142,
+  "destination": "lovina",
+  "area": "Tigawasa, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/5131947801",
+  "name": "Air Terjun Tangkup Krisik",
+  "type": "waterfall",
+  "lat": -8.4575,
+  "lng": 115.38777,
+  "destination": "bangli-city",
+  "area": "Undisan, Tembuku, Bangli"
+ },
+ {
+  "osm": "node/275573613",
+  "name": "Air Terjun Tembok Barak",
+  "type": "waterfall",
+  "lat": -8.14438,
+  "lng": 115.10041,
+  "destination": "buleleng",
+  "area": "Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/5002610612",
+  "name": "Air Terjun Tukad Cepung",
+  "type": "waterfall",
+  "lat": -8.44232,
+  "lng": 115.3879,
+  "destination": "bangli-city",
+  "area": "Yangapi, Tembuku, Bangli"
+ },
+ {
+  "osm": "node/12255191575",
+  "name": "Alpha Gesing Waterfall",
+  "type": "waterfall",
+  "lat": -8.29231,
+  "lng": 115.06012,
+  "destination": "munduk",
+  "area": "Umejero, Busungbiu, Buleleng"
+ },
+ {
+  "osm": "node/6622178809",
+  "name": "Bandung Waterfall",
+  "type": "waterfall",
+  "lat": -8.51993,
+  "lng": 115.30812,
+  "destination": "ubud",
+  "area": "Siangan, Gianyar"
+ },
+ {
+  "osm": "node/12943966711",
+  "name": "Bangkiang Jaran Waterfall",
+  "type": "waterfall",
+  "lat": -8.512,
+  "lng": 115.32917,
+  "destination": "bangli-city",
+  "area": "Apuan, Susut, Bangli"
+ },
+ {
+  "osm": "node/7242489011",
+  "name": "Banyu Wana Amerta Waterfall",
+  "type": "waterfall",
+  "lat": -8.20849,
+  "lng": 115.11824,
+  "destination": "buleleng",
+  "area": "Wanagiri, Sukasada, Buleleng",
+  "wikidata": "Q122947425"
+ },
+ {
+  "osm": "node/4423304495",
+  "name": "Banyumala Waterfall",
+  "type": "waterfall",
+  "lat": -8.2173,
+  "lng": 115.10166,
+  "destination": "munduk",
+  "area": "Wanagiri, Sukasada, Buleleng",
+  "wikidata": "Q56392780"
+ },
+ {
+  "osm": "node/6395112628",
+  "name": "Beji Giriya waterfall",
+  "type": "waterfall",
+  "lat": -8.50232,
+  "lng": 115.21663,
+  "destination": "ubud",
+  "area": "Blahkiuh, Abiansemal, Badung"
+ },
+ {
+  "osm": "node/11949535126",
+  "name": "Belong Waterfall",
+  "type": "waterfall",
+  "lat": -8.25856,
+  "lng": 115.06844,
+  "destination": "munduk",
+  "area": "Gobleg, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/12249459034",
+  "name": "Bengbengan Waterfall",
+  "type": "waterfall",
+  "lat": -8.20225,
+  "lng": 115.1898,
+  "destination": "buleleng",
+  "area": "Lemukih, Sawan, Buleleng"
+ },
+ {
+  "osm": "node/3800990770",
+  "name": "Blahmantung",
+  "type": "waterfall",
+  "lat": -8.31974,
+  "lng": 115.04511,
+  "destination": "munduk",
+  "area": "Pujungan, Pupuan, Tabanan"
+ },
+ {
+  "osm": "node/5672710944",
+  "name": "Blahmantung Waterfall",
+  "type": "waterfall",
+  "lat": -8.29971,
+  "lng": 115.00171,
+  "destination": "buleleng",
+  "area": "Tinggarsari, Busungbiu, Buleleng"
+ },
+ {
+  "osm": "node/916035888",
+  "name": "Blemantung Waterfall",
+  "type": "waterfall",
+  "lat": -8.31779,
+  "lng": 115.04253,
+  "destination": "munduk",
+  "area": "Pujungan, Pupuan, Tabanan"
+ },
+ {
+  "osm": "node/7051032085",
+  "name": "Blue Lagoon (Puncak Sari waterfall)",
+  "type": "waterfall",
+  "lat": -8.1773,
+  "lng": 115.10635,
+  "destination": "buleleng",
+  "area": "Sambangan, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/13255303426",
+  "name": "Campuhan Antapan waterfall",
+  "type": "waterfall",
+  "lat": -8.35911,
+  "lng": 115.19477,
+  "destination": "tabanan",
+  "area": "Antapan, Baturiti, Tabanan"
+ },
+ {
+  "osm": "node/10798296369",
+  "name": "Cool Jacuzzi",
+  "type": "waterfall",
+  "lat": -8.18096,
+  "lng": 115.19011,
+  "destination": "buleleng",
+  "area": "Lemukih, Sawan, Buleleng"
+ },
+ {
+  "osm": "node/9498107572",
+  "name": "Dedari",
+  "type": "waterfall",
+  "lat": -8.49917,
+  "lng": 115.35664,
+  "destination": "bangli-city",
+  "area": "Nyalian, Banjarangkan, Klungkung"
+ },
+ {
+  "osm": "node/4060954014",
+  "name": "Fiji",
+  "type": "waterfall",
+  "lat": -8.18039,
+  "lng": 115.18129,
+  "destination": "buleleng",
+  "area": "Lemukih, Sawan, Buleleng"
+ },
+ {
+  "osm": "node/10701131105",
+  "name": "Gembleng Waterfall",
+  "type": "waterfall",
+  "lat": -8.49321,
+  "lng": 115.46229,
+  "destination": "sidemen",
+  "area": "Tri Eka Buana, Sidemen, Karangasem"
+ },
+ {
+  "osm": "node/12250525947",
+  "name": "Gitgit Waterfall",
+  "type": "waterfall",
+  "lat": -8.20388,
+  "lng": 115.13845,
+  "destination": "buleleng",
+  "area": "Gitgit, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/815318079",
+  "name": "Gitgit Waterfall",
+  "type": "waterfall",
+  "lat": -8.19356,
+  "lng": 115.13508,
+  "destination": "buleleng",
+  "area": "Gitgit, Sukasada, Buleleng",
+  "openingHours": "sunrise-sunset"
+ },
+ {
+  "osm": "node/5131947807",
+  "name": "Goa Giri Waterfall",
+  "type": "waterfall",
+  "lat": -8.46385,
+  "lng": 115.38866,
+  "destination": "bangli-city",
+  "area": "Nyanglan, Banjarangkan, Klungkung"
+ },
+ {
+  "osm": "node/7159969889",
+  "name": "Goa Raja waterfall",
+  "type": "waterfall",
+  "lat": -8.43843,
+  "lng": 115.37233,
+  "destination": "bangli-city",
+  "area": "Kubu, Bangli"
+ },
+ {
+  "osm": "node/4857772948",
+  "name": "Goa Rang Reng",
+  "type": "waterfall",
+  "lat": -8.5162,
+  "lng": 115.3313,
+  "destination": "gianyar",
+  "area": "Samplangan, Gianyar"
+ },
+ {
+  "osm": "node/6200138385",
+  "name": "Gobleg waterfall",
+  "type": "waterfall",
+  "lat": -8.23945,
+  "lng": 115.06491,
+  "destination": "munduk",
+  "area": "Gobleg, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/5952658647",
+  "name": "Golden Valley Waterfall",
+  "type": "waterfall",
+  "lat": -8.25422,
+  "lng": 115.07355,
+  "destination": "munduk",
+  "area": "Munduk, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/5791146575",
+  "name": "Jagasatru",
+  "type": "waterfall",
+  "lat": -8.45841,
+  "lng": 115.51062,
+  "destination": "karangasem",
+  "area": "Duda Timur, Selat, Karangasem"
+ },
+ {
+  "osm": "node/10973879426",
+  "name": "Jembong Waterfall, Ambengan",
+  "type": "waterfall",
+  "lat": -8.1887,
+  "lng": 115.11654,
+  "destination": "buleleng",
+  "area": "Ambengan, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/5235738818",
+  "name": "Kanto Lampo",
+  "type": "waterfall",
+  "lat": -8.53234,
+  "lng": 115.33298,
+  "destination": "gianyar",
+  "area": "Samplangan, Gianyar"
+ },
+ {
+  "osm": "node/5104298702",
+  "name": "Kanto Lampo II",
+  "type": "waterfall",
+  "lat": -8.53276,
+  "lng": 115.33307,
+  "destination": "gianyar",
+  "area": "Samplangan, Gianyar"
+ },
+ {
+  "osm": "node/5131948142",
+  "name": "Krisik Waterfall 1",
+  "type": "waterfall",
+  "lat": -8.45505,
+  "lng": 115.38676,
+  "destination": "bangli-city",
+  "area": "Tembuku, Bangli"
+ },
+ {
+  "osm": "node/10972315969",
+  "name": "Kutuh waterfall",
+  "type": "waterfall",
+  "lat": -8.16483,
+  "lng": 115.32071,
+  "destination": "bangli",
+  "area": "Kutuh, Kintamani, Bangli"
+ },
+ {
+  "osm": "node/5952658603",
+  "name": "Labuhan Kebo",
+  "type": "waterfall",
+  "lat": -8.25944,
+  "lng": 115.06693,
+  "destination": "munduk",
+  "area": "Gobleg, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/14161851901",
+  "name": "Leke Leke Waterfall",
+  "type": "waterfall",
+  "lat": -8.36509,
+  "lng": 115.19994,
+  "destination": "tabanan",
+  "area": "Antapan, Baturiti, Tabanan"
+ },
+ {
+  "osm": "node/11019724707",
+  "name": "Manuaba WaterFall",
+  "type": "waterfall",
+  "lat": -8.44338,
+  "lng": 115.29066,
+  "destination": "gianyar",
+  "area": "Kenderan, Tegallalang, Gianyar"
+ },
+ {
+  "osm": "node/5952657754",
+  "name": "Melanting Waterfall",
+  "type": "waterfall",
+  "lat": -8.26106,
+  "lng": 115.06177,
+  "destination": "munduk",
+  "area": "Munduk, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/10972366179",
+  "name": "Munduk / Red Coral",
+  "type": "waterfall",
+  "lat": -8.25711,
+  "lng": 115.07038,
+  "destination": "munduk",
+  "area": "Gobleg, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/11499512833",
+  "name": "Munduk Tutub Waterfall",
+  "type": "waterfall",
+  "lat": -8.25366,
+  "lng": 115.07938,
+  "destination": "munduk",
+  "area": "Munduk, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/5234482708",
+  "name": "Nungnung",
+  "type": "waterfall",
+  "lat": -8.32867,
+  "lng": 115.22919,
+  "destination": "badung-denpasar",
+  "area": "Belok/Sidan, Petang, Badung"
+ },
+ {
+  "osm": "node/12223898101",
+  "name": "Pangkung patas",
+  "type": "waterfall",
+  "lat": -8.41547,
+  "lng": 115.30347,
+  "destination": "gianyar",
+  "area": "Tampaksiring, Gianyar"
+ },
+ {
+  "osm": "node/5965469385",
+  "name": "Peguyangan",
+  "type": "waterfall",
+  "lat": -8.78144,
+  "lng": 115.51838,
+  "destination": "nusa-penida",
+  "area": "Batukandik, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "node/5599686522",
+  "name": "Pengibul",
+  "type": "waterfall",
+  "lat": -8.5022,
+  "lng": 115.32937,
+  "destination": "bangli-city",
+  "area": "Apuan, Susut, Bangli"
+ },
+ {
+  "osm": "node/13668170501",
+  "name": "Pondok Beji Waterfall",
+  "type": "waterfall",
+  "lat": -8.48748,
+  "lng": 115.22142,
+  "destination": "ubud",
+  "area": "Punggul, Abiansemal, Badung"
+ },
+ {
+  "osm": "node/5322112321",
+  "name": "Pucak Manik Waterfall",
+  "type": "waterfall",
+  "lat": -8.21288,
+  "lng": 115.10882,
+  "destination": "munduk",
+  "area": "Wanagiri, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/9929019095",
+  "name": "Sade waterfall",
+  "type": "waterfall",
+  "lat": -8.40531,
+  "lng": 115.0283,
+  "destination": "tabanan",
+  "area": "Belimbing, Pupuan, Tabanan"
+ },
+ {
+  "osm": "node/10958627775",
+  "name": "Sathipala",
+  "type": "waterfall",
+  "lat": -8.28645,
+  "lng": 115.02436,
+  "destination": "munduk",
+  "area": "Bengkel, Busungbiu, Buleleng"
+ },
+ {
+  "osm": "node/8292430004",
+  "name": "Sayan",
+  "type": "waterfall",
+  "lat": -8.47948,
+  "lng": 115.24417,
+  "destination": "ubud",
+  "area": "Bongkasa Pertiwi, Abiansemal, Badung"
+ },
+ {
+  "osm": "node/1757186004",
+  "name": "Sekumpul Waterfall",
+  "type": "waterfall",
+  "lat": -8.17781,
+  "lng": 115.18269,
+  "destination": "buleleng",
+  "area": "Lemukih, Sawan, Buleleng"
+ },
+ {
+  "osm": "node/10956195887",
+  "name": "Sidi Tapa Waterfall",
+  "type": "waterfall",
+  "lat": -8.35371,
+  "lng": 114.70375,
+  "destination": "jembrana",
+  "area": "Tegalcangkring, Mendoyo, Jembrana"
+ },
+ {
+  "osm": "node/7242484495",
+  "name": "Single Waterfall",
+  "type": "waterfall",
+  "lat": -8.20891,
+  "lng": 115.11836,
+  "destination": "buleleng",
+  "area": "Wanagiri, Sukasada, Buleleng",
+  "wikidata": "Q122947626"
+ },
+ {
+  "osm": "node/7242452881",
+  "name": "Spray Waterfall",
+  "type": "waterfall",
+  "lat": -8.20689,
+  "lng": 115.11755,
+  "destination": "buleleng",
+  "area": "Wanagiri, Sukasada, Buleleng",
+  "wikidata": "Q122947707"
+ },
+ {
+  "osm": "node/6227236093",
+  "name": "Sumampan Waterfall",
+  "type": "waterfall",
+  "lat": -8.55177,
+  "lng": 115.29212,
+  "destination": "sukawati",
+  "area": "Buruan, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "node/7252090985",
+  "name": "Suwat",
+  "type": "waterfall",
+  "lat": -8.4863,
+  "lng": 115.31803,
+  "destination": "bangli-city",
+  "area": "Suwat, Gianyar"
+ },
+ {
+  "osm": "node/1454965010",
+  "name": "Tegenungan Blangsinga",
+  "type": "waterfall",
+  "lat": -8.57523,
+  "lng": 115.2907,
+  "destination": "sukawati",
+  "area": "Saba, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "node/5908936131",
+  "name": "telaga waja waterfall",
+  "type": "waterfall",
+  "lat": -8.44588,
+  "lng": 115.43427,
+  "destination": "sidemen",
+  "area": "Rendang, Karangasem"
+ },
+ {
+  "osm": "node/9926638362",
+  "name": "Tibu Sampi",
+  "type": "waterfall",
+  "lat": -8.43446,
+  "lng": 115.06595,
+  "destination": "tabanan",
+  "area": "Gunung Salak, Selemadeg Timur, Tabanan"
+ },
+ {
+  "osm": "node/4858759616",
+  "name": "Tibumana",
+  "type": "waterfall",
+  "lat": -8.5068,
+  "lng": 115.33306,
+  "destination": "bangli-city",
+  "area": "Apuan, Susut, Bangli"
+ },
+ {
+  "osm": "node/4594408649",
+  "name": "Tibumana Small Waterfall",
+  "type": "waterfall",
+  "lat": -8.50754,
+  "lng": 115.33268,
+  "destination": "bangli-city",
+  "area": "Apuan, Susut, Bangli"
+ },
+ {
+  "osm": "node/12249479876",
+  "name": "Tirta Buana Waterfall",
+  "type": "waterfall",
+  "lat": -8.20597,
+  "lng": 115.16132,
+  "destination": "buleleng",
+  "area": "Pegadungan, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/10973997497",
+  "name": "Tukad basak",
+  "type": "waterfall",
+  "lat": -8.19423,
+  "lng": 115.06742,
+  "destination": "lovina",
+  "area": "Selat, Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/428804451",
+  "name": "Twin Waterfall",
+  "type": "waterfall",
+  "lat": -8.2047,
+  "lng": 115.1382,
+  "destination": "buleleng",
+  "area": "Gitgit, Sukasada, Buleleng",
+  "openingHours": "sunrise-sunset",
+  "wikidata": "Q37648"
+ },
+ {
+  "osm": "node/7242469701",
+  "name": "Two Waterfall",
+  "type": "waterfall",
+  "lat": -8.20702,
+  "lng": 115.11867,
+  "destination": "buleleng",
+  "area": "Wanagiri, Sukasada, Buleleng",
+  "wikidata": "Q122947830"
+ },
+ {
+  "osm": "node/12173126921",
+  "name": "Ulu Petanu",
+  "type": "waterfall",
+  "lat": -8.41484,
+  "lng": 115.3018,
+  "destination": "gianyar",
+  "area": "Kedisan, Tegallalang, Gianyar"
+ },
+ {
+  "osm": "node/5658028215",
+  "name": "Wana Ayu",
+  "type": "waterfall",
+  "lat": -8.15617,
+  "lng": 115.11669,
+  "destination": "buleleng",
+  "area": "Sukasada, Buleleng"
+ },
+ {
+  "osm": "node/10001015917",
+  "name": "Waterfall Banyuatis",
+  "type": "waterfall",
+  "lat": -8.26728,
+  "lng": 115.03299,
+  "destination": "munduk",
+  "area": "Banyuatis, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/7502862985",
+  "name": "Waterfall Seganing",
+  "type": "waterfall",
+  "lat": -8.76097,
+  "lng": 115.48654,
+  "destination": "klungkung",
+  "area": "Bunga Mekar, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "node/9557048929",
+  "name": "Yeh Hoo",
+  "type": "waterfall",
+  "lat": -8.35973,
+  "lng": 115.13699,
+  "destination": "jatiluwih",
+  "area": "Senganan, Penebel, Tabanan"
+ },
+ {
+  "osm": "node/5636349141",
+  "name": "Yeh Labuh - lower waterfall",
+  "type": "waterfall",
+  "lat": -8.4615,
+  "lng": 115.53071,
+  "destination": "candidasa",
+  "area": "Selumbung, Manggis, Karangasem"
+ },
+ {
+  "osm": "node/5636349140",
+  "name": "Yeh Labuh - upper waterfall",
+  "type": "waterfall",
+  "lat": -8.46059,
+  "lng": 115.53031,
+  "destination": "candidasa",
+  "area": "Selumbung, Manggis, Karangasem"
+ },
+ {
+  "osm": "node/2327930795",
+  "name": "Yeh Mampeh",
+  "type": "waterfall",
+  "lat": -8.15425,
+  "lng": 115.36009,
+  "destination": "buleleng",
+  "area": "Les, Tejakula, Buleleng"
+ },
+ {
+  "osm": "node/5647299462",
+  "name": "Yeh Poh waterfall",
+  "type": "waterfall",
+  "lat": -8.46935,
+  "lng": 115.51511,
+  "destination": "karangasem",
+  "area": "Manggis, Karangasem"
+ }
+]

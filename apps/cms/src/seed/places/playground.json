@@ -1,1 +1,131 @@
-[]
+[
+ {
+  "osm": "way/583042478",
+  "name": "Alun-Alun Taman Nusa",
+  "type": "playground",
+  "lat": -8.52841,
+  "lng": 115.35869,
+  "destination": "gianyar",
+  "area": "Sidan, Gianyar"
+ },
+ {
+  "osm": "node/5728245270",
+  "name": "Anjungan Love",
+  "type": "playground",
+  "lat": -8.52856,
+  "lng": 115.35935,
+  "destination": "gianyar",
+  "area": "Sidan, Gianyar"
+ },
+ {
+  "osm": "node/13437165059",
+  "name": "Babaloon Playground",
+  "type": "playground",
+  "lat": -8.63754,
+  "lng": 115.14619,
+  "destination": "canggu-berawa",
+  "area": "Canggu, Kuta Utara, Badung",
+  "address": "Jalan Pantai Batu Bolong"
+ },
+ {
+  "osm": "way/241570819",
+  "name": "Children Court",
+  "type": "playground",
+  "lat": -8.56616,
+  "lng": 115.21359,
+  "destination": "badung-denpasar",
+  "area": "Sibangkaja, Abiansemal, Badung"
+ },
+ {
+  "osm": "node/9979180985",
+  "name": "Hide And Seek",
+  "type": "playground",
+  "lat": -8.70107,
+  "lng": 115.1794,
+  "destination": "legian",
+  "area": "Legian, Kuta, Badung"
+ },
+ {
+  "osm": "node/13688129101",
+  "name": "Nuanu Park Playground",
+  "type": "playground",
+  "lat": -8.6281,
+  "lng": 115.09884,
+  "destination": "tanah-lot",
+  "area": "Beraban, Kediri, Tabanan"
+ },
+ {
+  "osm": "node/13683562601",
+  "name": "Old style",
+  "type": "playground",
+  "lat": -8.64763,
+  "lng": 115.14616,
+  "destination": "canggu-berawa",
+  "area": "Tibubeneng, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/492726563",
+  "name": "Peek-a-boo Kids Cafe",
+  "type": "playground",
+  "lat": -8.67768,
+  "lng": 115.25834,
+  "destination": "sanur",
+  "area": "Sanur Kaja, Denpasar Selatan, Denpasar",
+  "address": "Jalan Bypass Ngurah Rai"
+ },
+ {
+  "osm": "node/6410721229",
+  "name": "Playground at Lapangan Puputan Badung I Gusti Ngurah Made Agung",
+  "type": "playground",
+  "lat": -8.65654,
+  "lng": 115.21717,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kangin, Denpasar Barat, Denpasar"
+ },
+ {
+  "osm": "node/6411023979",
+  "name": "Playground at Lapangan Puputan Margarana",
+  "type": "playground",
+  "lat": -8.67301,
+  "lng": 115.2351,
+  "destination": "denpasar-city",
+  "area": "Sumerta Kelod, Denpasar Timur, Denpasar"
+ },
+ {
+  "osm": "way/967289270",
+  "name": "Playground at Lapangan Umum Alit Saputra",
+  "type": "playground",
+  "lat": -8.5366,
+  "lng": 115.13568,
+  "destination": "tabanan",
+  "area": "Dajan Peken, Tabanan"
+ },
+ {
+  "osm": "node/13759134644",
+  "name": "Playground at Taman Kota Denpasar",
+  "type": "playground",
+  "lat": -8.63612,
+  "lng": 115.21347,
+  "destination": "denpasar-city",
+  "area": "Dauh Puri Kaja, Denpasar Utara, Denpasar"
+ },
+ {
+  "osm": "node/11466694046",
+  "name": "Taman Bermain Ijo Gading",
+  "type": "playground",
+  "lat": -8.35761,
+  "lng": 114.62442,
+  "destination": "negara",
+  "area": "Pendem, Jembrana"
+ },
+ {
+  "osm": "node/13685815303",
+  "name": "Unicorn playground",
+  "type": "playground",
+  "lat": -8.63934,
+  "lng": 115.13744,
+  "destination": "canggu-berawa",
+  "area": "Pererenan, Mengwi, Badung",
+  "openingHours": "Mo-Su 09:00-21:00"
+ }
+]

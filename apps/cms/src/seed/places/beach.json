@@ -1,1 +1,892 @@
-[]
+[
+ {
+  "osm": "relation/9880226",
+  "name": "Atuh Beach",
+  "type": "beach",
+  "lat": -8.77333,
+  "lng": 115.62158,
+  "destination": "klungkung",
+  "area": "Pejukutan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "node/2952600162",
+  "name": "Balian",
+  "type": "beach",
+  "lat": -8.5027,
+  "lng": 114.96435,
+  "destination": "tabanan",
+  "area": "Tabanan"
+ },
+ {
+  "osm": "node/11789623846",
+  "name": "Batu Barak Beach",
+  "type": "beach",
+  "lat": -8.84761,
+  "lng": 115.17578,
+  "destination": "ungasan",
+  "area": "Kutuh, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/5494234323",
+  "name": "Batubelig Beach",
+  "type": "beach",
+  "lat": -8.67334,
+  "lng": 115.14485,
+  "destination": "canggu-berawa",
+  "area": "Kerobokan Kelod, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/502831742",
+  "name": "Bias munjul beach",
+  "type": "beach",
+  "lat": -8.68907,
+  "lng": 115.46043,
+  "destination": "lembongan",
+  "area": "Lembongan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/256163823",
+  "name": "Bias Tugel",
+  "type": "beach",
+  "lat": -8.53632,
+  "lng": 115.50895,
+  "destination": "karangasem",
+  "area": "Karangasem"
+ },
+ {
+  "osm": "relation/9845879",
+  "name": "Bingin Beach",
+  "type": "beach",
+  "lat": -8.80567,
+  "lng": 115.11307,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/256163825",
+  "name": "Blue Lagoon",
+  "type": "beach",
+  "lat": -8.53,
+  "lng": 115.5132,
+  "destination": "candidasa",
+  "area": "Padangbai, Manggis, Karangasem"
+ },
+ {
+  "osm": "way/1240940205",
+  "name": "Bulian Beach",
+  "type": "beach",
+  "lat": -8.74217,
+  "lng": 115.45533,
+  "destination": "lembongan",
+  "area": "Bunga Mekar, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "relation/9864841",
+  "name": "Crystal Bay Beach",
+  "type": "beach",
+  "lat": -8.71526,
+  "lng": 115.45903,
+  "destination": "lembongan",
+  "area": "Sakti, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/239789275",
+  "name": "Diamond Beach",
+  "type": "beach",
+  "lat": -8.77614,
+  "lng": 115.61864,
+  "destination": "klungkung",
+  "area": "Pejukutan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/161818028",
+  "name": "Dream beach",
+  "type": "beach",
+  "lat": -8.69075,
+  "lng": 115.43344,
+  "destination": "lembongan",
+  "area": "Lembongan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "relation/9848424",
+  "name": "Dreamland Beach",
+  "type": "beach",
+  "lat": -8.79956,
+  "lng": 115.11764,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung",
+  "wikidata": "Q4261865"
+ },
+ {
+  "osm": "relation/17840124",
+  "name": "Echo Beach",
+  "type": "beach",
+  "lat": -8.65481,
+  "lng": 115.12489,
+  "destination": "canggu-berawa",
+  "area": "Canggu, Kuta Utara, Badung",
+  "address": "jalan Munduk Kedungu 03",
+  "openingHours": "Mo-Su 07:00-13:00, 14:00-20:00",
+  "website": "https://www.othreebeachbar.com/"
+ },
+ {
+  "osm": "relation/9849151",
+  "name": "Impossibles Beach",
+  "type": "beach",
+  "lat": -8.8076,
+  "lng": 115.10899,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/986320558",
+  "name": "Jimbaran Beach",
+  "type": "beach",
+  "lat": -8.78089,
+  "lng": 115.16392,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung",
+  "address": "Jl. Bukit Permai"
+ },
+ {
+  "osm": "way/830624100",
+  "name": "Kajane",
+  "type": "beach",
+  "lat": -8.23595,
+  "lng": 115.56155,
+  "destination": "karangasem",
+  "area": "Baturinggit, Kubu, Karangasem"
+ },
+ {
+  "osm": "way/1283234059",
+  "name": "Kaneko Beach",
+  "type": "beach",
+  "lat": -8.78021,
+  "lng": 115.14527,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/1266670606",
+  "name": "Karma Beach",
+  "type": "beach",
+  "lat": -8.84776,
+  "lng": 115.15298,
+  "destination": "ungasan",
+  "area": "Ungasan, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "relation/21391213",
+  "name": "Kedongan beach",
+  "type": "beach",
+  "lat": -8.76987,
+  "lng": 115.16863,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/521074419",
+  "name": "Kelan beach",
+  "type": "beach",
+  "lat": -8.75353,
+  "lng": 115.16428,
+  "destination": "kuta",
+  "area": "Tuban, Kuta, Badung"
+ },
+ {
+  "osm": "relation/9869698",
+  "name": "Kelingking Beach",
+  "type": "beach",
+  "lat": -8.75126,
+  "lng": 115.47313,
+  "destination": "klungkung",
+  "area": "Bunga Mekar, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/1280149420",
+  "name": "Kubu Beach",
+  "type": "beach",
+  "lat": -8.78941,
+  "lng": 115.13181,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/30904902",
+  "name": "Legian Beach",
+  "type": "beach",
+  "lat": -8.70335,
+  "lng": 115.16446,
+  "destination": "legian",
+  "area": "Legian, Kuta, Badung",
+  "goodFor": [
+   "surfing"
+  ]
+ },
+ {
+  "osm": "node/989926064",
+  "name": "Lipah Beach",
+  "type": "beach",
+  "lat": -8.35328,
+  "lng": 115.68947,
+  "destination": "amed",
+  "area": "Karangasem"
+ },
+ {
+  "osm": "way/1240940204",
+  "name": "Lumangan Beach",
+  "type": "beach",
+  "lat": -8.74034,
+  "lng": 115.45474,
+  "destination": "lembongan",
+  "area": "Bunga Mekar, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/1270582516",
+  "name": "Mak Mang Beach",
+  "type": "beach",
+  "lat": -8.84617,
+  "lng": 115.12087,
+  "destination": "ungasan",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/1375211074",
+  "name": "Mangrove beach",
+  "type": "beach",
+  "lat": -8.14516,
+  "lng": 114.53757,
+  "destination": "west-bali-national-park",
+  "area": "Buleleng"
+ },
+ {
+  "osm": "node/429570887",
+  "name": "Medewi Beach",
+  "type": "beach",
+  "lat": -8.41981,
+  "lng": 114.80522,
+  "destination": "jembrana",
+  "area": "Medewi, Pekutatan, Jembrana"
+ },
+ {
+  "osm": "way/132263223",
+  "name": "Melia Beach",
+  "type": "beach",
+  "lat": -8.78846,
+  "lng": 115.23022,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "relation/9832150",
+  "name": "Mushroom Beach",
+  "type": "beach",
+  "lat": -8.68176,
+  "lng": 115.43392,
+  "destination": "lembongan",
+  "area": "Klungkung"
+ },
+ {
+  "osm": "way/1139069363",
+  "name": "Nelayan Beach",
+  "type": "beach",
+  "lat": -8.66142,
+  "lng": 115.13296,
+  "destination": "canggu-berawa",
+  "area": "Canggu, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/404236273",
+  "name": "Nyang Nyang",
+  "type": "beach",
+  "lat": -8.83975,
+  "lng": 115.09433,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "relation/9816695",
+  "name": "Padang Bai Beach",
+  "type": "beach",
+  "lat": -8.5313,
+  "lng": 115.50891,
+  "destination": "candidasa",
+  "area": "Padangbai, Manggis, Karangasem"
+ },
+ {
+  "osm": "way/521070348",
+  "name": "Padang beach",
+  "type": "beach",
+  "lat": -8.84388,
+  "lng": 115.18928,
+  "destination": "ungasan",
+  "area": "Kutuh, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/13765559731",
+  "name": "Palisan Beach",
+  "type": "beach",
+  "lat": -8.13393,
+  "lng": 115.3776,
+  "destination": "buleleng",
+  "area": "Les, Tejakula, Buleleng"
+ },
+ {
+  "osm": "relation/9869699",
+  "name": "Paluang Beach",
+  "type": "beach",
+  "lat": -8.7518,
+  "lng": 115.47644,
+  "destination": "klungkung",
+  "area": "Bunga Mekar, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/42773044",
+  "name": "Pandan beach",
+  "type": "beach",
+  "lat": -8.71915,
+  "lng": 115.45606,
+  "destination": "lembongan",
+  "area": "Klungkung"
+ },
+ {
+  "osm": "way/128027878",
+  "name": "Pantai Balangan",
+  "type": "beach",
+  "lat": -8.79233,
+  "lng": 115.1232,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung",
+  "goodFor": [
+   "surfing"
+  ]
+ },
+ {
+  "osm": "relation/9865315",
+  "name": "Pantai Banana",
+  "type": "beach",
+  "lat": -8.70665,
+  "lng": 115.46503,
+  "destination": "lembongan",
+  "area": "Klungkung"
+ },
+ {
+  "osm": "node/10703647325",
+  "name": "Pantai Batu Bolong",
+  "type": "beach",
+  "lat": -8.65953,
+  "lng": 115.13014,
+  "destination": "canggu-berawa",
+  "area": "Canggu, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/1119410379",
+  "name": "Pantai Batu Mejan",
+  "type": "beach",
+  "lat": -8.49335,
+  "lng": 114.94922,
+  "destination": "tabanan",
+  "area": "Lalanglinggah, Selemadeg Barat, Tabanan"
+ },
+ {
+  "osm": "relation/9799758",
+  "name": "Pantai Canggu",
+  "type": "beach",
+  "lat": -8.66002,
+  "lng": 115.13074,
+  "destination": "canggu-berawa",
+  "area": "Canggu, Kuta Utara, Badung"
+ },
+ {
+  "osm": "node/9916910377",
+  "name": "Pantai Double Six",
+  "type": "beach",
+  "lat": -8.69738,
+  "lng": 115.16189,
+  "destination": "seminyak",
+  "area": "Seminyak, Kuta, Badung"
+ },
+ {
+  "osm": "way/440000058",
+  "name": "Pantai Jasri",
+  "type": "beach",
+  "lat": -8.47748,
+  "lng": 115.62285,
+  "destination": "candidasa",
+  "area": "Subagan, Karangasem"
+ },
+ {
+  "osm": "way/260602513",
+  "name": "Pantai Jerman",
+  "type": "beach",
+  "lat": -8.73415,
+  "lng": 115.16344,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "node/9767555882",
+  "name": "Pantai Kadunga",
+  "type": "beach",
+  "lat": -8.60922,
+  "lng": 115.08316,
+  "destination": "tanah-lot",
+  "area": "Tabanan"
+ },
+ {
+  "osm": "way/1227490276",
+  "name": "Pantai Kadunga",
+  "type": "beach",
+  "lat": -8.60594,
+  "lng": 115.08067,
+  "destination": "tanah-lot",
+  "area": "Tabanan"
+ },
+ {
+  "osm": "way/260605192",
+  "name": "Pantai Kuta",
+  "type": "beach",
+  "lat": -8.71821,
+  "lng": 115.16876,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "node/10168073660",
+  "name": "Pantai Lebih",
+  "type": "beach",
+  "lat": -8.58083,
+  "lng": 115.35566,
+  "destination": "gianyar",
+  "area": "Lebih, Gianyar"
+ },
+ {
+  "osm": "way/285154447",
+  "name": "Pantai Lovina",
+  "type": "beach",
+  "lat": -8.16092,
+  "lng": 115.02453,
+  "destination": "lovina",
+  "area": "Kalibukbuk, Buleleng",
+  "wikidata": "Q1872519"
+ },
+ {
+  "osm": "way/285363378",
+  "name": "Pantai Lovina",
+  "type": "beach",
+  "lat": -8.16305,
+  "lng": 115.02246,
+  "destination": "lovina",
+  "area": "Kaliasem, Banjar, Buleleng"
+ },
+ {
+  "osm": "node/6642512851",
+  "name": "Pantai Mahagiri",
+  "type": "beach",
+  "lat": -8.66334,
+  "lng": 115.45133,
+  "destination": "lembongan",
+  "area": "Jungutbatu, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "node/10168091216",
+  "name": "Pantai Masceti",
+  "type": "beach",
+  "lat": -8.59415,
+  "lng": 115.34657,
+  "destination": "sukawati",
+  "area": "Medahan, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "relation/9754137",
+  "name": "Pantai Melasti",
+  "type": "beach",
+  "lat": -8.84829,
+  "lng": 115.15757,
+  "destination": "ungasan",
+  "area": "Ungasan, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/1568645879",
+  "name": "Pantai Melisan",
+  "type": "beach",
+  "lat": -8.74013,
+  "lng": 115.16072,
+  "destination": "kuta",
+  "area": "Kuta, Badung"
+ },
+ {
+  "osm": "way/409075927",
+  "name": "Pantai Nunggalan",
+  "type": "beach",
+  "lat": -8.84428,
+  "lng": 115.10791,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "relation/3498598",
+  "name": "Pantai Nusa Dua",
+  "type": "beach",
+  "lat": -8.78846,
+  "lng": 115.23022,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung",
+  "wikidata": "Q277598"
+ },
+ {
+  "osm": "way/156791354",
+  "name": "Pantai Padang Padang",
+  "type": "beach",
+  "lat": -8.81122,
+  "lng": 115.10364,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung",
+  "address": "Jalan Labuan Sait - Pecatu",
+  "wikidata": "Q56392566"
+ },
+ {
+  "osm": "way/284984714",
+  "name": "Pantai Pandawa",
+  "type": "beach",
+  "lat": -8.8458,
+  "lng": 115.18509,
+  "destination": "ungasan",
+  "area": "Kutuh, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/545341140",
+  "name": "Pantai Pengembak",
+  "type": "beach",
+  "lat": -8.71297,
+  "lng": 115.24444,
+  "destination": "sanur",
+  "area": "Sanur Kauh, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "node/10168091215",
+  "name": "Pantai Pering",
+  "type": "beach",
+  "lat": -8.60875,
+  "lng": 115.32412,
+  "destination": "sukawati",
+  "area": "Pering, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "node/9916801439",
+  "name": "Pantai Petitenget",
+  "type": "beach",
+  "lat": -8.6822,
+  "lng": 115.15159,
+  "destination": "seminyak",
+  "area": "Kerobokan Kelod, Kuta Utara, Badung"
+ },
+ {
+  "osm": "way/1221590480",
+  "name": "Pantai Saba",
+  "type": "beach",
+  "lat": -8.61334,
+  "lng": 115.32119,
+  "destination": "sukawati",
+  "area": "Saba, Blahbatuh, Gianyar"
+ },
+ {
+  "osm": "relation/17822273",
+  "name": "Pantai Seminyak",
+  "type": "beach",
+  "lat": -8.68488,
+  "lng": 115.1528,
+  "destination": "seminyak",
+  "area": "Seminyak, Kuta, Badung"
+ },
+ {
+  "osm": "way/156791355",
+  "name": "Pantai Thomas",
+  "type": "beach",
+  "lat": -8.81233,
+  "lng": 115.09819,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/240130184",
+  "name": "Pantai Ujung",
+  "type": "beach",
+  "lat": -8.46574,
+  "lng": 115.63253,
+  "destination": "karangasem",
+  "area": "Tumbu, Karangasem"
+ },
+ {
+  "osm": "relation/9830652",
+  "name": "Paradise Beach",
+  "type": "beach",
+  "lat": -8.66895,
+  "lng": 115.44786,
+  "destination": "lembongan",
+  "area": "Jungutbatu, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/506979384",
+  "name": "Pasir Putih",
+  "type": "beach",
+  "lat": -8.13652,
+  "lng": 114.56203,
+  "destination": "buleleng",
+  "area": "Pejarakan, Gerokgak, Buleleng"
+ },
+ {
+  "osm": "node/5836156185",
+  "name": "Pasut Beach",
+  "type": "beach",
+  "lat": -8.5636,
+  "lng": 115.03664,
+  "destination": "tabanan",
+  "area": "Tabanan"
+ },
+ {
+  "osm": "node/13765559730",
+  "name": "Penyumbaan Beach",
+  "type": "beach",
+  "lat": -8.13159,
+  "lng": 115.37169,
+  "destination": "buleleng",
+  "area": "Les, Tejakula, Buleleng"
+ },
+ {
+  "osm": "way/260664583",
+  "name": "Pererenan Beach",
+  "type": "beach",
+  "lat": -8.65155,
+  "lng": 115.12113,
+  "destination": "canggu-berawa",
+  "area": "Pererenan, Mengwi, Badung"
+ },
+ {
+  "osm": "node/1572432793",
+  "name": "public beach",
+  "type": "beach",
+  "lat": -8.70402,
+  "lng": 115.26454,
+  "destination": "sanur",
+  "area": "Sanur, Denpasar Selatan, Denpasar"
+ },
+ {
+  "osm": "way/42773039",
+  "name": "Puyung Beach",
+  "type": "beach",
+  "lat": -8.72007,
+  "lng": 115.45348,
+  "destination": "lembongan",
+  "area": "Klungkung"
+ },
+ {
+  "osm": "way/1270336888",
+  "name": "Samsara Beach",
+  "type": "beach",
+  "lat": -8.8465,
+  "lng": 115.12826,
+  "destination": "ungasan",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "relation/9832148",
+  "name": "Sandy Bay",
+  "type": "beach",
+  "lat": -8.68901,
+  "lng": 115.42987,
+  "destination": "lembongan",
+  "area": "Lembongan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/240742100",
+  "name": "Sebele beach",
+  "type": "beach",
+  "lat": -8.77135,
+  "lng": 115.62628,
+  "destination": "klungkung",
+  "area": "Pejukutan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "relation/9904710",
+  "name": "Secret Beach",
+  "type": "beach",
+  "lat": -8.70908,
+  "lng": 115.44448,
+  "destination": "lembongan",
+  "area": "Lembongan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/1090242546",
+  "name": "Secret Point Beach",
+  "type": "beach",
+  "lat": -8.70645,
+  "lng": 115.43852,
+  "destination": "lembongan",
+  "area": "Lembongan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/1283234058",
+  "name": "Sempaning Beach",
+  "type": "beach",
+  "lat": -8.77977,
+  "lng": 115.14903,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/5680895021",
+  "name": "seseh beach",
+  "type": "beach",
+  "lat": -8.64791,
+  "lng": 115.11582,
+  "destination": "canggu-berawa",
+  "area": "Munggu, Mengwi, Badung"
+ },
+ {
+  "osm": "relation/9832152",
+  "name": "Song Lambung Beach",
+  "type": "beach",
+  "lat": -8.68005,
+  "lng": 115.44203,
+  "destination": "lembongan",
+  "area": "Klungkung"
+ },
+ {
+  "osm": "way/1571881272",
+  "name": "Srilangka Beach",
+  "type": "beach",
+  "lat": -8.79033,
+  "lng": 115.23107,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/13765559734",
+  "name": "Suananyar Beach",
+  "type": "beach",
+  "lat": -8.1291,
+  "lng": 115.36238,
+  "destination": "buleleng",
+  "area": "Les, Tejakula, Buleleng"
+ },
+ {
+  "osm": "way/468508102",
+  "name": "Suluban Surf Beach",
+  "type": "beach",
+  "lat": -8.81515,
+  "lng": 115.08857,
+  "destination": "uluwatu",
+  "area": "Pecatu, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "node/9784801377",
+  "name": "Sunset Beach Bar Pantai Legian",
+  "type": "beach",
+  "lat": -8.70088,
+  "lng": 115.16369,
+  "destination": "legian",
+  "area": "Legian, Kuta, Badung"
+ },
+ {
+  "osm": "way/239800582",
+  "name": "Suwehan Beach",
+  "type": "beach",
+  "lat": -8.79631,
+  "lng": 115.60552,
+  "destination": "klungkung",
+  "area": "Klungkung"
+ },
+ {
+  "osm": "way/82877705",
+  "name": "Taman Sari Beach",
+  "type": "beach",
+  "lat": -8.83024,
+  "lng": 115.21932,
+  "destination": "nusa-dua",
+  "area": "Benoa, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/287510157",
+  "name": "Tamarind Beach",
+  "type": "beach",
+  "lat": -8.6813,
+  "lng": 115.43894,
+  "destination": "lembongan",
+  "area": "Lembongan, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/491879061",
+  "name": "Tanah Lot Beach",
+  "type": "beach",
+  "lat": -8.61999,
+  "lng": 115.08679,
+  "destination": "tanah-lot",
+  "area": "Tabanan"
+ },
+ {
+  "osm": "way/165052263",
+  "name": "Tanjung Benoa",
+  "type": "beach",
+  "lat": -8.76574,
+  "lng": 115.22326,
+  "destination": "nusa-dua",
+  "area": "Tanjung Benoa, Kuta Selatan, Badung",
+  "wikidata": "Q277598"
+ },
+ {
+  "osm": "way/80911427",
+  "name": "Tegal Wangi Beach",
+  "type": "beach",
+  "lat": -8.78242,
+  "lng": 115.14078,
+  "destination": "jimbaran",
+  "area": "Jimbaran, Kuta Selatan, Badung"
+ },
+ {
+  "osm": "way/1448397092",
+  "name": "Temeling Beach",
+  "type": "beach",
+  "lat": -8.77084,
+  "lng": 115.49698,
+  "destination": "klungkung",
+  "area": "Klungkung"
+ },
+ {
+  "osm": "way/544365807",
+  "name": "The Ungasan",
+  "type": "beach",
+  "lat": -8.84627,
+  "lng": 115.14957,
+  "destination": "ungasan",
+  "area": "Pecatu, Ungasan, Badung",
+  "openingHours": "24/7"
+ },
+ {
+  "osm": "way/1269304904",
+  "name": "Timbis Beach",
+  "type": "beach",
+  "lat": -8.84221,
+  "lng": 115.19461,
+  "destination": "ungasan",
+  "area": "Badung"
+ },
+ {
+  "osm": "node/11530126723",
+  "name": "Turtle Beach",
+  "type": "beach",
+  "lat": -8.74586,
+  "lng": 115.46571,
+  "destination": "klungkung",
+  "area": "Bunga Mekar, Nusa Penida, Klungkung"
+ },
+ {
+  "osm": "way/210620150",
+  "name": "White sand beach / Virgin Beach",
+  "type": "beach",
+  "lat": -8.5001,
+  "lng": 115.61106,
+  "destination": "candidasa",
+  "area": "Bugbug, Karangasem"
+ }
+]
