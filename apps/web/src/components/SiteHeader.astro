@@ -1,6 +1,6 @@
 ---
 /**
- * Main navigation. Desktop: dropdown panels. Mobile (< 960px): "Menu" opens a full-height panel
+ * Main navigation. Desktop: dropdown panels. Mobile (< 1100px): "Menu" opens a full-height panel
  * with the same sections as accordions. Disclosure pattern (buttons with aria-expanded),
  * Escape closes and returns focus, clicking outside closes, one panel open at a time.
  */
@@ -60,10 +60,8 @@ import { t } from '../lib/i18n'
           </div>
         </li>
 
-        <li>
-          <a class="top-item" href="/today/" aria-current={current('/today/') && 'page'}>{t('header.today', "Today")}</a>
-          <a class="top-item" href="/events/" aria-current={current('/events/') && 'page'}>{t('header.events', "Events")}</a>
-        </li>
+        <li><a class="top-item" href="/today/" aria-current={current('/today/') && 'page'}>{t('header.today', "Today")}</a></li>
+        <li><a class="top-item" href="/events/" aria-current={current('/events/') && 'page'}>{t('header.events', "Events")}</a></li>
 
         <li>
           <a class="top-item" href="/living/" aria-current={current('/living/') && 'page'}>{t('header.living', "Living in Bali")}</a>
@@ -154,7 +152,7 @@ import { t } from '../lib/i18n'
     const menuToggle = root.querySelector<HTMLButtonElement>('[data-menu-toggle]')!
     const menu = root.querySelector<HTMLElement>('#site-menu')!
     const toggles = [...root.querySelectorAll<HTMLButtonElement>('.top-item[aria-controls]')]
-    const mobile = window.matchMedia('(max-width: 959px)')
+    const mobile = window.matchMedia('(max-width: 1099px)')
 
     const panelOf = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls')!)!
     const setPanel = (b: HTMLButtonElement, open: boolean) => {
@@ -213,15 +211,17 @@ import { t } from '../lib/i18n'
 <style is:global>
   .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
   .site-header .bar { max-width: var(--wrap); margin: 0 auto; padding: .6rem var(--gutter); display: flex; align-items: center; gap: 1rem; position: relative; }
-  .site-header .brand { font: 620 1.6rem/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; margin-right: auto; padding: .4rem 0; }
+  .site-header .brand { font: 620 1.6rem/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; margin-right: auto; padding: .4rem 0; white-space: nowrap; flex-shrink: 0; }
 
   .site-header .menu { display: flex; align-items: center; gap: .5rem; }
   .site-header .top { display: flex; align-items: center; gap: .15rem; list-style: none; margin: 0; padding: 0; }
-  .site-header .top > li { position: static; }
+  .site-header .top > li { position: static; flex-shrink: 0; }
+  .site-header .search { min-width: 0; flex-shrink: 1; }
+  .site-header .search input { min-width: 0; }
   .site-header .top-item {
     display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .8rem;
     font: 560 .97rem/1 var(--sans); color: var(--ink); background: none; border: 0; border-radius: var(--radius);
-    text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
   }
   .site-header .top-item:hover, .site-header .top-item[aria-expanded='true'] { background: var(--sand); }
   .site-header .top-item[aria-current='page'], .site-header .top-item[data-current='true'] { color: var(--accent-strong); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
@@ -274,15 +274,22 @@ import { t } from '../lib/i18n'
   .site-header .plan-list a { display: block; padding: .6rem .5rem; font-weight: 600; }
 
   .site-header .search { display: flex; align-items: center; background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius); padding-left: .9rem; margin-left: .5rem; }
-  .site-header .search input { border: 0; background: none; font: inherit; font-size: .92rem; width: 11rem; min-height: 40px; outline: none; }
+  .site-header .search input { border: 0; background: none; font: inherit; font-size: .92rem; width: clamp(6.5rem, 12vw, 11rem); min-height: 40px; outline: none; }
   .site-header .search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .site-header .search button { border: 0; background: none; color: var(--ink); width: 44px; height: 40px; display: grid; place-items: center; cursor: pointer; border-radius: var(--radius); }
 
   .site-header .menu-toggle { display: none; }
   .site-header .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+  /* Narrower desktops: tighter items so longer labels (German, Russian…) fit on one line. */
+  @media (min-width: 1100px) and (max-width: 1279px) {
+    .site-header .bar { gap: .5rem; }
+    .site-header .top-item { padding: 0 .55rem; font-size: .92rem; }
+    .site-header .menu { gap: .25rem; }
+  }
+
   /* ---------- Mobile & small tablet ---------- */
-  @media (max-width: 959px) {
+  @media (max-width: 1099px) {
     /* backdrop-filter would make the header the containing block of the fixed menu panel,
        squeezing the full-screen menu into the header's height. */
     .site-header { backdrop-filter: none; background: var(--paper); }
