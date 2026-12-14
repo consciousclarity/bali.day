@@ -31,6 +31,9 @@ function compare(where: string, en: string, tr: string | undefined, rich = false
     const tags = (s: string) => (s.match(/<s i="\d+">/g) ?? []).sort().join()
     if (tags(en) !== tags(tr)) warn(where, 'formatting tags changed (text will lose bold/links in this paragraph)')
     if (/<(?!\/?s[ >])/.test(tr.replace(/<s i="\d+">|<\/s>/g, ''))) err(where, 'unexpected markup')
+  } else {
+    const html = (s: string) => (s.match(/<\/?(?:a|strong|em|b|i|br|code|span)(?:\s[^>]*)?>/gi) ?? []).join()
+    if (html(en) !== html(tr)) err(where, `html tags ${html(en)} -> ${html(tr)}`)
   }
   for (const term of GLOSSARY) if (new RegExp(`\\b${term}\\b`).test(a) && !new RegExp(`\\b${term}\\b`, 'i').test(b)) warn(where, `term "${term}" not kept`)
   const nums = (s: string) => (s.match(/\d+/g) ?? []).sort().join()
@@ -42,7 +45,7 @@ function compare(where: string, en: string, tr: string | undefined, rich = false
   if (b.length > a.length * maxRatio + 20 || b.length < a.length * minRatio) warn(where, `length ${a.length} -> ${b.length}`)
 }
 
-const files = ['strings', 'temples', 'categories', 'events', 'tours', 'destinations'].filter((f) => !only.length || only.includes(f))
+const files = ['strings', 'temples', 'categories', 'events', 'pages', 'tours', 'destinations'].filter((f) => !only.length || only.includes(f))
 for (const f of files) {
   const tp = join(dir, lang, `${f}.json`)
   if (!existsSync(tp)) { console.log(`--    ${f}: not translated yet`); continue }
