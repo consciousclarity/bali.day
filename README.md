@@ -51,7 +51,9 @@ Production applies pending migrations automatically on start.
 ## Deployment (Hostinger VPS)
 
 - Deployed as Docker project `bali-day` through Hostinger's Docker manager using `deploy/vps.compose.yml`.
-  Images build on the server from this public repo (`GIT_REF`, default `main`); redeploying the project rebuilds.
+  Every push to `main` runs `.github/workflows/images.yml` (typecheck + `i18n-check`), then builds and publishes
+  `ghcr.io/consciousclarity/bali-day-cms` and `ghcr.io/consciousclarity/bali-day-web` tagged `:latest` and `:sha-<short>`.
+  Redeploying in Hostinger pulls `:latest` (or set `IMAGE_TAG=sha-<short>` to pin/roll back).
 - Postgres: database `bali_day`, user `bali_day_app` on `shared-postgres` (`/home/deploy/shared`).
 - Secrets (`DATABASE_URI`, `PAYLOAD_SECRET`) live only in the project's environment on the server.
 - Host Caddy: `cms.bali.day` → `127.0.0.1:4401`; `bali.day` → `127.0.0.1:4400`; `stats.bali.day` → `127.0.0.1:4410` (Umami, Docker project `bali-day-stats`, site file `/etc/caddy/sites/stats.bali.day.caddy`).

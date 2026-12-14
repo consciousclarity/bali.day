@@ -1,19 +1,20 @@
 # Production stack for the Hostinger VPS, deployed with Hostinger's Docker manager
-# (project "bali-day"). Images are built on the server straight from this public repo,
-# so no registry or SSH is needed. Variables come from the project's .env on the server.
-# To ship a new version, set GIT_REF to the commit SHA and redeploy (new tag = fresh build).
+# (project "bali-day"). Prebuilt images are built and checked by GitHub Actions on every
+# push to main and published to GitHub Container Registry (GHCR), so the VPS only pulls
+# verified images and never builds Next.js/Astro on production.
+#
+# Normal deploy: click Deploy / Redeploy in Hostinger (pulls :latest).
+# Instant rollback: set IMAGE_TAG=sha-<7-char-sha> in the project's env vars and redeploy.
 #
 #   cms  -> 127.0.0.1:4401  (Caddy: cms.bali.day)
-#   web  -> 127.0.0.1:4400  (Caddy: bali.day, at launch)
+#   web  -> 127.0.0.1:4400  (Caddy: bali.day)
 
 name: bali-day
 
 services:
   cms:
-    build:
-      context: https://github.com/consciousclarity/bali.day.git#${GIT_REF:-main}
-      dockerfile: apps/cms/Dockerfile
-    image: bali-day-cms:${GIT_REF:-main}
+    image: ghcr.io/consciousclarity/bali-day-cms:${IMAGE_TAG:-latest}
+    pull_policy: always
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -41,10 +42,8 @@ services:
       retries: 5
 
   web:
-    build:
-      context: https://github.com/consciousclarity/bali.day.git#${GIT_REF:-main}
-      dockerfile: apps/web/Dockerfile
-    image: bali-day-web:${GIT_REF:-main}
+    image: ghcr.io/consciousclarity/bali-day-web:${IMAGE_TAG:-latest}
+    pull_policy: always
     restart: unless-stopped
     environment:
       CMS_URL: http://cms:3001
@@ -56,6 +55,12 @@ services:
     ports: ["127.0.0.1:4400:4321"]
     depends_on:
       cms: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4321/today.json').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
 
 volumes:
   cms-media:
