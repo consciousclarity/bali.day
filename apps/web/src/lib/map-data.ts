@@ -21,8 +21,9 @@ import { currentLocale, intlLocale, localePath, t as tr } from './i18n'
 import { shortTitle } from './nav'
 import { getTemples, KIND_LABEL, nextOdalan, VISITOR_LABEL } from './odalan'
 import { addDays, baliDay, baliTodayKey, ceremonyName } from './today'
+import { directionsUrl, getPlaces, isGuide, marketOn, placeHref, pointOf, TYPE_ORDER, TYPES, whereOf, type PlaceType } from './places'
 
-export type MapLayer = 'activity' | 'conditions' | 'temples' | 'places' | 'tours'
+export type MapLayer = 'activity' | 'conditions' | 'temples' | 'places' | 'spots' | 'tours'
 export type MapKind =
   | 'ceremony'
   | 'notice'
@@ -35,6 +36,7 @@ export type MapKind =
   | 'regency'
   | 'town'
   | 'tour'
+  | 'spot'
 
 export type MapTone = 'accent' | 'leaf' | 'urgent' | 'muted' | 'ink'
 
@@ -58,6 +60,8 @@ export type MapPoint = {
   nextDate?: string
   soon?: boolean
   categorySlugs?: string[]
+  /** Everyday places (layer 'spots'): beach, market, mall… */
+  spotType?: PlaceType
   price?: string
   duration?: string
   bookingUrl?: string
@@ -88,6 +92,8 @@ export type MapPayload = {
     warnings: { title: string; text: string; url: string }[]
   }
   categories: MapCategory[]
+  /** Place types that have places, in display order. */
+  spotTypes: { key: PlaceType; label: string }[]
   counts: Record<MapLayer, number>
   points: MapPoint[]
 }
@@ -463,6 +469,33 @@ export async function buildMapData(dateInput?: string | null): Promise<MapPayloa
     })
   }
 
+  /* ---------- 4b. Everyday places (beaches, markets, malls…) from OpenStreetMap ---------- */
+
+  const { places, dests } = await getPlaces()
+  for (const pl of places) {
+    const pt = pointOf(pl)
+    if (!pt) continue
+    const on = pl.type === 'market' && !(pl.marketDay ?? []).includes('daily') && marketOn(pl, date) === true
+    points.push({
+      id: `spot:${pl.slug}`,
+      layer: 'spots',
+      kind: 'spot',
+      spotType: pl.type,
+      lat: pt.lat,
+      lng: pt.lng,
+      region: regionFromPoint(pt),
+      title: pl.name,
+      subtitle: whereOf(pl, dests) || undefined,
+      summary: pl.excerpt ?? undefined,
+      href: localePath(placeHref(pl), lang),
+      image: isGuide(pl) ? imageUrl(pl.heroImage, 'thumb') : undefined,
+      badge: on ? tr('map.market-day', 'Market day') : TYPES[pl.type]().one,
+      tone: on ? 'accent' : 'leaf',
+      mapsUrl: directionsUrl(pl),
+    })
+  }
+  const spotTypes = TYPE_ORDER.filter((k) => places.some((pl) => pl.type === k)).map((k) => ({ key: k, label: TYPES[k]().many }))
+
   /* ---------- 5. Tours (bookable experiences with affiliate links) ---------- */
 
   const tourPoints: MapPoint[] = []
@@ -519,6 +552,7 @@ export async function buildMapData(dateInput?: string | null): Promise<MapPayloa
     conditions: 0,
     temples: 0,
     places: 0,
+    spots: 0,
     tours: 0,
   }
   for (const p of points) counts[p.layer]++
@@ -546,6 +580,7 @@ export async function buildMapData(dateInput?: string | null): Promise<MapPayloa
       warnings: (cond?.warnings ?? []).map((w) => ({ title: w.title, text: w.text, url: w.url })),
     },
     categories: catalog.categories,
+    spotTypes,
     counts,
     points,
   }

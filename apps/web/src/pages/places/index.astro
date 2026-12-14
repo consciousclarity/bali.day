@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHead from '../../components/PageHead.astro'
+import { pawukon } from '../../lib/balinese'
+import { baliTodayKey } from '../../lib/today'
+import { t, intlLocale } from '../../lib/i18n'
+import { getPlaces, isGuide, marketDayMarkets, placeHref, TYPE_ORDER, TYPES, whereOf } from '../../lib/places'
+
+const today = baliTodayKey()
+const [y, m, d] = today.split('-').map(Number)
+const pw = pawukon(y, m, d)
+const { places, dests } = await getPlaces()
+const types = TYPE_ORDER.filter((k) => places.some((p) => p.type === k)).map((k) => ({ key: k, ...TYPES[k]() }))
+const marketsToday = marketDayMarkets(places, today).sort((a, b) => whereOf(a, dests).localeCompare(whereOf(b, dests)))
+const guides = places.filter(isGuide).sort((a, b) => a.name.localeCompare(b.name))
+const dateLabel = new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${today}T00:00:00Z`))
+---
+<Base
+  title={t('places.title', 'Beaches, markets and parks in Bali')}
+  description={t('places.description', 'Beaches, village and night markets, town squares, waterfalls, parks, playgrounds and malls across Bali, with opening hours, market days and directions.')}
+  noindex={!places.length}
+>
+  <PageHead
+    crumbs={[{ href: '/destinations/', label: t('places.crumb-destinations', 'Destinations') }]}
+    title={t('places.title', 'Beaches, markets and parks in Bali')}
+    lede={t('places.lede', 'The everyday places of the island: where to swim, shop, let the children play and see local life. Facts come from OpenStreetMap; the places we know well have a written guide.')}
+  />
+
+  {!places.length && <p class="empty">{t('places.empty', 'This section is being filled in. Check back soon.')}</p>}
+
+  {types.length > 0 && (
+    <nav class="types" aria-label={t('places.by-type', 'Places by type')}>
+      {types.map((k) => (
+        <a class="type" href={`/places/${k.path}/`}>
+          <h2>{k.many}</h2>
+          <p>{k.intro}</p>
+        </a>
+      ))}
+    </nav>
+  )}
+
+  {places.some((p) => p.type === 'market' && (p.marketDay ?? []).length) && (
+    <section class="today" aria-labelledby="mt-h">
+      <h2 id="mt-h">{t('places.markets-today', 'Market day today')}</h2>
+      <p class="meta">{dateLabel} · {pw.pancawara}, {pw.triwara}. {t('places.market-week-note', 'Village markets follow the Balinese market week and are busiest on their own day.')}</p>
+      {marketsToday.length ? (
+        <ul class="chips">{marketsToday.map((p) => <li><a href={placeHref(p)}>{p.name}</a> <span>{whereOf(p, dests)}</span></li>)}</ul>
+      ) : (
+        <p>{t('places.no-markets-today', 'No market we list holds its market day today. Daily markets are open as usual.')}</p>
+      )}
+      <p><a href="/places/markets/">{t('places.all-markets', 'All markets →')}</a></p>
+    </section>
+  )}
+
+  {guides.length > 0 && (
+    <section class="guides" aria-labelledby="g-h">
+      <h2 id="g-h">{t('places.guides', 'Place guides')}</h2>
+      <ul>
+        {guides.map((p) => (
+          <li>
+            <a href={placeHref(p)}>{p.name}</a>
+            <span class="meta">{TYPES[p.type]().one} · {whereOf(p, dests)}</span>
+            {p.excerpt && <p class="clamp-2">{p.excerpt}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {places.length > 0 && (
+    <p class="credit">{t('places.osm-credit', 'Place data')} © <a href="https://www.openstreetmap.org/copyright" rel="noopener">{t('places.osm-contributors', 'OpenStreetMap contributors')}</a>. <a href="/map/?layers=spots">{t('places.see-map', 'See places on the map →')}</a></p>
+  )}
+</Base>
+
+<style>
+  .empty { color: var(--ink-2); }
+  .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .type { display: block; padding: var(--s-4) var(--s-4) var(--s-5) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .type h2 { font-size: var(--step-2); margin: 0 0 var(--s-1); }
+  .type:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); }
+  .type p { margin: 0; color: var(--ink-2); font-size: var(--step--1); }
+  .today { margin-top: var(--s-8); background: var(--sand); padding: var(--s-6); border-radius: var(--radius); }
+  .today h2, .guides h2 { font-size: var(--step-2); margin-top: 0; }
+  .meta { color: var(--muted); font-size: var(--step--1); }
+  .chips { list-style: none; padding: 0; margin: var(--s-3) 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  .chips a { font-weight: 600; }
+  .chips span { color: var(--muted); font-size: var(--step--1); }
+  .guides { margin-top: var(--s-8); }
+  .guides ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--s-5); }
+  .guides li a { font: 600 var(--step-1) / 1.3 var(--serif); }
+  .guides li .meta { display: block; }
+  .guides li p { margin: var(--s-1) 0 0; color: var(--ink-2); font-size: var(--step--1); }
+  .credit { margin-top: var(--s-8); color: var(--muted); font-size: var(--step--1); }
+</style>

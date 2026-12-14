@@ -1,0 +1,150 @@
+---
+import Base from '../../../layouts/Base.astro'
+import PageHead from '../../../components/PageHead.astro'
+import EmbedMap, { type EmbedMarker } from '../../../components/EmbedMap.astro'
+import { richTextToHtml } from '../../../lib/richtext'
+import { shortTitle } from '../../../lib/nav'
+import { baliTodayKey } from '../../../lib/today'
+import { t, intlLocale, localePath } from '../../../lib/i18n'
+import {
+  destOf, directionsUrl, FACILITY_LABEL, formatHours, formatKm, getPlaces, GOOD_FOR_LABEL, isGuide, km, marketDayText, marketOn, nextMarketDays, nextNyepi,
+  osmUrl, placeHref, pointOf, typeFromPath, TYPES, whereOf,
+} from '../../../lib/places'
+
+const { places, dests } = await getPlaces()
+const p = places.find((x) => x.slug === Astro.params.slug)
+if (!p) return Astro.rewrite('/404/')
+if (typeFromPath(Astro.params.type ?? '') !== p.type) return Astro.redirect(localePath(placeHref(p)), 301)
+
+const info = TYPES[p.type]()
+const guide = isGuide(p)
+const today = baliTodayKey()
+const dest = destOf(p, dests)
+const pt = pointOf(p)
+const where = [p.area, p.address].filter(Boolean).join(' · ') || whereOf(p, dests)
+const dateFmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+
+const marketDays = p.type === 'market' ? marketDayText(p) : ''
+const onToday = p.type === 'market' ? marketOn(p, today) : null
+const nextDays = p.type === 'market' ? nextMarketDays(p, today, 3) : []
+const nyepi = nextNyepi(today)
+const nyepiSoon = nyepi && (Date.parse(nyepi) - Date.parse(today)) / 86_400_000 <= 45
+
+// Nearest other places of any type, for the map and the "nearby" list.
+const nearby = pt
+  ? places
+      .filter((o) => o.id !== p.id)
+      .map((o) => ({ o, pt: pointOf(o) }))
+      .filter((x): x is { o: typeof p; pt: { lat: number; lng: number } } => x.pt !== null)
+      .map((x) => ({ ...x, d: km(pt, x.pt) }))
+      .filter((x) => x.d <= 8)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 8)
+  : []
+const markers: EmbedMarker[] = [
+  ...(pt ? [{ id: `place:${p.slug}`, lat: pt.lat, lng: pt.lng, title: p.name, subtitle: info.one, mapsUrl: directionsUrl(p), variant: 'accent' as const }] : []),
+  ...nearby.map(({ o, pt: q }) => ({ id: `place:${o.slug}`, lat: q.lat, lng: q.lng, title: o.name, subtitle: TYPES[o.type]().one, href: placeHref(o), mapsUrl: directionsUrl(o), variant: 'leaf' as const })),
+]
+
+const checked = p.lastChecked ? new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Makassar' }).format(new Date(p.lastChecked)) : null
+const sources = (p.sources ?? []).filter((s) => s.label)
+const description = p.seo?.description || p.excerpt || t('places.card-description', '{name}: {type} in {where}. Opening hours, facilities and directions.', { name: p.name, type: info.one.toLowerCase(), where: whereOf(p, dests) || 'Bali' })
+const SCHEMA: Record<string, string> = { beach: 'Beach', market: 'Place', mall: 'ShoppingCenter', playground: 'Playground', park: 'Park', square: 'Place', waterfall: 'TouristAttraction' }
+const jsonLd = guide && pt ? {
+  '@context': 'https://schema.org',
+  '@type': SCHEMA[p.type],
+  name: p.name,
+  description,
+  address: { '@type': 'PostalAddress', addressLocality: p.area?.split(',')[0] ?? undefined, addressRegion: 'Bali', addressCountry: 'ID' },
+  geo: { '@type': 'GeoCoordinates', latitude: pt.lat, longitude: pt.lng },
+  ...(p.openingHours ? { openingHours: p.openingHours } : {}),
+} : undefined
+---
+<Base title={p.seo?.title || `${p.name} · ${info.one}`} description={description} noindex={!guide} jsonLd={jsonLd}>
+  <PageHead
+    crumbs={[{ href: '/places/', label: t('places.crumb', 'Places') }, { href: `/places/${info.path}/`, label: info.many }]}
+    title={p.name}
+    meta={[info.one, whereOf(p, dests)].filter(Boolean).join(' · ')}
+    lede={p.excerpt}
+    media={p.heroImage}
+  />
+
+  <div class="layout">
+    <div class="main">
+      {p.type === 'market' && onToday === true && !(p.marketDay ?? []).includes('daily') && <p class="now">{t('places.market-on-today', 'Market day today.')}</p>}
+      {(p.type === 'mall' || p.type === 'market') && nyepi && nyepiSoon && <p class="cal">{t('places.nyepi-closed-one', 'Closed on Nyepi ({date}), like everything in Bali.', { date: dateFmt(nyepi) })}</p>}
+      {p.type === 'beach' && nyepi && nyepiSoon && <p class="cal">{t('places.melasti-one', 'Melasti processions may come to this beach in the days before Nyepi ({date}).', { date: dateFmt(nyepi) })}</p>}
+
+      {p.safety && <p class="safety"><strong>{t('places.safety', 'Safety')}:</strong> {p.safety}</p>}
+
+      {guide ? <div class="prose" set:html={richTextToHtml(p.body)} /> : (
+        <p class="card-note">{t('places.fact-card-note', 'A fact card from OpenStreetMap. We have not written a guide for this place yet, so check details locally.')}</p>
+      )}
+
+      {sources.length > 0 && (
+        <aside class="sources">
+          <h2>{t('guide.sources', 'Sources')}</h2>
+          <ul>{sources.map((s) => <li>{s.url ? <a href={s.url.startsWith('/') ? localePath(s.url) : s.url}>{s.label}</a> : s.label}</li>)}</ul>
+        </aside>
+      )}
+      {checked && <p class="meta">{t('guide.checked', 'Last checked {date}.', { date: checked })}</p>}
+    </div>
+
+    <aside class="facts" aria-label={t('places.facts', 'Facts')}>
+      <dl>
+        {where && <><dt>{t('places.where', 'Where')}</dt><dd>{where}{dest && <> · <a href={`/destinations/${dest.slug}/`}>{shortTitle(dest.title)}</a></>}</dd></>}
+        {marketDays && <><dt>{t('places.market-days', 'Market days')}</dt><dd>{marketDays}{p.marketHours ? ` · ${p.marketHours}` : ''}</dd></>}
+        {nextDays.length > 0 && <><dt>{t('places.next-market', 'Next market days')}</dt><dd>{nextDays.map(dateFmt).join(', ')}</dd></>}
+        {p.openingHours && <><dt>{t('places.hours', 'Opening hours')}</dt><dd>{formatHours(p.openingHours)}</dd></>}
+        {p.feeNote && <><dt>{t('places.fee', 'Fee')}</dt><dd>{p.feeNote}</dd></>}
+        {(p.facilities ?? []).length > 0 && <><dt>{t('places.facilities', 'Facilities')}</dt><dd>{(p.facilities ?? []).map(FACILITY_LABEL).join(', ')}</dd></>}
+        {(p.goodFor ?? []).length > 0 && <><dt>{t('places.good-for', 'Good for')}</dt><dd>{(p.goodFor ?? []).map(GOOD_FOR_LABEL).join(', ')}</dd></>}
+        {p.website && /^https?:\/\//.test(p.website) && <><dt>{t('places.website', 'Website')}</dt><dd><a href={p.website} rel="noopener nofollow">{p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd></>}
+      </dl>
+      <a class="btn" href={directionsUrl(p)} rel="noopener">{t('places.directions', 'Directions ↗')}</a>
+      <p class="osm">{t('places.osm-credit', 'Place data')} © <a href="https://www.openstreetmap.org/copyright" rel="noopener">{t('places.osm-contributors', 'OpenStreetMap contributors')}</a>. <a href={osmUrl(p)} rel="noopener">{t('places.osm-edit', 'See or correct it on OpenStreetMap')}</a></p>
+    </aside>
+  </div>
+
+  <EmbedMap markers={markers} height="22rem" singleZoom={15} ariaLabel={p.name} />
+
+  {nearby.length > 0 && (
+    <section class="nearby" aria-labelledby="nb-h">
+      <h2 id="nb-h">{t('places.nearby', 'Nearby')}</h2>
+      <ul>
+        {nearby.map(({ o, d }) => (
+          <li><a href={placeHref(o)}>{o.name}</a> <span class="meta">{TYPES[o.type]().one} · {formatKm(d)}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s-7); align-items: start; margin-bottom: var(--s-7); }
+  .main { max-width: 46rem; }
+  .now { font-weight: 600; color: var(--leaf); margin-top: 0; }
+  .cal, .safety { background: var(--sand); padding: var(--s-3) var(--s-4); border-radius: var(--radius); }
+  .safety { background: var(--accent-soft); }
+  .card-note { color: var(--ink-2); }
+  .prose :global(h2) { font-size: var(--step-3); margin-top: var(--s-7); }
+  .prose :global(h3) { font-size: var(--step-2); margin-top: var(--s-6); }
+  .prose :global(ul) { padding-left: 1.2em; }
+  .sources { margin-top: var(--s-7); background: var(--sand); border-radius: var(--radius); padding: var(--s-4) var(--s-5); }
+  .sources h2 { font-size: var(--step-1); margin-top: 0; }
+  .sources ul { padding-left: 1.2em; font-size: var(--step--1); margin-bottom: 0; }
+  .meta { color: var(--muted); font-size: var(--step--1); }
+  .facts { border-top: 1px solid var(--ink); padding-top: var(--s-3); }
+  .facts dl { margin: 0 0 var(--s-4); }
+  .facts dt { font-size: var(--step--2); font-weight: 600; color: var(--muted); margin-top: var(--s-3); }
+  .facts dd { margin: 0; }
+  .osm { font-size: var(--step--2); color: var(--muted); margin-top: var(--s-4); }
+  .nearby { margin-top: var(--s-7); border-top: 1px solid var(--ink); padding-top: var(--s-3); }
+  .nearby h2 { font-size: var(--step-2); }
+  .nearby ul { list-style: none; padding: 0; columns: 2 18rem; }
+  .nearby li { padding: var(--s-1) 0; break-inside: avoid; }
+  @media (max-width: 52rem) {
+    .layout { grid-template-columns: 1fr; }
+    .facts { order: -1; }
+  }
+</style>

@@ -71,6 +71,7 @@ export interface Config {
     destinations: Destination;
     events: Event;
     temples: Temple;
+    places: Place;
     notices: Notice;
     categories: Category;
     faqs: Faq;
@@ -90,6 +91,7 @@ export interface Config {
     destinations: DestinationsSelect<false> | DestinationsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     temples: TemplesSelect<false> | TemplesSelect<true>;
+    places: PlacesSelect<false> | PlacesSelect<true>;
     notices: NoticesSelect<false> | NoticesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
@@ -582,6 +584,115 @@ export interface Temple {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "places".
+ */
+export interface Place {
+  id: number;
+  /**
+   * The local name, as signposted (not translated).
+   */
+  name: string;
+  /**
+   * Leave empty to generate from name.
+   */
+  slug: string;
+  status?: ('draft' | 'published' | 'archived') | null;
+  /**
+   * For Indonesian and French: switch to Reviewed once a person has checked this translation.
+   */
+  translation?: ('machine' | 'reviewed') | null;
+  type: 'beach' | 'market' | 'mall' | 'playground' | 'park' | 'square' | 'waterfall';
+  /**
+   * The town or area on bali.day it belongs to.
+   */
+  destination?: (number | null) | Destination;
+  /**
+   * Village, district and regency, e.g. "Pererenan, Mengwi, Badung".
+   */
+  area?: string | null;
+  address?: string | null;
+  /**
+   * Bali only (lat −9.2…−8.0, lng 114.4…115.8).
+   */
+  geo?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  /**
+   * OpenStreetMap object, e.g. "way/123456". Set by the import.
+   */
+  osmRef?: string | null;
+  /**
+   * Wikidata ID, e.g. "Q123".
+   */
+  wikidata?: string | null;
+  /**
+   * In OpenStreetMap format, e.g. "Mo-Su 06:00-18:00".
+   */
+  openingHours?: string | null;
+  website?: string | null;
+  /**
+   * Market week days it is held (Balinese 5-day or 3-day week), or daily.
+   */
+  marketDay?: ('daily' | 'Umanis' | 'Paing' | 'Pon' | 'Wage' | 'Kliwon' | 'Pasah' | 'Beteng' | 'Kajeng')[] | null;
+  /**
+   * e.g. "05:00-10:00" or "17:00-23:00" for a night market.
+   */
+  marketHours?: string | null;
+  facilities?:
+    | ('parking' | 'toilets' | 'food' | 'shade' | 'lifeguard' | 'prayer-room' | 'wheelchair' | 'showers' | 'atm')[]
+    | null;
+  goodFor?: ('kids' | 'swimming' | 'surfing' | 'snorkelling' | 'sunset' | 'local-life')[] | null;
+  /**
+   * Entry or parking fee as signposted, e.g. "IDR 10,000 per person".
+   */
+  feeNote?: string | null;
+  /**
+   * Rip currents, red flags, slippery paths…
+   */
+  safety?: string | null;
+  excerpt?: string | null;
+  /**
+   * The written guide. A place with a body gets an indexed page; without, it is a fact card.
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  heroImage?: (number | null) | Media;
+  lastChecked?: string | null;
+  /**
+   * Where the written facts come from. OpenStreetMap is credited automatically.
+   */
+  sources?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    image?: (number | null) | Media;
+    noindex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "notices".
  */
 export interface Notice {
@@ -820,6 +931,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'temples';
         value: number | Temple;
+      } | null)
+    | ({
+        relationTo: 'places';
+        value: number | Place;
       } | null)
     | ({
         relationTo: 'notices';
@@ -1086,6 +1201,57 @@ export interface TemplesSelect<T extends boolean = true> {
     | {
         lat?: T;
         lng?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "places_select".
+ */
+export interface PlacesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  status?: T;
+  translation?: T;
+  type?: T;
+  destination?: T;
+  area?: T;
+  address?: T;
+  geo?:
+    | T
+    | {
+        lat?: T;
+        lng?: T;
+      };
+  osmRef?: T;
+  wikidata?: T;
+  openingHours?: T;
+  website?: T;
+  marketDay?: T;
+  marketHours?: T;
+  facilities?: T;
+  goodFor?: T;
+  feeNote?: T;
+  safety?: T;
+  excerpt?: T;
+  body?: T;
+  heroImage?: T;
+  lastChecked?: T;
+  sources?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
       };
   seo?:
     | T

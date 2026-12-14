@@ -1,0 +1,282 @@
+[
+ {
+  "slug": "amed",
+  "title": "Amed",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.3346,
+  "lng": 115.6475
+ },
+ {
+  "slug": "badung-denpasar",
+  "title": "Badung & Denpasar",
+  "kind": "regency",
+  "regency": "badung",
+  "lat": -8.65,
+  "lng": 115.185
+ },
+ {
+  "slug": "bangli",
+  "title": "Bangli",
+  "kind": "regency",
+  "regency": "bangli",
+  "lat": -8.4547,
+  "lng": 115.3549
+ },
+ {
+  "slug": "bangli-city",
+  "title": "Bangli City",
+  "kind": "town",
+  "regency": "bangli",
+  "lat": -8.4547,
+  "lng": 115.3549
+ },
+ {
+  "slug": "bedugul",
+  "title": "Bedugul",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.2752,
+  "lng": 115.1668
+ },
+ {
+  "slug": "buleleng",
+  "title": "Buleleng",
+  "kind": "regency",
+  "regency": "buleleng",
+  "lat": -8.112,
+  "lng": 115.0882
+ },
+ {
+  "slug": "candidasa",
+  "title": "Candidasa",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.5089,
+  "lng": 115.5681
+ },
+ {
+  "slug": "canggu-berawa",
+  "title": "Canggu & Berawa",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.6478,
+  "lng": 115.1385
+ },
+ {
+  "slug": "denpasar-city",
+  "title": "Denpasar",
+  "kind": "town",
+  "regency": "denpasar",
+  "lat": -8.6563,
+  "lng": 115.2167
+ },
+ {
+  "slug": "gianyar",
+  "title": "Gianyar",
+  "kind": "regency",
+  "regency": "gianyar",
+  "lat": -8.5375,
+  "lng": 115.3256
+ },
+ {
+  "slug": "jatiluwih",
+  "title": "Jatiluwih",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.3689,
+  "lng": 115.1317
+ },
+ {
+  "slug": "jembrana",
+  "title": "Jembrana",
+  "kind": "regency",
+  "regency": "jembrana",
+  "lat": -8.3539,
+  "lng": 114.6216
+ },
+ {
+  "slug": "jimbaran",
+  "title": "Jimbaran",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.7907,
+  "lng": 115.1605
+ },
+ {
+  "slug": "karangasem",
+  "title": "Karangasem",
+  "kind": "regency",
+  "regency": "karangasem",
+  "lat": -8.448,
+  "lng": 115.6126
+ },
+ {
+  "slug": "kintamani",
+  "title": "Kintamani",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.2414,
+  "lng": 115.3688
+ },
+ {
+  "slug": "klungkung",
+  "title": "Klungkung",
+  "kind": "regency",
+  "regency": "klungkung",
+  "lat": -8.535,
+  "lng": 115.4036
+ },
+ {
+  "slug": "kuta",
+  "title": "Kuta",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.7185,
+  "lng": 115.1686
+ },
+ {
+  "slug": "legian",
+  "title": "Legian",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.7048,
+  "lng": 115.1686
+ },
+ {
+  "slug": "lembongan",
+  "title": "Lembongan",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.6812,
+  "lng": 115.4446
+ },
+ {
+  "slug": "lovina",
+  "title": "Lovina",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.152,
+  "lng": 115.0253
+ },
+ {
+  "slug": "munduk",
+  "title": "Munduk",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.2683,
+  "lng": 115.0802
+ },
+ {
+  "slug": "negara",
+  "title": "Negara",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.3539,
+  "lng": 114.6216
+ },
+ {
+  "slug": "nusa-dua",
+  "title": "Nusa Dua",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.8005,
+  "lng": 115.2333
+ },
+ {
+  "slug": "nusa-penida",
+  "title": "Nusa Penida",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.7278,
+  "lng": 115.5444
+ },
+ {
+  "slug": "pemuteran",
+  "title": "Pemuteran",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.1449,
+  "lng": 114.6512
+ },
+ {
+  "slug": "sanur",
+  "title": "Sanur",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.691,
+  "lng": 115.2623
+ },
+ {
+  "slug": "seminyak",
+  "title": "Seminyak",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.6913,
+  "lng": 115.1682
+ },
+ {
+  "slug": "sidemen",
+  "title": "Sidemen",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.4833,
+  "lng": 115.4436
+ },
+ {
+  "slug": "sukawati",
+  "title": "Sukawati",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.5964,
+  "lng": 115.2836
+ },
+ {
+  "slug": "tabanan",
+  "title": "Tabanan",
+  "kind": "regency",
+  "regency": "tabanan",
+  "lat": -8.5413,
+  "lng": 115.1252
+ },
+ {
+  "slug": "tanah-lot",
+  "title": "Tanah Lot",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.6212,
+  "lng": 115.0868
+ },
+ {
+  "slug": "ubud",
+  "title": "Ubud",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.5069,
+  "lng": 115.2625
+ },
+ {
+  "slug": "uluwatu",
+  "title": "Uluwatu",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.8149,
+  "lng": 115.0884
+ },
+ {
+  "slug": "ungasan",
+  "title": "Ungasan",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.8318,
+  "lng": 115.1588
+ },
+ {
+  "slug": "west-bali-national-park",
+  "title": "West Bali National Park",
+  "kind": "town",
+  "regency": null,
+  "lat": -8.1333,
+  "lng": 114.4833
+ }
+]

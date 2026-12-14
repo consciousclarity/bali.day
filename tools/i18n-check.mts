@@ -45,7 +45,7 @@ function compare(where: string, en: string, tr: string | undefined, rich = false
   if (b.length > a.length * maxRatio + 20 || b.length < a.length * minRatio) warn(where, `length ${a.length} -> ${b.length}`)
 }
 
-const files = ['strings', 'temples', 'categories', 'events', 'pages', 'tours', 'destinations'].filter((f) => !only.length || only.includes(f))
+const files = ['strings', 'temples', 'categories', 'events', 'pages', 'places', 'tours', 'destinations'].filter((f) => !only.length || only.includes(f))
 for (const f of files) {
   const tp = join(dir, lang, `${f}.json`)
   if (!existsSync(tp)) { console.log(`--    ${f}: not translated yet`); continue }

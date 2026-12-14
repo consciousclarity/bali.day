@@ -1,0 +1,138 @@
+---
+import Base from '../../../layouts/Base.astro'
+import PageHead from '../../../components/PageHead.astro'
+import EmbedMap, { type EmbedMarker } from '../../../components/EmbedMap.astro'
+import { resolvePoint } from '../../../lib/geo'
+import { shortTitle } from '../../../lib/nav'
+import { baliTodayKey } from '../../../lib/today'
+import { t, intlLocale } from '../../../lib/i18n'
+import {
+  destOf, directionsUrl, formatHours, formatKm, getPlaces, isGuide, km, marketDayText, marketOn, nextNyepi, placeHref, pointOf, typeFromPath, TYPES, whereOf, type Place,
+} from '../../../lib/places'
+
+const type = typeFromPath(Astro.params.type ?? '')
+if (!type) return Astro.rewrite('/404/')
+const info = TYPES[type]()
+const today = baliTodayKey()
+const { places: all, dests } = await getPlaces()
+const places = all.filter((p) => p.type === type)
+
+// Areas that have places of this type, for the "near" links.
+const areaDests = [...new Map(places.map((p) => destOf(p, dests)).filter((d) => d !== undefined).map((d) => [d.slug, d])).values()].sort((a, b) => a.title.localeCompare(b.title))
+const nearSlug = Astro.url.searchParams.get('near') ?? ''
+const near = areaDests.find((d) => d.slug === nearSlug)
+const nearPt = near ? resolvePoint({ geo: near.geo, destinationSlug: near.slug }) : null
+
+type Row = { p: Place; dist?: number }
+let rows: Row[] = places.map((p) => ({ p }))
+if (near) {
+  rows = places
+    .map((p) => {
+      const pt = pointOf(p)
+      return { p, dist: pt && nearPt ? km(nearPt, pt) : undefined }
+    })
+    .filter((r) => destOf(r.p, dests)?.slug === near.slug || (r.dist !== undefined && r.dist <= 12))
+    .sort((a, b) => (a.dist ?? 99) - (b.dist ?? 99))
+}
+
+// Without a "near" filter, group by area so a long list stays readable.
+const groups = new Map<string, Row[]>()
+if (!near) {
+  for (const r of rows) {
+    const d = destOf(r.p, dests)
+    const key = d ? shortTitle(d.title) : t('places.elsewhere', 'Elsewhere in Bali')
+    groups.set(key, [...(groups.get(key) ?? []), r])
+  }
+}
+const groupList = [...groups.entries()].sort(([a], [b]) => (a === t('places.elsewhere', 'Elsewhere in Bali') ? 1 : b === t('places.elsewhere', 'Elsewhere in Bali') ? -1 : a.localeCompare(b)))
+
+const markers: EmbedMarker[] = rows
+  .map(({ p }) => ({ p, pt: pointOf(p) }))
+  .filter((x): x is { p: Place; pt: { lat: number; lng: number } } => x.pt !== null)
+  .slice(0, 600)
+  .map(({ p, pt }) => ({ id: `place:${p.slug}`, lat: pt.lat, lng: pt.lng, title: p.name, subtitle: whereOf(p, dests), href: placeHref(p), mapsUrl: directionsUrl(p), variant: isGuide(p) ? 'accent' : 'leaf' }))
+
+const nyepi = nextNyepi(today)
+const nyepiSoon = nyepi && (Date.parse(nyepi) - Date.parse(today)) / 86_400_000 <= 45
+const dateFmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
+
+const note = (p: Place): string => {
+  if (p.type === 'market') {
+    const md = marketDayText(p)
+    const on = marketOn(p, today)
+    return [md && `${t('places.market-day', 'Market day')}: ${md}`, on === true && !(p.marketDay ?? []).includes('daily') ? t('places.on-today', 'on today') : '', p.marketHours ?? ''].filter(Boolean).join(' · ')
+  }
+  return formatHours(p.openingHours)
+}
+const title = near ? t('places.type-near-title', '{type} near {place}', { type: info.many, place: shortTitle(near.title) }) : info.title
+---
+<Base title={title} description={info.intro} noindex={!places.length || Boolean(nearSlug)}>
+  <PageHead crumbs={[{ href: '/places/', label: t('places.crumb', 'Places') }]} title={title} lede={info.intro} />
+
+  {type === 'beach' && nyepi && nyepiSoon && (
+    <p class="cal">{t('places.melasti-note', 'Melasti: in the days before Nyepi ({date}) villages carry their temple treasures to the sea for purification. Beaches fill with processions; keep clear of the offerings and follow the pecalang (village guards).', { date: dateFmt(nyepi) })} <a href="/events/">{t('places.events-link', 'Events →')}</a></p>
+  )}
+  {(type === 'mall' || type === 'market') && nyepi && nyepiSoon && (
+    <p class="cal">{t('places.nyepi-closed', 'Nyepi ({date}): everything in Bali closes for the Day of Silence, and many shops close early the evening before.', { date: dateFmt(nyepi) })} <a href="/living/nyepi/">{t('places.nyepi-link', 'Nyepi guide →')}</a></p>
+  )}
+
+  {areaDests.length > 1 && (
+    <nav class="areas" aria-label={t('places.filter-area', 'Filter by area')}>
+      <a class:list={['pill', { active: !near }]} href={`/places/${info.path}/`}>{t('places.all-areas', 'All of Bali')}</a>
+      {areaDests.map((d) => <a class:list={['pill', { active: near?.slug === d.slug }]} href={`/places/${info.path}/?near=${d.slug}`}>{shortTitle(d.title)}</a>)}
+    </nav>
+  )}
+
+  <EmbedMap markers={markers} height="26rem" singleZoom={13} ariaLabel={title} actionHref={`/map/?layers=spots&spot=${type}`} actionLabel={t('places.open-map', 'Open the full map →')} />
+
+  {!rows.length && <p class="empty">{t('places.none-yet', 'Nothing listed here yet.')}</p>}
+
+  {near ? (
+    <ul class="list">
+      {rows.map(({ p, dist }) => (
+        <li class="row">
+          <div class="main">
+            <a class="name" href={placeHref(p)}>{p.name}</a>{isGuide(p) && <span class="tag">{t('places.guide', 'Guide')}</span>}
+            <span class="meta">{whereOf(p, dests)}{note(p) ? ` · ${note(p)}` : ''}</span>
+          </div>
+          {dist !== undefined && <span class="dist num">{formatKm(dist)}</span>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    groupList.map(([area, list]) => (
+      <section class="group">
+        <h2>{area}</h2>
+        <ul class="list">
+          {list.map(({ p }) => (
+            <li class="row">
+              <div class="main">
+                <a class="name" href={placeHref(p)}>{p.name}</a>{isGuide(p) && <span class="tag">{t('places.guide', 'Guide')}</span>}
+                <span class="meta">{[p.area?.split(',')[0], note(p)].filter(Boolean).join(' · ')}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )}
+
+  <p class="credit">{t('places.osm-credit', 'Place data')} © <a href="https://www.openstreetmap.org/copyright" rel="noopener">{t('places.osm-contributors', 'OpenStreetMap contributors')}</a>. {t('places.report', 'Something wrong or missing? Places can be corrected on OpenStreetMap.')}</p>
+</Base>
+
+<style>
+  .cal { background: var(--sand); padding: var(--s-4) var(--s-5); border-radius: var(--radius); max-width: 52rem; }
+  .areas { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0; }
+  .areas .active, .areas .active:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .empty { color: var(--ink-2); }
+  .group { margin-top: var(--s-7); }
+  .group h2 { font-size: var(--step-2); margin: 0 0 var(--s-2); }
+  .list { list-style: none; margin: var(--s-5) 0 0; padding: 0; border-top: 1px solid var(--ink); columns: 2 22rem; column-gap: var(--s-7); }
+  .group .list { margin-top: 0; }
+  .row { break-inside: avoid; display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .name { font-weight: 600; }
+  .tag { margin-left: var(--s-2); font-size: var(--step--2); font-weight: 600; color: var(--accent-strong); }
+  .meta { display: block; color: var(--muted); font-size: var(--step--1); }
+  .dist { color: var(--ink-2); font-size: var(--step--1); white-space: nowrap; }
+  .credit { margin-top: var(--s-8); color: var(--muted); font-size: var(--step--1); }
+</style>

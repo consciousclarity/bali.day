@@ -13,6 +13,8 @@ export type Nav = {
   thingsToDo: { all: NavLink; categories: NavLink[] }
   destinations: { bali: NavGroup[]; beyond: NavGroup[]; popular: NavLink[] }
   plan: NavLink[]
+  /** Beaches, markets and parks, once any are published. */
+  places: NavLink | null
   /** Not built yet. Flip to true (and add the route) when the map exists. */
   map: NavLink | null
 }
@@ -53,7 +55,7 @@ export async function getNav(): Promise<Nav> {
 }
 
 function empty(): Nav {
-  return { thingsToDo: { all: { href: '/tours/', label: 'All things to do' }, categories: [] }, destinations: { bali: [], beyond: [], popular: [] }, plan: [], map: { href: '/map/', label: t('nav.map', 'Map') } }
+  return { thingsToDo: { all: { href: '/tours/', label: 'All things to do' }, categories: [] }, destinations: { bali: [], beyond: [], popular: [] }, plan: [], places: null, map: { href: '/map/', label: t('nav.map', 'Map') } }
 }
 
 async function build(): Promise<Nav> {
@@ -63,6 +65,7 @@ async function build(): Promise<Nav> {
     list<Page>('pages', { limit: 100, depth: 0, 'where[slug][in]': PLAN_PAGES.map((p) => p.slug).join(',') }),
     list<{ id: number }>('faqs', { limit: 0, depth: 0 }),
   ])
+  const places = await list<{ id: number }>('places', { limit: 1, depth: 0 }).catch(() => ({ totalDocs: 0 }))
 
   // Categories only appear when at least one published tour uses them; a photo from one of those tours.
   const withTours = await Promise.all(
@@ -111,6 +114,7 @@ async function build(): Promise<Nav> {
       popular,
     },
     plan,
+    places: places.totalDocs > 0 ? { href: '/places/', label: t('nav.places', 'Beaches, markets and parks') } : null,
     map: { href: '/map/', label: t('nav.map', 'Map') },
   }
 }

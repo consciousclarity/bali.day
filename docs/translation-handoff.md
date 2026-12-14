@@ -51,7 +51,7 @@ Source (read only): `translations/en/<name>.json`. Target: `translations/<code>/
 
 **`strings.json`** holds the interface texts as a flat map: `{ "key": "English text" }`. In the target, use the same keys and the translated text, and keep the keys sorted.
 
-**`temples`, `categories`, `events`, `pages`, `tours` and `destinations`** hold arrays of entries (`pages` are the Living in Bali guides):
+**`temples`, `categories`, `events`, `pages`, `places`, `tours` and `destinations`** hold arrays of entries (`pages` are the Living in Bali guides; `places` are the written beach, market and park guides, whose names stay as they are):
 
 ```json
 { "id": 15, "slug": "sanur-village-festival-2027", "hash": "919abe296a",
@@ -61,7 +61,7 @@ Source (read only): `translations/en/<name>.json`. Target: `translations/<code>/
 
 In the target, write the same `id`, `slug` and `hash`, the translated `fields` (every field the English has), and a `body` array of the same length as the English, with one translated string per English string. Entries without a `body` in English have none in the target. Keep the entries in the same order as the English file, and never add entries that are not in it.
 
-**Order within a language:** `strings`, `categories`, `temples`, `events`, `pages`, `tours`, then `destinations` (the longest).
+**Order within a language:** `strings`, `categories`, `temples`, `events`, `pages`, `places`, `tours`, then `destinations` (the longest).
 
 **Indonesian is mostly done.** What is missing:
 - 11 new entries in `id/events.json` (the 2027 festivals). Keep the 4 already there.

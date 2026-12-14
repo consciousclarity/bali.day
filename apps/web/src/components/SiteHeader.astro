@@ -86,6 +86,7 @@ import { t } from '../lib/i18n'
                   ))}
                 </ul>
                 <a class="panel-all" href="/destinations/">{t('header.all-destinations', "All destinations →")}</a>
+                {nav.places && <a class="panel-all panel-places" href={nav.places.href}>{nav.places.label} →</a>}
               </section>
               <div class="mega-side">
                 {nav.destinations.popular.length > 0 && (
@@ -239,6 +240,7 @@ import { t } from '../lib/i18n'
   .site-header .panel a { color: var(--ink); text-decoration: none; }
   .site-header .panel a:hover .label, .site-header .panel a:hover, .site-header .region:hover { color: var(--accent-strong); text-decoration: underline; text-decoration-color: var(--accent); }
   .site-header .panel-heading { font: 600 var(--step--1)/1.2 var(--sans); color: var(--muted); margin: 0 0 .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  .site-header .panel-places { margin-left: 1.5rem; }
   .site-header .panel-all { display: inline-block; margin-top: 1rem; padding: .6rem 0; font-weight: 600; color: var(--ink) !important; text-decoration: underline !important; text-decoration-color: var(--accent) !important; }
 
   .site-header .mega { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 0 2rem; }

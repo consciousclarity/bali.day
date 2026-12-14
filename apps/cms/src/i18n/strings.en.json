@@ -1390,6 +1390,11 @@
   "context": "components/SiteFooter.astro"
  },
  {
+  "key": "footer.places",
+  "source": "Beaches, markets and parks",
+  "context": "components/SiteFooter.astro"
+ },
+ {
   "key": "footer.search",
   "source": "Search",
   "context": "components/SiteFooter.astro"
@@ -2565,6 +2570,11 @@
   "context": "pages/map/index.astro"
  },
  {
+  "key": "map.layer.spots",
+  "source": "Beaches, markets and parks",
+  "context": "pages/map/index.astro"
+ },
+ {
   "key": "map.layer.temples",
   "source": "Temples",
   "context": "pages/map/index.astro"
@@ -2595,6 +2605,11 @@
   "context": "pages/map/index.astro"
  },
  {
+  "key": "map.leg-spot",
+  "source": "Beach, market or park",
+  "context": "pages/map/index.astro"
+ },
+ {
   "key": "map.leg-temple",
   "source": "Temple",
   "context": "pages/map/index.astro"
@@ -2613,6 +2628,11 @@
   "key": "map.loading",
   "source": "Loading day…",
   "context": "pages/map/index.astro"
+ },
+ {
+  "key": "map.market-day",
+  "source": "Market day",
+  "context": "lib/map-data.ts"
  },
  {
   "key": "map.next-day",
@@ -2737,6 +2757,11 @@
  {
   "key": "nav.map",
   "source": "Map",
+  "context": "lib/nav.ts"
+ },
+ {
+  "key": "nav.places",
+  "source": "Beaches, markets and parks",
   "context": "lib/nav.ts"
  },
  {
@@ -3363,6 +3388,476 @@
   "key": "page-head.breadcrumb",
   "source": "Breadcrumb",
   "context": "components/PageHead.astro"
+ },
+ {
+  "key": "places.all-areas",
+  "source": "All of Bali",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.all-markets",
+  "source": "All markets →",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.beaches-intro",
+  "source": "Sand, surf and sunset spots around the island. Currents on the south and west coasts are strong: swim between the flags where there are lifeguards, and ask locally before you go in.",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.beaches-title",
+  "source": "Beaches in Bali",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.by-type",
+  "source": "Places by type",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.card-description",
+  "source": "{name}: {type} in {where}. Opening hours, facilities and directions.",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.crumb",
+  "source": "Places",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.crumb-destinations",
+  "source": "Destinations",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.description",
+  "source": "Beaches, village and night markets, town squares, waterfalls, parks, playgrounds and malls across Bali, with opening hours, market days and directions.",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.directions",
+  "source": "Directions ↗",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.elsewhere",
+  "source": "Elsewhere in Bali",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.empty",
+  "source": "This section is being filled in. Check back soon.",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.events-link",
+  "source": "Events →",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.fac.atm",
+  "source": "Cash machine",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.food",
+  "source": "Food and drinks",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.lifeguard",
+  "source": "Lifeguards",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.parking",
+  "source": "Parking",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.prayer-room",
+  "source": "Prayer room",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.shade",
+  "source": "Shade",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.showers",
+  "source": "Showers",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.toilets",
+  "source": "Toilets",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.fac.wheelchair",
+  "source": "Wheelchair access",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.facilities",
+  "source": "Facilities",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.fact-card-note",
+  "source": "A fact card from OpenStreetMap. We have not written a guide for this place yet, so check details locally.",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.facts",
+  "source": "Facts",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.fee",
+  "source": "Fee",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.filter-area",
+  "source": "Filter by area",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.good-for",
+  "source": "Good for",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.good.kids",
+  "source": "Children",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.good.local-life",
+  "source": "Local life",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.good.snorkelling",
+  "source": "Snorkelling",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.good.sunset",
+  "source": "Sunset",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.good.surfing",
+  "source": "Surfing",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.good.swimming",
+  "source": "Swimming",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.guide",
+  "source": "Guide",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.guides",
+  "source": "Place guides",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.hours",
+  "source": "Opening hours",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.hours-always",
+  "source": "Open day and night",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.hours-closed",
+  "source": "closed",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.hours-every-day",
+  "source": "Every day",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.lede",
+  "source": "The everyday places of the island: where to swim, shop, let the children play and see local life. Facts come from OpenStreetMap; the places we know well have a written guide.",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.malls-intro",
+  "source": "Air-conditioned shopping, supermarkets, cinemas and food courts. Everything closes for Nyepi, and hours can be shorter on major holy days.",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.malls-title",
+  "source": "Malls and shopping centres in Bali",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.market-daily",
+  "source": "Every day",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.market-day",
+  "source": "Market day",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.market-days",
+  "source": "Market days",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.market-on-today",
+  "source": "Market day today.",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.market-week-note",
+  "source": "Village markets follow the Balinese market week and are busiest on their own day.",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.markets-intro",
+  "source": "Morning markets for produce and offerings, night markets for food. Many village markets follow the Balinese market week and are busiest on their own market day.",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.markets-title",
+  "source": "Markets in Bali",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.markets-today",
+  "source": "Market day today",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.melasti-note",
+  "source": "Melasti: in the days before Nyepi ({date}) villages carry their temple treasures to the sea for purification. Beaches fill with processions; keep clear of the offerings and follow the pecalang (village guards).",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.melasti-one",
+  "source": "Melasti processions may come to this beach in the days before Nyepi ({date}).",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.nearby",
+  "source": "Nearby",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.next-market",
+  "source": "Next market days",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.no-markets-today",
+  "source": "No market we list holds its market day today. Daily markets are open as usual.",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.none-yet",
+  "source": "Nothing listed here yet.",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.nyepi-closed",
+  "source": "Nyepi ({date}): everything in Bali closes for the Day of Silence, and many shops close early the evening before.",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.nyepi-closed-one",
+  "source": "Closed on Nyepi ({date}), like everything in Bali.",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.nyepi-link",
+  "source": "Nyepi guide →",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.on-today",
+  "source": "on today",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.open-map",
+  "source": "Open the full map →",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.osm-contributors",
+  "source": "OpenStreetMap contributors",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.osm-credit",
+  "source": "Place data",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.osm-edit",
+  "source": "See or correct it on OpenStreetMap",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.parks-intro",
+  "source": "City parks, gardens and green spaces for a walk, a run or a picnic in the shade.",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.parks-title",
+  "source": "Parks and gardens in Bali",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.playgrounds-intro",
+  "source": "Public and park playgrounds for children. Equipment and upkeep vary a lot, and midday sun makes metal slides hot: mornings and late afternoons are best.",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.playgrounds-title",
+  "source": "Playgrounds in Bali",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.report",
+  "source": "Something wrong or missing? Places can be corrected on OpenStreetMap.",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.safety",
+  "source": "Safety",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.see-map",
+  "source": "See places on the map →",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.squares-intro",
+  "source": "The open fields at the heart of Balinese towns, usually facing the old palace. They host ceremonies, festivals, evening food stalls and, in some towns, car-free mornings at the weekend.",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.squares-title",
+  "source": "Town squares (alun-alun) in Bali",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.title",
+  "source": "Beaches, markets and parks in Bali",
+  "context": "pages/places/index.astro"
+ },
+ {
+  "key": "places.type-near-title",
+  "source": "{type} near {place}",
+  "context": "pages/places/[type]/index.astro"
+ },
+ {
+  "key": "places.type.beach",
+  "source": "Beach",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.beaches",
+  "source": "Beaches",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.mall",
+  "source": "Mall",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.malls",
+  "source": "Malls",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.market",
+  "source": "Market",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.markets",
+  "source": "Markets",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.park",
+  "source": "Park",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.parks",
+  "source": "Parks",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.playground",
+  "source": "Playground",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.playgrounds",
+  "source": "Playgrounds",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.square",
+  "source": "Town square",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.squares",
+  "source": "Town squares",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.waterfall",
+  "source": "Waterfall",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.type.waterfalls",
+  "source": "Waterfalls",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.waterfalls-intro",
+  "source": "Jungle waterfalls in the hills. Paths and steps get slippery, and water levels rise fast after heavy rain: do not swim when the water is brown or the current is strong.",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.waterfalls-title",
+  "source": "Waterfalls in Bali",
+  "context": "lib/places.ts"
+ },
+ {
+  "key": "places.website",
+  "source": "Website",
+  "context": "pages/places/[type]/[slug].astro"
+ },
+ {
+  "key": "places.where",
+  "source": "Where",
+  "context": "pages/places/[type]/[slug].astro"
  },
  {
   "key": "plan.a-guided-tour-that-includes-it",

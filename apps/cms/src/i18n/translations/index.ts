@@ -7,6 +7,7 @@ import idEvents from './id/events.json'
 import idTours from './id/tours.json'
 import idDestinations from './id/destinations.json'
 import idPages from './id/pages.json'
+import idPlaces from './id/places.json'
 import frStrings from './fr/strings.json'
 import frTemples from './fr/temples.json'
 import frCategories from './fr/categories.json'
@@ -14,6 +15,7 @@ import frEvents from './fr/events.json'
 import frTours from './fr/tours.json'
 import frDestinations from './fr/destinations.json'
 import frPages from './fr/pages.json'
+import frPlaces from './fr/places.json'
 import zhStrings from './zh/strings.json'
 import zhTemples from './zh/temples.json'
 import zhCategories from './zh/categories.json'
@@ -21,6 +23,7 @@ import zhEvents from './zh/events.json'
 import zhTours from './zh/tours.json'
 import zhDestinations from './zh/destinations.json'
 import zhPages from './zh/pages.json'
+import zhPlaces from './zh/places.json'
 import koStrings from './ko/strings.json'
 import koTemples from './ko/temples.json'
 import koCategories from './ko/categories.json'
@@ -28,6 +31,7 @@ import koEvents from './ko/events.json'
 import koTours from './ko/tours.json'
 import koDestinations from './ko/destinations.json'
 import koPages from './ko/pages.json'
+import koPlaces from './ko/places.json'
 import jaStrings from './ja/strings.json'
 import jaTemples from './ja/temples.json'
 import jaCategories from './ja/categories.json'
@@ -35,6 +39,7 @@ import jaEvents from './ja/events.json'
 import jaTours from './ja/tours.json'
 import jaDestinations from './ja/destinations.json'
 import jaPages from './ja/pages.json'
+import jaPlaces from './ja/places.json'
 import deStrings from './de/strings.json'
 import deTemples from './de/temples.json'
 import deCategories from './de/categories.json'
@@ -42,6 +47,7 @@ import deEvents from './de/events.json'
 import deTours from './de/tours.json'
 import deDestinations from './de/destinations.json'
 import dePages from './de/pages.json'
+import dePlaces from './de/places.json'
 import ruStrings from './ru/strings.json'
 import ruTemples from './ru/temples.json'
 import ruCategories from './ru/categories.json'
@@ -49,6 +55,7 @@ import ruEvents from './ru/events.json'
 import ruTours from './ru/tours.json'
 import ruDestinations from './ru/destinations.json'
 import ruPages from './ru/pages.json'
+import ruPlaces from './ru/places.json'
 import esStrings from './es/strings.json'
 import esTemples from './es/temples.json'
 import esCategories from './es/categories.json'
@@ -56,14 +63,15 @@ import esEvents from './es/events.json'
 import esTours from './es/tours.json'
 import esDestinations from './es/destinations.json'
 import esPages from './es/pages.json'
+import esPlaces from './es/places.json'
 
 export const files: Record<Target, Record<string, unknown>> = {
-  id: { strings: idStrings, temples: idTemples, categories: idCategories, events: idEvents, tours: idTours, destinations: idDestinations, pages: idPages },
-  fr: { strings: frStrings, temples: frTemples, categories: frCategories, events: frEvents, tours: frTours, destinations: frDestinations, pages: frPages },
-  zh: { strings: zhStrings, temples: zhTemples, categories: zhCategories, events: zhEvents, tours: zhTours, destinations: zhDestinations, pages: zhPages },
-  ko: { strings: koStrings, temples: koTemples, categories: koCategories, events: koEvents, tours: koTours, destinations: koDestinations, pages: koPages },
-  ja: { strings: jaStrings, temples: jaTemples, categories: jaCategories, events: jaEvents, tours: jaTours, destinations: jaDestinations, pages: jaPages },
-  de: { strings: deStrings, temples: deTemples, categories: deCategories, events: deEvents, tours: deTours, destinations: deDestinations, pages: dePages },
-  ru: { strings: ruStrings, temples: ruTemples, categories: ruCategories, events: ruEvents, tours: ruTours, destinations: ruDestinations, pages: ruPages },
-  es: { strings: esStrings, temples: esTemples, categories: esCategories, events: esEvents, tours: esTours, destinations: esDestinations, pages: esPages },
+  id: { strings: idStrings, temples: idTemples, categories: idCategories, events: idEvents, tours: idTours, destinations: idDestinations, pages: idPages, places: idPlaces },
+  fr: { strings: frStrings, temples: frTemples, categories: frCategories, events: frEvents, tours: frTours, destinations: frDestinations, pages: frPages, places: frPlaces },
+  zh: { strings: zhStrings, temples: zhTemples, categories: zhCategories, events: zhEvents, tours: zhTours, destinations: zhDestinations, pages: zhPages, places: zhPlaces },
+  ko: { strings: koStrings, temples: koTemples, categories: koCategories, events: koEvents, tours: koTours, destinations: koDestinations, pages: koPages, places: koPlaces },
+  ja: { strings: jaStrings, temples: jaTemples, categories: jaCategories, events: jaEvents, tours: jaTours, destinations: jaDestinations, pages: jaPages, places: jaPlaces },
+  de: { strings: deStrings, temples: deTemples, categories: deCategories, events: deEvents, tours: deTours, destinations: deDestinations, pages: dePages, places: dePlaces },
+  ru: { strings: ruStrings, temples: ruTemples, categories: ruCategories, events: ruEvents, tours: ruTours, destinations: ruDestinations, pages: ruPages, places: ruPlaces },
+  es: { strings: esStrings, temples: esTemples, categories: esCategories, events: esEvents, tours: esTours, destinations: esDestinations, pages: esPages, places: esPlaces },
 }

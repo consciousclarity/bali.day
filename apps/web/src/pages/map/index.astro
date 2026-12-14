@@ -12,6 +12,7 @@ const baseParam = Astro.url.searchParams.get('base') as PlanBase | null
 const initialBase = baseParam && baseParam in BASE_LABEL ? baseParam : ''
 const layersParam = Astro.url.searchParams.get('layers')
 const focusParam = Astro.url.searchParams.get('focus') ?? ''
+const spotParam = Astro.url.searchParams.get('spot') ?? ''
 
 const initial = await buildMapData(dateParam)
 const lang = currentLocale()
@@ -36,6 +37,7 @@ const uiLabels = {
     conditions: t('map.layer.conditions', 'Weather & volcanoes'),
     temples: t('map.layer.temples', 'Temples'),
     places: t('map.layer.places', 'Places'),
+    spots: t('map.layer.spots', 'Beaches, markets and parks'),
     tours: t('map.layer.tours', 'Tours'),
   },
 }
@@ -47,6 +49,7 @@ const bootData = JSON.stringify({
   initialBase,
   initialLayers: layersParam ? layersParam.split(',').filter(Boolean) : null,
   initialFocus: focusParam,
+  initialSpot: spotParam,
   baseCoords: BASE_COORDS,
   baseLabels: Object.fromEntries(baseEntries.map(([k, v]) => [k, v.split(' (')[0]])),
   labels: uiLabels,
@@ -114,10 +117,22 @@ const bootData = JSON.stringify({
             <i class="dot dot-leaf" aria-hidden="true"></i>
             <span>{uiLabels.layers.places}</span>
           </button>
+          {initial.spotTypes.length > 0 && (
+            <button type="button" class="l-pill" data-layer="spots">
+              <i class="dot dot-spot" aria-hidden="true"></i>
+              <span>{uiLabels.layers.spots}</span>
+            </button>
+          )}
           <button type="button" class="l-pill" data-layer="tours">
             <i class="dot dot-tour" aria-hidden="true"></i>
             <span>{uiLabels.layers.tours}</span>
           </button>
+        </div>
+
+        <div class="cat-pills" data-spot-bar hidden>
+          {initial.spotTypes.map((k) => (
+            <button type="button" class="c-pill" data-spot={k.key}>{k.label}</button>
+          ))}
         </div>
 
         <div class="cat-pills" data-cat-bar hidden>
@@ -139,6 +154,7 @@ const bootData = JSON.stringify({
           <span><i class="dot dot-weather"></i>{t('map.leg-weather', 'Weather now')}</span>
           <span><i class="dot dot-ink"></i>{t('map.leg-temple', 'Temple')}</span>
           <span><i class="dot dot-leaf"></i>{t('map.leg-place', 'Place')}</span>
+          {initial.spotTypes.length > 0 && <span><i class="dot dot-spot"></i>{t('map.leg-spot', 'Beach, market or park')}</span>}
         </div>
       </div>
 
@@ -185,6 +201,7 @@ const bootData = JSON.stringify({
     initialBase: Base | ''
     initialLayers: MapLayer[] | null
     initialFocus: string
+    initialSpot: string
     baseCoords: Record<Base, { lat: number; lng: number }>
     baseLabels: Record<Base, string>
     labels: {
@@ -211,13 +228,16 @@ const bootData = JSON.stringify({
     let base: Base | '' = boot.initialBase
     let nearOnly = false
     let activeCat = ''
+    let activeSpot: string = boot.initial.spotTypes.some((k) => k.key === boot.initialSpot) ? boot.initialSpot : boot.initial.spotTypes[0]?.key ?? ''
+    const focusSpot = boot.initialFocus?.startsWith('spot:') ? boot.initial.points.find((p) => p.id === boot.initialFocus)?.spotType : undefined
+    if (focusSpot) activeSpot = focusSpot
 
     const defaultLayers: MapLayer[] = boot.initial.isToday
       ? ['activity', 'conditions', 'temples', 'places']
       : ['activity', 'temples', 'places']
     const activeLayers = new Set<MapLayer>(
       boot.initialLayers?.length
-        ? boot.initialLayers.filter((l): l is MapLayer => ['activity', 'conditions', 'temples', 'places', 'tours'].includes(l))
+        ? boot.initialLayers.filter((l): l is MapLayer => ['activity', 'conditions', 'temples', 'places', 'spots', 'tours'].includes(l))
         : defaultLayers,
     )
 
@@ -230,6 +250,7 @@ const bootData = JSON.stringify({
     const nearCheck = root.querySelector<HTMLInputElement>('[data-near-only]')!
     const condBtn = root.querySelector<HTMLButtonElement>('[data-conditions-btn]')!
     const catBar = root.querySelector<HTMLElement>('[data-cat-bar]')!
+    const spotBar = root.querySelector<HTMLElement>('[data-spot-bar]')!
     const dateLabelEl = root.querySelector<HTMLElement>('[data-date-label]')!
     const pawukonEl = root.querySelector<HTMLElement>('[data-pawukon]')!
     const sasihEl = root.querySelector<HTMLElement>('[data-sasih]')
@@ -284,6 +305,7 @@ const bootData = JSON.stringify({
       if (base) qs.set('base', base)
       const layerList = [...activeLayers].join(',')
       if (layerList) qs.set('layers', layerList)
+      if (activeLayers.has('spots') && activeSpot) qs.set('spot', activeSpot)
       if (selectedId) qs.set('focus', selectedId)
       const next = qs.toString() ? `${location.pathname}?${qs}` : location.pathname
       history.replaceState(null, '', next)
@@ -301,6 +323,7 @@ const bootData = JSON.stringify({
       return payload.points.filter((p) => {
         if (!activeLayers.has(p.layer)) return false
         if (p.layer === 'tours' && activeCat && !(p.categorySlugs ?? []).includes(activeCat)) return false
+        if (p.layer === 'spots' && p.spotType !== activeSpot) return false
         if (nearOnly && base && p.layer !== 'conditions') {
           if (estimateDriveHours(base, p.region) > 1.55) return false
         }
@@ -410,6 +433,8 @@ const bootData = JSON.stringify({
         btn.className = `bm-pin bm-temple ${p.soon ? 'is-soon' : ''}`
       } else if (p.kind === 'regency' || p.kind === 'town') {
         btn.className = `bm-pin bm-place ${p.kind === 'regency' ? 'is-regency' : ''}`
+      } else if (p.kind === 'spot') {
+        btn.className = `bm-pin bm-spot tone-${p.tone}`
       } else {
         btn.className = 'bm-pin bm-tour'
       }
@@ -433,6 +458,7 @@ const bootData = JSON.stringify({
       regency: 8,
       town: 9,
       tour: 10,
+      spot: 11,
     }
 
     const renderSummary = () => {
@@ -526,6 +552,11 @@ const bootData = JSON.stringify({
         btn.setAttribute('aria-pressed', String(activeLayers.has(l)))
       })
       catBar.hidden = !activeLayers.has('tours')
+      spotBar.hidden = !activeLayers.has('spots')
+      root.querySelectorAll<HTMLButtonElement>('[data-spot]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.spot === activeSpot)
+        b.setAttribute('aria-pressed', String(b.dataset.spot === activeSpot))
+      })
 
       // Keep selected detail valid
       if (selectedId && !shown.some((p) => p.id === selectedId)) {
@@ -601,6 +632,13 @@ const bootData = JSON.stringify({
       })
     })
 
+    root.querySelectorAll<HTMLButtonElement>('[data-spot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSpot = btn.dataset.spot ?? ''
+        render()
+      })
+    })
+
     map.on('click', () => selectPoint(null))
 
     // Initial render
@@ -645,6 +683,7 @@ const bootData = JSON.stringify({
 
   .bar-layers { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
   .layer-pills, .cat-pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .cat-pills[hidden] { display: none; }
   .l-pill {
     display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 .8rem;
     border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper);
@@ -664,6 +703,7 @@ const bootData = JSON.stringify({
   .dot-urgent { background: #b42318; }
   .dot-weather { background: #fff; border: 2px solid var(--ink); }
   .dot-ink { background: var(--ink); border: 1px solid #fff; }
+  .dot-spot { background: #fff; border: 2px solid var(--leaf); }
   .dot-leaf { background: var(--leaf); }
   .dot-tour { background: #625c51; }
 
@@ -728,6 +768,8 @@ const bootData = JSON.stringify({
   .bm-temple.is-soon { width: 16px; height: 16px; background: var(--accent); }
   .bm-place { width: 11px; height: 11px; background: var(--leaf); }
   .bm-place.is-regency { width: 15px; height: 15px; }
+  .bm-spot { width: 9px; height: 9px; background: var(--paper); border: 2px solid var(--leaf); }
+  .bm-spot.tone-accent { border-color: var(--accent); background: var(--accent-soft); }
   .bm-tour { width: 11px; height: 11px; background: #625c51; }
 
   .bm-pill {

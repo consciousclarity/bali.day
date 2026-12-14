@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { list } from '../lib/cms'
 import { ALL_HOLY_DAYS } from '../lib/balinese'
+import { getPlaces, isGuide, placeHref, TYPE_ORDER, TYPES } from '../lib/places'
 
 type Doc = { slug: string; updatedAt?: string; section?: string | null }
 
@@ -32,6 +33,14 @@ export const GET: APIRoute = async ({ site }) => {
     } catch (error) {
       console.error(error)
     }
+  }
+
+  // Places: the overview and type pages once there are places; only places with a written guide.
+  const { places } = await getPlaces()
+  if (places.length) {
+    urls.push({ loc: `${base}/places/` })
+    for (const k of TYPE_ORDER) if (places.some((p) => p.type === k)) urls.push({ loc: `${base}/places/${TYPES[k]().path}/` })
+    for (const p of places.filter(isGuide)) urls.push({ loc: base + placeHref(p), lastmod: p.updatedAt })
   }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
