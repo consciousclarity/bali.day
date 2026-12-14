@@ -1,1 +1,65 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "culture-temples",
+  "hash": "e9a4b971a6",
+  "fields": {
+   "title": "文化与寺庙",
+   "description": "寺庙、仪式、传统村落，以及巴厘岛的艺术与手工艺。"
+  }
+ },
+ {
+  "id": 2,
+  "slug": "nature-waterfalls",
+  "hash": "93e399853d",
+  "fields": {
+   "title": "自然与瀑布",
+   "description": "瀑布、梯田、火山、湖泊和丛林徒步。"
+  }
+ },
+ {
+  "id": 3,
+  "slug": "beaches-islands",
+  "hash": "b38f755189",
+  "fields": {
+   "title": "海滩、岛屿与海洋",
+   "description": "海滩、跳岛游、浮潜、潜水和冲浪。"
+  }
+ },
+ {
+  "id": 4,
+  "slug": "adventure",
+  "hash": "fa472b531b",
+  "fields": {
+   "title": "冒险",
+   "description": "漂流、全地形车、荡秋千、滑索，以及其他充满活力的行程。"
+  }
+ },
+ {
+  "id": 5,
+  "slug": "food-cooking",
+  "hash": "f635c995d2",
+  "fields": {
+   "title": "美食与烹饪",
+   "description": "烹饪课、市场、咖啡和令人难忘的餐食。"
+  }
+ },
+ {
+  "id": 6,
+  "slug": "wellness",
+  "hash": "6a68ac5ff1",
+  "fields": {
+   "title": "身心疗愈",
+   "description": "瑜伽、水疗、冥想、温泉和传统疗愈。"
+  }
+ },
+ {
+  "id": 7,
+  "slug": "multi-day-tours",
+  "hash": "89e21b9dad",
+  "fields": {
+   "title": "多日游",
+   "description": "2天或以上的行程，行程规划全部为你安排好。"
+  }
+ }
+]

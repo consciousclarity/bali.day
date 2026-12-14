@@ -1,1 +1,153 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "사원 복장을 하지 않은 관람객은 사원 아래에 머무르며, 사원 아래 샘물에서 성수 축복을 받습니다.",
+   "excerpt": "타바난(Tabanan) 해안 앞 바위 위에 세워진 바다 사원으로, Dang Hyang Nirartha 님과 연관됩니다. 이 사원의 odalan은 Kuningan(쿠닝안) 4일 후에 열립니다."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "절벽 위 산책로는 개방되어 있으나, 의식 중에는 사원의 일부 구역이 관람객에게 닫히며 Kecak 공연은 취소될 수 있습니다.",
+   "excerpt": "Bukit(부키) 반도 남서쪽 끝 절벽 위에 자리한 Sad Kahyangan 1곳으로, Pura Dalem Selonding을 포함한 함께 있는 사원들과 같은 odalan을 공유합니다."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "Mengwi(멍위) 왕국의 왕실 사원으로, 1634년에 세워져 해자를 둘러싸고 있으며, 유네스코 세계유산으로 등록된 subak(수방) 경관의 일부입니다."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "Beratan(베라탄) 호수 위의 Dewi Danu(데위 다누) 호수 여신 사원으로, Mengwi(멍위) 왕국이 세웠습니다. 축일 다음 날부터 nganyarin 의식은 3일 동안 계속됩니다."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "Pura Penataran Agung(푸라 페나타란 아궁)의 유명한 문을 포함해 사원 전체가 pujawali 전후 약 5일 동안 관광객에게 닫힙니다.",
+   "excerpt": "Mount Lempuyang(렘푸양산)의 사원들입니다. Sad Kahyangan 1곳으로 동쪽의 수호신입니다. pujawali는 Galungan(갈룽안) 다음 날에 열립니다."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "Mount Batukaru(바투카루산) 비탈의 숲 사원으로, Mahadewa(마하데와)에게 바쳐졌으며 서쪽의 수호신입니다. 이 사원의 odalan은 Galungan(갈룽안) 다음 날입니다."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "Seminyak(세미야크)과 Canggu(창구) 사이 해안의 사원으로, Dang Hyang Nirartha 님과 연관됩니다. 축일에는 Kerobokan(케로보칸) 전 지역에서 기도하는 사람들이 찾아옵니다."
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Kuningan(쿠닝안)에는 수천 명의 신도들이 찾아옵니다. Serangan(세라강)으로 가는 길이 매우 붐빌 것입니다.",
+   "excerpt": "Serangan(세라강)섬에 있는 사원으로, 큰 odalan이 Kuningan(쿠닝안)과 겹쳐 며 수일간 남부 바리 전역에서 온 신도들을 끌어모읍니다."
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "어머니 사원은 한 해 내내 여러 번 odalan을 열며, Bhatara Turun Kabeh가 가장 큰 축제로 약 11일 동안 이어지고 인파가 엄청납니다.",
+   "excerpt": "Mount Agung(아궁산) 비탈에 있는 바리의 어머니 사원입니다. Bhatara Turun Kabeh 동안에는 모든 신들이 함께 내려오신다고 여겨집니다."
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "Lake Batur(바투르 호수)와 여신 Dewi Danu(데위 다누)를 위한 큰 사원으로, 1926년 분화 이후 분화구 가장자리에 다시 지어졌습니다. Ngusaba Kedasa가 해마다의 가장 큰 축일입니다."
+  }
+ },
+ {
+  "id": 11,
+  "slug": "goa-lawah",
+  "hash": "852668f061",
+  "fields": {
+   "excerpt": "클룽궁(Klungkung) 동쪽 해안도로에 있는 박쥐 동굴 사원(pura)으로, 위대한 방향 사원 중 하나입니다. 우루와투(Uluwatu)와 같은 odalan(오달란) 날짜를 함께 지킵니다."
+  }
+ },
+ {
+  "id": 12,
+  "slug": "kehen",
+  "hash": "9724219768",
+  "fields": {
+   "excerpt": "옛 방글리(Bangli) 왕국의 계단식 국영 사원으로, 9세기 비문에도 등장합니다. odalan(오달란)일은 Pagerwesi(파게르웨시)입니다."
+  }
+ },
+ {
+  "id": 13,
+  "slug": "goa-gajah",
+  "hash": "13d12f2ef2",
+  "fields": {
+   "excerpt": "우붓(Ubud) 동쪽의 코끼리 동굴로, 악마의 입 모양 입구와 고대의 목욕탕을 갖춘 11세기 명상 동굴입니다."
+  }
+ },
+ {
+  "id": 14,
+  "slug": "penataran-ped",
+  "hash": "164a005ae4",
+  "fields": {
+   "visitorNote": "발리 전역에서 온 참배객들이 odalan(오달란) 행사에 Nusa Penida(누사페니다)로 건너갑니다. 사누르(Sanur)에서는 쿠삼바(Kusamba)까지 배가 붐빕니다.",
+   "excerpt": "Pura Dalem Ped(푸라 달렘 페드)라고도 불리는 누사페니다(Nusa Penida)의 대사원으로, 라투 게데 마스 마찰링(Ratu Gede Mas Macaling)과 연결되어 있으며 안전을 기하는 참배객들이 찾습니다."
+  }
+ },
+ {
+  "id": 15,
+  "slug": "pulaki",
+  "hash": "1d8a9f7b95",
+  "fields": {
+   "visitorNote": "pujawali(푸자와리) 행례 중에는 와나랄라바(Wanaralaba) 의식이 과일과 꽃을 사원 원숭이들에게 나눠 줍니다.",
+   "excerpt": "페무테란(Pemuteran) 근처 북서쪽 해안의 절벽 위에 있는 사원으로, 당장야우 니라타(Dang Hyang Nirartha)와 연결되어 있으며 많은 원숭이가 살고 있습니다."
+  }
+ },
+ {
+  "id": 16,
+  "slug": "andakasa",
+  "hash": "99b8858e6c",
+  "fields": {
+   "excerpt": "파당바이(Padangbai) 캔디다사(Candidasa) 사이 해안 위에 있는 언덕 위의 Kahyangan Jagat(카아양안 자갸트) 사원으로, 남동쪽의 수호신입니다."
+  }
+ },
+ {
+  "id": 17,
+  "slug": "silawana-hyang-sari",
+  "hash": "be6d1ec8c2",
+  "fields": {
+   "excerpt": "불레렁(Buleleng)의 오래된 Kahyangan Jagat(카아양안 자갸트) 사원으로, 당장야우 그니자야(Danghyang Gnijaya)의 은둔처였다고 전하며 제단들이 원형으로 배치되어 있습니다."
+  }
+ },
+ {
+  "id": 18,
+  "slug": "pucak-tedung",
+  "hash": "63e72c634b",
+  "fields": {
+   "excerpt": "타반안(Tabanan) 고지대의 안개 자욱한 언덕 위 성역으로, 주요 축제일이 Tumpek Krulut(튀멩 크룰루트)입니다."
+  }
+ }
+]

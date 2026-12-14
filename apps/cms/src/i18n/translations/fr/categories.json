@@ -1,1 +1,65 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "culture-temples",
+  "hash": "e9a4b971a6",
+  "fields": {
+   "title": "Culture et temples",
+   "description": "Temples, cérémonies, villages traditionnels et arts artisanaux balinais."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "nature-waterfalls",
+  "hash": "93e399853d",
+  "fields": {
+   "title": "Nature et cascades",
+   "description": "Cascades, rizières en terrasses, volcans, lacs et balades dans la jungle."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "beaches-islands",
+  "hash": "b38f755189",
+  "fields": {
+   "title": "Plages, îles et mer",
+   "description": "Plages, excursions vers les îles, snorkeling, plongée et surf."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "adventure",
+  "hash": "fa472b531b",
+  "fields": {
+   "title": "Aventure",
+   "description": "Rafting, balades en quad, balancoires, tyroliennes et autres journées actives."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "food-cooking",
+  "hash": "f635c995d2",
+  "fields": {
+   "title": "Repas et cuisine",
+   "description": "Cours de cuisine, marchés, café et repas inoubliables."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "wellness",
+  "hash": "6a68ac5ff1",
+  "fields": {
+   "title": "Bien-être",
+   "description": "Yoga, spa, méditation, sources chaudes et soins traditionnels."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "multi-day-tours",
+  "hash": "89e21b9dad",
+  "fields": {
+   "title": "Circuits de plusieurs jours",
+   "description": "Visites de deux jours ou plus, avec la planification faite pour vous."
+  }
+ }
+]

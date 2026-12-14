@@ -1,1 +1,153 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "tanah-lot",
+  "hash": "90f13eae6c",
+  "fields": {
+   "visitorNote": "未着寺庙服装的游客请留在寺庙下方；山脚处的圣泉会为游客加持圣水祝福。",
+   "excerpt": "塔巴南（Tabanan）海岸外岩石上的海神庙，与祭司Dang Hyang Nirartha有关。它的odalan（周年庆典）在Kuningan（库宁安节）之后4天。"
+  }
+ },
+ {
+  "id": 2,
+  "slug": "uluwatu",
+  "hash": "6ccfda6770",
+  "fields": {
+   "visitorNote": "悬崖顶部的步道照常开放，但仪式期间寺庙的部分区域会对游客关闭；Kecak（凯察）演出也可能取消。",
+   "excerpt": "Sad Kahyangan（六大圣庙）1座，位于武基（Bukit）半岛西南端的悬崖上。它的姊妹庙，包括Pura Dalem Selonding，共用同一个odalan（周年庆典）。"
+  }
+ },
+ {
+  "id": 3,
+  "slug": "taman-ayun",
+  "hash": "b1bd99401d",
+  "fields": {
+   "excerpt": "门威（Mengwi）王国的王室神庙，建于1634年，四周环绕护城河；属于联合国教科文组织认定的subak（苏巴克）景观的一部分。"
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ulun-danu-beratan",
+  "hash": "623a825341",
+  "fields": {
+   "excerpt": "贝拉坦湖（Lake Beratan）上的湖水女神Dewi Danu神庙，由门威（Mengwi）王国建造。节庆最高峰日之后，nganyarin仪式还会持续3天。"
+  }
+ },
+ {
+  "id": 5,
+  "slug": "lempuyang",
+  "hash": "4ea044cdac",
+  "fields": {
+   "visitorNote": "寺庙，包括Pura Penataran Agung那扇著名的门，在pujawali前后大约5天对游客关闭。",
+   "excerpt": "伦普扬山（Mount Lempuyang）的群庙，是Sad Kahyangan（六大圣庙）1座，也是东方的守护神。pujawali落在Galungan（加隆安节）之后一天。"
+  }
+ },
+ {
+  "id": 6,
+  "slug": "batukaru",
+  "hash": "e94d1f312d",
+  "fields": {
+   "excerpt": "巴图卡鲁山（Mount Batukaru）山坡上的森林神庙，供奉Mahadeva，也是西方的守护神。它的odalan（周年庆典）在Galungan（加隆安节）之后一天。"
+  }
+ },
+ {
+  "id": 7,
+  "slug": "petitenget",
+  "hash": "9d9542f80e",
+  "fields": {
+   "excerpt": "水明漾（Seminyak）与仓古（Canggu）之间的海滨神庙，与Dang Hyang Nirartha有关。节庆最高峰日，整个克罗博坎（Kerobokan）地区的人都来祈祷。"
+  }
+ },
+ {
+  "id": 8,
+  "slug": "sakenan",
+  "hash": "027b67e87e",
+  "fields": {
+   "visitorNote": "Kuningan（库宁安节）当天会有数千名信徒前来，前往塞拉岸（Serangan）的交通会十分拥堵。",
+   "excerpt": "塞拉岸（Serangan）岛上的神庙，其盛大的odalan（周年庆典）与Kuningan（库宁安节）同期举行，连续数日吸引巴厘岛南部的各地信徒前来。"
+  }
+ },
+ {
+  "id": 9,
+  "slug": "besakih",
+  "hash": "f179c36313",
+  "fields": {
+   "visitorNote": "母庙全年有许多场odalan（周年庆典）；Bhatara Turun Kabeh是规模最大的一场，历时约11天，人潮极其庞大。",
+   "excerpt": "巴厘岛的母庙，位于阿贡山（Mount Agung）山坡上。Bhatara Turun Kabeh期间，人们相信众神会一同降临。"
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ulun-danu-batur",
+  "hash": "7d73d24f9f",
+  "fields": {
+   "excerpt": "巴图尔湖（Lake Batur）旁供奉女神Dewi Danu的伟大神庙，1926年火山喷发后在火山口边缘重建。Ngusaba Kedasa是它一年一度的高峰。"
+  }
+ },
+ {
+  "id": 11,
+  "slug": "goa-lawah",
+  "hash": "852668f061",
+  "fields": {
+   "excerpt": "克隆孔（Klungkung）以东海滨公路上的蝙蝠洞神庙，是著名的方位神庙之一。它与乌鲁瓦图（Uluwatu）共用同一个odalan（周年庆典）日。"
+  }
+ },
+ {
+  "id": 12,
+  "slug": "kehen",
+  "hash": "9724219768",
+  "fields": {
+   "excerpt": "邦利（Bangli）古王国的层叠王室神庙，9世纪的碑铭中已有记载。它的odalan（周年庆典）落在Pagerwesi（帕格威西日）。"
+  }
+ },
+ {
+  "id": 13,
+  "slug": "goa-gajah",
+  "hash": "13d12f2ef2",
+  "fields": {
+   "excerpt": "象洞（Goa Gajah）位于乌布（Ubud）以东：一座11世纪的冥想洞穴，入口雕成恶魔之口，另有古老的洗礼水池。"
+  }
+ },
+ {
+  "id": 14,
+  "slug": "penataran-ped",
+  "hash": "164a005ae4",
+  "fields": {
+   "visitorNote": "来自巴厘岛各地的朝圣者会渡海前往努沙佩尼达（Nusa Penida）参加odalan（周年庆典）；沙努尔（Sanur）和库桑巴（Kusamba）的船都很繁忙。",
+   "excerpt": "又称Pura Dalem Ped：努沙佩尼达（Nusa Penida）的伟大神庙，与Ratu Gede Mas Macaling相关，前来朝圣的香客都希望在此获得庇佑。"
+  }
+ },
+ {
+  "id": 15,
+  "slug": "pulaki",
+  "hash": "1d8a9f7b95",
+  "fields": {
+   "visitorNote": "在pujawali期间，Wanaralaba仪式会用水果和鲜花喂食寺庙里的猴子。",
+   "excerpt": "佩穆特兰（Pemuteran）附近西北海岸的悬崖神庙，与Dang Hyang Nirartha有关，寺里住着一大群猴子。"
+  }
+ },
+ {
+  "id": 16,
+  "slug": "andakasa",
+  "hash": "99b8858e6c",
+  "fields": {
+   "excerpt": "巴东拜（Padangbai）与坎迪达萨（Candidasa）之间海岸上方的山顶Kahyangan Jagat（世界神庙），是东南方的守护神。"
+  }
+ },
+ {
+  "id": 17,
+  "slug": "silawana-hyang-sari",
+  "hash": "be6d1ec8c2",
+  "fields": {
+   "excerpt": "布莱伦（Buleleng）一座古老的Kahyangan Jagat（世界神庙），据说曾是Danghyang Gnijaya的隐居处，神龛呈环形分布。"
+  }
+ },
+ {
+  "id": 18,
+  "slug": "pucak-tedung",
+  "hash": "63e72c634b",
+  "fields": {
+   "excerpt": "塔巴南（Tabanan）高地一座云雾缭绕的山顶圣所，其主要节庆落在Tumpek（跳月节）日。"
+  }
+ }
+]

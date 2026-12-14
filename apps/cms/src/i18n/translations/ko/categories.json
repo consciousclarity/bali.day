@@ -1,1 +1,65 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "culture-temples",
+  "hash": "e9a4b971a6",
+  "fields": {
+   "title": "문화와 사원",
+   "description": "사원, 의식, 전통 마을, 그리고 발리 예술과 공예를 만나보세요."
+  }
+ },
+ {
+  "id": 2,
+  "slug": "nature-waterfalls",
+  "hash": "93e399853d",
+  "fields": {
+   "title": "자연과 폭포",
+   "description": "폭포, 계단식 논, 화산, 호수, 정글 산책을 경험해 보세요."
+  }
+ },
+ {
+  "id": 3,
+  "slug": "beaches-islands",
+  "hash": "b38f755189",
+  "fields": {
+   "title": "해변과 섬, 바다",
+   "description": "해변, 섬 여행, 스노클링, 다이빙, 서핑을 즐겨 보세요."
+  }
+ },
+ {
+  "id": 4,
+  "slug": "adventure",
+  "hash": "fa472b531b",
+  "fields": {
+   "title": "모험",
+   "description": "래프팅, ATV 타기, 그네, 집라인, 그리고 그 밖의 활동적인 하루를 경험해 보세요."
+  }
+ },
+ {
+  "id": 5,
+  "slug": "food-cooking",
+  "hash": "f635c995d2",
+  "fields": {
+   "title": "음식과 요리",
+   "description": "요리 교습, 시장, 커피, 그리고 오래 기억에 남는 식사를 만나보세요."
+  }
+ },
+ {
+  "id": 6,
+  "slug": "wellness",
+  "hash": "6a68ac5ff1",
+  "fields": {
+   "title": "웰니스",
+   "description": "요가, 스파, 명상, 온천, 그리고 전통 치유를 경험해 보세요."
+  }
+ },
+ {
+  "id": 7,
+  "slug": "multi-day-tours",
+  "hash": "89e21b9dad",
+  "fields": {
+   "title": "다날 여행",
+   "description": "2일 이상 걸리는 여행으로, 모든 준비는 저희가 맡아 드립니다."
+  }
+ }
+]

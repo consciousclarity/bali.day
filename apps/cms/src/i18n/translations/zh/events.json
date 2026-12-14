@@ -1,1 +1,137 @@
-[]
+[
+ {
+  "id": 1,
+  "slug": "nyepi-2027",
+  "hash": "437ba29a02",
+  "fields": {
+   "title": "Nyepi（静居节）：巴厘岛的沉默之日 2027",
+   "excerpt": "Saka（沙卡）新年1949年。从三月8日星期一的早上6点起，一直到次日早上6点，整个巴厘岛都停摆：没有车流，没有灯火，没有航班，所有人（包括游客）都待在室内。酒店照常营业，接待住客。"
+  }
+ },
+ {
+  "id": 2,
+  "slug": "ogoh-ogoh-2027",
+  "hash": "72b93a647e",
+  "fields": {
+   "title": "Ogoh-Ogoh 游行（Nyepi 前夜）2027",
+   "excerpt": "Nyepi 前夜，巴厘岛各地的村庄会敲着 gamelan（甘美兰）、举着火把，把巨大的 ogoh-ogoh（邪灵）人偶抬上街头巡游，随后将它们焚烧。许多地区从下午较晚时分起封路。"
+  }
+ },
+ {
+  "id": 3,
+  "slug": "balispirit-festival-2027",
+  "hash": "72a245410c",
+  "fields": {
+   "title": "BaliSpirit Festival 2027",
+   "excerpt": "在乌布（Ubud）举行的瑜伽、舞蹈、疗愈与世界音乐盛会。四月22日星期四是社区日，有免费的开幕派对；星期五至星期日则是完整的节期日程。"
+  }
+ },
+ {
+  "id": 4,
+  "slug": "ubud-writers-readers-festival-2027",
+  "hash": "5d6376b6d4",
+  "fields": {
+   "title": "乌布作家与读者节 2027",
+   "excerpt": "东南亚1个最具影响力的文学节：为期5天的讲座、朗读、工作坊、新书发布会和音乐活动，邀请来自印度尼西亚及世界各地的作家，在乌布（Ubud）的多个场馆举行。"
+  }
+ },
+ {
+  "id": 5,
+  "slug": "semarapura-festival-2027",
+  "hash": "e985843ec2",
+  "fields": {
+   "title": "Semarapura Festival 2027",
+   "excerpt": "克隆孔（Klungkung）县的年度节庆，在旧王都 Semarapura 举行，Kerta Gosa（凯尔塔戈萨）周边有表演、巡游和本地手工艺。"
+  }
+ },
+ {
+  "id": 6,
+  "slug": "ubud-food-festival-2027",
+  "hash": "4480ba1ac8",
+  "fields": {
+   "title": "乌布美食节 2027",
+   "excerpt": "印度尼西亚最具影响力的美食节：汇集印尼菜肴的市集、烹饪示范、美食讲座，以及在乌布（Ubud）各餐厅举行的特别晚宴。主会场免费入场；晚宴和导览活动需要购票。"
+  }
+ },
+ {
+  "id": 7,
+  "slug": "perang-pandan-tenganan-2027",
+  "hash": "cbad122235",
+  "fields": {
+   "title": "Tenganan 的 Perang Pandan（竹叶剑斗）2027",
+   "excerpt": "在巴厘阿加（Bali Aga）村落 Tenganan（登加南），年轻男子手持成束的带刺 pandan（露兜树）叶和藤盾相互较量，这是献给因陀罗（Indra）神的供品。日期按该村自己的历法而定，通常落在六月，正值 Tenganan 的 Pegringsingan 文化节期间。"
+  }
+ },
+ {
+  "id": 8,
+  "slug": "bali-arts-festival-2027",
+  "hash": "fc2e884f81",
+  "fields": {
+   "title": "巴厘岛艺术节 2027（Pesta Kesenian Bali）",
+   "excerpt": "巴厘岛规模最大的文化盛事，自1979年起每年举办：整整一个月，来自各县市的舞蹈、gamelan（甘美兰）、戏剧与手工艺作品，以在登巴萨（Denpasar）举行的大型巡游拉开序幕。免费入场。"
+  }
+ },
+ {
+  "id": 9,
+  "slug": "bali-kite-festival-2027",
+  "hash": "ef1b9f816b",
+  "fields": {
+   "title": "巴厘岛风筝节 2027",
+   "excerpt": "在多风的旱季，各 banjar（村社）队伍在沙努尔（Sanur）的海滩上放飞巨型传统风筝，有些风筝需要几十人协力才能升空。Rare Angon 节最为人所知；具体日期要看风向而定。"
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ubud-village-jazz-festival-2027",
+  "hash": "bd4f1b97d4",
+  "fields": {
+   "title": "乌布乡村爵士音乐节 2027",
+   "excerpt": "乌布（Ubud）河边的2个夜晚爵士之夜，由印度尼西亚与世界各地的音乐家共同演绎，自2013年起由本地音乐人主办。"
+  }
+ },
+ {
+  "id": 11,
+  "slug": "buleleng-festival-2027",
+  "hash": "87b25e4918",
+  "fields": {
+   "title": "Buleleng Festival 2027",
+   "excerpt": "北巴厘岛布洛宁县在辛加拉惹举办的年度节庆：布洛宁县各村庄带来长达数日的表演、美食摊位和展览。"
+  }
+ },
+ {
+  "id": 12,
+  "slug": "makepung-festival-2027",
+  "hash": "df0a5f3685",
+  "fields": {
+   "title": "Makepung buffalo races 2027",
+   "excerpt": "在巴厘岛西部金巴楠（Jembrana），成对装饰一新的水牛拉着小型战车，在稻田之间的土路上竞速。节庆在八月举行；当地的比赛会持续到下半年。"
+  }
+ },
+ {
+  "id": 13,
+  "slug": "jembrana-cultural-parade-2027",
+  "hash": "85fc326209",
+  "fields": {
+   "title": "Jembrana Cultural Parade 2027",
+   "excerpt": "一场汇集巴厘岛西部艺术的巡游，途经内加拉（Negara），其中包括金巴楠（Jembrana）独有的竹制管弦乐团 jegog。"
+  }
+ },
+ {
+  "id": 14,
+  "slug": "tanah-lot-art-food-festival-2027",
+  "hash": "1128ec6a99",
+  "fields": {
+   "title": "Tanah Lot Art & Food Festival 2027",
+   "excerpt": "在塔纳罗特（Tanah Lot）的场地内举行的表演和美食摊位，日落时分海神庙就是天然的舞台背景。"
+  }
+ },
+ {
+  "id": 15,
+  "slug": "sanur-village-festival-2027",
+  "hash": "919abe296a",
+  "fields": {
+   "title": "Sanur Village Festival 2027",
+   "excerpt": "沙努尔（Sanur）在海滩上举办的社区节庆：舞蹈与音乐、本地美食、趣味跑、水上运动和环保活动，自2006年起由当地村民组织举办。"
+  }
+ }
+]
