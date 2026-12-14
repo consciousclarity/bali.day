@@ -688,6 +688,7 @@ const bootData = JSON.stringify({
     display: flex; flex-direction: column; max-height: calc(100vh - 11rem); overflow: hidden;
   }
   .rail-brief { padding: var(--s-4) var(--s-4) var(--s-3); border-bottom: 1px solid var(--line); }
+  .rail-brief:has(> .brief-holy:empty):has(> .brief-warnings:empty) { display: none; }
   .brief-holy { display: flex; flex-wrap: wrap; gap: 6px; }
   .brief-holy:not(:empty) { margin-bottom: var(--s-2); }
   .rail-count { margin: 0; font-size: var(--step--2); color: var(--muted); font-weight: 600; }
