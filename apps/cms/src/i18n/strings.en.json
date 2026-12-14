@@ -2670,11 +2670,6 @@
   "context": "lib/map-data.ts"
  },
  {
-  "key": "map.showing-items",
-  "source": "{n} places on the map",
-  "context": "pages/map/index.astro"
- },
- {
   "key": "map.sidebar-label",
   "source": "Places and day details",
   "context": "pages/map/index.astro"

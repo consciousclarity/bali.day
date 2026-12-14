@@ -29,7 +29,6 @@ const uiLabels = {
   noItems: t('map.no-items', 'Nothing matches the current filters on this day.'),
   source: t('map.source', 'Source'),
   allCategories: t('map.all-categories', 'All categories'),
-  showingItems: t('map.showing-items', '{n} places on the map'),
   loading: t('map.loading', 'Loading day…'),
   nyepiNotice: t('map.nyepi', 'Nyepi: the whole island is silent from 6 am to 6 am tomorrow. Roads and the airport are closed.'),
   layers: {
@@ -102,27 +101,22 @@ const bootData = JSON.stringify({
           <button type="button" class="l-pill active" data-layer="activity">
             <i class="dot dot-accent" aria-hidden="true"></i>
             <span>{uiLabels.layers.activity}</span>
-            <em data-count="activity">{initial.counts.activity}</em>
           </button>
           <button type="button" class:list={['l-pill', { active: initial.isToday }]} data-layer="conditions" data-conditions-btn hidden={!initial.isToday}>
             <i class="dot dot-weather" aria-hidden="true"></i>
             <span>{uiLabels.layers.conditions}</span>
-            <em data-count="conditions">{initial.counts.conditions}</em>
           </button>
           <button type="button" class="l-pill active" data-layer="temples">
             <i class="dot dot-ink" aria-hidden="true"></i>
             <span>{uiLabels.layers.temples}</span>
-            <em data-count="temples">{initial.counts.temples}</em>
           </button>
           <button type="button" class="l-pill active" data-layer="places">
             <i class="dot dot-leaf" aria-hidden="true"></i>
             <span>{uiLabels.layers.places}</span>
-            <em data-count="places">{initial.counts.places}</em>
           </button>
           <button type="button" class="l-pill" data-layer="tours">
             <i class="dot dot-tour" aria-hidden="true"></i>
             <span>{uiLabels.layers.tours}</span>
-            <em data-count="tours">{initial.counts.tours}</em>
           </button>
         </div>
 
@@ -154,7 +148,6 @@ const bootData = JSON.stringify({
         <div class="rail-brief" data-brief>
           <div class="brief-holy" data-holy></div>
           <div class="brief-warnings" data-warnings></div>
-          <p class="rail-count" data-rail-count></p>
         </div>
 
         <ol class="rail-list" data-rail-list></ol>
@@ -171,7 +164,7 @@ const bootData = JSON.stringify({
 </Base>
 
 <script>
-  import * as maplibregl from 'maplibre-gl'
+  import * as maplibregl from '../../lib/maplibre'
   import 'maplibre-gl/dist/maplibre-gl.css'
   import type { MapLayer, MapPayload, MapPoint } from '../../lib/map-data'
   import type { Base } from '../../lib/planner'
@@ -203,7 +196,6 @@ const bootData = JSON.stringify({
       noItems: string
       source: string
       allCategories: string
-      showingItems: string
       loading: string
       nyepiNotice: string
       layers: Record<MapLayer, string>
@@ -243,7 +235,6 @@ const bootData = JSON.stringify({
     const sasihEl = root.querySelector<HTMLElement>('[data-sasih]')
     const holyEl = root.querySelector<HTMLElement>('[data-holy]')!
     const warningsEl = root.querySelector<HTMLElement>('[data-warnings]')!
-    const countEl = root.querySelector<HTMLElement>('[data-rail-count]')!
     const listEl = root.querySelector<HTMLElement>('[data-rail-list]')!
     const detailEl = root.querySelector<HTMLElement>('[data-detail]')!
     const todayLink = root.querySelector<HTMLAnchorElement>('[data-today-link]')!
@@ -264,12 +255,15 @@ const bootData = JSON.stringify({
       }),
       'top-right',
     )
+    // Show the message only if the map style itself never loads; a single failed tile is not worth it.
+    let styleReady = false
     map.on('style.load', () => {
+      styleReady = true
       applyEditorialTint(map)
       statusEl.hidden = true
     })
     map.on('error', () => {
-      if (!map.isStyleLoaded()) {
+      if (!styleReady) {
         statusEl.textContent = 'Map tiles could not be loaded right now; places remain browsable in the list.'
         statusEl.hidden = false
       }
@@ -452,10 +446,6 @@ const bootData = JSON.stringify({
       }
       todayLink.href = `${todayLink.pathname}?date=${payload.date}`
 
-      for (const layer of ['activity', 'conditions', 'temples', 'places', 'tours'] as MapLayer[]) {
-        const el = root.querySelector(`[data-count="${layer}"]`)
-        if (el) el.textContent = String(payload.counts[layer] ?? 0)
-      }
 
       const holyChips = payload.summary.holy
         .map((h) => `<a class="h-chip ${h.major ? 'is-major' : ''}" href="${escapeHtml(h.href)}">${escapeHtml(h.name)}</a>`)
@@ -501,7 +491,6 @@ const bootData = JSON.stringify({
         return a.title.localeCompare(b.title)
       })
 
-      countEl.textContent = boot.labels.showingItems.replace('{n}', String(sortedForList.length))
       if (!sortedForList.length) {
         listEl.innerHTML = `<li class="rail-empty">${escapeHtml(boot.labels.noItems)}</li>`
       } else {

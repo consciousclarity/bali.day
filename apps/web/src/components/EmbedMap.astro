@@ -82,7 +82,7 @@ const config = JSON.stringify({ markers, singleZoom })
 )}
 
 <script>
-  import * as maplibregl from 'maplibre-gl'
+  import * as maplibregl from '../lib/maplibre'
   import 'maplibre-gl/dist/maplibre-gl.css'
   import { applyEditorialTint, BALI_FIT_BOUNDS, BALI_MAX_BOUNDS, escapeHtml, MAP_STYLE_URL } from '../lib/map-style'
 
@@ -138,9 +138,11 @@ const config = JSON.stringify({ markers, singleZoom })
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     map.scrollZoom.disable()
 
-    map.on('style.load', () => applyEditorialTint(map))
+    // Show the fallback only if the map style itself never loads; a single failed tile is not worth it.
+    let styleReady = false
+    map.on('style.load', () => { styleReady = true; applyEditorialTint(map); if (fallbackEl) fallbackEl.hidden = true })
     map.on('error', () => {
-      if (fallbackEl && !map.isStyleLoaded()) fallbackEl.hidden = false
+      if (fallbackEl && !styleReady) fallbackEl.hidden = false
     })
 
     const created: { marker: maplibregl.Marker; data: MarkerData; el: HTMLElement }[] = []
