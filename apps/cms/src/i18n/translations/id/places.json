@@ -1,1 +1,642 @@
-[]
+[
+ {
+  "id": 7,
+  "slug": "bingin-beach",
+  "hash": "154632b25a",
+  "fields": {
+   "excerpt": "Teluk kecil di bawah tebing Bukit, dicapai lewat tangga panjang melalui sebuah desa di tebing. Dikenal karena ombak reef break tangan kiri; terbaik untuk perenang saat air pasang rendah hingga sedang.",
+   "safety": "Reef dangkal dan tajam, terutama saat air pasang rendah. Pakai sepatu reef, tanyakan kepada warga sekitar sebelum berenang, dan biarkan ombak utama untuk surfers berpengalaman.",
+   "seo.description": "Teluk kecil di bawah tebing Bukit, dicapai lewat tangga panjang di sebuah desa. Dikenal karena ombak reef break tangan kiri; terbaik saat air pasang rendah hingga sedang."
+  },
+  "body": [
+   "<s i=\"0\">Bingin adalah strip pasir sempit di kaki tebing antara Balangan dan Padang Padang. Tidak ada jalan menuju pantai ini: Anda parkir di atas dan berjalan turun melalui tangga panjang yang berliku antara warung dan guest house yang dibangun di tebing. Siapkan tenaga untuk naik kembali.</s>",
+   "<s i=\"0\">Airnya</s>",
+   "<s i=\"0\">Pantai ini menghadap reef dengan gelombang tangan kiri yang deras dan menarik surfer dari seluruh dunia. Air pasang sedang hingga tinggi memberi surfer lebih banyak air di atas reef; air pasang rendah membuka karang dan kolam batu, yang lebih cocok untuk pejalan kaki daripada perenang.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Pakai sepatu yang tepat untuk tangga; permukaannya tidak rata dan curam di beberapa bagian.</s>",
+   "<s i=\"0\">Saat air pasang tinggi, air bisa mencapai bagian belakang pantai sehingga pasir yang tersisa sangat sedikit.</s>",
+   "<s i=\"0\">Warung di atas pasir menjual minuman dan ikan panggang; kebanyakan hanya menerima tunai.</s>"
+  ]
+ },
+ {
+  "id": 16,
+  "slug": "jimbaran-beach",
+  "hash": "af9f11790a",
+  "fields": {
+   "excerpt": "Teluk panjang dan tenang di selatan bandara, tempat perahu nelayan berbagi pasir dengan panggang seafood. Meja-meja ditata di pantai untuk makan malam saat matahari terbenam.",
+   "seo.description": "Teluk panjang dan tenang di selatan bandara, tempat perahu nelayan berbagi pasir dengan panggang seafood. Meja ditata di pantai untuk makan malam saat matahari terbenam."
+  },
+  "body": [
+   "<s i=\"0\">Jimbaran Bay melengkung ke selatan dari bandara ke arah Bukit. Air di dalam teluk biasanya lebih tenang daripada di pantai-pantai pesisir barat, dan perahu nelayan berwarna-warni ditarik ke atas pasir di ujung utara.</s>",
+   "<s i=\"0\">Seafood saat matahari terbenam</s>",
+   "<s i=\"0\">Pada sore hari, kafe seafood di sepanjang pantai menata meja di atas pasir. Anda memilih ikan dan kerang berdasarkan beratnya, mereka dipanggang di atas serabut kelapa sambil matahari terbenam dan pesawat mendarat di atas air. Tanyakan harga per kilogram sebelum memilih.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Datang satu jam sebelum matahari terbenam untuk mendapat meja dekat air.</s>",
+   "<s i=\"0\">Pasar ikan Kedonganan di ujung utara teluk menjual tangkapan yang sama pada pagi hari.</s>",
+   "<s i=\"0\">Pada musim hujan, sampah bisa terbawa ke pantai setelah badai.</s>"
+  ]
+ },
+ {
+  "id": 22,
+  "slug": "kelingking-beach",
+  "hash": "95ab2b087e",
+  "fields": {
+   "excerpt": "Tanjung ikonik Nusa Penida yang berbentuk seperti dinosaurus, di atas teluk tersembunyi. Titik pandang mudah dijangkau; jalur turunnya curam dan pernah menyebabkan kematian. Berenang dilarang.",
+   "safety": "Berenang di pantai ini dilarang karena arus berbahaya. Jalur di tebing curam, longgar dan sebagian tanpa pagar, dan ada pengunjung yang meninggal di sana. Turunlah hanya dengan sepatu yang baik, air, dan dalam cuaca kering, atau tetaplah di titik pandang.",
+   "seo.description": "Tanjung ikonik Nusa Penida berbentuk dinosaurus, di atas teluk tersembunyi. Titik pandang mudah; jalur turun curam dan pernah menyebabkan kematian. Berenang dilarang."
+  },
+  "body": [
+   "<s i=\"0\">Kelingking berada di pesisir barat Nusa Penida, satu perjalanan naik perahu dari Sanur. Sebagian besar pengunjung datang untuk titik pandang di tepi tebing menghadap tanjung yang tampak seperti T-rex, dan pemandangan itu tidak butuh pendakian sama sekali.</s>",
+   "<s i=\"0\">Jalur turun</s>",
+   "<s i=\"0\">Sebuah jalur membujur di punggung tanjung menuju teluk. Bagian atas memiliki undakan; di bawahnya berubah menjadi jalur curam yang terkikis dengan kerikil lepas, bebatuan dan pegangan tangan seadanya. Kecelakaan di jalur ini pernah berujung kematian, termasuk pada 2026. Perlakukan turunan ini sebagai pendakian serius, mulai pagi sebelum panas, dan berbalik arah jika Anda ragu.</s>",
+   "<s i=\"0\">Pantainya</s>",
+   "<s i=\"0\">Teluk itu sendiri indah tetapi tidak untuk berenang: gelombang dan arusnya kuat, dan berenang sudah dilarang sejak 2023.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Jalan di Nusa Penida sempit dan berliku; sopir lokal lebih aman daripada motor sewaan.</s>",
+   "<s i=\"0\">Gabungkan dengan Broken Beach dan Angel's Billabong di pesisir yang sama.</s>"
+  ]
+ },
+ {
+  "id": 39,
+  "slug": "pantai-balangan",
+  "hash": "8ebf142afa",
+  "fields": {
+   "excerpt": "Busur pasir panjang di antara tebing bersumbu di Bukit, dengan warung di pantai dan gelombang reef panjang ke arah kiri. Lebih mudah dijangkau daripada kebanyakan pantai Bukit.",
+   "safety": "Ombak pecah di atas karang dan batu. Berenang hanya pada hari yang tenang, tetap di dalam reef, dan pakai sepatu reef saat air pasang rendah.",
+   "seo.description": "Busur pasir panjang di antara tebing bersumbu di Bukit, dengan warung di pantai dan gelombang reef panjang ke kiri. Lebih mudah dijangkau daripada pantai lain di Bukit."
+  },
+  "body": [
+   "<s i=\"0\">Balangan adalah salah satu pantai terpanjang di Bukit, strip pasir dengan punggung tebing batu kapur hijau. Berbeda dari Bingin atau Padang Padang, dari area parkir Anda hanya perlu turun berjalan singkat, sehingga cocok untuk sehari santai di pantai.</s>",
+   "<s i=\"0\">Gelombangnya</s>",
+   "<s i=\"0\">Sebuah reef membentang sepanjang pantai dan menghasilkan gelombang tangan kiri yang deras, yang bisa dipakai pada sebagian besar kondisi pasang ketika gelombang besar musim kering datang. Pada hari dengan ombak kecil, bagian dalam reef cocok untuk surfers yang sedang belajar; pada hari dengan ombak besar, tempat ini untuk riders berpengalaman.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Jalan singkat mendaki tanjung memberi vista ke seluruh teluk.</s>",
+   "<s i=\"0\">Warung di sepanjang pasir menyajikan minuman, kelapa dan makanan sederhana.</s>",
+   "<s i=\"0\">Jalan aksesnya sempit di dekat pantai; parkir di atas kalau ramai.</s>"
+  ]
+ },
+ {
+  "id": 49,
+  "slug": "pantai-kuta",
+  "hash": "fb5c6b5618",
+  "fields": {
+   "excerpt": "Pantai paling terkenal di Bali: hamparan pasir panjang dengan sekolah selancar, patroli penjaga pantai dan pemandangan matahari terbenam yang luas. Berenang hanya di antara bendera.",
+   "safety": "Ada arus bawah yang mengalir sepanjang pantai ini. Berenang hanya di antara bendera merah-kuning para penjaga pantai dan jangan pernah di tempat bendera merah dikibarkan.",
+   "seo.description": "Pantai paling terkenal di Bali: hamparan pasir panjang dengan sekolah selancar dan panorama matahari terbenam yang luas. Berenang hanya di antara bendera."
+  },
+  "body": [
+   "<s i=\"0\">Kuta Beach adalah hamparan pasir panjang dan terbuka di pesisir barat daya, tempat wisata pantai Bali dimulai. Ramai dari pagi hingga malam, dengan sekolah selancar, pedagang dan bar pantai di sepanjang jalan di belakangnya.</s>",
+   "<s i=\"0\">Belajar selancar</s>",
+   "<s i=\"0\">Dasar pasir dan gelombang beach break yang stabil menjadikan Kuta salah satu tempat biasa di pulau untuk pelajaran selancar pertama. Sekolah-sekolah di sepanjang Jalan Pantai Kuta dan di atas pasir menyewakan papan lembut dan mengadakan pelajaran singkat.</s>",
+   "<s i=\"0\">Berenang dengan aman</s>",
+   "<s i=\"0\">Penjaga pantai Badung (Balawista) patroli di pantai ini dan menandai zona aman dengan bendera merah-kuning. Arus bisa terbentuk dengan cepat, terutama ketika air pasang berubah atau gelombang sedang besar. Tetaplah di antara bendera dan dengarkan petunjuk para penjaga pantai.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Matahari terbenam adalah waktu paling ramai; datang lebih awal untuk berjalan lebih tenang.</s>",
+   "<s i=\"0\">Pada musim hujan, angin dan arus bisa terbawa ke pantai.</s>",
+   "<s i=\"0\">Beachwalk mall dan pasar seni Kuta hanya berjarak singkat kaki.</s>"
+  ]
+ },
+ {
+  "id": 51,
+  "slug": "pantai-lovina",
+  "hash": "928ef0d7b0",
+  "fields": {
+   "excerpt": "Pantai pasir hitam Lovina di pesisir utara Bali yang tenang, tempat perahu dhule berangkat sebelum sunrise untuk mencari lumba liar.",
+   "seo.description": "Pantai pasir hitam Lovina di pesisir utara Bali yang tenang, tempat perahu dhule berangkat sebelum sunrise untuk mencari lumba liar."
+  },
+  "body": [
+   "<s i=\"0\">Lovina adalah deretan desa pesisir di barat Singaraja, dengan Kalibukbuk di pusatnya. Pantainya sempit dan terdiri dari pasir vulkanik gelap, dan laut di pesisir utara biasanya jauh lebih tenang daripada di selatan.</s>",
+   "<s i=\"0\">Perahu lumba</s>",
+   "<s i=\"0\">Kegiatan yang paling dikenal adalah perjalanan pagi buta dengan jukung, perahu tradisional dengan outrigger, untuk mencari lumba liar di lepas pantai. Perahu berangkat dari pantai sebelum sunrise dan kembali pada pagi hari. Melihat lumba adalah hal yang umum tetapi tidak dijamin, dan banyak perahu mengejar kelompok lumba yang sama; memilih pemandu perahu yang menjaga jarak yang sopan layak dilakukan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Airnya umumnya cukup tenang untuk berenang dan snorkeling di dekat reef.</s>",
+   "<s i=\"0\">Makanan dan penginapan di sepanjang jalan pantai lebih murah daripada di selatan.</s>",
+   "<s i=\"0\">Gitgit dan air terjunan di Wanagiri hanya beberapa menit berjalan ke pedalaman dari pantai.</s>"
+  ]
+ },
+ {
+  "id": 55,
+  "slug": "pantai-melasti",
+  "hash": "491808cd0c",
+  "fields": {
+   "excerpt": "Pantai pasir putih di Ungasan yang dicapai lewat jalan yang dipahat menembus tebing batu kapur tinggi. Tenang saat surut, ramai saat matahari terbenam, dan lokasi upacara Melasti.",
+   "safety": "Gelombang cepat menguat seiring pasang surut. Berenang hanya di tempat yang tenang dan ada orang lain di air, dan menjauh dari batu-batu di kaki tebing saat laut bergelombang.",
+   "seo.description": "Pantai pasir putih di Ungasan yang dicapai lewat jalan yang dipahat menembus tebing batu kapur tinggi. Tenang saat surut, ramai saat terbenam, dan lokasi upacara Melasti."
+  },
+  "body": [
+   "<s i=\"0\">Melasti berada di bawah tebing batu kapur Ungasan di ujung selatan Bukit. Cara menuju ke sana sudah menjadi daya tarik sebelum Anda menyentuh pasirnya: jalan yang dipahat turun menembus tebing, dengan titik pandang di sepanjang jalan yang dipenuhi fotografer pada sore hari.</s>",
+   "<s i=\"0\">Di pantai</s>",
+   "<s i=\"0\">Pasirnya putih dan lebar, dengan beach club di satu ujung dan ruang terbuka di ujung lain. Saat air pasang rendah, dataran reef terlihat dan Anda bisa berjalan di antara kolam batu. Saat air pasang tinggi, air naik mendekati tebing dan pasir yang tersisa jauh lebih sedikit.</s>",
+   "<s i=\"0\">Upacara</s>",
+   "<s i=\"0\">Sebagaimana nama tempatnya, desa-desa memakai pantai ini untuk </s><s i=\"1\">melasti</s><s i=\"2\">, prosesi pemurnian yang dilakukan sebelum Nyepi. Pada hari-hari itu pantai menjadi milik upacara: jaga jarak, berpakaian sopan dan jangan melewati sesajahan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Datang pada pagi hari untuk mendapat ruang, atau sore hari untuk cahaya tebing dan matahari terbenam.</s>",
+   "<s i=\"0\">Tidak banyak naungan di pasir yang terbuka: bawakan topi dan air.</s>",
+   "<s i=\"0\">Desa memungut biaya masuk dan parkir di ujung jalan.</s>"
+  ]
+ },
+ {
+  "id": 59,
+  "slug": "pantai-padang-padang",
+  "hash": "1c8ba5a0ba",
+  "fields": {
+   "excerpt": "Teluk pendek di Pecatu, secara lokal disebut Labuan Sait, dicapai lewat tangga dan celah sempit antara batu besar dan tebing. Rumah bagi salah satu gelombang reef paling terkenal di Bali.",
+   "safety": "Gelombang utama pecah di atas reef dangkal dan hanya untuk surfer berpengalaman. Tutup tas rapat: monyet di tangga akan merebut barang yang longgar.",
+   "seo.description": "Teluk pendek di Pecatu, lokal disebut Labuan Sait, dicapai lewat tangga dan celah sempit antara batu dan tebing. Rumah bagi gelombang reef paling terkenal di Bali."
+  },
+  "body": [
+   "<s i=\"0\">Padang Padang adalah teluk kecil dan dalam di pesisir barat Bukit, secara lokal dikenal sebagai Pantai Labuan Sait. Anda membayar di gerbang Jalan Labuan Sait, berjalan turun melewati tangga di samping pura kecil, lalu melangkah melalui celah sempit antara batu jatuh dan tebing menuju pasirnya.</s>",
+   "<s i=\"0\">Gelombang</s>",
+   "<s i=\"0\">Di luar reef, </s><s i=\"1\">Padang Padang Left</s><s i=\"2\">, gelombang cepat dan berongga yang menjadi tuan rumah kompetisi internasional saat gelombang besar. Lebih dekat, gelombang yang lebih kecil di sebelah kanan cocok untuk surfer yang sedang membaik pada pasang yang tepat. Berenang mungkin dilakukan pada hari yang tenang di dalam reef.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Pantainya kecil dan sudah penuh pada tengah hari; datang pagi-pagi atau pilih sore hari.</s>",
+   "<s i=\"0\">Kera berekor panjang tinggal di sekitar tangga. Jangan membawa makanan di tangan.</s>",
+   "<s i=\"0\">Penyewaan papan dan warung ada di atas pasir.</s>"
+  ]
+ },
+ {
+  "id": 60,
+  "slug": "pantai-pandawa",
+  "hash": "0cab3129df",
+  "fields": {
+   "excerpt": "Pantai lebar di Kutuh yang dicapai lewat jalan yang dipahat menembus batu kapur, dengan patung para saudara Pandawa yang tertanam di tebing. Warga lokal juga menyebutnya Pantai Kutuh.",
+   "safety": "Berenang hanya pada hari yang tenang dan jauh dari area perahu dan olahraga air. Arus menguat saat gelombang besar.",
+   "seo.description": "Pantai lebar di Kutuh yang dicapai lewat jalan yang dipahat menembus batu kapur, dengan patung para saudara Pandawa di tebing. Warga lokal juga menyebutnya Pantai Kutuh."
+  },
+  "body": [
+   "<s i=\"0\">Pandawa berada di pesisir selatan Bukit di desa Kutuh, yang mengembangkan pantai ini dengan memahat jalan menembus tebing. Sebelum itu hanya bisa dicapai berjalan kaki dan dikenal sebagai pantai rahasia.</s>",
+   "<s i=\"0\">Patung-patung</s>",
+   "<s i=\"0\">Di jalan turun, patung Kunti dan lima saudara Pandawa dari Mahabharata berdiri di relung yang dipahat pada muka tebing. Mereka terlihat dari jalan maupun dari pasir.</s>",
+   "<s i=\"0\">Di pantai</s>",
+   "<s i=\"0\">Pasirnya panjang dan terbuka, dengan kios, lounger dan payung di bagian timur. Pada hari yang tenang airnya bagus untuk berenang dan mendayung. Paraglider terbang dari bukit Timbis di dekat sana saat angin memungkinkan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Desa memungut biaya masuk di ujung jalan.</s>",
+   "<s i=\"0\">Tidak banyak naungan alami; payung disewakan.</s>"
+  ]
+ },
+ {
+  "id": 109,
+  "slug": "pasar-badung",
+  "hash": "3cccfcfae9",
+  "fields": {
+   "excerpt": "Pasar tradisional terbesar di Denpasar di tepi Sungai Badung, dibangun ulang setelah kebakaran pada 2016. Hasil bumi dan sesajahan pada siang hari, warung makanan sampai malam.",
+   "seo.description": "Pasar tradisional terbesar di Denpasar di tepi Sungai Badung, dibangun ulang setelah kebakaran 2016. Hasil bumi dan sesajahan siang hari, warung makanan sampai malam."
+  },
+  "body": [
+   "<s i=\"0\">Pasar Badung berdiri di tepi timur Tukad Badung, di jantung Denpasar lama di Jalan Gajah Mada dan Jalan Sulawesi. Ini adalah pasar segar utama kota dan tempat orang dari seluruh Bali datang berbelanja.</s>",
+   "<s i=\"0\">Di dalam</s>",
+   "<s i=\"0\">Setelah kebakaran pada 2016, pasar dibangun ulang sebagai bangunan berlantai dengan eskalator. Lantai bawah memuat buah, sayur, daging, ikan dan rempah; di atas ada barang upacara, bunga dan keranjang untuk sesajahan, pakaian dan kain seperti endek. Toko kain di Jalan Sulawesi berada di sebelahnya.</s>",
+   "<s i=\"0\">Siang dan malam</s>",
+   "<s i=\"0\">Kios buka jauh sebelum fajar, dan gedung utama beroperasi sepanjang hari. Pada sore akhir, halaman dan sekitar dipenuhi warung makanan dan perdagangan malam, sehingga hampir sepanjang jam ada aktivitas.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Pagi hari paling menarik untuk hasil bumi dan sesajahan.</s>",
+   "<s i=\"0\">Bawa uang receh dalam jumlah kecil; banyak penjual tidak bisa kembalian untuk uang besar.</s>",
+   "<s i=\"0\">Pasar seni Kumbasari berada tepat di seberang sungai.</s>"
+  ]
+ },
+ {
+  "id": 131,
+  "slug": "pasar-ikan-jimbaran",
+  "hash": "89f4957e22",
+  "fields": {
+   "excerpt": "Pasar ikan Kedonganan di ujung utara Jimbaran Bay, tempat perahu nelayan mendarat dengan tangkapan mereka. Beli berdasarkan berat dan minta dibersihkan serta dipanggang di dekatnya.",
+   "seo.description": "Pasar ikan Kedonganan di ujung utara Jimbaran Bay, tempat perahu nelayan mendarat dengan tangkapan. Beli berdasarkan berat lalu minta dibersihkan dan dipanggang."
+  },
+  "body": [
+   "<s i=\"0\">Sering disebut pasar ikan Jimbaran, pasar basah ini berada di Kedonganan, di ujung utara Jimbaran Bay dekat landasan pesawat. Ini adalah pasar seafood utama Bali selatan; perahu mendarat di pantai di sebelahnya.</s>",
+   "<s i=\"0\">Membeli dan makan</s>",
+   "<s i=\"0\">Ikan, udang, cumi, kepiting dan kerang dijual berdasarkan berat, eceran maupun grosir. Warung kecil di sekitar pasar akan membersihkan dan memanggang yang Anda beli dengan biaya tertentu, cara yang lebih murah untuk makan seafood ala Jimbaran daripada di kafe pantai.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Tangkapan paling segar ada pada pagi hari, ketika perahu masuk.</s>",
+   "<s i=\"0\">Pakai sepatu yang tidak masalah kalau basah; lantainya selalu basah.</s>",
+   "<s i=\"0\">Tanyakan harga per kilogram sebelum ikan ditimbang.</s>"
+  ]
+ },
+ {
+  "id": 140,
+  "slug": "pasar-kumbasari",
+  "hash": "8888edc15d",
+  "fields": {
+   "excerpt": "Pasar seni yang sudah lama berdiri di tepi barat Sungai Badung, di seberang Pasar Badung: kerajinan, pakaian kuil, kain dan perlengkapan upacara.",
+   "seo.description": "Pasar seni yang sudah lama berdiri di tepi barat Sungai Badung, di seberang Pasar Badung: kerajinan, pakaian kuil, kain dan perlengkapan upacara."
+  },
+  "body": [
+   "<s i=\"0\">Kumbasari berada di seberang Pasar Badung, menyeberangi Tukad Badung di Jalan Gajah Mada. Kedua tempat itu bersama-sama membentuk pusat pasar lama Denpasar.</s>",
+   "<s i=\"0\">Yang bisa Anda temukan</s>",
+   "<s i=\"0\">Lantai atasnya dipenuhi kios-kios kecil yang menjual kerajinan tangan, topeng, ukiran, lukisan, pakaian kuil, payung sutra, dupa dan wadah air suci perak. Warga lokal membeli kebutuhan ritual di sini; pengunjung menemukan banyak suvenir yang sama seperti di pasar wisata, dengan harga lokal. Saat fajar, sebagian area ini berfungsi sebagai pasar pagi untuk hasil bumi.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Tawar-menawar adalah hal yang biasa untuk kerajinan dan pakaian.</s>",
+   "<s i=\"0\">Jam buka setiap kios berbeda-beda; tengah pagi adalah waktu yang baik saat sebagian besar kios sudah buka.</s>",
+   "<s i=\"0\">Kombinasikan dengan Pasar Badung dan toko-toko kain di Jalan Sulawesi.</s>",
+   "<s i=\"0\">Pada sore hari, sebagian area ini buka dengan warung makanan untuk makan malam lokal yang murah.</s>"
+  ]
+ },
+ {
+  "id": 146,
+  "slug": "pasar-malam-sindhu",
+  "hash": "908645ddf6",
+  "fields": {
+   "excerpt": "Pasar desa Sanur dekat Sindhu Beach: pasar segar pada siang hari, dan pada malam hari sebuah pasar malam ringkas dengan panggangan sate dan makanan khas Bali.",
+   "seo.description": "Pasar desa Sanur dekat Sindhu Beach: pasar segar pada siang hari, dan pada malam hari sebuah pasar malam ringkas dengan panggangan sate dan makanan khas Bali."
+  },
+  "body": [
+   "<s i=\"0\">Pasar Sindhu adalah pasar tradisional milik Sanur, hanya beberapa langkah menyeberang dari Sindhu Beach ke arah darat. Pada siang hari warga setempat membeli bahan makanan, persembahan dan kebutuhan rumah tangga di sini.</s>",
+   "<s i=\"0\">Pada malam hari</s>",
+   "<s i=\"0\">Sejak sore akhir, warung dan keranjang makanan mulai masuk dan pasar berubah menjadi pasar malam Sanur. Asap naik dari panggangan sate, dan tersedia berlimpah hidangan khas Bali dan Indonesia, seafood, mi dan cemengan dengan harga lokal. Area ini kecil dan santai, nyaman untuk anak-anak.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Datang segera setelah pukul lima agar lebih mudah menjelajah sebelum lonjakan makan malam.</s>",
+   "<s i=\"0\">Uang tunai paling praktis.</s>",
+   "<s i=\"0\">Kombinasikan dengan berjalan menyusuri jalur pantai Sanur pada sore hari; Sindhu Beach berjarak kurang dari satu kilometer.</s>",
+   "<s i=\"0\">Warga setempat menyebutnya Pasar Tradisional Desa Sanur, pasar desa Sanur, dan di sanalah warga masih belanja setiap hari.</s>"
+  ]
+ },
+ {
+  "id": 158,
+  "slug": "pasar-senggol-gianyar",
+  "hash": "b900eb236c",
+  "fields": {
+   "excerpt": "Pasar malam di pusat kota Gianyar, salah satu tempat terbaik di Bali untuk memakan makanan jalanan khas Bali, dari babi guling sampai sate dan cemengan. Buka setiap malam.",
+   "seo.description": "Pasar malam di pusat kota Gianyar, salah satu tempat terbaik di Bali untuk memakan makanan jalanan khas Bali, dari babi guling sampai sate dan cemengan."
+  },
+  "body": [
+   "<s i=\"0\">Pasar senggol Gianyar memenuhi pusat kota dengan warung makanan setiap malam. </s><s i=\"1\">Senggol</s><s i=\"2\"> berarti berdesakan, dan itulah yang terjadi di antara kios-kios yang padat. Hidangan ini adalah santapan warga lokal terlebih dahulu, itulah sebabnya layak datang dari Ubud.</s>",
+   "<s i=\"0\">Yang perlu dimakan</s>",
+   "<s i=\"0\">Cari babi guling (babi panggang), yaitu hidangan khas yang membuat Gianyar terkenal, nasi campur, sate lilit, jagung panggang, serta cemengan khas Bali dan Jawa. Kebanyakan hidangan dimasak sesuai pesanan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Datang sejak awal malam; waktu paling ramai adalah setelah matahari terbenam.</s>",
+   "<s i=\"0\">Bawa uang kertas pecahan kecil.</s>",
+   "<s i=\"0\">Kunci skuter dengan baik; ada laporan pencurian kecil di area parkir.</s>",
+   "<s i=\"0\">Gianyar berjarak sekitar sepuluh kilometer di tenggara Ubud, jadi mudah dijadikan perjalanan malam.</s>",
+   "<s i=\"0\">Selain makanan, beberapa kios juga menjual pakaian dan kebutuhan rumah tangga.</s>"
+  ]
+ },
+ {
+  "id": 176,
+  "slug": "pasar-ubud",
+  "hash": "4448c3bc8c",
+  "fields": {
+   "excerpt": "Pasar di seberang istana di Ubud: pasar hasil bumi dan persembahan saat fajar, serta pasar seni dan kerajinan dari tengah pagi sampai sore hari.",
+   "seo.description": "Pasar di seberang istana di Ubud: pasar hasil bumi dan persembahan saat fajar, serta pasar seni dan kerajinan dari tengah pagi sampai sore hari."
+  },
+  "body": [
+   "<s i=\"0\">Pasar Ubud berada di Jalan Raya Ubud, seberang jalan dari Puri Saren, istana Ubud. Tempat ini berfungsi sebagai dua pasar dalam satu hari.</s>",
+   "<s i=\"0\">Pasar pagi</s>",
+   "<s i=\"0\">Dari sebelum fajar sampai tengah pagi, pasar melayani rumah tangga setempat: sayur, buah, daging, rempah, bunga, dan segala yang dibutuhkan untuk persembahan harian. Sekitar pukul sembilan aktivitasnya sudah mulai reda.</s>",
+   "<s i=\"0\">Pasar seni</s>",
+   "<s i=\"0\">Ketika kios hasil bumi mulai membereskan dagangan, pasar seni mengambil alih area itu: sarong, tas, keranjang, ukiran, perak dan suvenir, sebagian besar dibuat di desa-desa di sekitar. Tawar-menawar diharapkan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Untuk pasar setempat, datanglah antara pukul enam dan delapan pagi.</s>",
+   "<s i=\"0\">Parkir di pusat Ubud terbatas; berjalan kaki jika Anda tinggal di dekat sini.</s>",
+   "<s i=\"0\">Sebagian besar kerajinan berasal dari desa-desa di sekitar seperti Pengosekan, Tegallalang, Payangan dan Peliatan; jika Anda menyukai gaya tertentu, tanyakan dibuat di mana dan kunjungi lok kerja.</s>"
+  ]
+ },
+ {
+  "id": 181,
+  "slug": "pasar-umum-sukawati",
+  "hash": "697f204499",
+  "fields": {
+   "excerpt": "Pasar di Sukawati di jalan utama antara Denpasar dan Ubud, yang paling dikenal karena pasar seninya: lukisan, ukiran, kain dan suvenir dengan harga yang bisa ditawar.",
+   "seo.description": "Pasar di Sukawati di jalan utama antara Denpasar dan Ubud, yang paling dikenal karena pasar seninya: lukisan, ukiran, kain dan suvenir dengan harga yang bisa ditawar."
+  },
+  "body": [
+   "<s i=\"0\">Sukawati di Gianyar sudah lama menjadi desa lukis, pemahat dan pembuat boneka, dan pasarnya berkembang menjadi salah satu pasar seni tertua di Bali. Gedung Pasar Seni Sukawati dibuka pada 1985 dan sejak itu terus diperluas.</s>",
+   "<s i=\"0\">Pasar seni dan pasar setempat</s>",
+   "<s i=\"0\">Pasar seni menjual lukisan, ukiran kayu, keranjang, sarong, tas dan kebutuhan rumah tangga, biasanya dengan harga lebih rendah daripada di kota wisata, dan tawar-menawar diharapkan. Pasar setempat yang terpisah di dekatnya melayani desa dengan hasil bumi dan kebutuhan harian, sedangkan pasar seni Guwang juga berjarak dekat dan menyediakan barang yang serupa.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Datanglah pada pagi hari, sebelum bus wisata tiba.</s>",
+   "<s i=\"0\">Periksa kualitas dan sepakati harga sebelum membayar.</s>",
+   "<s i=\"0\">Parkir tersedia di lokasi, di sepanjang Jalan Raya Sukawati.</s>"
+  ]
+ },
+ {
+  "id": 192,
+  "slug": "beachwalk-bali",
+  "hash": "41b635bbf8",
+  "fields": {
+   "excerpt": "Pusat perbelanjaan luar ruang di Jalan Pantai Kuta, menghadap Kuta Beach: merek internasional, restoran, bioskop dan taman dengan elemen air.",
+   "seo.description": "Pusat perbelanjaan luar ruang di Jalan Pantai Kuta, menghadap Kuta Beach: merek internasional, restoran, bioskop dan taman dengan elemen air."
+  },
+  "body": [
+   "<s i=\"0\">Beachwalk dibuka pada 2013 di jalan pantai di Kuta, tepat di seberang pasirnya. Desainnya terbuka terhadap udara, dengan taman berterasering dan kolam yang mengingatkannya pada sawah, sehingga terasa lebih seperti promenade daripada mal tertutup.</s>",
+   "<s i=\"0\">Apa saja isinya</s>",
+   "<s i=\"0\">Merek busana dan kosmetik internasional, kawasan makanan dan restoran (beberapa dengan pemandangan laut dari lantai atas), sebuah bioskop, dan sebuah hotel yang menyatu. Ini tempat praktis untuk mendinginkan diri, makan atau menikmati matahari terbenam dari teras di sela-sela waktu yang dihabiskan di pantai.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Karena berada di luar ruang, tempat ini tetap bisa panas pada tengah hari; pagi dan sore lebih menyenangkan.</s>",
+   "<s i=\"0\">Seperti segala sesuatu di Bali, tempat ini tutup saat Nyepi.</s>",
+   "<s i=\"0\">Kuta Beach dan pasar seni hanya berjarak dekat.</s>"
+  ]
+ },
+ {
+  "id": 198,
+  "slug": "discovery-mall-bali",
+  "hash": "91e5d340d9",
+  "fields": {
+   "excerpt": "Mal tepi pantai di Jalan Kartika Plaza di Tuban, Kuta selatan, dengan department store, amfiteater di atas pasir dan Waterbom Bali di seberang jalan.",
+   "seo.description": "Mal tepi pantai di Jalan Kartika Plaza di Tuban, Kuta selatan, dengan department store, amfiteater di atas pasir dan Waterbom Bali di seberang jalan."
+  },
+  "body": [
+   "<s i=\"0\">Discovery Shopping Mall berdiri antara Jalan Kartika Plaza dan ujung selatan Kuta Beach di Tuban. Belakang mal ini menghadap ke pasir, dengan sebuah amfiteater yang dipakai untuk acara dan kumpul saat matahari terbenam.</s>",
+   "<s i=\"0\">Apa saja isinya</s>",
+   "<s i=\"0\">Department store, batik Indonesia, elektronik, buku dan mainan, serta restoran dan kafe dengan pemandangan pantai. Waterbom Bali water park ada di seberang jalan, sehingga mudah dikombinasikan bersama anak-anak.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Sisi tepi pantai adalah tempat terbaik saat matahari terbenam.</s>",
+   "<s i=\"0\">Tersedia parkir di basement dengan tarif berdasarkan waktu.</s>",
+   "<s i=\"0\">Tutup saat Nyepi, seperti bagian lain pulau ini.</s>",
+   "<s i=\"0\">Ini adalah salah satu pusat perbelanjaan yang lebih besar di Kuta dan berada di sebelah Discovery Kartika Plaza Hotel.</s>",
+   "<s i=\"0\">Amfiteater tepi pantai ini pernah menjadi tuan rumah malam film di luar ruangan dan berbagai acara ketika cuaca memungkinkan.</s>"
+  ]
+ },
+ {
+  "id": 234,
+  "slug": "playground-at-taman-kota-denpasar",
+  "hash": "5ae42559d5",
+  "fields": {
+   "excerpt": "Taman bermain anak-anak gratis di taman kota Lumintang, Denpasar utara, dengan pohon teduh, taman lalu lintas dan air mancur menari yang dekat.",
+   "seo.description": "Taman bermain anak-anak gratis di taman kota Lumintang, Denpasar utara, dengan pohon teduh, taman lalu lintas dan air mancur menari yang dekat."
+  },
+  "body": [
+   "<s i=\"0\">Taman bermain ini bagian dari Taman Kota Lumintang, taman keluarga utama Denpasar di Jalan Mulawarman. Tempat ini gratis dan digunakan keluarga setempat setiap hari, terutama setelah sekolah dan pada akhir pekan.</s>",
+   "<s i=\"0\">Sekelilingnya</s>",
+   "<s i=\"0\">Taman ini punya taman lalu lintas tempat anak-anak belajar aturan jalan dengan sepeda kecil, jalur lari, kebun dan air mancur menari di kolam tengah. Penjual makanan berjualan di sekeliling tepi, sehingga kunjungan ke taman bermain mudah berubah menjadi sore yang panjang.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Pagi dan sore hari lebih sejuk; perosotan logam menjadi panas pada tengah hari.</s>",
+   "<s i=\"0\">Beberapa permainan tampak aus; periksa dulu sebelum membiarkan anak kecil memanjat.</s>",
+   "<s i=\"0\">Toilet dan parkir tersedia di lokasi.</s>",
+   "<s i=\"0\">Untuk siapa</s>",
+   "<s i=\"0\">Anak balita sampai anak sekolah dasar. Anak yang lebih besar dan remaja biasanya menuju area skate di bagian lain taman ini.</s>"
+  ]
+ },
+ {
+  "id": 278,
+  "slug": "taman-budaya-garuda-wisnu-kencana",
+  "hash": "295a7e150f",
+  "fields": {
+   "excerpt": "Taman budaya di bukit Ungasan dengan patung raksasa Wisnu menunggang Garuda, selesai pada 2018. Halaman luas, pertunjukan dan pemandangan ke arah selatan.",
+   "seo.description": "Taman budaya di bukit Ungasan dengan patung raksasa Wisnu menunggang Garuda, selesai pada 2018. Halaman luas, pertunjukan dan pemandangan ke arah selatan."
+  },
+  "body": [
+   "<s i=\"0\">GWK adalah taman budaya dengan luas sekitar enam puluh hektar di bukit batu kapur Ungasan, beberapa menit di selatan airport. Unsur utamanya adalah patung dewa Wisnu menunggang burung mitos Garuda, dirancang oleh pematung Nyoman Nuarta, selesai pada 2018 setelah hampir tiga dasawarsa, dan termasuk patung tertinggi di dunia.</s>",
+   "<s i=\"0\">Di dalam taman</s>",
+   "<s i=\"0\">Jalur memutar di antara halaman luas yang dipahat di batu kapur, dengan Kolam Teratai dan patung sebagai titik utama. Ada pertunjukan tari yang diatur secara berkala, dan taman ini dipakai untuk acara besar; alas patung memuat sebuah galeri.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Taman ini luas terbuka dan kena matahari; datanglah menjelang sore atau bawakan topi.</s>",
+   "<s i=\"0\">Tiket dijual di pintu masuk Jalan Raya Uluwatu.</s>",
+   "<s i=\"0\">Pada beberapa malam ada pertunjukan dan patung yang diterangi lampu.</s>"
+  ]
+ },
+ {
+  "id": 285,
+  "slug": "taman-kertha-gosa",
+  "hash": "c9b00b112a",
+  "fields": {
+   "excerpt": "Sisa istana kerajaan Klungkung di Semarapura: balai keadilan lama dan paviliun air, keduanya dengan plafon yang dilukis gaya Kamasan.",
+   "seo.description": "Sisa istana kerajaan Klungkung di Semarapura: balai keadilan lama dan paviliun air, keduanya dengan plafon yang dilukis gaya Kamasan."
+  },
+  "body": [
+   "<s i=\"0\">Klungkung adalah pusat kerajaan Bali yang paling tinggi kedudukannya. Sebagian besar istananya hancur dalam serangan Belanda pada 1908; yang tersisa di tengah Semarapura adalah taman yang dikenal sebagai Taman Gili, dengan dua paviliun terbuka.</s>",
+   "<s i=\"0\">Balai keadilan</s>",
+   "<s i=\"0\">Kertha Gosa, di sudut timur laut, adalah pengadilan tempat perkara yang tidak bisa diselesaikan oleh desa-desa diperiksa; tempat ini tetap berfungsi sebagai pengadilan di bawah Belanda. Plafonnya dipenuhi lukisan bergaya wayang Kamasan, yang antara lain menampilkan perjalanan Bima melalui surga dan neraka.</s>",
+   "<s i=\"0\">Paviliun air</s>",
+   "<s i=\"0\">Bale Kambang yang lebih besar berdiri di dalam parit yang dicapai lewat jembatan yang berjajar patung, plafonnya dilukis dengan cerita seperti Sutasoma. Sebuah museum kecil di area ini membahas sejarah Klungkung.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Sarung dan sabuk diperlukan; keduanya dipinjamkan di pintu masuk.</s>",
+   "<s i=\"0\">Desa Kamasan, asal gaya lukis ini, hanya beberapa menit perjalanan ke selatan.</s>",
+   "<s i=\"0\">Pasar Klungkung, pasar kota yang besar, ada di seberang jalan.</s>"
+  ]
+ },
+ {
+  "id": 286,
+  "slug": "taman-kota-denpasar",
+  "hash": "0937381ddb",
+  "fields": {
+   "excerpt": "Taman kota Lumintang di Denpasar utara: jalur lari, taman bermain anak-anak, air mancur menari dan taman bertema. Gratis dan paling ramai pada akhir pekan.",
+   "seo.description": "Taman kota Lumintang di Denpasar utara: jalur lari, taman bermain anak-anak, air mancur menari dan taman bertema. Gratis dan paling ramai pada akhir pekan."
+  },
+  "body": [
+   "<s i=\"0\">Taman Kota Lumintang adalah taman keluarga favorit Denpasar, di Jalan Mulawarman di Dauh Puri Kaja. Tempat ini berkembang dari lapangan olahraga menjadi taman kota dengan area bertema untuk anak-anak, orang tua, kebugaran dan burung.</s>",
+   "<s i=\"0\">Apa saja isinya</s>",
+   "<s i=\"0\">Jalur lari melingkar mengelilingi taman, dengan penerangan untuk lari malam hari. Ada taman bermain anak-anak, taman lalu lintas tempat anak-anak belajar aturan jalan, area skate, dan air mancur menari di kolam tengah yang menarik perhatian pada akhir pekan. Penjual makanan berjualan di sekeliling tepi.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Pagi untuk pelari; sore akhir dan akhir pekan untuk keluarga.</s>",
+   "<s i=\"0\">Masuk gratis.</s>",
+   "<s i=\"0\">Lumintang juga dipakai untuk acara kota tanpa kendaraan.</s>",
+   "<s i=\"0\">Nama resminya Taman Kota Sewaka Dharma Lumintang; warga setempat hanya menyebutnya Lumintang.</s>",
+   "<s i=\"0\">Ada taman burung kecil dan area kebugaran, serta jalur yang diterangi untuk olahraga sore hari.</s>"
+  ]
+ },
+ {
+  "id": 307,
+  "slug": "alun-alun-kota-gianyar",
+  "hash": "acdb2d3ac8",
+  "fields": {
+   "excerpt": "Lapangan kota Gianyar di depan istana lama Puri Gianyar, dirancang ulang menjadi taman untuk berjalan, olahraga dan nongkrong sore. Pusat kehidupan kota.",
+   "seo.description": "Lapangan kota Gianyar di depan istana lama Puri Gianyar, dirancang ulang menjadi taman untuk berjalan, olahraga dan nongkrong sore. Pusat kehidupan kota."
+  },
+  "body": [
+   "<s i=\"0\">Alun-alun Gianyar adalah lapangan terbuka di jantung ibu kota kabupaten ini, berhadapan dengan Puri Gianyar, istana kerajaan yang dahulu. Di sinilah upacara resmi dan acara kota berlangsung, dan dalam keseharian tempat ini menjadi tempat orang datang untuk berjalan, jogging dan bertemu.</s>",
+   "<s i=\"0\">Lapangan hari ini</s>",
+   "<s i=\"0\">Lapangan ini dirancang ulang menjadi taman, dengan jalur jalan, lapangan olahraga, taman dan sebuah gerbang batu bata di sisi utara. Jam sebelum matahari terbenam adalah yang paling ramai, ketika keluarga dan teman-teman berkumpul.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Istana ini adalah tempat tinggal dan tidak dibuka untuk pengunjung; hanya bisa dilihat dari luar.</s>",
+   "<s i=\"0\">Pasar malam Gianyar dan pasar kota berada dalam jarak berjalan kaki.</s>",
+   "<s i=\"0\">Menjelang hari raya besar, kabupaten ini kadang mengadakan pasar makanan bersubsidi di food court lapangan, yang menarik perhatian warga dari desa-desa sekitar.</s>"
+  ]
+ },
+ {
+  "id": 308,
+  "slug": "lapangan-puputan-badung-i-gusti-ngurah-made-agung",
+  "hash": "b9b3044f26",
+  "fields": {
+   "excerpt": "Lapangan pusat Denpasar, tempat istana Kerajaan Badung memilih mati daripada menyerah kepada pasukan Belanda pada 20 September 1906. Kini sebuah taman dengan monumen.",
+   "seo.description": "Lapangan pusat Denpasar, tempat istana Kerajaan Badung memilih mati daripada menyerah kepada pasukan Belanda pada 20 September 1906. Kini sebuah taman dengan monumen."
+  },
+  "body": [
+   "<s i=\"0\">Lapangan di pusat Denpasar adalah tempat di mana istana Kerajaan Badung berdiri. Pada 20 September 1906, ketika pasukan Belanda maju, raja I Gusti Ngurah Made Agung beserta keluarga dan pengikutnya melangkah keluar untuk menyapa mereka dalam sebuah</s><s i=\"1\">puputan</s><s i=\"2\">, pertarungan sampai akhir, bukan menyerah. Lapangan ini sekarang membawa namanya.</s>",
+   "<s i=\"0\">Hari ini</s>",
+   "<s i=\"0\">Sebuah monumen perunggu puputan berdiri di lapangan ini, yang kini menjadi taman hijau dengan lapangan, jalur dan jalur lari pendek di bawah satu kilometer. Museum Bali dan Pura Jagatnatha berada di sisi timur, dan patung Catur Muka berfajah empat menandai persimpangan di sudutnya. Hari jadi puputan diperingatkan di sini setiap 20 September.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Pagi dan sore hari akhir ramai oleh pelari dan keluarga.</s>",
+   "<s i=\"0\">Pedagang makanan berkumpul di pinggir pada sore hari.</s>",
+   "<s i=\"0\">Pasar Badung berada di ujung barat, hanya beberapa menit jalan kaki.</s>"
+  ]
+ },
+ {
+  "id": 309,
+  "slug": "lapangan-puputan-margarana",
+  "hash": "389998e853",
+  "fields": {
+   "excerpt": "Lapangan luas Renon di Denpasar di sekitar monumen Bajra Sandhi. Pelari pada siang hari, dan hari Minggu tanpa mobil di Denpasar.",
+   "seo.description": "Lapangan luas Renon di Denpasar di sekitar monumen Bajra Sandhi. Pelari pada siang hari, dan hari Minggu tanpa mobil di Denpasar."
+  },
+  "body": [
+   "<s i=\"0\">Lapangan di Niti Mandala di Renon adalah ruang terbuka terbesar di Denpasar, dikelilingi kantor-kantor pemerintah provinsi Bali. Di pusatnya berdiri monumen Bajra Sandhi yang memperjuangkan perjuangan rakyat Bali.</s>",
+   "<s i=\"0\">Pagi Minggu</s>",
+   "<s i=\"0\">Pada hari Minggu pagi, jalan-jalan di sekitar lapangan ditutup untuk lalu lintas. Ribuan orang berjalan, berlari dan bersepeda mengitari jalur itu, dan warung makanan serta kelompok masyarakat berderet di sepanjang jalan. Ini cara termudah untuk melihat bagaimana Denpasar menjalani akhir pekannya.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Jalur-jalur di sekitar lapangan menjadikannya tempat favorit kota untuk berlari.</s>",
+   "<s i=\"0\">Hari tanpa mobil berlangsung pada pagi hari; datanglah lebih awal untuk udara yang lebih sejuk.</s>",
+   "<s i=\"0\">Di dalam monumen terdapat museum tentang sejarah Bali.</s>"
+  ]
+ },
+ {
+  "id": 311,
+  "slug": "air-terjun-aling-aling",
+  "hash": "0542384b1f",
+  "fields": {
+   "excerpt": "Air Terjun utama di antara sekumpulan cascade di Sambangan dekat Singaraja. Pemandu lokal memandu lompatan dan meluncur di batuan alam di bawah; Aling-Aling sendiri suci.",
+   "safety": "Lompat dan meluncur hanya dengan pemandu lokal yang tahu kedalaman kolam, dan jangan pernah setelah hujan. Air Terjun utama Aling-Aling yang suci: tidak ada berenang atau melompat di sana.",
+   "seo.description": "Air Terjun utama di antara sekumpulan cascade di Sambangan dekat Singaraja. Pemandu lokal memandu lompatan dan meluncur di batuan alam; Aling-Aling sendiri suci."
+  },
+  "body": [
+   "<s i=\"0\">Desa Sambangan, di perbukitan selatan Singaraja, punya rangkaian air terjun sepanjang satu aliran sungai. Aling-Aling yang tertinggi dan yang pertama kali terlihat, dari titik pandang yang dicapai lewat anak tangga beton.</s>",
+   "<s i=\"0\">Lompatan dan meluncur</s>",
+   "<s i=\"0\">Kolam-kolam di bawah Aling-Aling, di air Terjun seperti Kroya, Kembar dan Pucuk, adalah tempat orang meluncur menuruni lintasan batu licin dan melompat dari tebing dengan ketinggian berbeda. Pemandu lokal menjalankan rute ini, memeriksa level air, dan menunggu di bawah setiap titik lompatan. Aling-Aling sendiri adalah tempat suci dan hanya untuk dilihat.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Trek berpemandu dengan life jacket tersedia di pintu masuk.</s>",
+   "<s i=\"0\">Pakai sepatu yang bisa basah; jalurnya menyeberangi sungai.</s>",
+   "<s i=\"0\">Gabungkan dengan Gitgit dan Lovina dalam sehari di Bali Utara.</s>"
+  ]
+ },
+ {
+  "id": 320,
+  "slug": "air-terjun-tukad-cepung",
+  "hash": "5a54136fd7",
+  "fields": {
+   "excerpt": "Air Terjun di dalam ngarai batu sempit di Tembuku, Bangli. Pada pagi yang cerah, cahaya matahari turun lewat celah di atas dalam berkas cahaya yang terlihat jelas.",
+   "safety": "Dasar ngarai licin dan batunya licin. Jangan masuk setelah hujan deras, ketika air sungai bisa naik dengan cepat di lembah yang sempit.",
+   "seo.description": "Air Terjun di dalam ngarai batu sempit di Tembuku, Bangli. Pada pagi yang cerah, cahaya matahari turun lewat celah di atas dalam berkas cahaya yang terlihat jelas."
+  },
+  "body": [
+   "<s i=\"0\">Tukad Cepung ada di Desa Tembuku di Bangli, sekitar sejam dari Ubud. Air sungai turun lewat celah di atap ngarai sempit yang menyerupai gua, jadi suara airnya terdengar sebelum Anda melihatnya.</s>",
+   "<s i=\"0\">Jalan masuk</s>",
+   "<s i=\"0\">Dari area parkir, sebuah jalur dan anak tangga turun ke lembah. Bagian terakhir mengikuti aliran sungai di antara dinding batu tinggi, dan Anda kemungkinan besar akan menyeberangi air setinggi pergelangan kaki hingga lutut.</s>",
+   "<s i=\"0\">Cahaya</s>",
+   "<s i=\"0\">Pada pagi yang cerah, kira-kira antara tengah pagi sampai menjelang siang, sinar matahari menembus bukaan dan menerangi debu air dalam berkas cahaya. Awan atau jam yang salah membuat ngarai tetap gelap, meski tetap layak dilihat. Hari kerja lebih sepi daripada akhir pekan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Pakai sandal atau sepatu yang bisa basah.</s>",
+   "<s i=\"0\">Bawa pouch tahan air untuk ponsel Anda.</s>"
+  ]
+ },
+ {
+  "id": 325,
+  "slug": "banyumala-waterfall",
+  "hash": "8007d81e95",
+  "fields": {
+   "excerpt": "Dua aliran air jatuh berdampingan ke kolam di Wanagiri, di dataran tinggi yang sejuk antara Munduk dan Bedugul, di ujung jalur bertingkat pendek dan curam.",
+   "safety": "Dasar kolam berbatu dan anak tangga menjadi berlumpur setelah hujan. Pakai sepatu dengan cengkeraman dan sepatu air jika Anda berenang.",
+   "seo.description": "Dua aliran air jatuh berdampingan ke kolam di Wanagiri, di dataran tinggi yang sejuk antara Munduk dan Bedugul, di ujung jalur bertingkat pendek dan curam."
+  },
+  "body": [
+   "<s i=\"0\">Banyumala berada di Desa Wanagiri, di atas Dua Danau Buyan dan Tamblingan. Air turun dalam dua aliran utama melintasi dinding yang berlumut, dengan tetesan-tetesan kecil di antaranya.</s>",
+   "<s i=\"0\">Jalur</s>",
+   "<s i=\"0\">Dari loket tiket, butuh sekitar sepuluh sampai lima belas menit lewat anak tangga beton dan jalur tanah. Naik kembali memang lebih lama.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Dataran tinggi ini sejuk dan sering berkabut; bawalah jaket tipis.</s>",
+   "<s i=\"0\">Kolamnya dingin dan jernih; sepatu air membantu di atas batu.</s>",
+   "<s i=\"0\">Gabungkan dengan titik pandang Dua Danau dan pura Ulun Danu Tamblingan di dekatnya.</s>",
+   "<s i=\"0\">Untuk siapa</s>",
+   "<s i=\"0\">Tamu yang tinggal di Munduk atau Bedugul, dan siapa pun yang senang dengan jalur tidak rata. Jalur ini banyak bertingkat dan berkerikil, jadi tidak cocok untuk kursi roda atau orang yang kurang stabil kakinya.</s>"
+  ]
+ },
+ {
+  "id": 339,
+  "slug": "gitgit-waterfall-gitgit",
+  "hash": "c770672432",
+  "fields": {
+   "excerpt": "Air Terjun tinggi di Desa Gitgit di jalan Bedugul–Singaraja, dicapai lewat jalur bertanda melalui kebun cengkih dan kopi.",
+   "seo.description": "Air Terjun tinggi di Desa Gitgit di jalan Bedugul–Singaraja, dicapai lewat jalur bertanda melalui kebun cengkih dan kopi."
+  },
+  "body": [
+   "<s i=\"0\">Gitgit berada sekitar sepuluh kilometer di selatan Singaraja di jalan utama melintasi pegunungan dari Bedugul, sehingga mudah dijadikan perhentian di perjalanan ke atau dari pantai utara. Air Terjun ini sekitar 35 sampai 40 meter tinggi dan mengalir sepanjang tahun.</s>",
+   "<s i=\"0\">Jalur</s>",
+   "<s i=\"0\">Dari jalan utama, jalur bertanda mengarah ke barat sepanjang sedikit kurang dari satu kilometer, melewati sawah, pohon cengkih dan kopi serta warung cenderamata, dengan anak tangga dekat ujung jalur. Air Terjun lain di aliran sungai yang sama, termasuk air Terjun bertingkat lebih tinggi di lereng, punya pintu masuknya sendiri.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Sepatu dengan cengkeraman lebih baik daripada sandal jepit di anak tangga.</s>",
+   "<s i=\"0\">Waspadai kacamata dan tas Anda: monyet turun ke air.</s>",
+   "<s i=\"0\">Ada kolam di dasar air Terjun untuk berenang bila airnya tenang.</s>"
+  ]
+ },
+ {
+  "id": 357,
+  "slug": "nungnung",
+  "hash": "3d61eef605",
+  "fields": {
+   "excerpt": "Salah satu air Terjun tertinggi dan terkuat di Bali, di Petang utara Ubud, di dasar ratusan anak tangga curam. Rencanakan naik pulangnya.",
+   "safety": "Anak tangga curam dan licin, dan semprotan air membasahi segala sesuatu di dekat dasar. Menjauh dari kolam tampungan saat aliran air sedang deras.",
+   "seo.description": "Salah satu air Terjun tertinggi dan terkuat di Bali, di Petang utara Ubud, di dasar ratusan anak tangga curam. Rencanakan naik pulangnya."
+  },
+  "body": [
+   "<s i=\"0\">Nungnung berada di dataran tinggi yang sejuk di Kecamatan Petang, di utara kabupaten Badung. Air terjunnya tinggi dan membawa banyak air sepanjang tahun, sehingga semprotannya menjangkau jauh ke bawah lembah.</s>",
+   "<s i=\"0\">Anak tangga</s>",
+   "<s i=\"0\">Dari parkir mobil, tangga panjang menurun ke dalam lembah. Turunnya sekitar seperempat jam; naik kembali bisa memakan waktu dua kali lipat atau lebih. Inilah hal utama yang perlu direncanakan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Datanglah pada pagi hari untuk udara yang lebih sejuk dan lebih sedikit orang.</s>",
+   "<s i=\"0\">Bawa air minum dan handuk; Anda akan basah di dekat dasar.</s>",
+   "<s i=\"0\">Jalan dari Ubud melewati sawah terasering dan desa-desa, dan memakan waktu sekitar satu jam.</s>",
+   "<s i=\"0\">Untuk siapa</s>",
+   "<s i=\"0\">Pejalan kaki yang sesehat dan tidak keberatan menanjak berat. Ini bukan pilihan yang baik untuk anak kecil atau siapa pun yang bermasalah dengan lututnya. Air terjun ini membawa banyak air bahkan di musim kering, jadi tidak perlu menunggu musim hujan.</s>"
+  ]
+ },
+ {
+  "id": 366,
+  "slug": "sekumpul-waterfall",
+  "hash": "02669dc2ba",
+  "fields": {
+   "excerpt": "Dua aliran air jatuh ke lembah hutan di dekat Lemukih di Bali Utara. Jalur bertingkat curam menuju dasar; sebagian besar rute kini ditemani pemandu lokal.",
+   "safety": "Anak tangga dan batunya licin, dan sungai naik dengan cepat setelah hujan. Jangan turun ke dasar saat hujan deras, dan pakai sepatu dengan cengkeraman.",
+   "seo.description": "Dua aliran air jatuh ke lembah hutan di dekat Lemukih di Bali Utara. Jalur bertingkat curam menuju dasar; sebagian besar rute kini ditemani pemandu lokal."
+  },
+  "body": [
+   "<s i=\"0\">Sekumpul berada di perbukitan Kecamatan Sawan, di timur Singaraja. Dua aliran air mencurah dari tepi lembah berdampingan ke dalam jurang hijau, dan air Terjun lain di dekatnya seperti Fiji dan Hidden Waterfall bisa ditambahkan pada berjalan yang lebih panjang.</s>",
+   "<s i=\"0\">Cara ke sana</s>",
+   "<s i=\"0\">Trek dimulai dari sisi Sekumpul dan Lemukih di lembah. Di pintu masuk resmi Anda memilih antara kunjungan melihat saja dan trek berpemandu dengan panjang berbeda menuju dasar. Rute berpemandu diharapkan bagi siapa pun yang melebihi titik pandang. Bayar hanya di loket tiket resmi: pos pendaftaran tidak resmi di sepanjang jalan pernah dilaporkan.</s>",
+   "<s i=\"0\">Jalur</s>",
+   "<s i=\"0\">Jalan turun adalah deretan panjang anak tangga beton dan tanah yang curam, lalu berjalan singkat di sepanjang sungai dengan sedikit penyebrangan air. Naik kembali adalah bagian yang berat.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Mulai pagi: pagi hari lebih sejuk dan lembah lebih sepi.</s>",
+   "<s i=\"0\">Bawa air minum, pouch tahan air untuk ponsel, dan siapkan diri, karena semprotan air akan membasahi Anda.</s>",
+   "<s i=\"0\">Perjalanan dari selatan memakan waktu sekitar tiga jam; menginap di Lovina atau Munduk mempersingkatnya.</s>"
+  ]
+ },
+ {
+  "id": 372,
+  "slug": "tegenungan-blangsinga",
+  "hash": "9c9dd82552",
+  "fields": {
+   "excerpt": "Air Terjun Tegenungan di sungai Petanu di selatan Ubud, air Terjun lebar yang dicapai lewat anak tangga dari Kemenuh, dengan pintu masuk Blangsinga di seberang.",
+   "safety": "Berenang hanya di area bertanda dan jangan setelah hujan deras, ketika sungai berubah cokelat dan arus menjadi kuat.",
+   "seo.description": "Air Terjun Tegenungan di sungai Petanu di selatan Ubud, air Terjun lebar yang dicapai lewat anak tangga dari Kemenuh, dengan pintu masuk Blangsinga di seberang."
+  },
+  "body": [
+   "<s i=\"0\">Sungai Petanu jatuh dari tebing lebar di sini, di jurang antara Kemenuh di Sukawati dan Blangsinga di Blahbatuh. Air Terjun yang sama dikenal sebagai Tegenungan, Blangsinga atau Air Terjun Kemenuh, tergantung sisi mana Anda datang; kedua tebing punya pintu masuk terpisah.</s>",
+   "<s i=\"0\">Di sisi Tegenungan</s>",
+   "<s i=\"0\">Dari parkir mobil di Kemenuh, tangga panjang menurun ke sungai melewati teras pandang dan kafe. Di bawah ada kolam di depan air Terjun dan bagian dangkal sungai. Sisi Blangsinga lebih sepi dan menghadap air Terjun dari tebing timur.</s>",
+   "<s i=\"0\">Kapan harus datang</s>",
+   "<s i=\"0\">Ini salah satu air Terjun yang paling mudah dicapai dari Ubud dan selatan, jadi mulai ramai sejak tengah pagi. Pagi hari lebih tenang. Di musim hujan air Terjun ini paling deras dan berenang sering tidak diizinkan.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Tidak bisa diakses kursi roda: jalannya penuh anak tangga dari awal sampai akhir.</s>",
+   "<s i=\"0\">Sarong dibutuhkan jika Anda mengunjungi pura di perjalanan turun.</s>"
+  ]
+ },
+ {
+  "id": 375,
+  "slug": "tibumana",
+  "hash": "4237ecceea",
+  "fields": {
+   "excerpt": "Satu air Terjun jatuh ke kolam lebar di Apuan, Bangli, jalan singkat dari parkir lewat jembatan bambu. Berenang di kolam diizinkan, tapi tidak di bawah air Terjun.",
+   "safety": "Jangan berenang langsung di bawah air Terjun, di mana arus airnya kuat. Setelah hujan deras air menjadi keruh dan alirannya meningkat.",
+   "seo.description": "Satu air Terjun jatuh ke kolam lebar di Apuan, Bangli, jalan singkat dari parkir lewat jembatan bambu. Berenang di kolam diizinkan, tapi tidak di bawah air Terjun."
+  },
+  "body": [
+   "<s i=\"0\">Tibumana berada di Desa Apuan di Kecamatan Susut, Bangli, sekitar empat puluh menit dari Ubud. Namanya merujuk pada kolam tampungan yang dalam, dan air Terjun jatuh sebagai satu aliran ke kolam luas yang dikelilingi tebing berlumut.</s>",
+   "<s i=\"0\">Jalan kaki</s>",
+   "<s i=\"0\">Jalur dari parkir mobil menurun melewati pura kecil dan sawah serta menyeberangi jembatan bambu. Butuh sekitar sepuluh sampai lima belas menit sekali jalan dan termasuk salah satu jalur air Terjun yang paling mudah di Bali tengah.</s>",
+   "<s i=\"0\">Praktis</s>",
+   "<s i=\"0\">Ruang ganti dan toilet dekat pintu masuk.</s>",
+   "<s i=\"0\">Pagi hari lebih sepi; kolam ini populer dengan keluarga lokal pada akhir pekan.</s>",
+   "<s i=\"0\">Hanya tunai di pintu masuk.</s>",
+   "<s i=\"0\">Untuk siapa</s>",
+   "<s i=\"0\">Keluarga dan siapa pun yang ingin berenang tanpa menanjak panjang. Air Terjun ini sekitar lima belas sampai dua puluh meter tinggi, jadi tidak sedramatis air Terjun raksasa di utara, tapi jauh lebih mudah dicapai dari Ubud.</s>"
+  ]
+ }
+]
