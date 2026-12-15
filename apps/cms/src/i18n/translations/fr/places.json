@@ -1,1 +1,642 @@
-[]
+[
+ {
+  "id": 7,
+  "slug": "bingin-beach",
+  "hash": "154632b25a",
+  "fields": {
+   "excerpt": "Une petite crique au pied des falaises de Bukit, atteinte par un long escalier à travers un village perché sur la falaise. Connue pour sa vague de récif à gauche ; la meilleure baignade se situe entre la basse et la mi-marée.",
+   "safety": "Le récif est peu profond et coupant, surtout à marée basse. Portez des chaussures de bain, renseignez-vous sur place avant de vous baigner et laissez la principale vague aux surfeurs expérimentés.",
+   "seo.description": "Une petite crique sous les falaises de Bukit, atteinte par un long escalier. Connue pour sa vague de récif à gauche ; baignade plutôt entre basse et mi-marée."
+  },
+  "body": [
+   "<s i=\"0\">Bingin est une bande de sable étroite au pied des falaises entre Balangan et Padang Padang. Il n'y a pas de route jusqu'à la plage : vous garez en haut et vous descendez un long escalier qui serpente entre des warungs et des maisons d'hôtes bâties dans la falaise. Comptez le temps de la remontée.</s>",
+   "<s i=\"0\">L'eau</s>",
+   "<s i=\"0\">La plage fait face à un récif avec une vague rapide à gauche qui attire les surfeurs du monde entier. Entre la mi-marée et la haute mer, les surfeurs ont plus d'eau sur le récif ; à marée basse, le corail et les cuvettes rocheuses se découvrent, ce qui convient davantage aux promeneurs qu'aux baigneurs.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Portez de bonnes chaussures pour l'escalier ; il est irrégulier et raide par endroits.</s>",
+   "<s i=\"0\">À marée haute, l'eau peut atteindre le fond de la plage, laissant très peu de sable.</s>",
+   "<s i=\"0\">Les warungs sur le sable vendent des boissons et du poisson grillé ; la plupart n'acceptent que les espèces.</s>"
+  ]
+ },
+ {
+  "id": 16,
+  "slug": "jimbaran-beach",
+  "hash": "af9f11790a",
+  "fields": {
+   "excerpt": "Une longue baie calme au sud de l'aéroport, où les bateaux de pêche partagent le sable avec les restaurants de fruits de mer. Les tables s'installent sur la plage pour les dîners au coucher du soleil.",
+   "seo.description": "Une longue baie calme au sud de l'aéroport, où bateaux de pêche et restaurants de fruits de mer partagent le sable. Tables sur la plage pour le coucher du soleil."
+  },
+  "body": [
+   "<s i=\"0\">La baie de Jimbaran s'arrondit vers le sud depuis l'aéroport en direction du Bukit. L'eau à l'intérieur de la baie est généralement plus calme que sur les plages de la côte ouest, et des bateaux de pêche colorés sont hissés sur le sable à l'extrémité nord.</s>",
+   "<s i=\"0\">Les fruits de mer au coucher du soleil</s>",
+   "<s i=\"0\">En fin d'après-midi, les cafés de fruits de mer le long de la plage installent leurs tables sur le sable. Vous choisissez le poisson et les coquillages au poids, puis ils sont grillés sur des coques de noix de coco pendant que le soleil se couche et que les avions arrivent au-dessus de l'eau. Demandez le prix au kilogramme avant de choisir.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Arrivez une heure avant le coucher du soleil pour obtenir une table près de l'eau.</s>",
+   "<s i=\"0\">Le marché aux poissons de Kedonganan, à l'extrémité nord de la baie, vend le même arrivage le matin.</s>",
+   "<s i=\"0\">Pendant les mois de pluie, des déchets peuvent être entraînés sur la plage après les tempêtes.</s>"
+  ]
+ },
+ {
+  "id": 22,
+  "slug": "kelingking-beach",
+  "hash": "95ab2b087e",
+  "fields": {
+   "excerpt": "Le célèbre promontoire de Nusa Penida, en forme de dinosaure, au-dessus d'une crique cachée. Le point de vue est facile d'accès ; le sentier de descente est raide et a déjà caused des chutes mortelles. La baignade est interdite.",
+   "safety": "La baignade sur la plage est interdite en raison des courants dangereux. Le sentier de la falaise est raide, friable et en partie sans garde-corps, et des visiteurs y sont morts. Ne descendez qu'avec de bonnes chaussures, de l'eau et par temps sec, ou restez au point de vue.",
+   "seo.description": "Le promontoire de Nusa Penida en forme de dinosaure, au-dessus d'une crique cachée. Vue facile ; sentier raide et chutes mortelles. Baignade interdite."
+  },
+  "body": [
+   "<s i=\"0\">Kelingking se trouve sur la côte ouest de Nusa Penida, à une traversée en bateau depuis Sanur. La plupart des visiteurs viennent pour le point de vue au bord de la falaise qui domine le promontoire en forme de T-rex, et cette vue ne demande aucune montée.</s>",
+   "<s i=\"0\">Le sentier de descente</s>",
+   "<s i=\"0\">Un sentier longe l'arête du promontoire jusqu'à la crique. La partie supérieure comporte des marches ; plus bas, il devient un sentier raide et érodé, avec du gravier meuble, des passages sur les rochers et des garde-corps improvisés. Les accidents y ont été mortels, y compris en 2026. Considérez la descente comme une vraie randonnée, partez tôt avant la chaleur et rebranchez chemin en cas de doute.</s>",
+   "<s i=\"0\">La plage</s>",
+   "<s i=\"0\">La crique elle-même est belle mais pas pour la baignade : les vagues et les courants sont forts, et la baignade est interdite depuis 2023.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Les routes de Nusa Penida sont étroites et sinueuses ; un chauffeur local est plus sûr qu'un scooter loué.</s>",
+   "<s i=\"0\">Combinez avec Broken Beach et Angel's Billabong sur la même côte.</s>"
+  ]
+ },
+ {
+  "id": 39,
+  "slug": "pantai-balangan",
+  "hash": "8ebf142afa",
+  "fields": {
+   "excerpt": "Une longue arc de sable entre des falaises couvertes de végétation sur le Bukit, avec des warungs sur la plage et une longue vague de récif à gauche. Plus facile d'accès que la plupart des plages du Bukit.",
+   "safety": "La houle casse sur le corail et la roche. Ne vous baignez que les jours calmes, restez à l'intérieur du récif et portez des chaussures de bain à marée basse.",
+   "seo.description": "Longue arc de sable entre falaises du Bukit, warungs sur la plage et une longue vague de récif à gauche. Plus facile d'accès que la plupart des plages du Bukit."
+  },
+  "body": [
+   "<s i=\"0\">Balangan est l'une des plus longues plages du Bukit, une bande de sable adossée à des falaises calcaires vertes. Contrairement à Bingin ou Padang Padang, il ne faut qu'une courte marche depuis le parking pour y descendre, ce qui convient bien à une journée de plage tranquille.</s>",
+   "<s i=\"0\">La vague</s>",
+   "<s i=\"0\">Un récif court sur toute la plage et produit une vague rapide à gauche qui fonctionne à la plupart des marées quand la houle de saison sèche arrive. Les petits jours de houle, l'intérieur convient aux surfeurs en progression ; les grands jours, c'est pour les riders expérimentés.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Une courte montée le long du promontoire offre une vue sur toute la baie.</s>",
+   "<s i=\"0\">Les warungs le long du sable servent des boissons, des noix de coco et des repas simples.</s>",
+   "<s i=\"0\">La voie d'accès est étroite près de la plage ; garez en haut quand il y a du monde.</s>"
+  ]
+ },
+ {
+  "id": 49,
+  "slug": "pantai-kuta",
+  "hash": "fb5c6b5618",
+  "fields": {
+   "excerpt": "La plage la plus connue de Bali : une longue rive sableuse avec des écoles de surf, des patrouilles de sauveteurs et une large vue sur le coucher du soleil. Baignez-vous seulement entre les drapeaux.",
+   "safety": "Des courants de reflux circulent le long de cette plage. Baignez-vous seulement entre les drapeaux rouge et jaune des sauveteurs et jamais là où des drapeaux rouges sont hissés.",
+   "seo.description": "La plage la plus connue de Bali : longue rive sableuse, écoles de surf, patrouilles de sauveteurs, large vue au coucher du soleil. Baignade entre les drapeaux."
+  },
+  "body": [
+   "<s i=\"0\">Kuta Beach est une longue étendue ouverte de sable sur la côte sud-ouest, là où le tourisme balinais de plages a commencé. Elle est vivante du matin au soir, avec des écoles de surf, des vendeurs et des bars de plage le long de la route qui la borde.</s>",
+   "<s i=\"0\">Apprendre à surfer</s>",
+   "<s i=\"0\">Le fond de sable et les vagues régulières de beach-break font de Kuta l'un des endroits standards de l'île pour un premier cours de surf. Les écoles le long de Jalan Pantai Kuta et sur le sable louent des planches souples et donnent des cours courts.</s>",
+   "<s i=\"0\">Se baigner en sécurité</s>",
+   "<s i=\"0\">Les sauveteurs de Badung (Balawista) patrouillent sur la plage et marquent les zones sûres avec des drapeaux rouge et jaune. Des courants peuvent se former rapidement, surtout quand la marée change ou que la houle est forte. Restez entre les drapeaux et écoutez les sauveteurs.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Le coucher du soleil est le moment le plus fréquenté ; venez plus tôt pour une promenade plus calme.</s>",
+   "<s i=\"0\">Pendant les mois de pluie, le vent et les courants peuvent entraîner des déchets sur la plage.</s>",
+   "<s i=\"0\">Le mall Beachwalk et le marché d'art de Kuta sont à quelques minutes à pied.</s>"
+  ]
+ },
+ {
+  "id": 51,
+  "slug": "pantai-lovina",
+  "hash": "928ef0d7b0",
+  "fields": {
+   "excerpt": "La plage de sable noir de Lovina, sur la calme côte nord de Bali, d'où les bateaux à dériveur partent avant l'aube pour chercher des dauphins sauvages.",
+   "seo.description": "La plage de sable noir de Lovina, sur la calme côte nord de Bali, d'où les bateaux à dériveur partent avant l'aube pour chercher des dauphins sauvages."
+  },
+  "body": [
+   "<s i=\"0\">Lovina est une succession de villages côtiers à l'ouest de Singaraja, avec Kalibukbuk en son centre. La plage est étroite et faite de sable volcanique sombre, et la mer sur la côte nord est généralement bien plus calme que dans le sud.</s>",
+   "<s i=\"0\">Les bateaux à dauphins</s>",
+   "<s i=\"0\">La sortie la plus connue est une excursion de tôt le matin en jukung, un dériveur traditionnel, pour chercher des dauphins sauvages au large. Les bateaux partent de la plage avant l'aube et sont de retour vers le milieu de la matinée. Les observations sont fréquentes mais pas garanties, et beaucoup de bateaux suivent le même groupe ; un batelier qui garde une distance respectueuse vaut la peine d'être choisi.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">L'eau est généralement assez calme pour nager et faire du snorkeling près du récif.</s>",
+   "<s i=\"0\">La restauration et l'hébergement le long de la route de la plage sont moins chers que dans le sud.</s>",
+   "<s i=\"0\">Gitgit et les cascades de Wanagiri sont à courte distance en voiture vers l'intérieur des terres.</s>"
+  ]
+ },
+ {
+  "id": 55,
+  "slug": "pantai-melasti",
+  "hash": "491808cd0c",
+  "fields": {
+   "excerpt": "Une plage de sable blanc à Ungasan, atteinte par une route taillée dans de hautes falaises calcaires. Calme à marée basse, fréquentée au coucher du soleil, et lieu des cérémonies de Melasti.",
+   "safety": "Les vagues montent vite avec la marée. Baignez-vous seulement là où c'est calme et où d'autres sont dans l'eau, et restez loin des rochers au pied de la falaise quand la mer est agitée.",
+   "seo.description": "Plage de sable blanc à Ungasan, par une route taillée dans de hautes falaises calcaires. Calme à marée basse, animée au coucher du soleil, lieu des cérémonies de Melasti."
+  },
+  "body": [
+   "<s i=\"0\">Melasti se trouve sous les falaises calcaires d'Ungasan, à la pointe sud du Bukit. L'approche est l'attraction avant même d'arriver sur le sable : une route creusée à travers la falaise, avec des points de vue en chemin qui se remplissent de photographes en fin d'après-midi.</s>",
+   "<s i=\"0\">Sur la plage</s>",
+   "<s i=\"0\">Le sable est blanc et large, avec des clubs de plage à une extrémité et de l'espace libre à l'autre. À marée basse, les platères de récif se découvrent et vous pouvez marcher parmi les cuvettes rocheuses. À marée haute, l'eau monte tout près des falaises et il reste bien moins de sable.</s>",
+   "<s i=\"0\">Cérémonies</s>",
+   "<s i=\"0\">Comme le nom le laisse penser, les villages utilisent la plage pour </s><s i=\"1\">melasti</s><s i=\"2\">, les processions de purification tenues avant Nyepi. Ces jours-là, la plage appartient à la cérémonie : gardez vos distances, habillez-vous de manière pudique et ne traversez pas les offrandes.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Allez le matin pour avoir de l'espace, ou en fin d'après-midi pour la lumière sur la falaise et le coucher du soleil.</s>",
+   "<s i=\"0\">Il y a peu d'ombre sur le sable découvert : apportez un chapeau et de l'eau.</s>",
+   "<s i=\"0\">Le village perçoit un droit d'entrée et un frais de parking en haut de la route.</s>"
+  ]
+ },
+ {
+  "id": 59,
+  "slug": "pantai-padang-padang",
+  "hash": "1c8ba5a0ba",
+  "fields": {
+   "excerpt": "Une petite crique à Pecatu, appelée localement Labuan Sait, atteinte par un escalier et un passage étroit entre un rocher et la falaise. Elle abrite l'une des plus célèbres vagues de récif de Bali.",
+   "safety": "La principale vague casse sur un récif peu profond et est réservée aux surfeurs expérimentés. Gardez vos sacs fermés : les singes de l'escalier s'emparent des affaires mal attachées.",
+   "seo.description": "Une petite crique à Pecatu, dite localement Labuan Sait, atteinte par un escalier et un passage étroit. L'une des plus célèbres vagues de récif de Bali."
+  },
+  "body": [
+   "<s i=\"0\">Padang Padang est une petite crique profonde sur la côte ouest du Bukit, connue localement sous le nom de Pantai Labuan Sait. Vous payez au portail de Jalan Labuan Sait, descendez un escalier devant un petit temple, puis passez par une fente étroite entre un rocher tombé et la falaise pour arriver sur le sable.</s>",
+   "<s i=\"0\">Les vagues</s>",
+   "<s i=\"0\">Au large sur le récif casse </s><s i=\"1\">Padang Padang Left</s><s i=\"2\">, une vague rapide et creuse qui accueille des compétitions internationales quand la houle est forte. Plus près, de plus petites vagues à droite conviennent aux surfeurs en progression à la bonne marée. La baignade est possible les jours calmes à l'intérieur du récif.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">La plage est petite et se remplit avant midi ; arrivez tôt ou venez en fin d'après-midi.</s>",
+   "<s i=\"0\">Des macaques à queue longue vivent autour de l'escalier. Ne portez pas de nourriture à la main.</s>",
+   "<s i=\"0\">La location de planches et les warungs sont sur le sable.</s>"
+  ]
+ },
+ {
+  "id": 60,
+  "slug": "pantai-pandawa",
+  "hash": "0cab3129df",
+  "fields": {
+   "excerpt": "Une large plage à Kutuh, atteinte par une route taillée dans le calcaire, avec des statues des frères Pandawa incrustées dans la falaise. Les habitants l'appellent aussi Pantai Kutuh.",
+   "safety": "Baignez-vous seulement les jours calmes et loin des zones de bateaux et de sports nautiques. Les courants deviennent plus forts quand la houle monte.",
+   "seo.description": "Une large plage à Kutuh, atteinte par une route taillée dans le calcaire, avec des statues des frères Pandawa incrustées dans la falaise. On l'appelle aussi Pantai Kutuh."
+  },
+  "body": [
+   "<s i=\"0\">Pandawa se trouve sur la côte sud du Bukit, dans le village de Kutuh, qui a aménagé la plage en creusant une route à travers les falaises. Avant cela, on ne pouvait y accéder qu'à pied et c'était connue comme une plage secrète.</s>",
+   "<s i=\"0\">Les statues</s>",
+   "<s i=\"0\">Sur le chemin de la descente, les statues de Kunti et des cinq frères Pandawa du Mahabharata se dressent dans des niches creusées dans la paroi de la falaise. Elles sont visibles depuis la route et depuis le sable.</s>",
+   "<s i=\"0\">Sur la plage</s>",
+   "<s i=\"0\">Le sable est long et ouvert, avec des étals, des transats et des parasols dans la partie est. Les jours calmes, l'eau est bonne pour la baignade et le canoë. Les parapentes décollent de la colline voisine de Timbis quand le vent le permet.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Le village perçoit un droit d'entrée en haut de la route.</s>",
+   "<s i=\"0\">Il y a peu d'ombre naturelle ; les parasols sont en location.</s>"
+  ]
+ },
+ {
+  "id": 109,
+  "slug": "pasar-badung",
+  "hash": "3cccfcfae9",
+  "fields": {
+   "excerpt": "Le plus grand marché traditionnel de Denpasar, sur les rives de la rivière Badung, reconstruit après un incendie en 2016. Fruits, légumes et offrandes le jour, échoppes de nourriture jusqu'à la nuit.",
+   "seo.description": "Le plus grand marché traditionnel de Denpasar, sur la rivière Badung, reconstruit après l'incendie de 2016. Produits et offrandes le jour, échoppes la nuit."
+  },
+  "body": [
+   "<s i=\"0\">Pasar Badung se trouve sur la rive est du Tukad Badung, au cœur de la vieille Denpasar, entre Jalan Gajah Mada et Jalan Sulawesi. C'est le principal marché de produits frais de la ville et un lieu où viennent acheter des gens de toute l'île de Bali.</s>",
+   "<s i=\"0\">À l'intérieur</s>",
+   "<s i=\"0\">Après un incendie en 2016, le marché a été reconstruit en un bâtiment à plusieurs étages avec des escaliers mécaniques. Les étages inférieurs accueillent fruits, légumes, viande, poisson et épices ; à l'étage, on trouve les articles cérémoniels, les fleurs et les paniers pour les offrandes, les vêtements et les tissus comme l'endek. Les boutiques de textiles de Jalan Sulawesi bordent le tout.</s>",
+   "<s i=\"0\">Jour et nuit</s>",
+   "<s i=\"0\">Les étals ouvrent bien avant l'aube, et le bâtiment principal commerce toute la journée. En fin d'après-midi, la cour et les alentours se remplissent d'échoppes de nourriture et de commerce nocturne, il y a donc de l'activité presque à toute heure.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Le petit matin est le moment le plus intéressant pour les produits et les offrandes.</s>",
+   "<s i=\"0\">Venez avec de petites coupures ; beaucoup de marchands ne peuvent pas rendre la monnaie sur de gros billets.</s>",
+   "<s i=\"0\">Le marché d'art de Kumbasari est juste en face de la rivière.</s>"
+  ]
+ },
+ {
+  "id": 131,
+  "slug": "pasar-ikan-jimbaran",
+  "hash": "89f4957e22",
+  "fields": {
+   "excerpt": "Le marché aux poissons de Kedonganan, à l'extrémité nord de la baie de Jimbaran, où les bateaux de pêche déposent leur arrivage. Achetez au poids et faites nettoyer puis griller la pêche à proximité.",
+   "seo.description": "Le marché aux poissons de Kedonganan, au nord de la baie de Jimbaran, où les bateaux déposent leur arrivage. Achat au poids, nettoyage et cuisson sur place."
+  },
+  "body": [
+   "<s i=\"0\">Souvent appelé le marché aux poissons de Jimbaran, ce marché humide se trouve à Kedonganan, à l'extrémité nord de la baie de Jimbaran, près de la piste de l'aéroport. C'est le principal marché de fruits de mer du sud de Bali ; les bateaux accostent sur la plage juste à côté.</s>",
+   "<s i=\"0\">Acheter et manger</s>",
+   "<s i=\"0\">Poisson, crevettes, calamars, crabes et coquillages se vendent au poids, au détail et en gros. Les petits warungs autour du marché nettoient et grillent ce que vous achetez contre une somme modique, ce qui est une façon moins chère de manger des fruits de mer à la façon de Jimbaran que dans les cafés de la plage.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">L'arrivage le plus frais est là tôt le matin, quand les bateaux rentrent.</s>",
+   "<s i=\"0\">Portez des chaussures dont l'humidité ne vous gêne pas ; le sol est toujours mouillé.</s>",
+   "<s i=\"0\">Demandez le prix au kilogramme avant que le poisson soit pesé.</s>"
+  ]
+ },
+ {
+  "id": 140,
+  "slug": "pasar-kumbasari",
+  "hash": "8888edc15d",
+  "fields": {
+   "excerpt": "Le marché d’art de Denpasar, situé de longue date sur la rive ouest de la rivière Badung, en face de Pasar Badung  : artisanat, vêtements de temple, textiles et objets de cérémonie.",
+   "seo.description": "Le marché d’art de Denpasar, sur la rive ouest de la rivière Badung, en face de Pasar Badung  : artisanat, vêtements de temple, textiles et objets de cérémonie."
+  },
+  "body": [
+   "<s i=\"0\">Kumbasari fait face à Pasar Badung de l’autre côté du Tukad Badung, sur Jalan Gajah Mada. Ensemble, les deux forment l’ancien centre du marché de Denpasar.</s>",
+   "<s i=\"0\">Ce qu’on y trouve</s>",
+   "<s i=\"0\">Les étages supérieurs sont encombrés de petits kiosques qui vendent des articles artisanaux, des masques, des sculptures, des peintures, des vêtements de temple, des parasols en soie, de l’encens et des récipients d’eau bénite en argent. Les habitants achètent ici des objets rituels  ; les visiteurs y trouvent bon nombre de souvenirs identiques à ceux des marchés touristiques, aux prix des habitants. À l’aube, une partie du complexe fonctionne comme marché du matin pour les produits frais.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">La négociation est de rigueur pour l’artisanat et les vêtements.</s>",
+   "<s i=\"0\">Les horaires des kiosques varient  ; le milieu de la matinée est un bon moment, quand la plupart sont ouverts.</s>",
+   "<s i=\"0\">Associez la visite à Pasar Badung et aux boutiques de textiles de Jalan Sulawesi.</s>",
+   "<s i=\"0\">Le soir, certaines parties du complexe ouvrent avec des stands de nourriture pour un dîner local peu coûteux.</s>"
+  ]
+ },
+ {
+  "id": 146,
+  "slug": "pasar-malam-sindhu",
+  "hash": "908645ddf6",
+  "fields": {
+   "excerpt": "Le marché du village de Sanur, près de Sindhu Beach  : un marché de produits frais le jour, et le soir un marché de nuit compact avec des grills à satay et de la cuisine balinaise.",
+   "seo.description": "Le marché du village de Sanur, près de Sindhu Beach  : un marché de produits frais le jour, le soir un marché de nuit avec grills à satay et cuisine balinaise."
+  },
+  "body": [
+   "<s i=\"0\">Le marché de Sindhu est le marché traditionnel de Sanur, à quelques minutes à pied de Sindhu Beach vers l’intérieur des terres. En journée, les habitants y achètent des courses, des offrandes et des produits ménagers.</s>",
+   "<s i=\"0\">Le soir</s>",
+   "<s i=\"0\">Dès la fin de l’après-midi, les stands de nourriture et les charrettes arrivent et le marché devient le marché de nuit de Sanur. La fumée s’élève des grills à satay, et l’on y trouve un bon choix de plats balinais et indonésiens, de fruits de mer, de nouilles et de douceurs, aux prix des habitants. Il est compact et décontracté, commode avec des enfants.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Arrivez peu après cinq heures pour regarder plus tranquillement avant l’affluence du dîner.</s>",
+   "<s i=\"0\">Les espèces restent le plus simple.</s>",
+   "<s i=\"0\">Associez la visite à une promenade le soir sur le sentier de la plage de Sanur  ; Sindhu Beach est à moins d’un kilomètre.</s>",
+   "<s i=\"0\">Les habitants l’appellent Pasar Tradisional Desa Sanur, le marché du village de Sanur, et c’est toujours là qu’ils font leurs courses quotidiennes.</s>"
+  ]
+ },
+ {
+  "id": 158,
+  "slug": "pasar-senggol-gianyar",
+  "hash": "b900eb236c",
+  "fields": {
+   "excerpt": "Le marché de nuit de Gianyar, l’un des meilleurs endroits de Bali pour manger de la cuisine de rue balinaise, du babi guling aux satay et aux douceurs. Ouvert tous les soirs.",
+   "seo.description": "Le marché de nuit de Gianyar, l’un des meilleurs endroits de Bali pour manger de la cuisine de rue balinaise, du babi guling aux satay. Ouvert tous les soirs."
+  },
+  "body": [
+   "<s i=\"0\">Le pasar senggol de Gianyar remplit le centre de la ville de stands de nourriture chaque soir. </s><s i=\"1\">Senggol</s><s i=\"2\"> signifie se serrer de près, ce qui arrive entre les stands bondés. C’est avant tout un repas pour les habitants, et c’est pourquoi la route depuis Ubud en vaut la peine.</s>",
+   "<s i=\"0\">Que manger</s>",
+   "<s i=\"0\">Cherchez le babi guling (porc rôti à la broche), dont Gianyar est célèbre, le nasi campur, le sate lilit, le maïs grillé, et les douceurs balinaises et javanaises. La plupart des plats sont préparés à la commande.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Venez dès le début de la soirée  ; l’heure la plus animée est après le coucher du soleil.</s>",
+   "<s i=\"0\">Prévenez de petites coupures.</s>",
+   "<s i=\"0\">Verrouillez bien les scooters  ; des vols à la tire ont été signalés dans le parking.</s>",
+   "<s i=\"0\">Gianyar se trouve à environ dix kilomètres au sud-est d’Ubud, ce qui en fait une sortie du soir facile.</s>",
+   "<s i=\"0\">À côté de la nourriture, certains stands vendent des vêtements et des articles ménagers.</s>"
+  ]
+ },
+ {
+  "id": 176,
+  "slug": "pasar-ubud",
+  "hash": "4448c3bc8c",
+  "fields": {
+   "excerpt": "Le marché d’Ubud, en face du palais  : un marché de produits frais et d’offrandes à l’aube, puis un marché d’art et d’artisanat du milieu de la matinée à la fin de l’après-midi.",
+   "seo.description": "Le marché d’Ubud, en face du palais  : un marché de produits frais et d’offrandes à l’aube, puis un marché d’art et d’artisanat jusqu’à la fin de l’après-midi."
+  },
+  "body": [
+   "<s i=\"0\">Pasar Ubud se trouve sur Jalan Raya Ubud, en face de Puri Saren, le palais d’Ubud. Il fonctionne comme deux marchés dans une seule journée.</s>",
+   "<s i=\"0\">Le marché du matin</s>",
+   "<s i=\"0\">De l’aube jusqu’au milieu de la matinée, le marché sert les foyers du quartier  : légumes, fruits, viande, épices, fleurs et tout ce qu’il faut pour les offrandes quotidiennes. Vers neuf heures, l’activité retombe.</s>",
+   "<s i=\"0\">Le marché d’art</s>",
+   "<s i=\"0\">Au moment où les étals de produits frais démontent, le marché d’art prend le relais  : sarongs, sacs, paniers, sculptures, argent et souvenirs, dont une bonne partie est fabriquée dans les villages voisins. La négociation est attendue.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Pour le marché local, allez entre six et huit heures du matin.</s>",
+   "<s i=\"0\">Le stationnement est compliqué dans le centre d’Ubud  ; marchez si vous logez à proximité.</s>",
+   "<s i=\"0\">Une grande partie de l’artisanat vient de villages voisins comme Pengosekan, Tegallalang, Payangan et Peliatan  ; si un style vous plaît, demandez où la pièce a été fabriquée et allez visiter les ateliers.</s>"
+  ]
+ },
+ {
+  "id": 181,
+  "slug": "pasar-umum-sukawati",
+  "hash": "697f204499",
+  "fields": {
+   "excerpt": "Le marché de Sukawati, sur la route principale entre Denpasar et Ubud, est surtout connu pour son marché d’art  : peintures, sculptures, textiles et souvenirs aux prix négociables.",
+   "seo.description": "Le marché de Sukawati, sur la route principale entre Denpasar et Ubud, est surtout connu pour son marché d’art  : peintures, sculptures, textiles et souvenirs."
+  },
+  "body": [
+   "<s i=\"0\">Sukawati, à Gianyar, est depuis longtemps un village de peintres, de sculpteurs et de fabricants de marionnettes, et son marché est devenu l’un des plus anciens marchés d’art de Bali. Le bâtiment Pasar Seni Sukawati a ouvert en 1985 et a été agrandi depuis.</s>",
+   "<s i=\"0\">Marché d’art et marché local</s>",
+   "<s i=\"0\">Le marché d’art vend des peintures, des sculptures sur bois, des paniers, des sarongs, des sacs et des articles ménagers, en général moins chers que dans les villes touristiques, et la négociation est attendue. Un marché local distinct, tout près, dessert le village avec des produits frais et des articles du quotidien, et le marché d’art de Guwang est à une courte route, avec un stock similaire.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Allez le matin, avant l’arrivée des bus de foules.</s>",
+   "<s i=\"0\">Vérifiez la qualité et convenez du prix avant de payer.</s>",
+   "<s i=\"0\">Le stationnement se fait sur place, le long de Jalan Raya Sukawati.</s>"
+  ]
+ },
+ {
+  "id": 192,
+  "slug": "beachwalk-bali",
+  "hash": "41b635bbf8",
+  "fields": {
+   "excerpt": "Un centre commercial en plein air sur Jalan Pantai Kuta, face à Kuta Beach  : marques internationales, restaurants, un cinéma et des jardins avec jeux d’eau.",
+   "seo.description": "Un centre commercial en plein air sur Jalan Pantai Kuta, face à Kuta Beach  : marques internationales, restaurants, un cinéma et des jardins avec jeux d’eau."
+  },
+  "body": [
+   "<s i=\"0\">Beachwalk a ouvert en 2013 sur la route de la plage à Kuta, juste en face du sable. Sa conception est ouverte à l’air, avec des jardins en terrasses et des bassins qui rappellent les rizières, si bien qu’il ressemble davantage à une promenade qu’à un mall fermé.</s>",
+   "<s i=\"0\">Ce qu’on y trouve</s>",
+   "<s i=\"0\">Des marques internationales de mode et de beauté, un food court et des restaurants (dont certains avec vue sur la mer depuis les étages), un cinéma, et un hôtel attenant. C’est un endroit pratique pour se rafraîchir, manger ou regarder le coucher du soleil depuis une terrasse entre deux plages.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Étant en plein air, il peut faire chaud à midi  ; les matins et les soirs sont plus agréables.</s>",
+   "<s i=\"0\">Comme tout à Bali, il ferme pour Nyepi.</s>",
+   "<s i=\"0\">Kuta Beach et le marché d’art sont à quelques minutes à pied.</s>"
+  ]
+ },
+ {
+  "id": 198,
+  "slug": "discovery-mall-bali",
+  "hash": "91e5d340d9",
+  "fields": {
+   "excerpt": "Un centre commercial en bord de mer sur Jalan Kartika Plaza à Tuban, dans le sud de Kuta, avec des grands magasins, un amphithéâtre sur le sable et Waterbom Bali en face.",
+   "seo.description": "Un centre commercial en bord de mer sur Jalan Kartika Plaza à Tuban, sud de Kuta, avec des grands magasins, un amphithéâtre sur le sable et Waterbom Bali en face."
+  },
+  "body": [
+   "<s i=\"0\">Discovery Shopping Mall se dresse entre Jalan Kartika Plaza et l’extrémité sud de Kuta Beach à Tuban. L’arrière du centre commercial donne directement sur le sable, avec un amphithéâtre utilisé pour des événements et des rendez-vous au coucher du soleil.</s>",
+   "<s i=\"0\">Ce qu’on y trouve</s>",
+   "<s i=\"0\">Des grands magasins, du batik indonésien, de l’électronique, des livres et des jouets, plus des restaurants et des cafés avec vue sur la plage. Le parc d’attractions aquatique Waterbom Bali est en face, ce qui en fait une combinaison facile avec des enfants.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">C’est côté front de mer qu’il faut être vers le coucher du soleil.</s>",
+   "<s i=\"0\">Il y a un parking en sous-sol avec un tarif à la durée.</s>",
+   "<s i=\"0\">Fermé pour Nyepi, comme le reste de l’île.</s>",
+   "<s i=\"0\">C’est l’un des plus grands centres commerciaux de Kuta et il jouxte le Discovery Kartika Plaza Hotel.</s>",
+   "<s i=\"0\">L’amphithéâtre en bord de mer a accueilli des soirées cinéma en plein air et d’autres événements quand la météo le permet.</s>"
+  ]
+ },
+ {
+  "id": 234,
+  "slug": "playground-at-taman-kota-denpasar",
+  "hash": "5ae42559d5",
+  "fields": {
+   "excerpt": "L’aire de jeux pour enfants gratuite du parc de la ville de Lumintang, au nord de Denpasar, avec des arbres qui donnent de l’ombre, un parc de circulation et la fontaine dansante tout près.",
+   "seo.description": "L’aire de jeux gratuite du parc de la ville de Lumintang, au nord de Denpasar, avec des arbres ombragés, un parc de circulation et la fontaine dansante tout près."
+  },
+  "body": [
+   "<s i=\"0\">Cette aire de jeux fait partie de Taman Kota Lumintang, le grand parc familial de Denpasar sur Jalan Mulawarman. Elle est gratuite et fréquentée tous les jours par les familles du quartier, surtout après l’école et le week-end.</s>",
+   "<s i=\"0\">Aux alentours</s>",
+   "<s i=\"0\">Le parc comporte un parc de circulation où les enfants apprennent les règles de la route à vélo, une piste de course à pied, des jardins et la fontaine dansante de l’étang central. Des vendeurs de nourriture s’installent en bordure, si bien qu’une visite à l’aire de jeux se transforme facilement en après-midi entier.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Les matins et les fins d’après-midi sont plus frais  ; les toboggans en métal chauffent à midi.</s>",
+   "<s i=\"0\">Certains équipements montrent des signes d’usure  ; vérifiez avant de laisser les petits grimper.</s>",
+   "<s i=\"0\">Toilettes et parking sont sur place.</s>",
+   "<s i=\"0\">À qui cela convient</s>",
+   "<s i=\"0\">Aux enfants en bas âge jusqu’aux écoliers du primaire. Les enfants plus grands et les adolescents vont généralement sur l’aire de skate, ailleurs dans le parc.</s>"
+  ]
+ },
+ {
+  "id": 278,
+  "slug": "taman-budaya-garuda-wisnu-kencana",
+  "hash": "295a7e150f",
+  "fields": {
+   "excerpt": "Le parc culturel de la colline d’Ungasan, avec la statue géante de Wisnu chevauchant Garuda, achevée en 2018. Places, spectacles et vues sur le sud.",
+   "seo.description": "Le parc culturel de la colline d’Ungasan, avec la statue géante de Wisnu chevauchant Garuda, achevée en 2018. Places, spectacles et vues sur le sud."
+  },
+  "body": [
+   "<s i=\"0\">GWK est un parc culturel d’environ soixante hectares sur la colline calcaire d’Ungasan, à quelques minutes de route au sud de l’aéroport. Sa pièce maîtresse est la statue du dieu Wisnu chevauchant l’oiseau mythique Garuda, conçue par le sculpteur Nyoman Nuarta, achevée en 2018 après près de trois décennies, et l’une des plus hautes statues du monde.</s>",
+   "<s i=\"0\">Dans le parc</s>",
+   "<s i=\"0\">Des allées relient des places creusées dans le calcaire, avec le Lotus Pond et la statue comme principale attraction. Des spectacles de danse sont réguliers, et le parc accueille de grands événements  ; le socle de la statue abrite une galerie.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Le parc est vaste et exposé au soleil  ; venez en fin d’après-midi ou apportez un chapeau.</s>",
+   "<s i=\"0\">Les billets se vendent à l’entrée, sur Jalan Raya Uluwatu.</s>",
+   "<s i=\"0\">Le soir, il y a parfois des spectacles et des vues illuminées sur la statue.</s>"
+  ]
+ },
+ {
+  "id": 285,
+  "slug": "taman-kertha-gosa",
+  "hash": "c9b00b112a",
+  "fields": {
+   "excerpt": "Les vestiges du palais royal de Klungkung à Semarapura  : l’ancien tribunal et un pavillon sur l’eau, tous deux aux plafonds peints dans le style de Kamasan.",
+   "seo.description": "Les vestiges du palais royal de Klungkung à Semarapura  : l’ancien tribunal et un pavillon sur l’eau, tous deux aux plafonds peints dans le style de Kamasan."
+  },
+  "body": [
+   "<s i=\"0\">Klungkung était le siège de la maison royale la plus importante de Bali. L’essentiel de son palais a été détruit lors de l’attaque néerlandaise de 1908  ; ce qui subsiste au centre de Semarapura est le jardin connu sous le nom de Taman Gili, avec deux pavillons ouverts.</s>",
+   "<s i=\"0\">Le tribunal</s>",
+   "<s i=\"0\">Le Kertha Gosa, dans l’angle nord-est, était le tribunal où étaient jugées les affaires que les villages ne pouvaient pas régler  ; il a continué à fonctionner comme tribunal sous les Néerlandais. Son plafond est couvert de peintures dans le style wayang de Kamasan, qui montrent entre autres récits le voyage de Bima à travers le ciel et l’enfer.</s>",
+   "<s i=\"0\">Le pavillon sur l’eau</s>",
+   "<s i=\"0\">Le plus grand, le Bale Kambang, se dresse dans un fossé accessible par un pont bordé de statues, son plafond peint de récits tels que Sutasoma. Un petit musée sur le site présente l’histoire de Klungkung.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Un sarong et une ceinture sont nécessaires  ; ils sont prêtés à l’entrée.</s>",
+   "<s i=\"0\">Le village de Kamasan, berceau du style de peinture, se trouve à quelques minutes de route au sud.</s>",
+   "<s i=\"0\">Pasar Klungkung, le grand marché de la ville, est en face.</s>"
+  ]
+ },
+ {
+  "id": 286,
+  "slug": "taman-kota-denpasar",
+  "hash": "0937381ddb",
+  "fields": {
+   "excerpt": "Le parc de la ville de Lumintang, au nord de Denpasar  : une piste de course à pied, une aire de jeux pour enfants, une fontaine dansante et des jardins à thème. Gratuit et le plus fréquenté le week-end.",
+   "seo.description": "Le parc de la ville de Lumintang, au nord de Denpasar  : piste de course à pied, aire de jeux pour enfants, fontaine dansante et jardins à thème. Gratuit."
+  },
+  "body": [
+   "<s i=\"0\">Taman Kota Lumintang est le parc familial préféré de Denpasar, sur Jalan Mulawarman à Dauh Puri Kaja. Il est né d’un terrain de sport devenu un parc de ville avec des espaces thématiques pour les enfants, les personnes âgées, la mise en forme et les oiseaux.</s>",
+   "<s i=\"0\">Ce qu’on y trouve</s>",
+   "<s i=\"0\">Une piste de course à pied fait le tour du parc, avec un éclairage pour les courses du soir. Il y a une aire de jeux pour enfants, un parc de circulation où les enfants apprennent les règles de la route, une aire de skate, et une fontaine dansante dans l’étang central qui attire la foule le week-end. Des vendeurs de nourriture s’installent en bordure.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Le matin est pour les joggeurs  ; les fins d’après-midi et le week-end pour les familles.</s>",
+   "<s i=\"0\">L’entrée est gratuite.</s>",
+   "<s i=\"0\">Lumintang sert aussi aux événements sans voiture de la ville.</s>",
+   "<s i=\"0\">Son nom officiel est Taman Kota Sewaka Dharma Lumintang  ; les habitants disent simplement Lumintang.</s>",
+   "<s i=\"0\">Il y a un petit parc à oiseaux et une aire de fitness, et les allées sont éclairées pour l’exercice du soir.</s>"
+  ]
+ },
+ {
+  "id": 307,
+  "slug": "alun-alun-kota-gianyar",
+  "hash": "acdb2d3ac8",
+  "fields": {
+   "excerpt": "La place de la ville de Gianyar, devant l'ancien palais Puri Gianyar, réaménagée en parc pour se promener, faire du sport et sortir le soir. Le cœur de la vie de la ville.",
+   "seo.description": "La place de Gianyar, devant l'ancien palais Puri Gianyar, réaménagée en parc pour se promener, faire du sport et sortir le soir. Le cœur de la vie urbaine."
+  },
+  "body": [
+   "<s i=\"0\">L'alun-alun de Gianyar est la place ouverte au cœur de la capitale du régence, face au Puri Gianyar, le palais de l'ancien royaume. Elle accueille les cérémonies officielles et les événements de la ville, et dans la vie quotidienne c'est là que l'on vient se promener, courir et se retrouver.</s>",
+   "<s i=\"0\">La place aujourd'hui</s>",
+   "<s i=\"0\">La place a été réaménagée en parc, avec des allées, des terrains de sport, des jardins et une porte en briques sur le côté nord. L'heure qui précède le coucher du soleil est la plus animée, quand familles et amis se rassemblent.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Le palais est une résidence et n'est pas ouvert aux visiteurs ; il se visite depuis l'extérieur.</s>",
+   "<s i=\"0\">Le marché de nuit de Gianyar et le marché de la ville sont à distance de marche.</s>",
+   "<s i=\"0\">Avant les grands jours fériés, le régence organise parfois des marchés alimentaires subventionnés sur l'aire de restauration de la place, qui attirent des foules des villages environnants.</s>"
+  ]
+ },
+ {
+  "id": 308,
+  "slug": "lapangan-puputan-badung-i-gusti-ngurah-made-agung",
+  "hash": "b9b3044f26",
+  "fields": {
+   "excerpt": "La place centrale de Denpasar, où la cour royale de Badung choisit la mort plutôt que la reddition devant les troupes néerlandaises le 20 septembre 1906. Aujourd'hui un parc avec un mémorial.",
+   "seo.description": "La place centrale de Denpasar, où la cour royale de Badung choisit la mort plutôt que la reddition aux troupes néerlandaises le 20 septembre 1906. Parc et mémorial."
+  },
+  "body": [
+   "<s i=\"0\">La place au centre de Denpasar est l'emplacement où se dressait le palais du royaume de Badung. Le 20 septembre 1906, alors que les forces néerlandaises avançaient, le raja I Gusti Ngurah Made Agung, sa famille et ses partisans sortirent à leur rencontre dans un </s><s i=\"1\">puputan</s><s i=\"2\">, un combat jusqu'au bout, plutôt que de se rendre. La porte aujourd'hui son nom.</s>",
+   "<s i=\"0\">Aujourd'hui</s>",
+   "<s i=\"0\">Un monument en bronze dédié au puputan se dresse sur la place, aujourd'hui un parc verdoyant avec un terrain, des allées et une boucle de jogging de moins d'un kilomètre. Le Bali Museum et le Pura Jagatnatha se trouvent de son côté est, et la statue à quatre faces de Catur Muka marque le carrefour à son angle. L'anniversaire du puputan y est commémoré chaque 20 septembre.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Les matins et les fins d'après-midi sont animés de joggeurs et de familles.</s>",
+   "<s i=\"0\">Les vendeurs de nourriture se réunissent autour des bords en soirée.</s>",
+   "<s i=\"0\">Pasar Badung est à une courte marche vers l'ouest.</s>"
+  ]
+ },
+ {
+  "id": 309,
+  "slug": "lapangan-puputan-margarana",
+  "hash": "389998e853",
+  "fields": {
+   "excerpt": "Le grand espace de Renon à Denpasar, autour du monument Bajra Sandhi. Joggeurs le jour, et la matinée sans voiture de Denpasar le dimanche.",
+   "seo.description": "Le grand espace de Renon à Denpasar, autour du monument Bajra Sandhi. Joggeurs le jour, et la matinée sans voiture de Denpasar le dimanche."
+  },
+  "body": [
+   "<s i=\"0\">Le grand espace de Niti Mandala à Renon est la plus vaste esplanade ouverte de Denpasar, entourée par les bureaux du gouvernement provincial de Bali. En son centre se dresse le monument Bajra Sandhi, dédié au combat des Balinais.</s>",
+   "<s i=\"0\">Les dimanches matin</s>",
+   "<s i=\"0\">Le dimanche matin, les routes autour de l'esplanade sont fermées à la circulation pour la journée sans voiture. Des milliers de personnes marchent, courent et pédalent sur la boucle, et des stands de restauration et des associations s'installent le long du parcours. C'est la façon la plus simple de voir comment Denpasar passe son week-end.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Les allées autour de l'esplanade en font l'endroit préféré de la ville pour courir.</s>",
+   "<s i=\"0\">La journée sans voiture se tient tôt le matin ; venez tôt pour un air plus frais.</s>",
+   "<s i=\"0\">Le monument abrite à l'intérieur un musée sur l'histoire de Bali.</s>"
+  ]
+ },
+ {
+  "id": 311,
+  "slug": "air-terjun-aling-aling",
+  "hash": "0542384b1f",
+  "fields": {
+   "excerpt": "La cascade principale d'un groupe de cascades à Sambangan, près de Singaraja. Des guides encadrent les sauts et la glissade sur roche naturelle aux cascades en contrebas ; Aling-Aling est sacrée.",
+   "safety": "Sautez et glissez seulement avec un guide local qui connaît la profondeur des bassins, et jamais après la pluie. La cascade principale d'Aling-Aling est sacrée : pas de natation ni de saut là-bas.",
+   "seo.description": "Cascade principale d'un groupe de cascades à Sambangan, près de Singaraja. Des guides encadrent les sauts et la glissade sur roche en contrebas ; Aling-Aling est sacrée."
+  },
+  "body": [
+   "<s i=\"0\">Le village de Sambangan, dans les collines au sud de Singaraja, compte une chaîne de cascades le long d'un même ruisseau. Aling-Aling est la plus haute et la première que l'on voit, depuis un belvédère accessible par des marches en béton.</s>",
+   "<s i=\"0\">Sauts et glissades</s>",
+   "<s i=\"0\">Les bassins sous Aling-Aling, aux cascades comme Kroya, Kembar et Pucuk, sont les endroits où l'on glisse le long d'une rampe de roche lisse et où l'on saute depuis des corniches de hauteurs différentes. Les guides locaux organisent ces parcours, vérifient le niveau de l'eau et attendent au bas de chaque saut. Aling-Aling lui-même est un lieu sacré, et cela se contente regarder.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Des balades encadrées avec gilets de sauvetage sont proposées à l'entrée.</s>",
+   "<s i=\"0\">Portez des chaussures qui peuvent être mouillées ; les chemins traversent le ruisseau.</s>",
+   "<s i=\"0\">À combiner avec Gitgit et Lovina sur une journée dans le nord de Bali.</s>"
+  ]
+ },
+ {
+  "id": 320,
+  "slug": "air-terjun-tukad-cepung",
+  "hash": "5a54136fd7",
+  "fields": {
+   "excerpt": "Une cascade dans une gorge rocheuse étroite à Tembuku, Bangli. Les matins dégagés, le soleil passe par la brèche au-dessus en faisceaux visibles.",
+   "safety": "Le fond de la gorge est humide et les rochers glissants. N'entrez pas après une forte pluie, quand le ruisseau peut monter rapidement dans cette gorge étroite.",
+   "seo.description": "Une cascade dans une gorge rocheuse étroite à Tembuku, Bangli. Les matins dégagés, le soleil passe par la brèche au-dessus en faisceaux visibles."
+  },
+  "body": [
+   "<s i=\"0\">Tukad Cepung se trouve dans le village de Tembuku, à Bangli, à environ une heure d'Ubud. Le ruisseau tombe par une brèche dans la voûte d'une gorge étroite, en forme de grotte, si bien qu'on l'entend avant de le voir.</s>",
+   "<s i=\"0\">La descente</s>",
+   "<s i=\"0\">Du parking, un sentier et des marches descendent dans la vallée. Le dernier tronçon suit le ruisseau entre de hautes parois rocheuses, et vous aurez probablement à patauger dans une eau allant de la cheville au genou.</s>",
+   "<s i=\"0\">La lumière</s>",
+   "<s i=\"0\">Les matins ensoleillés, à peu près entre le milieu et la fin de la matinée, le soleil perce l'ouverture et éclaire les embruns en faisceaux. Des nuages ou une heure mal choisie, et la gorge reste sombre, même si cela vaut la peine d'être vu. Les jours de semaine sont plus calmes que le week-end.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Portez des sandales ou des chaussures qui peuvent être mouillées.</s>",
+   "<s i=\"0\">Emportez un sac étanche pour votre téléphone.</s>"
+  ]
+ },
+ {
+  "id": 325,
+  "slug": "banyumala-waterfall",
+  "hash": "8007d81e95",
+  "fields": {
+   "excerpt": "Deux jets d'eau tombant côte à côte dans un bassin à Wanagiri, dans les hautes terres fraîches entre Munduk et Bedugul, au bout d'un court sentier raide à marches.",
+   "safety": "Le fond du bassin est rocheux et les marches se transforment en boue après la pluie. Portez des chaussures à semelle adhérente, et des chaussures d'eau si vous nagez.",
+   "seo.description": "Deux jets d'eau tombant côte à côte dans un bassin à Wanagiri, dans les hautes terres fraîches entre Munduk et Bedugul, au bout d'un court sentier raide à marches."
+  },
+  "body": [
+   "<s i=\"0\">Banyumala se trouve dans le village de Wanagiri, au-dessus des lacs jumeaux de Buyan et Tamblingan. L'eau descend en deux principaux jets par-dessus un mur couvert de mousse, avec de plus petits filetés entre eux.</s>",
+   "<s i=\"0\">Le sentier</s>",
+   "<s i=\"0\">Depuis le guichet, c'est une courte marche raide le long de marches en béton et d'un chemin de terre, de dix à quinze minutes environ. La remontée prend plus de temps.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Les hautes terres sont fraîches et souvent brumeuses ; apportez une veste légère.</s>",
+   "<s i=\"0\">Le bassin est froid et clair ; des chaussures d'eau aident sur les rochers.</s>",
+   "<s i=\"0\">À combiner avec les points de vue des Twin Lakes et le temple Ulun Danu Tamblingan tout proche.</s>",
+   "<s i=\"0\">Pour qui</s>",
+   "<s i=\"0\">Les visiteurs qui séjournent à Munduk ou Bedugul, et quiconque est à l'aise avec un chemin irrégulier. Le sentier compte de nombreux escaliers et des passages instables, il n'est donc pas adapté aux fauteuils roulants ni aux personnes qui ont des difficultés à marcher.</s>"
+  ]
+ },
+ {
+  "id": 339,
+  "slug": "gitgit-waterfall-gitgit",
+  "hash": "c770672432",
+  "fields": {
+   "excerpt": "Une haute cascade dans le village de Gitgit, sur la route Bedugul-Singaraja, atteinte par un sentier balisé à travers les jardins de girofliers et de caféiers.",
+   "seo.description": "Une haute cascade dans le village de Gitgit, sur la route Bedugul-Singaraja, atteinte par un sentier balisé à travers les jardins de girofliers et de caféiers."
+  },
+  "body": [
+   "<s i=\"0\">Gitgit se trouve à environ dix kilomètres au sud de Singaraja, sur la route principale qui traverse les montagnes au départ de Bedugul, ce qui en fait une étape facile sur la route vers ou depuis la côte nord. La cascade mesure environ 35 à 40 mètres de haut et coule toute l'année.</s>",
+   "<s i=\"0\">Le sentier</s>",
+   "<s i=\"0\">De la route principale part un sentier balisé vers l'ouest sur un peu moins d'un kilomètre, entre les rizières, les girofliers et caféiers et les étals de souvenirs, avec des escaliers près de l'arrivée. D'autres cascades sur le même ruisseau, dont une cascade à plusieurs étages plus haut sur la colline, ont leurs propres entrées.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Des chaussures à semelle adhérente valent mieux que des tongs sur les escaliers.</s>",
+   "<s i=\"0\">Surveillez vos lunettes de soleil et vos sacs : des singes descendent jusqu'à l'eau.</s>",
+   "<s i=\"0\">Il y a un bassin au pied de la cascade pour se baigner quand l'eau est calme.</s>"
+  ]
+ },
+ {
+  "id": 357,
+  "slug": "nungnung",
+  "hash": "3d61eef605",
+  "fields": {
+   "excerpt": "L'une des cascades les plus hautes et les plus puissantes de Bali, à Petang au nord d'Ubud, au bas de plusieurs centaines de marches raides. Prévoyez la remontée.",
+   "safety": "Les marches sont raides et glissantes, et les embruns mouillent tout ce qui se trouve près du pied de la cascade. Restez à l'écart du bassin de réception quand le débit est fort.",
+   "seo.description": "L'une des cascades les plus hautes et les plus puissantes de Bali, à Petang au nord d'Ubud, au bas de plusieurs centaines de marches raides. Prévoyez la remontée."
+  },
+  "body": [
+   "<s i=\"0\">Nungnung se trouve dans les hautes terres fraîches du district de Petang, au nord du régence de Badung. La cascade est haute et entraîne beaucoup d'eau toute l'année, si bien que les embruns atteignent loin au fond de la vallée.</s>",
+   "<s i=\"0\">Les escaliers</s>",
+   "<s i=\"0\">Depuis le parking, un long escalier descend dans la gorge. La descente prend environ un quart d'heure ; la remontée peut prendre deux fois plus de temps, ou davantage. C'est le principal point à organiser.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Allez le matin pour un air plus frais et moins de monde.</s>",
+   "<s i=\"0\">Emportez de l'eau et une serviette ; vous serez mouillé près du pied de la cascade.</s>",
+   "<s i=\"0\">La route depuis Ubud traverse des rizières en terrasses et des villages, et prend environ une heure.</s>",
+   "<s i=\"0\">Pour qui</s>",
+   "<s i=\"0\">Les marcheurs en forme qui ne craignent pas une ascension difficile. Ce n'est pas un bon choix pour les petits enfants ni pour les personnes qui ont des problèmes de genou. La cascade entraîne beaucoup d'eau même en saison sèche, il n'y a donc pas besoin d'attendre les pluies.</s>"
+  ]
+ },
+ {
+  "id": 366,
+  "slug": "sekumpul-waterfall",
+  "hash": "02669dc2ba",
+  "fields": {
+   "excerpt": "Deux jets d'eau tombant dans une vallée de jungle près de Lemukih, dans le nord de Bali. Un sentier raide à marches descend jusqu'en bas ; la plupart des parcours se font avec un guide local.",
+   "safety": "Les marches et les rochers sont glissants, et la rivière monte vite après la pluie. N'allez pas au fond de la gorge par forte pluie, et portez des chaussures à semelle adhérente.",
+   "seo.description": "Deux jets d'eau dans une vallée de jungle près de Lemukih, nord de Bali. Un sentier raide à marches descend en bas ; la plupart des parcours se font avec un guide local."
+  },
+  "body": [
+   "<s i=\"0\">Sekumpul se trouve dans les collines du district de Sawan, à l'est de Singaraja. Deux ruisseaux dévalent côte à côte du bord de la vallée dans une gorge verdoyante, et l'on peut ajouter à des marches plus longues les chutes voisines comme Fiji et la Hidden Waterfall.</s>",
+   "<s i=\"0\">S'y rendre</s>",
+   "<s i=\"0\">Les balades commencent du côté Sekumpul ou du côté Lemukih de la vallée. À l'entrée officielle, vous choisissez entre une visite limitée au point de vue et des balades encadrées de longueurs différentes jusqu'au fond de la gorge. Les parcours encadrés sont attendus pour quiconque va au-delà des points de vue. Payez uniquement au guichet officiel : des postes d'« enregistrement » non officiels le long de la route ont été signalés.</s>",
+   "<s i=\"0\">Le sentier</s>",
+   "<s i=\"0\">La descente est une longue volée de marches raides en béton et en terre, puis une courte marche le long de la rivière avec quelques passages dans l'eau. La remontée est la partie difficile.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Partez tôt : les matins sont plus frais et la vallée plus calme.</s>",
+   "<s i=\"0\">Emportez de l'eau, un sac étanche pour votre téléphone, et attendez-vous à être mouillé par les embruns.</s>",
+   "<s i=\"0\">Le trajet depuis le sud prend environ trois heures ; rester à Lovina ou Munduk le raccourcit.</s>"
+  ]
+ },
+ {
+  "id": 372,
+  "slug": "tegenungan-blangsinga",
+  "hash": "9c9dd82552",
+  "fields": {
+   "excerpt": "Tegenungan Waterfall sur la rivière Petanu au sud d'Ubud, une large cascade atteinte par des escaliers depuis Kemenuh, avec l'entrée de Blangsinga sur la rive opposée.",
+   "safety": "Baignez-vous seulement dans la zone délimitée, et jamais après une forte pluie, quand la rivière devient brune et le courant se renforce.",
+   "seo.description": "Tegenungan Waterfall sur la rivière Petanu au sud d'Ubud, une large cascade atteinte par des escaliers depuis Kemenuh, avec l'entrée de Blangsinga sur la rive opposée."
+  },
+  "body": [
+   "<s i=\"0\">La rivière Petanu déverse ici par-dessus un large rebord, dans une gorge entre Kemenuh dans Sukawati et Blangsinga dans Blahbatuh. La même cascade est connue sous le nom de Tegenungan, Blangsinga ou Kemenuh Waterfall, selon le côté par lequel vous arrivez ; les deux rives ont des entrées séparées.</s>",
+   "<s i=\"0\">Du côté Tegenungan</s>",
+   "<s i=\"0\">Depuis le parking de Kemenuh, un long escalier descend vers la rivière en longeant des terrasses d'observation et des cafés. En bas, il y a un bassin devant la cascade et un tronçon peu profond de la rivière. Le côté Blangsinga est plus calme et offre une vue sur la cascade depuis la rive est.</s>",
+   "<s i=\"0\">Quand y aller</s>",
+   "<s i=\"0\">C'est l'une des cascades les plus faciles à atteindre depuis Ubud et le sud, donc elle est fréquentée dès le milieu de la matinée. Le petit matin est plus calme. En saison des pluies, la cascade est à son maximum de puissance et la baignade est souvent interdite.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Non accessible en fauteuil roulant : le parcours est fait d'escaliers du début à la fin.</s>",
+   "<s i=\"0\">Des sarongs sont nécessaires si vous visitaz le temple en descendant.</s>"
+  ]
+ },
+ {
+  "id": 375,
+  "slug": "tibumana",
+  "hash": "4237ecceea",
+  "fields": {
+   "excerpt": "Une seule cascade qui tombe dans un large bassin à Apuan, Bangli, à quelques minutes de marche du parking par des ponts de bambou. La baignade est autorisée dans le bassin, mais pas sous la cascade.",
+   "safety": "Ne nagez pas directement sous la cascade, là où le courant est fort. Après une forte pluie, l'eau devient trouble et le débit augmente.",
+   "seo.description": "Une seule cascade dans un large bassin à Apuan, Bangli, à quelques minutes du parking par des ponts de bambou. Baignade autorisée dans le bassin, pas sous la cascade."
+  },
+  "body": [
+   "<s i=\"0\">Tibumana se trouve dans le village d'Apuan, dans le district de Susut, à Bangli, à environ quarante minutes d'Ubud. Le nom désigne un profond bassin de réception, et la cascade tombe en un seul jet dans un large bassin encerclé de falaises couvertes de mousse.</s>",
+   "<s i=\"0\">La marche</s>",
+   "<s i=\"0\">Un sentier part du parking et descend le long d'un petit temple et de rizières, puis enjambe des ponts de bambou. Comptez environ dix à quinze minutes par sens, et c'est l'une des marches les plus faciles vers une cascade dans le centre de Bali.</s>",
+   "<s i=\"0\">Pratique</s>",
+   "<s i=\"0\">Les vestiaires et les toilettes sont près de l'entrée.</s>",
+   "<s i=\"0\">Les matins sont plus calmes ; le bassin est apprécié des familles locales le week-end.</s>",
+   "<s i=\"0\">Paiement en espèces uniquement à l'entrée.</s>",
+   "<s i=\"0\">Pour qui</s>",
+   "<s i=\"0\">Les familles et quiconque veut se baigner sans longue ascension. La cascade mesure environ quinze à vingt mètres de haut, elle est donc moins spectaculaire que les géantes du nord, mais beaucoup plus facile à atteindre depuis Ubud.</s>"
+  ]
+ }
+]
