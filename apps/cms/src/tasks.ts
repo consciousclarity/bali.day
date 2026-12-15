@@ -5,7 +5,7 @@ import { importTranslations } from './i18n/import'
 import { syncStrings, translate } from './i18n/tasks'
 import { seedEvents2027 } from './seed/events-2027'
 import { seedGuides } from './seed/guides'
-import { importPlaces } from './seed/places'
+import { importPlaces, seedPlaceGuides } from './seed/places'
 
 /**
  * One-off maintenance tasks, run on CMS start when CMS_TASKS lists them (comma-separated).
@@ -20,6 +20,8 @@ const tasks: Record<string, (payload: Payload) => Promise<void>> = {
   'seed-guides': seedGuides,
   /** Beaches, markets, malls… from the staged OpenStreetMap files (seed/places/*.json). */
   'import-places': importPlaces,
+  /** Written place guides and verified market days (seed/places/editorial.ts); fills empty fields only. */
+  'seed-place-guides': seedPlaceGuides,
   /** Machine-translate what has no translation yet (DeepL). */
   translate,
   /** Load checked translation files (Claude, MiniMax, Gemini, people) into the CMS. */
