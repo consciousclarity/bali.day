@@ -7,7 +7,7 @@ import { shortTitle } from '../../../lib/nav'
 import { baliTodayKey } from '../../../lib/today'
 import { t, intlLocale, localePath } from '../../../lib/i18n'
 import {
-  destOf, directionsUrl, FACILITY_LABEL, formatHours, formatKm, getPlaces, GOOD_FOR_LABEL, isGuide, km, marketDayText, marketOn, nextMarketDays, nextNyepi,
+  destOf, directionsUrl, FACILITY_LABEL, formatHours, formatKm, getPlaces, GOOD_FOR_LABEL, isGuide, km, isMarketDay, marketDayText, nextMarketDays, nextNyepi,
   osmUrl, placeHref, pointOf, typeFromPath, TYPES, whereOf,
 } from '../../../lib/places'
 
@@ -25,7 +25,7 @@ const where = [p.area, p.address].filter(Boolean).join(' · ') || whereOf(p, des
 const dateFmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))
 
 const marketDays = p.type === 'market' ? marketDayText(p) : ''
-const onToday = p.type === 'market' ? marketOn(p, today) : null
+const onToday = p.type === 'market' && isMarketDay(p, today)
 const nextDays = p.type === 'market' ? nextMarketDays(p, today, 3) : []
 const nyepi = nextNyepi(today)
 const nyepiSoon = nyepi && (Date.parse(nyepi) - Date.parse(today)) / 86_400_000 <= 45
@@ -71,7 +71,7 @@ const jsonLd = guide && pt ? {
 
   <div class="layout">
     <div class="main">
-      {p.type === 'market' && onToday === true && !(p.marketDay ?? []).includes('daily') && <p class="now">{t('places.market-on-today', 'Market day today.')}</p>}
+      {onToday && <p class="now">{t('places.market-on-today', 'Market day today.')}</p>}
       {(p.type === 'mall' || p.type === 'market') && nyepi && nyepiSoon && <p class="cal">{t('places.nyepi-closed-one', 'Closed on Nyepi ({date}), like everything in Bali.', { date: dateFmt(nyepi) })}</p>}
       {p.type === 'beach' && nyepi && nyepiSoon && <p class="cal">{t('places.melasti-one', 'Melasti processions may come to this beach in the days before Nyepi ({date}).', { date: dateFmt(nyepi) })}</p>}
 

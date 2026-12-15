@@ -173,35 +173,44 @@ export const osmUrl = (p: Place) => (p.osmRef && /^(node|way|relation)\/\d+$/.te
 
 /* ---------- market days ---------- */
 
-/** True, false, or null when the market day is not known. */
-export function marketOn(p: Place, iso: string): boolean | null {
-  const days = p.marketDay ?? []
-  if (!days.length) return null
-  if (days.includes('daily')) return true
+/** The market's own days in the Balinese week (without "daily"). Many markets now open every day
+ *  but are still busiest on their old market day, so a market can have both. */
+export const peakDays = (p: Place): string[] => (p.marketDay ?? []).filter((d) => d !== 'daily')
+export const isDaily = (p: Place) => (p.marketDay ?? []).includes('daily')
+
+/** True when the market holds its own market day on this date (busiest day, or its only day). */
+export function isMarketDay(p: Place, iso: string): boolean {
+  const days = peakDays(p)
+  if (!days.length) return false
   const [y, m, d] = iso.split('-').map(Number)
   const pw = pawukon(y, m, d)
   return days.includes(pw.pancawara) || days.includes(pw.triwara)
 }
 
-/** Markets that have a market day of their own (not daily) and hold it on this date. */
-export const marketDayMarkets = (places: Place[], iso: string) =>
-  places.filter((p) => p.type === 'market' && !(p.marketDay ?? []).includes('daily') && marketOn(p, iso) === true)
-
-export const marketDayText = (p: Place): string => {
-  const days = p.marketDay ?? []
-  if (!days.length) return ''
-  if (days.includes('daily')) return t('places.market-daily', 'Every day')
-  return days.join(', ')
+/** Open on this date: true, false, or null when nothing is known. */
+export function marketOn(p: Place, iso: string): boolean | null {
+  if (!(p.marketDay ?? []).length) return null
+  return isDaily(p) || isMarketDay(p, iso)
 }
 
-/** Next dates (YYYY-MM-DD) the market is held, from `from` on. */
+/** Markets whose own market day falls on this date. */
+export const marketDayMarkets = (places: Place[], iso: string) => places.filter((p) => p.type === 'market' && isMarketDay(p, iso))
+
+export const marketDayText = (p: Place): string => {
+  const peak = peakDays(p)
+  if (isDaily(p) && peak.length) return t('places.market-daily-peak', 'Every day, busiest on {days}', { days: peak.join(', ') })
+  if (isDaily(p)) return t('places.market-daily', 'Every day')
+  return peak.join(', ')
+}
+
+/** Next dates (YYYY-MM-DD) of the market's own market day, from `from` on. */
 export function nextMarketDays(p: Place, from: string, n = 3): string[] {
   const out: string[] = []
-  if (!(p.marketDay ?? []).length || (p.marketDay ?? []).includes('daily')) return out
+  if (!peakDays(p).length) return out
   let ms = Date.parse(`${from}T00:00:00Z`)
   for (let i = 0; i < 60 && out.length < n; i++, ms += 86_400_000) {
     const iso = new Date(ms).toISOString().slice(0, 10)
-    if (marketOn(p, iso)) out.push(iso)
+    if (isMarketDay(p, iso)) out.push(iso)
   }
   return out
 }
