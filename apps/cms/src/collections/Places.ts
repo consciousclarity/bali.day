@@ -72,7 +72,7 @@ export const Places: CollectionConfig = {
       type: 'select',
       hasMany: true,
       options: [...MARKET_DAYS],
-      admin: { condition: (d) => d?.type === 'market', description: 'Market week days it is held (Balinese 5-day or 3-day week), or daily.' },
+      admin: { condition: (d) => d?.type === 'market', description: 'Its market day in the Balinese week (5-day or 3-day). If it opens every day, choose daily too: "daily" + "Kajeng" means open every day, busiest on Kajeng.' },
     },
     { name: 'marketHours', type: 'text', admin: { condition: (d) => d?.type === 'market', description: 'e.g. "05:00-10:00" or "17:00-23:00" for a night market.' } },
     { name: 'facilities', type: 'select', hasMany: true, options: [...FACILITIES] },

@@ -632,7 +632,7 @@ export interface Place {
   openingHours?: string | null;
   website?: string | null;
   /**
-   * Market week days it is held (Balinese 5-day or 3-day week), or daily.
+   * Its market day in the Balinese week (5-day or 3-day). If it opens every day, choose daily too: "daily" + "Kajeng" means open every day, busiest on Kajeng.
    */
   marketDay?: ('daily' | 'Umanis' | 'Paing' | 'Pon' | 'Wage' | 'Kliwon' | 'Pasah' | 'Beteng' | 'Kajeng')[] | null;
   /**

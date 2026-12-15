@@ -7,7 +7,7 @@ import { shortTitle } from '../../../lib/nav'
 import { baliTodayKey } from '../../../lib/today'
 import { t, intlLocale } from '../../../lib/i18n'
 import {
-  destOf, directionsUrl, formatHours, formatKm, getPlaces, isGuide, km, marketDayText, marketOn, nextNyepi, placeHref, pointOf, typeFromPath, TYPES, whereOf, type Place,
+  destOf, directionsUrl, formatHours, formatKm, getPlaces, isGuide, km, isMarketDay, marketDayText, nextNyepi, placeHref, pointOf, typeFromPath, TYPES, whereOf, type Place,
 } from '../../../lib/places'
 
 const type = typeFromPath(Astro.params.type ?? '')
@@ -59,8 +59,7 @@ const dateFmt = (iso: string) => new Intl.DateTimeFormat(intlLocale(), { weekday
 const note = (p: Place): string => {
   if (p.type === 'market') {
     const md = marketDayText(p)
-    const on = marketOn(p, today)
-    return [md && `${t('places.market-day', 'Market day')}: ${md}`, on === true && !(p.marketDay ?? []).includes('daily') ? t('places.on-today', 'on today') : '', p.marketHours ?? ''].filter(Boolean).join(' · ')
+    return [md && `${t('places.market-day', 'Market day')}: ${md}`, isMarketDay(p, today) ? t('places.on-today', 'on today') : '', p.marketHours ?? ''].filter(Boolean).join(' · ')
   }
   return formatHours(p.openingHours)
 }

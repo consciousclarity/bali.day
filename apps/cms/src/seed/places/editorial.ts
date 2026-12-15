@@ -601,6 +601,48 @@ Fish, prawns, squid, crab and shellfish are sold by weight, retail and wholesale
     marketDay: ['daily'],
     sources: [{ label: 'Hotels.com Bali guide: fresh markets (Candi Kuning)', url: 'https://www.hotels.com/go/indonesia/bali-great-fresh-markets' }],
   },
+  {
+    osm: 'way/544653024',
+    name: 'Pasar Kidul Bangli',
+    marketDay: ['daily', 'Kajeng'],
+    sources: [
+      { label: 'Bali Express: Pasar Kidul opens every day', url: 'https://baliexpress.jawapos.com/bali/676476579/pengelolaan-empat-pasar-tradisional-di-bangli-dialihkan-ke-perseroda-bmb' },
+      { label: 'NusaBali: some traders open only on the market day, Kajeng', url: 'https://www.nusabali.com/berita/177318/kios-pasar-kidul-makin-banyak-tutup' },
+    ],
+  },
+  {
+    osm: 'node/5982988011',
+    name: 'Pasar Banyuasri',
+    marketDay: ['daily'],
+    sources: [{ label: 'Bali Puspa News: Pasar Banyuasri operating hours', url: 'https://www.balipuspanews.com/jam-operasional-berdagang-di-pasar-banyuasri-bermasalah.html' }],
+  },
+  {
+    osm: 'way/635882267',
+    name: 'Pasar Anyar',
+    marketDay: ['daily'],
+    sources: [{ label: 'Hotels.com Buleleng shopping guide (Anyar Singaraja Market)', url: 'https://co.hoteles.com/go/indonesia/best-buleleng-shopping' }],
+  },
+  {
+    osm: 'way/372129637',
+    name: 'Pasar Satria',
+    marketDay: ['daily'],
+    sources: [
+      { label: 'Indonesia Travel: Pasar Burung Satria', url: 'https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali/pasar-burung-satria' },
+      { label: 'Denpasar City: Pasar Burung Satria', url: 'https://denpasarkota.go.id/berita/pasar-burung-satria-miniatur-kebun-binatang' },
+    ],
+  },
+  {
+    osm: 'way/563190478',
+    name: 'Pasar Intaran',
+    marketDay: ['daily'],
+    sources: [{ label: 'i-discoverasia Sanur walks: Pasar Intaran', url: 'https://walks.i-discoverasia.com/walks/sanur-cycling/locations/pasar-intaran' }],
+  },
+  {
+    osm: 'way/1071873617',
+    name: 'Pasar Tabanan',
+    marketDay: ['daily'],
+    sources: [{ label: 'Kumparan: shopping in Tabanan (Pasar Tradisional Tabanan)', url: 'https://kumparan.com/seputar-bali/4-pusat-perbelanjaan-di-tabanan-dari-yang-tradisional-hingga-modern-21rYMmFI1AD' }],
+  },
 
   /* ---------------- Town squares ---------------- */
   {

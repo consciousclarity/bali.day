@@ -21,7 +21,7 @@ import { currentLocale, intlLocale, localePath, t as tr } from './i18n'
 import { shortTitle } from './nav'
 import { getTemples, KIND_LABEL, nextOdalan, VISITOR_LABEL } from './odalan'
 import { addDays, baliDay, baliTodayKey, ceremonyName } from './today'
-import { directionsUrl, getPlaces, isGuide, marketOn, placeHref, pointOf, TYPE_ORDER, TYPES, whereOf, type PlaceType } from './places'
+import { directionsUrl, getPlaces, isGuide, isMarketDay, placeHref, pointOf, TYPE_ORDER, TYPES, whereOf, type PlaceType } from './places'
 
 export type MapLayer = 'activity' | 'conditions' | 'temples' | 'places' | 'spots' | 'tours'
 export type MapKind =
@@ -475,7 +475,7 @@ export async function buildMapData(dateInput?: string | null): Promise<MapPayloa
   for (const pl of places) {
     const pt = pointOf(pl)
     if (!pt) continue
-    const on = pl.type === 'market' && !(pl.marketDay ?? []).includes('daily') && marketOn(pl, date) === true
+    const on = pl.type === 'market' && isMarketDay(pl, date)
     points.push({
       id: `spot:${pl.slug}`,
       layer: 'spots',

@@ -3610,6 +3610,11 @@
   "context": "lib/places.ts"
  },
  {
+  "key": "places.market-daily-peak",
+  "source": "Every day, busiest on {days}",
+  "context": "lib/places.ts"
+ },
+ {
   "key": "places.market-day",
   "source": "Market day",
   "context": "pages/places/[type]/index.astro"
