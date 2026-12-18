@@ -23,7 +23,7 @@ export type Topic =
 export const TOPICS: [Topic, string[]][] = [
   ['weather', ['cuaca', 'hujan', 'banjir', 'longsor', 'angin kencang', 'gelombang tinggi', 'bmkg', 'siklon', 'gempa', 'erupsi', 'gunung agung', 'gunung batur', 'tsunami',
     'weather', 'rain', 'rainy', 'flood', 'floods', 'flooding', 'landslide', 'storm', 'high waves', 'cyclone', 'earthquake', 'eruption', 'volcano', 'mount agung', 'mount batur']],
-  ['transport', ['bandara', 'ngurah rai', 'penerbangan', 'maskapai', 'pelabuhan', 'penyeberangan', 'gilimanuk', 'padangbai', 'ketapang', 'fast boat', 'kapal cepat',
+  ['transport', ['bandara', 'penerbangan', 'maskapai', 'pelabuhan', 'penyeberangan', 'gilimanuk', 'padangbai', 'ketapang', 'fast boat', 'kapal cepat',
     'airport', 'flight', 'flights', 'airline', 'airlines', 'harbour', 'harbor', 'ferry', 'ferries', 'route', 'routes']],
   ['roads', ['jalan ditutup', 'penutupan jalan', 'pengalihan arus', 'rekayasa lalu lintas', 'macet', 'kemacetan', 'lalu lintas', 'jalan rusak', 'jalan tol',
     'traffic', 'road closure', 'road closed', 'roads closed', 'detour', 'congestion', 'toll road']],
