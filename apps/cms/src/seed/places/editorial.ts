@@ -8,7 +8,7 @@
  *   No ticket or parking prices, no exact opening hours, no phone numbers.
  * - Every guide names its sources. OpenStreetMap is credited on every place page automatically.
  * - Market days only where a source confirms the schedule. "daily" is a market open every day.
- * Facts checked on 15 December 2026.
+ * Facts checked on 15 December 2026, unless an entry carries its own `checkedAt` date.
  */
 export const EDITORIAL_CHECKED = '2026-12-15'
 
@@ -22,6 +22,8 @@ export type PlaceEditorial = {
   safety?: string
   goodFor?: string[]
   marketDay?: string[]
+  /** Date these facts were checked, YYYY-MM-DD. Defaults to EDITORIAL_CHECKED when absent. */
+  checkedAt?: string
   sources?: { label: string; url?: string }[]
 }
 
@@ -642,6 +644,202 @@ Fish, prawns, squid, crab and shellfish are sold by weight, retail and wholesale
     name: 'Pasar Tabanan',
     marketDay: ['daily'],
     sources: [{ label: 'Kumparan: shopping in Tabanan (Pasar Tradisional Tabanan)', url: 'https://kumparan.com/seputar-bali/4-pusat-perbelanjaan-di-tabanan-dari-yang-tradisional-hingga-modern-21rYMmFI1AD' }],
+  },
+  {
+    osm: 'way/496241512',
+    name: 'Pasar Umum Gianyar',
+    excerpt: 'Gianyar town’s main market on Jalan Ngurah Rai, first built in 1771 and rebuilt as a five-storey block of traders’ stalls in 2021.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    body: `
+Pasar Umum Gianyar, also called Pasar Rakyat Gianyar, is the market in the middle of Gianyar town on Jalan Ngurah Rai. It is where the town does its daily shopping, and the first building on this site went up in 1771.
+
+## The market that replaced it
+The original market was renovated in 1994 and later found unfit for purpose, so the regency decided to rebuild. Work ran from 2020, and the governor of Bali, I Wayan Koster, inaugurated the new building in December 2021. The regency counts the spaces separately: 1,643 trading lots, 95 kiosks and 143 shops. A study quoted in local reporting puts the market on a site of nearly 13,000 square metres with a five-storey building. The governor said the design runs on solar panels and carries the market's name in Balinese script above the lettering, and he asked traders to drop single-use plastic while shoppers bring their own bags.
+
+## How the stalls work
+There is no rental system here. Traders pay a retribution fee set by local regulation, and the amount depends on the kind of space they hold. Stalls are allocated by drawing, which the regency presents as the fair way to treat everyone equally. In January 2026 the regency warned 152 of its 1,342 registered traders who were not trading, noting that empty kiosks and lots count against the regency's own accounts, and that a returned stall is weighed up for a new trader. The market's head, Gusti Made Sudarma, puts the difficulty plainly: if everyone opened at once the market would fill with local customers. When a key comes back, Sudarma says the space goes to a trader willing to sell hasil bumi, the agricultural produce and daily basics that local kitchens run on.
+
+## Who it is for
+Balinese households come for produce and daily basics, and recent reviews mention fruit, vegetables, dried beans, clothing and household goods alongside the food. One visitor notes parking in the basement, and that the market is quiet in the middle of the morning, while another says it gets busy with a wait at other times. The regency wants the building to work as a shopping landmark for the town, but what fills it is ordinary trade.
+
+## Practical
+- Trading starts in the small hours and runs into the afternoon. Listings disagree about the hours and about whether it opens at the weekend, so go in the morning and check locally.
+- Some stalls stay shut on quiet days, so come early if you need one particular trader.
+- It is on Jalan Ngurah Rai, the same corridor as Pasar Senggol Gianyar, the evening food market that opens in the afternoon and runs to midnight. The two sit apart and trade at different hours, so check which one you are heading for. Pasar Sukawati is a third market in the same regency.
+`,
+    sources: [
+      { label: 'Gianyar Regency: Pasar Rakyat Gianyar inaugurated', url: 'https://gianyarkab.go.id/informasi-publik/berita/pasar-rakyat-gianyar-diresmikan' },
+      { label: 'Bali Aktual: where Pasar Gianyar is and what changed after the revitalisation', url: 'https://baliaktual.com/pasar-gianyar-lokasi-jam-buka-dan-apa-yang-berubah-setelah-revitalisasi' },
+      { label: 'Balipost: 152 traders inactive at Pasar Rakyat Gianyar', url: 'https://www.balipost.com/news/2026/01/28/523760/Tegur-152-Pedagang-Rakyat-Gianyar-Tak-Aktif,Disperindag-Minta-Kompak-Berjualan.html' },
+    ],
+  },
+  {
+    osm: 'node/13410196901',
+    name: 'Pasar Umum Singakerta',
+    excerpt: 'Singakerta’s market on Jalan Jukut Paku, built by the regency to hold Pasar Ubud’s traders during the 2010s rebuild. A small early-morning market north of Ubud.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    marketDay: ['daily'],
+    body: `
+Pasar Umum Singakerta stands on Jalan Jukut Paku in Singakerta, north of Ubud, and is listed on maps as the Singakerta Traditional Market. It is a small village market with an unusual origin: the regency built it to hold the traders of Pasar Ubud while the Ubud market was demolished and rebuilt.
+
+## How it was made
+The village of Singakerta gave the regency 1.5 hectares of land under an agreement, and the plan was for 284 units of stalls, 176 kiosks and 108 lots, sized to the number of traders being moved from Ubud. The traders paid for the building themselves. It was officially opened in February 2013, and the regency said it would become the market supplying the community's daily needs, and the first traditional market in Gianyar with proper layout and drainage. A ride around the district on bicycles that March was part of the promotion.
+
+## What it is now
+A small market serving the villages inland from Ubud. The stalls trade in the early morning, and the regency's original plan for the site was for it to stay a daily market rather than a one-off relocation yard.
+
+## Practical
+- Stalls open in the small hours and the market is at its busiest before mid-morning.
+- It is a short ride north of Ubud centre. Pair it with Sayan or the Sayan Night Market rather than with the Ubud palace.
+`,
+    sources: [
+      { label: 'Gianyar Regency: Pasar Singakerta to be built for traders from Pasar Ubud', url: 'https://gianyarkab.go.id/informasi-publik/berita/pasar-singakerta-siap-berdiri' },
+      { label: 'Gianyar Regency: Pasar Singakerta opened and promoted', url: 'https://gianyarkab.go.id/informasi-publik/berita/promosi-pasar-lewat-funbike' },
+      { label: 'ANTARA: traders moved from Pasar Ubud to Singakerta', url: 'https://bali.antaranews.com/berita/25769/pedagang-pasar-ubud-dipindah-ke-singakerta' },
+      { label: 'Google Maps: Singakerta Traditional Market, Pasar Jukut Paku', url: 'https://www.google.com/maps/place/?q=place_id:5849780446459787648' },
+    ],
+  },
+  {
+    osm: 'node/12863417711',
+    name: 'Peliatan Night Market',
+    excerpt: 'The evening market in Peliatan village, across from Puri Peliatan on Jalan Cok Gede Rai: Balinese street food cooked in the lane, a short walk north of Ubud.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    marketDay: ['daily'],
+    body: `
+Peliatan Night Market is the evening market in Peliatan village, directly across from Puri Peliatan on Jalan Cok Gede Rai. Stalls line the lane and the food is cooked in front of you.
+
+## What it is
+A traditional fair set up in the afternoon and running into the night, with Balinese street food, local snacks and Indonesian specialities. It is a working village market: reviews describe it as local rather than aimed at visitors, with food stalls doing most of the trade, and some of them roasting pork. There is a small place to sit and eat, or you can take away.
+
+## Getting there
+Peliatan is north of Ubud centre, so it makes an easy evening stop. Ride-hailing to Puri Peliatan or Peliatan Village Market drops you at the market itself. On foot it is a twenty to thirty minute walk, or a five to ten minute ride, from central Ubud.
+
+## Practical
+- Come in the evening, once the stalls have set up.
+- The market is small and the roads around it get busy, so expect little room to linger.
+`,
+    sources: [
+      { label: 'The Jungle Club Ubud: Ubud night markets, Peliatan and Sayan', url: 'https://jungleclububud.com/blog/ubud-night-market' },
+      { label: 'Google Maps: Night Market Peliatan', url: 'https://www.google.com/maps/place/?q=place_id:8182291365703777811' },
+    ],
+  },
+  {
+    osm: 'way/554783106',
+    name: 'sayan market',
+    excerpt: 'The traditional market at Sayan, north of Ubud: fruit, vegetables and greens in the morning, then the same trading area fills with food stalls in the evening.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    marketDay: ['daily'],
+    body: `
+The market at Sayan, north of Ubud, changes character over the course of the day. In the morning it is a produce market; in the evening the trading turns over to food.
+
+## Morning
+Early on, the stalls hold fruit, vegetables and greens, with breakfast and coffee alongside. Reviews describe it as fresh and cheap, and one visitor calls it a good place to take breakfast and work from a laptop for a couple of hours.
+
+## Evening
+As the day goes on, the stalls sell more food than vegetables, and the market stays open into the night. The evening market in this area is listed separately as Sayan Night Market, on Jalan Raya Tebongkang in Singakerta, opening in the early evening and running late, with satay and bakso among the dishes visitors mention.
+
+## Practical
+- Go in the morning for produce, in the evening for food.
+- It sits on the road north of Ubud, near the villages of Sayan and Sidavasayur.
+`,
+    sources: [
+      { label: 'Google Maps: Pasar Tradisional Sayan', url: 'https://www.google.com/maps/place/?q=place_id:13376107605443755774' },
+      { label: 'Google Maps: Sayan Night Market, Jalan Raya Tebongkang', url: 'https://www.google.com/maps/place/?q=place_id:3775376409443485273' },
+      { label: 'Wanderlog: Pasar Tradisional Sayan, Ubud', url: 'https://wanderlog.com/place/details/8423293/pasar-tradisional-sayan' },
+      { label: 'The Jungle Club Ubud: Sayan Night Market in the evening', url: 'https://jungleclububud.com/blog/ubud-night-market' },
+    ],
+  },
+  {
+    osm: 'way/1376467121',
+    name: 'Pasar Tampaksiring',
+    excerpt: 'The traditional market of Tampaksiring on Jl. Pertiwi Brata, trading from before dawn: produce, fish, meat and the banten a Balinese ceremony needs.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    marketDay: ['daily'],
+    body: `
+Pasar Tampaksiring is the traditional market of the Tampaksiring village, on Jl. Pertiwi Brata north of Ubud. It is a working market that Balinese households use for everyday shopping and for what a ceremony needs.
+
+## What is sold
+Fresh fish, fruit and spices sit alongside chicken and pork. The stalls carry banten, the woven palm-leaf offering trays used in Balinese ceremonies, together with flowers and snacks. Reviews describe it as the market for Balinese people to buy all their food and ceremony equipment, and the meat stalls keep live chickens for sale.
+
+## Practical
+- Trading starts before dawn. Published closing times differ sharply between listings, so treat it as a morning market and check on the day.
+- Cash only.
+- The aisles can be dirty and the smell around the meat stalls is strong, so wear shoes you do not mind ruining.
+- It is on the main road between Denpasar and Tampaksiring, easy to reach by scooter or car.
+`,
+    sources: [
+      { label: 'Google Maps: Pasar Tampaksiring, Jl. Pertiwi Brata', url: 'https://www.google.com/maps/search/pasar+tradisional+tampaksiring' },
+      { label: 'Mio Travel: Pasar Tampaksiring, what is sold and when it opens', url: 'https://mio.travel/p/pasar+tampaksiring' },
+    ],
+  },
+  {
+    osm: 'way/1462308548',
+    name: 'Pasar Keramas',
+    excerpt: 'The revitalised village market of Keramas in Blahbatuh, north of Gianyar: 190 traders over two floors, and the same building used as a night market in the evening.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    marketDay: ['daily'],
+    body: `
+Pasar Desa Adat Keramas is the village market of Keramas in Blahbatuh, north of Gianyar town. It was rebuilt between 2018 and 2019 after a dispute over the status of the land with the Puri Saren Kangin, and it reopened with a full market ceremony attended by the regency.
+
+## What the rebuild brought
+The market stands on about 1,100 square metres and takes 190 traders: 26 shops and kiosks, plus 144 lots on the first and second floors, with public toilets and cameras installed. The work was carried out through the regency's trade office using money from the national budget, and the village leader who pushed for the rebuild says the finished market looks like a mall now. His hope is that villagers will use it for their daily shopping.
+
+## A market in two shifts
+By day the floors fill with goods for everyday shopping. In the evening the same building is used as a night market.
+
+## Practical
+- Come in the morning for household shopping; the night market runs in the evening.
+- It sits a short drive north of Gianyar town.
+`,
+    sources: [
+      { label: 'NusaBali: Pasar Desa Adat Keramas reopened after revitalisation', url: 'https://www.nusabali.com/berita/63127/pasar-desa-adat-keramas-diresmikan' },
+      { label: 'ANTARA: Pasar Keramas opened by the regency, traders and layout', url: 'https://bali.antaranews.com/berita/169584/bupati-gianyar-resmikan-pasar-desa-keramas-mirip-mal' },
+      { label: 'Google Maps: Pasar Desa Pakraman Keramas, Blahbatuh', url: 'https://www.google.com/maps/place/?q=place_id:2962597292847471687' },
+    ],
+  },
+  {
+    osm: 'way/391619140',
+    name: 'Tirta Empul Market',
+    excerpt: 'The art market in the temple’s cultural grounds at Tampaksiring: textiles, spices and cinderamata from local traders, trading since the early 1970s.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    body: `
+Pasar Tradisional Tirta Empul, also called Pasar Seni Tirta Empul, is the market in the temple's cultural grounds at Tampaksiring. It has been trading since the early 1970s.
+
+## What is sold
+Textiles in the bright colours and intricate patterns of Balinese weaving, spices and other produce, and cinderamata, the elaborately woven offering trays that a household puts together for a ceremony. The traders are local, and they usually wear traditional dress.
+
+## Two kinds of stall
+Some traders have permanent kiosks and others set up temporary stands for the day, so the mix of goods shifts between visits. What started as a handful of traders with simple kiosks has grown into a busy market.
+
+## Practical
+- It is a working market rather than a tourist stop, and the traders are friendly.
+- Combine it with the temple itself and with Pura Mengening across the valley.
+`,
+    sources: [
+      { label: 'Budaya Bali: Pasar Tradisional Tirta Empul and its traders', url: 'https://budayabali.com/id/pasar-tradisional-tirta-empul-menjelajahi-kekayaan-warisan' },
+      { label: 'Budaya Bali: Tirta Empul, Pura Mengening and the traditional market', url: 'https://budayabali.com/id/pesona-wisata-holistik-tampaksiring-bali-tirta-empul-pura-mengening-dan-pasar-tradisional' },
+      { label: 'Google Maps: Pasar seni Tirta Empul', url: 'https://www.google.com/maps/place/?q=place_id:10509993845365851917' },
+    ],
+  },
+  {
+    osm: 'way/328141815',
+    name: 'Pasar Desa Adat Mas Ubud',
+    excerpt: 'Mas village’s own wet market on Jalan Raya Mas, north of Ubud: the buses stop outside, and food stalls set up at the corner for breakfast.',
+    goodFor: ['local-life'],
+    checkedAt: '2026-12-18',
+    sources: [
+      { label: 'Google Maps: Pasar Desa Pakraman Mas, Jl. Raya Mas No.123', url: 'https://www.google.com/maps/place/?q=place_id:17038040437524580388' },
+      { label: 'Kompas TV: whirlwind damage to the Desa Mas market guard post', url: 'https://www.kompas.tv/regional/235178/angin-puting-beliung-menerjang-desa-mas-ubud' },
+      { label: 'Polsek Ubud: enforcement operation on traders at Pasar Desa Adat Mas Ubud, 2020', url: 'https://www.instagram.com/p/CFdkXo6M1X8/' },
+      { label: 'Desa Mas: the village of woodcarvers', url: 'https://mas.desa.id/potensi/potensi-desa-mas-ubud' },
+    ],
   },
 
   /* ---------------- Town squares ---------------- */

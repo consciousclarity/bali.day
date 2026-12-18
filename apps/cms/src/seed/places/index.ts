@@ -113,13 +113,14 @@ export async function seedPlaceGuides(payload: Payload): Promise<void> {
     const data: Record<string, unknown> = {}
     if (e.body && !hasText(doc.body)) {
       data.body = markdownToLexical(e.body)
-      if (empty(doc.excerpt) && e.excerpt) data.excerpt = e.excerpt
       if (empty(doc.safety) && e.safety) data.safety = e.safety
-      const seo = (doc.seo ?? {}) as Record<string, unknown>
-      if (empty(seo.description) && e.excerpt) data.seo = { ...seo, description: e.excerpt }
-      if (empty(doc.lastChecked)) data.lastChecked = EDITORIAL_CHECKED
       guides++
     }
+    // The excerpt also stands on its own for a Tier 3 fact card, so it is filled in either way.
+    if (empty(doc.excerpt) && e.excerpt) data.excerpt = e.excerpt
+    const seo = (doc.seo ?? {}) as Record<string, unknown>
+    if (empty(seo.description) && e.excerpt) data.seo = { ...seo, description: e.excerpt }
+    if (empty(doc.lastChecked)) data.lastChecked = e.checkedAt ?? EDITORIAL_CHECKED
     if (e.sources?.length && empty(doc.sources)) data.sources = e.sources
     if (e.goodFor?.length) {
       const merged = [...new Set([...((doc.goodFor as string[] | null) ?? []), ...e.goodFor])]
