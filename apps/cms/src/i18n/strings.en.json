@@ -5015,6 +5015,81 @@
   "context": "pages/today/index.astro"
  },
  {
+  "key": "today.news",
+  "source": "Bali news",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-culture",
+  "source": "Culture",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-events",
+  "source": "Events",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-health",
+  "source": "Health",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-holidays",
+  "source": "Holidays",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-immigration",
+  "source": "Immigration",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-in-indonesian",
+  "source": "in Indonesian",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-other",
+  "source": "News",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-roads",
+  "source": "Roads",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-rules",
+  "source": "Rules",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-safety",
+  "source": "Safety",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-services",
+  "source": "Power, water, fuel",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-src",
+  "source": "Headlines from Bali news sites, picked by topic and updated every half hour. Each story opens on its publisher’s site; bali.day does not write or check them.",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-transport",
+  "source": "Transport",
+  "context": "pages/today/index.astro"
+ },
+ {
+  "key": "today.news-weather",
+  "source": "Weather",
+  "context": "pages/today/index.astro"
+ },
+ {
   "key": "today.next-day",
   "source": "Next day",
   "context": "pages/today/index.astro"

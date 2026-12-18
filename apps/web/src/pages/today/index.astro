@@ -19,6 +19,18 @@ const isToday = date === todayKey
 const day = await baliDay(date)
 const week = await Promise.all([1, 2, 3, 4, 5, 6].map((i) => baliDay(addDays(date, i))))
 const cond = isToday ? await conditions() : null
+const news = isToday ? await latestNews() : []
+const NEWS_TOPIC: Record<string, string> = {
+  weather: t('today.news-weather', 'Weather'), roads: t('today.news-roads', 'Roads'), transport: t('today.news-transport', 'Transport'),
+  immigration: t('today.news-immigration', 'Immigration'), rules: t('today.news-rules', 'Rules'), culture: t('today.news-culture', 'Culture'),
+  events: t('today.news-events', 'Events'), services: t('today.news-services', 'Power, water, fuel'), holidays: t('today.news-holidays', 'Holidays'),
+  health: t('today.news-health', 'Health'), safety: t('today.news-safety', 'Safety'), other: t('today.news-other', 'News'),
+}
+const ago = (iso: string) => {
+  const mins = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60_000))
+  const rtf = new Intl.RelativeTimeFormat(intlLocale(), { numeric: 'auto', style: 'short' })
+  return mins < 60 ? rtf.format(-mins, 'minute') : mins < 48 * 60 ? rtf.format(-Math.round(mins / 60), 'hour') : rtf.format(-Math.round(mins / 1440), 'day')
+}
 const occasion = occasionOn(date)
 const prayer = prayerTimes(date)
 const ramadan = inRamadan(date)
@@ -47,7 +59,8 @@ const highlights = (d: Awaited<ReturnType<typeof baliDay>>) => [
   ...(d.holiday ? [holidayName(d.holiday)] : []),
 ]
 const timeRange = (a: string, b: string) => `${formatTime(a)} to ${new Date(b).getTime() - new Date(a).getTime() > 86_400_000 ? new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'short', timeZone: 'Asia/Makassar' }).format(new Date(b)) + ' ' : ''}${formatTime(b)}`
-import { t, intlLocale } from '../../lib/i18n'
+import { t, intlLocale, currentLocale } from '../../lib/i18n'
+import { latestNews } from '../../lib/news'
 import { holidayName } from '../../lib/holidays'
 
 const todayMarkers: EmbedMarker[] = []
@@ -244,6 +257,21 @@ for (const n of day.notices) {
     </section>
   )}
 
+  {news.length > 0 && (
+    <section class="block" aria-labelledby="news-h">
+      <h2 id="news-h">{t('today.news', 'Bali news')}</h2>
+      <ul class="news">
+        {news.map((n) => (
+          <li>
+            <a href={n.url} rel="noopener nofollow" target="_blank" lang={n.lang}>{n.title}</a>
+            <p class="meta">{NEWS_TOPIC[n.topic] ?? NEWS_TOPIC.other} · {n.source} · <time datetime={n.publishedAt}>{ago(n.publishedAt)}</time>{n.lang === 'id' && currentLocale() !== 'id' ? ` · ${t('today.news-in-indonesian', 'in Indonesian')}` : ''}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="src">{t('today.news-src', 'Headlines from Bali news sites, picked by topic and updated every half hour. Each story opens on its publisher’s site; bali.day does not write or check them.')}</p>
+    </section>
+  )}
+
   {day.advice.length > 0 && (
     <section class="block" aria-labelledby="advice-h">
       <h2 id="advice-h">What it means {isToday ? 'today' : 'that day'}</h2>
@@ -370,6 +398,13 @@ for (const n of day.notices) {
   .notice strong { font-size: var(--step-1); display: block; margin: var(--s-1) 0; }
   .notice p { margin: var(--s-1) 0 0; }
   .src { font-size: var(--step--1); color: var(--muted); }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .news li:last-child { border-bottom: 0; }
+  .news a { font-weight: 600; font-size: var(--step-1); line-height: 1.35; color: var(--ink); text-decoration: none; }
+  .news a:hover, .news a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  .news a::after { content: ' ↗'; font-weight: 400; color: var(--muted); }
+  .news .meta { margin: var(--s-1) 0 0; font-size: var(--step--1); color: var(--muted); }
   .chips { list-style: none; margin: var(--s-3) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
   .chips a { display: inline-block; font-size: var(--step--1); padding: 3px 12px; border-radius: 999px; text-decoration: none; }
   .chips .good a { background: #e6efe9; color: var(--leaf); }

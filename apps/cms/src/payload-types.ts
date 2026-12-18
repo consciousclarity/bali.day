@@ -73,6 +73,7 @@ export interface Config {
     temples: Temple;
     places: Place;
     notices: Notice;
+    news: News;
     categories: Category;
     faqs: Faq;
     pages: Page;
@@ -93,6 +94,7 @@ export interface Config {
     temples: TemplesSelect<false> | TemplesSelect<true>;
     places: PlacesSelect<false> | PlacesSelect<true>;
     notices: NoticesSelect<false> | NoticesSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -728,6 +730,42 @@ export interface Notice {
   createdAt: string;
 }
 /**
+ * Fetched automatically from Bali news feeds. Tick "Hide" to take a headline off the site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  title: string;
+  /**
+   * Link to the story on the publisher’s site.
+   */
+  url: string;
+  source: string;
+  lang: 'en' | 'id';
+  topic:
+    | 'weather'
+    | 'roads'
+    | 'transport'
+    | 'immigration'
+    | 'rules'
+    | 'culture'
+    | 'events'
+    | 'services'
+    | 'holidays'
+    | 'health'
+    | 'safety'
+    | 'other';
+  publishedAt: string;
+  /**
+   * Hidden headlines stay off the site and are not fetched again.
+   */
+  hidden?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs".
  */
@@ -939,6 +977,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'notices';
         value: number | Notice;
+      } | null)
+    | ({
+        relationTo: 'news';
+        value: number | News;
       } | null)
     | ({
         relationTo: 'categories';
@@ -1281,6 +1323,21 @@ export interface NoticesSelect<T extends boolean = true> {
   details?: T;
   sourceLabel?: T;
   sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  title?: T;
+  url?: T;
+  source?: T;
+  lang?: T;
+  topic?: T;
+  publishedAt?: T;
+  hidden?: T;
   updatedAt?: T;
   createdAt?: T;
 }

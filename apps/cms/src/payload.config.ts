@@ -10,6 +10,8 @@ import { Events } from './collections/Events'
 import { Media } from './collections/Media'
 import { Categories, Faqs, Pages, Redirects } from './collections/Taxonomies'
 import { Notices } from './collections/Notices'
+import { News } from './collections/News'
+import { startNewsFetcher } from './news/fetch'
 import { UiStrings } from './collections/UiStrings'
 import { Temples } from './collections/Temples'
 import { Places } from './collections/Places'
@@ -42,7 +44,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · Bali Day CMS' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Tours, Destinations, Events, Temples, Places, Notices, Categories, Faqs, Pages, Media, Redirects, UiStrings, Users],
+  collections: [Tours, Destinations, Events, Temples, Places, Notices, News, Categories, Faqs, Pages, Media, Redirects, UiStrings, Users],
   editor: lexicalEditor(),
   localization: {
     locales: [
@@ -75,6 +77,7 @@ export default buildConfig({
   // One-off content import from the old WordPress site; enable with WP_IMPORT=true.
   onInit: async (payload) => {
     await runTasks(payload, process.env.CMS_TASKS)
+    startNewsFetcher(payload)
     if (process.env.WP_IMPORT !== 'true') return
     importWordPress(payload, process.env.WP_IMPORT_URL || 'https://wp.bali.day').catch((error) =>
       payload.logger.error(`[wp-import] failed: ${(error as Error).message}`),

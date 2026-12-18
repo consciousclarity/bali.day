@@ -6,6 +6,7 @@ import { syncStrings, translate } from './i18n/tasks'
 import { seedEvents2027 } from './seed/events-2027'
 import { seedGuides } from './seed/guides'
 import { importPlaces, seedPlaceGuides } from './seed/places'
+import { fetchNews } from './news/fetch'
 
 /**
  * One-off maintenance tasks, run on CMS start when CMS_TASKS lists them (comma-separated).
@@ -22,6 +23,8 @@ const tasks: Record<string, (payload: Payload) => Promise<void>> = {
   'import-places': importPlaces,
   /** Written place guides and verified market days (seed/places/editorial.ts); fills empty fields only. */
   'seed-place-guides': seedPlaceGuides,
+  /** Fetch the Bali news feeds once now (it also runs every half hour in production). */
+  'fetch-news': fetchNews,
   /** Machine-translate what has no translation yet (DeepL). */
   translate,
   /** Load checked translation files (Claude, MiniMax, Gemini, people) into the CMS. */
