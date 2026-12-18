@@ -1,5 +1,5 @@
 import type { Payload } from 'payload'
-import { EXCLUDE, FEEDS, TOPICS, type Feed, type Topic } from './feeds'
+import { BALI_PLACES, EXCLUDE, FEEDS, TOPICS, type Feed, type Topic } from './feeds'
 
 /**
  * Fetches the Bali news feeds, keeps headlines that match a topic, and stores the new ones
@@ -47,12 +47,21 @@ export function parseFeed(xml: string): { title: string; url: string; date: stri
 const escape = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const words = (list: string[]) => new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${list.map(escape).join('|')})(?=$|[^\\p{L}\\p{N}])`, 'iu')
 const EXCLUDED = words(EXCLUDE)
+const IN_BALI = words(BALI_PLACES)
 const TOPIC_RES = TOPICS.map(([t, list]) => [t, words(list)] as const)
 
-/** The topic of a headline, or null when it should stay off the site. */
-export function topicOf(title: string): Topic | null {
+/**
+ * The topic of a headline, or null when it should stay off the site (see feeds.ts).
+ * Indonesian outlets carry national news too, so their headlines must name a place in
+ * Bali, except holidays and opening times.
+ */
+export function topicOf(title: string, lang: 'en' | 'id' = 'en'): Topic | null {
   if (EXCLUDED.test(title)) return null
-  for (const [t, re] of TOPIC_RES) if (re.test(title)) return t
+  for (const [t, re] of TOPIC_RES) {
+    if (!re.test(title)) continue
+    if (lang === 'id' && t !== 'holidays' && !IN_BALI.test(title)) return null
+    return t
+  }
   return null
 }
 
@@ -78,7 +87,7 @@ export async function readFeed(feed: Feed, now = Date.now()): Promise<Headline[]
     const at = Date.parse(item.date)
     if (!item.title || !url || Number.isNaN(at)) continue
     if (at > now + 3_600_000 || now - at > MAX_AGE_DAYS * 86_400_000) continue
-    const topic = topicOf(item.title)
+    const topic = topicOf(item.title, feed.lang)
     if (!topic) continue
     out.push({ title: item.title.slice(0, 300), url, publishedAt: new Date(at).toISOString(), source: feed.source, lang: feed.lang, topic })
   }
@@ -114,9 +123,18 @@ export async function fetchNews(payload: Payload): Promise<void> {
       }
     }
   }
+  // Recheck recent headlines against the current rules, so a tightened filter applies at once.
+  let dropped = 0
+  const recent = await payload.find({ collection: 'news', where: { and: [{ hidden: { not_equals: true } }, { publishedAt: { greater_than: new Date(Date.now() - KEEP_DAYS * 86_400_000).toISOString() } }] }, limit: 500, depth: 0, overrideAccess: true, select: { title: true, lang: true, topic: true } })
+  for (const d of recent.docs as { id: number; title: string; lang: 'en' | 'id'; topic: string }[]) {
+    const topic = topicOf(d.title, d.lang)
+    if (topic === d.topic) continue
+    if (topic) await payload.update({ collection: 'news', id: d.id, data: { topic }, depth: 0, overrideAccess: true })
+    else { await payload.delete({ collection: 'news', id: d.id, depth: 0, overrideAccess: true }); dropped++ }
+  }
   const cutoff = new Date(Date.now() - KEEP_DAYS * 86_400_000).toISOString()
   const old = await payload.delete({ collection: 'news', where: { publishedAt: { less_than: cutoff } }, depth: 0, overrideAccess: true })
-  log(`${report.join(', ')}; ${added} new, ${old.docs.length} removed`)
+  log(`${report.join(', ')}; ${added} new, ${dropped} no longer match, ${old.docs.length} removed`)
 }
 
 let timer: ReturnType<typeof setInterval> | undefined
