@@ -100,7 +100,25 @@ Ordered by how much it affects what readers see.
 
 ---
 
-## 10. Unverified market days across the long tail
+## 10. Dead source links in the existing guides
+
+**Found.** A link check over every source URL in `editorial.ts` found three URLs that return 404 and two whose host does not respond. All five sit in the guides published before this campaign, not in the Gianyar batch:
+
+- `https://disparda.baliprov.go.id/en/pandawa-beach/2020/09/` (Pandawa Beach)
+- `https://disparda.baliprov.go.id/en/2332-2/2020/08/` (Tegenungan)
+- `https://www.swiss-belhotel.com/en-gb/swiss-belhotel-tuban/experiences/kedonganan-fish-market` (Kedonganan Fish Market)
+- `https://greenerbali.com/ubud-market` (Ubud Market)
+- `https://allabali.com/?p=1433`
+
+Both hosts behind the first and third URLs return 404 at their root as well, so the pages have moved rather than the links being mistyped.
+
+**Decision.** Left untouched. The brief is explicit that the existing guides are live content and a new batch adds entries rather than rewriting ones that already ship, so the dead links are reported here instead of edited in place.
+
+**To settle.** Each of the five needs a replacement source that still resolves. The same check also reported 25 URLs that answer 403 or 429 to an automated request, from Wikipedia, the Hotels.com network and world-of-waterfalls.com. Those sites are up and serve the pages to a browser, so they are not dead links and need no action.
+
+---
+
+## 11. Unverified market days across the long tail
 
 **Found.** No Balinese week-day schedule (*Pasaran*, *Triwara*) has been confirmed for any of the Gianyar markets written so far. The only schedules confirmed are the seven-day "daily" schedules published by Google Maps for Peliatan, Sayan, Tampaksiring, Keramas and Singakerta.
 

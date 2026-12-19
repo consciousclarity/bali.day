@@ -774,7 +774,7 @@ Fresh fish, fruit and spices sit alongside chicken and pork. The stalls carry ba
 `,
     sources: [
       { label: 'Google Maps: Pasar Tampaksiring, Jl. Pertiwi Brata', url: 'https://www.google.com/maps/search/pasar+tradisional+tampaksiring' },
-      { label: 'Mio Travel: Pasar Tampaksiring, what is sold and when it opens', url: 'https://mio.travel/p/pasar+tampaksiring' },
+      { label: 'Mio Travel: Pasar Tampaksiring, what is sold and when it opens', url: 'https://mio.travel/p/pasar-tampaksiring' },
     ],
   },
   {
@@ -813,10 +813,13 @@ By day the floors fill with goods for everyday shopping. In the evening the same
 Pasar Tradisional Tirta Empul, also called Pasar Seni Tirta Empul, is the market in the temple's cultural grounds at Tampaksiring. It has been trading since the early 1970s.
 
 ## What is sold
-Textiles in the bright colours and intricate patterns of Balinese weaving, spices and other produce, and cinderamata, the elaborately woven offering trays that a household puts together for a ceremony. The traders are local, and they usually wear traditional dress.
+Textiles in the bright colours and intricate patterns of Balinese weaving, handcrafts worked in intricate detail, agricultural produce and aromatic spices, and cinderamata, the elaborately woven offering trays that a household puts together for a ceremony. The traders are local, and they usually wear traditional dress.
 
 ## Two kinds of stall
 Some traders have permanent kiosks and others set up temporary stands for the day, so the mix of goods shifts between visits. What started as a handful of traders with simple kiosks has grown into a busy market.
+
+## Who it is for
+The traders have kept the market going through the tourist boom and the weather, adjusting the stalls as visitor numbers move. They are open to talking with visitors about what the goods mean and how they are made, so a browse here is a conversation rather than a shop.
 
 ## Practical
 - It is a working market rather than a tourist stop, and the traders are friendly.
