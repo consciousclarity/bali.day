@@ -104,11 +104,11 @@ Ordered by how much it affects what readers see.
 
 **Found.** A link check over every source URL in `editorial.ts` found three URLs that return 404 and two whose host does not respond. All five sit in the guides published before this campaign, not in the Gianyar batch:
 
-- `https://disparda.baliprov.go.id/en/pandawa-beach/2020/09/` (Pandawa Beach)
-- `https://disparda.baliprov.go.id/en/2332-2/2020/08/` (Tegenungan)
-- `https://www.swiss-belhotel.com/en-gb/swiss-belhotel-tuban/experiences/kedonganan-fish-market` (Kedonganan Fish Market)
-- `https://greenerbali.com/ubud-market` (Ubud Market)
-- `https://allabali.com/?p=1433`
+- `https://disparda.baliprov.go.id/en/pandawa-beach/2020/09/` — Pantai Pandawa (`way/284984714`)
+- `https://disparda.baliprov.go.id/en/2332-2/2020/08/` — Air Terjun Tukad Cepung (`node/5002610612`)
+- `https://www.swiss-belhotel.com/en-gb/swiss-belhotel-tuban/experiences/kedonganan-fish-market` — Pasar Ikan Jimbaran (`way/386307269`)
+- `https://greenerbali.com/ubud-market` — Pasar Ubud (`way/238194819`)
+- `https://allabali.com/?p=1433` — Alun-Alun Kota Gianyar (`way/326541189`)
 
 Both hosts behind the first and third URLs return 404 at their root as well, so the pages have moved rather than the links being mistyped.
 
